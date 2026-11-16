@@ -100,13 +100,17 @@ struct SimulateView: View {
 							ScoreHero(onOpenLeaderboard: onOpenLeaderboard, empty: portfolio.pickCount == 0)
 						}
 						if portfolio.pickCount == 0 {
+							// 1:6571 sits centred, x 60-330, with the frame's own line breaks (owner audit
+							// 2026-11-15; Android hugged the left edge and rewrapped). The VStack already centres;
+							// the frame pins it so a later alignment change cannot move it.
 							EmptyStateBlock(
 								title: "No practice trades yet",
-								body_: "Pick a saved company and buy with paper money at real prices. Nothing here is real until you decide it is.",
+								body_: "Pick a saved company and buy with paper\nmoney at real prices. Nothing here is real until\nyou decide it is.",
 								bodyWidth: 270,
 								link: "See Today’s Pick",
 								onLink: onOpenDiscover
 							)
+							.frame(maxWidth: .infinity)
 						} else {
 						sectionHeader("Saved staks")
 						let savedRows = savedStakRows()

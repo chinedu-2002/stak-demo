@@ -234,7 +234,9 @@ struct DiscoverView: View {
 		get { session.cursor }
 		nonmutating set { session.cursor = newValue }
 	}
-	@State private var savedToast = false
+	/// The deck toast: nil = hidden, else which message the pill shows (owner, 2026-11-15: unsaving
+	/// says "Removed from My STAK"). Mirrors android DiscoverScreen.kt deckToast.
+	@State private var deckToast: DeckToast? = nil
 	/// THIS RUN's saves (symbols) - the Save chip AND the receipt's Saved
 	/// count read it; proxies DeckSession. The chip follows this run, not
 	/// My STAK: 1:1916 shows Save on NVDA even though My STAK lists it
@@ -439,7 +441,19 @@ struct DiscoverView: View {
 							let frontCard = card(at: cursor)
 							// 1:1910 (prototype read 2026-10-07): Save keeps the card on the deck - the chip turns "Saved",
 							// the toast shows, and the swipe moves on. Supersedes the 2026-09-08 "save reads like a swipe" rule.
-							FrontDeckCard(card: frontCard, onSave: { savedCards.insert(frontCard.symbol); savedToast = true; MyStakHoldings.shared.add(frontCard.symbol) }, u: u, saved: savedCards.contains(frontCard.symbol))
+							// Owner, 2026-11-15 ("i also want a user to unsave stock card"): a tap on the Saved chip
+							// unsaves - the same Unsave as the stock page; the chip reads Save again, the card stays.
+							FrontDeckCard(
+								card: frontCard,
+								onSave: { savedCards.insert(frontCard.symbol); deckToast = .saved; MyStakHoldings.shared.add(frontCard.symbol) },
+								u: u,
+								saved: savedCards.contains(frontCard.symbol),
+								onUnsave: {
+									savedCards.remove(frontCard.symbol)
+									deckToast = .removed
+									MyStakHoldings.shared.remove(frontCard.symbol); NewsSaves.shared.removeStories(ticker: frontCard.symbol)
+								}
+							)
 								.scaleEffect(0.8947 + 0.1053 * promote, anchor: .top)
 								.opacity(frontOpacity)
 								.offset(y: 54.65 * u - 18.26 * u * (1 - promote) + dragOffset)
@@ -527,16 +541,17 @@ struct DiscoverView: View {
 			// Saved toast (frame 1:1796) - the pill sits at the authored x 111
 			// (1:1965: x111 y122 w160), 4 left of the screen centre, not centred
 			// (Android band-diff vs the 2x export, 2026-09-04; mirrors android).
-			if savedToast {
+			if let toast = deckToast {
 				VStack {
 					HStack(spacing: 0) {
 						// Toast 1:1965 authors rgba(36,43,61,0.48), r18, px16 py11, gap 9
-						// and a 17 bookmark (1:1966) - exact-design audit 2026-09-04.
+						// and a 17 bookmark (1:1966) - exact-design audit 2026-09-04. The removed
+						// pill (owner, 2026-11-15; no frame) is the same pill with the chip's outline bookmark.
 						HStack(spacing: 9 * u) {
-							Image("IcSavedBookmark")
+							Image(toast == .saved ? "IcSavedBookmark" : "IcSaveBookmark")
 								.resizable()
 								.frame(width: 17 * u, height: 17 * u)
-							Text("Saved to My STAK")
+							Text(toast == .saved ? "Saved to My STAK" : "Removed from My STAK")
 								.font(StakFont.geist(12 * u, .medium))
 								.foregroundStyle(Color.white)
 						}
@@ -551,9 +566,12 @@ struct DiscoverView: View {
 					Spacer()
 				}
 				.transition(.opacity)
+				// Keyed by the message: a switch (save, then unsave) re-creates the pill, so each
+				// message schedules its own 2.2 s, and an older timer never hides a newer message.
+				.id(toast)
 				.onAppear {
 					DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
-						withAnimation { savedToast = false }
+						if deckToast == toast { withAnimation { deckToast = nil } }
 					}
 				}
 			}
@@ -594,6 +612,12 @@ struct ProgressRing: View {
 /// it). NVDA's dark chrome makes its own step; light-topped cards need
 /// the rim — a tight dark seam hugging the edge — so the card reads as
 /// its own layer over the queue in EVERY state.
+/// Which message the deck's toast pill shows (owner, 2026-11-15). Mirrors android DeckToast.
+private enum DeckToast {
+	case saved
+	case removed
+}
+
 private struct FrontDeckCard: View {
 	// Property order IS the memberwise-init argument order; every call site
 	// goes card, onSave, u, saved[, showSave].
@@ -605,9 +629,12 @@ private struct FrontDeckCard: View {
 	/// back to the authored exports (user, 2026-09-04, 1:1916) - every live
 	/// card takes the default.
 	var showSave = true
+	/// A tap on the Saved chip (owner, 2026-11-15); nil keeps a saved chip inert. Added last:
+	/// callers pass card, onSave, u, saved[, showSave][, onUnsave].
+	var onUnsave: (() -> Void)? = nil
 
 	var body: some View {
-		DeckCardBody(card: card, onSave: onSave, u: u, saved: saved, showSave: showSave)
+		DeckCardBody(card: card, onSave: onSave, u: u, saved: saved, showSave: showSave, onUnsave: onUnsave)
 			.frame(width: 350 * u)
 			.background { CardSeam(u: u) }
 	}
@@ -637,9 +664,10 @@ private struct DeckCardBody: View {
 	let onSave: (() -> Void)?
 	let u: CGFloat
 	var saved: Bool = false
-	/// False draws no chip and no hidden Save hit-target. Declared last;
-	/// callers pass it last.
+	/// False draws no chip and no hidden Save hit-target. Callers pass it after saved.
 	var showSave = true
+	/// The Saved chip's tap (owner, 2026-11-15). Declared last; callers pass it last.
+	var onUnsave: (() -> Void)? = nil
 
 	var body: some View {
 		// The authored card template (1:1740, shared by all three designs):
@@ -660,8 +688,10 @@ private struct DeckCardBody: View {
 						.padding(.top, 6 * u)
 						.padding(.trailing, 4 * u)
 				}
-				if let onSave, showSave, !saved {
-					Button(action: onSave) {
+				// The chip toggles (owner, 2026-11-15): Save saves; Saved unsaves where the host passes
+				// onUnsave. Mirrors android DiscoverScreen.kt DeckCardBody.
+				if showSave, let chipTap = saved ? onUnsave : onSave {
+					Button(action: chipTap) {
 						Color.clear.frame(width: 86 * u, height: 38 * u)
 					}
 					.buttonStyle(.pressDim)
@@ -675,7 +705,9 @@ private struct DeckCardBody: View {
 						.font(StakFont.geist(10 * u))
 						.stakLineHeight(13 * u, size: 10 * u, face: .geist)
 						.foregroundStyle(Disc.muted)
-					Text(card.headline)
+					// Hard one sentence (owner, 2026-11-15): live data can never stack text on a
+					// deck card; the authored headlines already fit (Components/CopyLimits.swift).
+					Text(CopyLimits.hardSentence(card.headline, maxChars: CopyLimits.headlineMaxChars))
 						.font(StakFont.geist(16 * u))
 						.stakLineHeight(23 * u, size: 16 * u, face: .geist)
 						.foregroundStyle(Color.white)
@@ -696,7 +728,8 @@ private struct DeckCardBody: View {
 						.font(StakFont.geist(10 * u, .medium))
 						.tracking(0.9 * u)
 						.foregroundStyle(Disc.teal)
-					Text(card.tip)
+					// The tip keeps its one authored line (owner, 2026-11-15; CopyLimits.swift).
+					Text(CopyLimits.capped(card.tip, maxChars: CopyLimits.tipMaxChars))
 						.font(StakFont.geist(11 * u))
 						.stakLineHeight(15 * u, size: 11 * u, face: .geist)
 						.foregroundStyle(Disc.body)

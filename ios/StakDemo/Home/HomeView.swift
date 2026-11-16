@@ -114,7 +114,7 @@ struct HomeView: View {
 							Spacer().frame(height: 10 * u)
 							WhyThisMattersCard(onOpenMyStak: onOpenMyStak)
 							Spacer().frame(height: 20 * u)
-							DeckBanner(onOpenDeck: onOpenDeck)
+							DeckBanner(onOpenDeck: onOpenDeck, firstRun: firstRun)
 							// The board's Trending stocks and Saved peek follow the authored
 							// stack (FigJam Home board, 2026-09-14); first run keeps them under
 							// the scrim, so the pill still sits on the frame's geometry.
@@ -459,10 +459,14 @@ private struct WhyThisMattersCard: View {
 	}
 }
 
-/// Teal deck banner — 350x116 (118:1720) with the box-and-coins art and
-/// Go to Deck chip; the whole banner opens the deck.
+/// Teal deck banner with the box-and-coins art and Go to Deck chip; the whole banner opens the deck.
+/// Chinedu_Mobile draws it twice (owner audit 2026-11-15): Home first run 1:951 is 350x116 with the
+/// copy 22.5 from its top and 10 above the chip; Home Main 1:1090 is 350x99, copy 15 from its top, 8.
+/// Mirrors android ui/home/HomeScreen.kt DeckBanner.
 private struct DeckBanner: View {
 	let onOpenDeck: () -> Void
+	/// Added 2026-11-15, after onOpenDeck: callers pass (onOpenDeck:, firstRun:) in this order.
+	let firstRun: Bool
 
 	var body: some View {
 		let u = figmaUnit
@@ -477,8 +481,11 @@ private struct DeckBanner: View {
 				.frame(width: 121.5 * u, height: 116 * u)
 				.offset(x: 13 * u)
 				.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-			VStack(alignment: .leading, spacing: 10 * u) {
-				Text("Take your first deck to build your taste")
+			// "Promo copy" is a top-aligned auto-layout column in both frames (1:952 / 1:1091).
+			VStack(alignment: .leading, spacing: (firstRun ? 10 : 8) * u) {
+				// Hard one sentence (owner, 2026-11-15): whatever copy this banner is given, it
+				// shows one sentence within the budget (Components/CopyLimits.swift).
+				Text(CopyLimits.hardSentence("Take your first deck to build your taste", maxChars: CopyLimits.bannerMaxChars))
 					.font(StakFont.geist(12 * u, .light))
 					// 118:1722 pitch 15 vs Geist's natural 15.6: additive lineSpacing
 					// cannot go negative, so 0 (was +3 -> 18.6) - exact-design audit
@@ -499,12 +506,12 @@ private struct DeckBanner: View {
 				.background(StakColors.bg, in: RoundedRectangle(cornerRadius: 15 * u))
 			}
 			.frame(width: 156 * u, alignment: .leading)
-			.offset(y: 0.5 * u)
+			.padding(.top, (firstRun ? 22.5 : 15) * u)
 			.padding(.leading, 184 * u)
-			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+			.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 		}
 		.frame(maxWidth: .infinity)
-		.frame(height: 116 * u)
+		.frame(height: (firstRun ? 116 : 99) * u)
 		.background(Home.teal)
 		.clipShape(RoundedRectangle(cornerRadius: 8 * u))
 		.contentShape(Rectangle())

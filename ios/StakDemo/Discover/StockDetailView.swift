@@ -14,6 +14,12 @@ private let green = Color(argb: 0xFF2FD08A)
 /// Down moves (Codex parity audit 2026-09-04): the template only ever served up
 /// tickers; the same red the Simulate rows use, keyed on the ▼ glyph.
 private let red = Color(argb: 0xFFFF5A6A)
+/// "WALL ST. CONSENSUS · 42 ANALYSTS" -> "42" (every DetailFacts entry carries that form).
+/// Mirrors android StockDetailScreen.kt analystCount() (owner audit 2026-11-15).
+private func analystCountOf(_ consensus: String) -> String {
+	guard let range = consensus.range(of: " ANALYSTS") else { return "" }
+	return consensus[..<range.lowerBound].split(separator: " ").last.map(String.init) ?? ""
+}
 private let teal = Color(argb: 0xFF69B3CA)
 
 struct StockDetailView: View {
@@ -124,7 +130,7 @@ struct StockDetailView: View {
 							}
 							RiskFitCard(f: f)
 							NumbersCard(f: f)
-							AnalystCard(f: f, open: $analystOpen)
+							AnalystCard(f: f, open: $analystOpen, fromMyStak: fromMyStak)
 							NewsSignalCard(f: f)
 							CompareCard(f: f)
 							HStack(alignment: .top, spacing: 8 * u) {
@@ -411,6 +417,8 @@ private struct StatCell: View {
 private struct AnalystCard: View {
 	let f: DetailFacts
 	@Binding var open: Bool
+	/// Added 2026-11-15, after open: callers pass (f:, open:, fromMyStak:) in this order.
+	let fromMyStak: Bool
 
 	var body: some View {
 		let u = figmaUnit
@@ -430,7 +438,13 @@ private struct AnalystCard: View {
 					.rotationEffect(.degrees(open ? 180 : 0))
 			}
 			.frame(height: open ? nil : 22 * u)
-			if !open {
+			if !open && fromMyStak {
+				// The saved page opened from My STAK folds to the average target and the analyst
+				// count, muted (1:3902; owner audit 2026-11-15). Mirrors android StockDetailScreen.kt.
+				Text("Avg target \(f.targetAvg) · \(analystCountOf(f.consensus)) analysts")
+					.font(StakFont.geist(11 * u))
+					.foregroundStyle(muted)
+			} else if !open {
 				Text(f.upside)
 					.font(StakFont.geist(11 * u, .medium))
 					.foregroundStyle(green)

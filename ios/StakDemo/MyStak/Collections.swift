@@ -61,7 +61,8 @@ enum StakCollections {
 			image: "MsCollAITech",
 			hero: "MsCollAITech",
 			stocks: [
-				CollStock(badge: "N", change: "▲ 2.4%", up: true, ticker: "NVDA", company: "Nvidia", price: "$122.10"),
+				// 1:3721 names it "NVIDIA" (owner audit 2026-11-15; was "Nvidia").
+				CollStock(badge: "N", change: "▲ 2.4%", up: true, ticker: "NVDA", company: "NVIDIA", price: "$122.10"),
 				CollStock(badge: "A", change: "▲ 1.2%", up: true, ticker: "AAPL", company: "Apple", price: "$229.35"),
 				CollStock(badge: "M", change: "▼ 0.4%", up: false, ticker: "MSFT", company: "Microsoft", price: "$438.20"),
 				CollStock(badge: "G", change: "▲ 0.8%", up: true, ticker: "GOOGL", company: "Alphabet", price: "$178.90"),

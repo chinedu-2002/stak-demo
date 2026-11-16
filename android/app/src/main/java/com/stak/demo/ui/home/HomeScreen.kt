@@ -113,7 +113,7 @@ fun HomeScreen(firstRun: Boolean, onSeeTodaysPick: () -> Unit, onProfile: () -> 
 					Spacer(modifier = Modifier.height((10 * u).dp))
 					WhyThisMattersCard(onOpenMyStak = onOpenMyStak)
 					Spacer(modifier = Modifier.height((20 * u).dp))
-					DeckBanner(onOpenDeck = onOpenDeck)
+					DeckBanner(firstRun = firstRun, onOpenDeck = onOpenDeck)
 					// The board's Trending stocks and Saved peek follow the authored
 					// stack (FigJam Home board, 2026-09-14); first run keeps them under
 					// the scrim, so the pill still sits on the frame's geometry.
@@ -536,14 +536,18 @@ private fun WhyThisMattersCard(onOpenMyStak: () -> Unit) {
 	}
 }
 
-/** Teal deck banner — 350x116 with the box-and-coins art and Go to Deck chip. */
+/**
+ * Teal deck banner with the box-and-coins art and Go to Deck chip. Chinedu_Mobile draws it twice
+ * (owner audit 2026-11-15): Home first run 1:951 is 350x116 with the copy 22.5 from its top and 10
+ * above the chip; Home Main 1:1090 is 350x99 with the copy 15 from its top and 8 above the chip.
+ */
 @Composable
-private fun DeckBanner(onOpenDeck: () -> Unit) {
+private fun DeckBanner(firstRun: Boolean, onOpenDeck: () -> Unit) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	Box(
 		modifier = Modifier
 			.fillMaxWidth()
-			.height((116 * u).dp)
+			.height(((if (firstRun) 116f else 99f) * u).dp)
 			.clip(RoundedCornerShape((8 * u).dp))
 			.clickable(
 				interactionSource = remember { MutableInteractionSource() },
@@ -563,16 +567,21 @@ private fun DeckBanner(onOpenDeck: () -> Unit) {
 			// from the 2x frame render.
 			modifier = Modifier.align(Alignment.TopStart).offset(x = (13 * u).dp).size((121.5 * u).dp, (116 * u).dp),
 		)
+		// "Promo copy" is a top-aligned auto-layout column in both frames (1:952 / 1:1091).
 		Column(
-			verticalArrangement = Arrangement.spacedBy((10 * u).dp),
+			verticalArrangement = Arrangement.spacedBy(((if (firstRun) 10f else 8f) * u).dp),
 			modifier = Modifier
-				.align(Alignment.CenterStart)
-				.padding(start = (184 * u).dp)
-				.offset(y = (0.5 * u).dp)
+				.align(Alignment.TopStart)
+				.padding(start = (184 * u).dp, top = ((if (firstRun) 22.5f else 15f) * u).dp)
 				.width((156 * u).dp),
 		) {
 			Text(
-				text = "Take your first deck to build your taste",
+				// Hard one sentence (owner, 2026-11-15): whatever copy this banner is given, it
+				// shows one sentence within the budget (ui/components/CopyLimits.kt).
+				text = com.stak.demo.ui.components.CopyLimits.hardSentence(
+					"Take your first deck to build your taste",
+					com.stak.demo.ui.components.CopyLimits.BANNER_MAX_CHARS,
+				),
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Light, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Color.Black,
 			)

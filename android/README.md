@@ -161,6 +161,13 @@ file name (see `ios/README.md`), so one API shape serves both apps.
   allocation, insights) from the stores above; the demo persona keeps its
   authored copy.
 
+**Copy limits (owner, 2026-11-15):** Go to Deck stays one hard sentence. The Home deck
+banner and each deck card headline show only the first sentence of the copy they are given,
+at most 48 (banner) and 80 (headline) characters; a card's tip is one line of at most 50
+characters. Longer copy is cut at a word end with an ellipsis, never wrapped into a
+paragraph (`ui/components/CopyLimits.kt`; iOS mirrors it in `Components/CopyLimits.swift`).
+Send copy that fits: a deck that carried more text made the app cluttered and not fun to use.
+
 **Firebase:** `core/firebase/FirebaseModule.kt` provides `FirebaseAuth`
 and `FirebaseFirestore` through Hilt, but nothing injects them yet.
 `app/google-services.json` is git-ignored — use your own project's file

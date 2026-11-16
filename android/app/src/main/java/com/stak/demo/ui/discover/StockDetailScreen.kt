@@ -219,7 +219,7 @@ fun StockDetailScreen(
 					}
 					RiskFitCard(f)
 					NumbersCard(f)
-					AnalystCard(f, open = analystOpen, onToggle = { analystOpen = !analystOpen })
+					AnalystCard(f, open = analystOpen, fromMyStak = fromMyStak, onToggle = { analystOpen = !analystOpen })
 					NewsSignalCard(f)
 					CompareCard(f)
 					Row(
@@ -677,7 +677,7 @@ private fun Kicker(text: String, weight: FontWeight = FontWeight.Medium) {
 
 /** Analyst view (collapsed 1:2454 / open 1:2651) — caret toggles; state hoisted for B9/B13. */
 @Composable
-private fun AnalystCard(f: DetailFacts, open: Boolean, onToggle: () -> Unit) {
+private fun AnalystCard(f: DetailFacts, open: Boolean, fromMyStak: Boolean, onToggle: () -> Unit) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	Column(
 		verticalArrangement = Arrangement.spacedBy((12 * u).dp),
@@ -701,7 +701,16 @@ private fun AnalystCard(f: DetailFacts, open: Boolean, onToggle: () -> Unit) {
 			// the open frames (1:2651 / 1:2719) author none. Mirrors iOS.
 			Image(painterResource(R.drawable.ic_sd_caret), null, modifier = Modifier.size((20 * u).dp).rotate(if (open) 180f else 0f))
 		}
-		if (!open) {
+		if (!open && fromMyStak) {
+			// The saved page opened from My STAK folds to the average target and the analyst count,
+			// muted (1:3902 "Avg target $248 · 42 analysts"; owner audit 2026-11-15). Discover's
+			// folds (1:2552 / 1:3172) keep the green upside line below.
+			Text(
+				"Avg target ${f.targetAvg} · ${analystCount(f.consensus)} analysts",
+				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp),
+				color = Muted,
+			)
+		} else if (!open) {
 			Text(
 				f.upside,
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp),
@@ -1067,6 +1076,10 @@ private data class DetailFacts(
 	val sheetChange: String,
 	val buySpec: BuySpec,
 )
+
+/** "WALL ST. CONSENSUS · 42 ANALYSTS" -> "42" (every entry below carries that form). */
+private fun analystCount(consensus: String): String =
+	Regex("""(\d+) ANALYSTS""").find(consensus)?.groupValues?.get(1) ?: ""
 
 private val DETAIL_FACTS = mapOf(
 	"AAPL" to DetailFacts(

@@ -249,6 +249,9 @@ internal object DeckSession {
 	}
 }
 
+/** Which message the deck's toast pill shows (owner, 2026-11-15). */
+internal enum class DeckToast { SAVED, REMOVED }
+
 /** One deck card's designed content (art + copy at the front-card scale). */
 internal data class DeckCard(
 	val artRes: Int,
@@ -358,7 +361,9 @@ internal fun DiscoverScreen(
 			DeckSession.restart()
 		}
 	}
-	var savedToast by remember { mutableStateOf(false) }
+	// The deck toast: null = hidden, else which message the pill shows (owner, 2026-11-15:
+	// unsaving says "Removed from My STAK"). One state, so each message gets its full 2.2 s.
+	var deckToast by remember { mutableStateOf<DeckToast?>(null) }
 	// Swipes must NEVER be eaten (user, 2026-09-02 "when swiping card i
 	// feel there is an error"): the deck advances the moment a swipe
 	// commits, and the swiped card flies off as a non-interactive GHOST
@@ -421,10 +426,10 @@ internal fun DiscoverScreen(
 		}
 	}
 
-	LaunchedEffect(savedToast) {
-		if (savedToast) {
+	LaunchedEffect(deckToast) {
+		if (deckToast != null) {
 			delay(2200)
-			savedToast = false
+			deckToast = null
 		}
 	}
 
@@ -592,8 +597,18 @@ internal fun DiscoverScreen(
 						// 1:1910 (prototype read 2026-10-07): Save keeps the card on the deck - the chip turns
 						// "Saved", the toast shows, and the swipe moves on. Supersedes the 2026-09-08
 						// "save reads like a swipe" rule.
-						onSave = { savedCards = savedCards + frontCard.symbol; savedToast = true; com.stak.demo.ui.MyStakHoldings.add(frontCard.symbol) },
+						onSave = { savedCards = savedCards + frontCard.symbol; deckToast = DeckToast.SAVED; com.stak.demo.ui.MyStakHoldings.add(frontCard.symbol) },
 						saved = frontCard.symbol in savedCards,
+						// Owner, 2026-11-15 ("i also want a user to unsave stock card"): a tap on the Saved
+						// chip unsaves - the same Unsave as the stock page (this run's save, My STAK, the
+						// stock's saved stories). The chip reads Save again, the card stays on the deck, and
+						// the pill says "Removed from My STAK" (owner, 2026-11-15).
+						onUnsave = {
+							savedCards = savedCards - frontCard.symbol
+							deckToast = DeckToast.REMOVED
+							com.stak.demo.ui.MyStakHoldings.remove(frontCard.symbol)
+							com.stak.demo.ui.news.NewsSaves.removeStories(frontCard.symbol)
+						},
 						u = u,
 						modifier = Modifier
 							.align(Alignment.TopCenter)
@@ -704,9 +719,10 @@ internal fun DiscoverScreen(
 		// Saved toast (frame 1:1796) - the pill sits at the authored x 111
 		// (1:1965: x111 y122 w160), 4 left of the screen centre, not centred
 		// (StakTest band-diff vs the 2x export, 2026-09-04: +10px right).
-		if (savedToast) {
+		deckToast?.let { toast ->
 			// Toast 1:1965 authors rgba(36,43,61,0.48), r18, px16 py11, gap 9 and
-			// a 17 bookmark (1:1966) - exact-design audit 2026-09-04.
+			// a 17 bookmark (1:1966) - exact-design audit 2026-09-04. The removed pill
+			// (owner, 2026-11-15; no frame) is the same pill with the chip's outline bookmark.
 			Row(
 				verticalAlignment = Alignment.CenterVertically,
 				horizontalArrangement = Arrangement.spacedBy((9 * u).dp),
@@ -720,9 +736,9 @@ internal fun DiscoverScreen(
 					.padding(horizontal = (16 * u).dp)
 					.height((39 * u).dp),
 			) {
-				Image(painterResource(R.drawable.ic_saved_bookmark), null, modifier = Modifier.size((17 * u).dp))
+				Image(painterResource(if (toast == DeckToast.SAVED) R.drawable.ic_saved_bookmark else R.drawable.ic_save_bookmark), null, modifier = Modifier.size((17 * u).dp))
 				Text(
-					text = "Saved to My STAK",
+					text = if (toast == DeckToast.SAVED) "Saved to My STAK" else "Removed from My STAK",
 					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp),
 					color = Color.White,
 				)
@@ -744,6 +760,8 @@ internal fun FrontDeckCard(
 	// crossfades into the authored mid slab, whose export carries its own
 	// Save pill (user, 2026-09-04: the authored deck look wins).
 	showSave: Boolean = true,
+	/** A tap on the Saved chip (owner, 2026-11-15); null keeps a saved chip inert (the tutorial, the rear cards). */
+	onUnsave: (() -> Unit)? = null,
 ) {
 	Box(
 		modifier = modifier
@@ -771,7 +789,7 @@ internal fun FrontDeckCard(
 				}
 			},
 	) {
-		DeckCardBody(card = card, onSave = onSave, u = u, rows = rows, saved = saved, showSave = showSave)
+		DeckCardBody(card = card, onSave = onSave, u = u, rows = rows, saved = saved, showSave = showSave, onUnsave = onUnsave)
 	}
 }
 
@@ -798,7 +816,7 @@ internal class DeckRowTweaks(
 )
 
 @Composable
-private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: DeckRowTweaks = DeckRowTweaks(), saved: Boolean = false, showSave: Boolean = true) {
+private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: DeckRowTweaks = DeckRowTweaks(), saved: Boolean = false, showSave: Boolean = true, onUnsave: (() -> Unit)? = null) {
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		// The authored card template (1:1740, shared by all three designs):
@@ -828,7 +846,9 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 				// (1:1910 / 1:2042). The NVDA art is the chip-less export of 1:1910.
 				SaveChip(u = u, saved = saved, modifier = Modifier.align(Alignment.TopEnd).padding(top = (6 * u).dp, end = (4 * u).dp))
 			}
-			if (onSave != null && showSave && !saved) {
+			// The chip toggles (owner, 2026-11-15): Save saves; Saved unsaves where the host passes onUnsave.
+			val chipTap = if (saved) onUnsave else onSave
+			if (chipTap != null && showSave) {
 				Box(
 					modifier = Modifier
 						.align(Alignment.TopEnd)
@@ -837,7 +857,7 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 						.clickable(
 							interactionSource = remember { MutableInteractionSource() },
 							indication = com.stak.demo.ui.theme.PressDim,
-							onClick = onSave,
+							onClick = chipTap,
 						),
 				)
 			}
@@ -853,7 +873,12 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 					color = Disc.Muted,
 				)
 				Text(
-					text = card.headline,
+					// Hard one sentence (owner, 2026-11-15): live data can never stack text on a
+					// deck card; the authored headlines already fit (ui/components/CopyLimits.kt).
+					text = com.stak.demo.ui.components.CopyLimits.hardSentence(
+						card.headline,
+						com.stak.demo.ui.components.CopyLimits.HEADLINE_MAX_CHARS,
+					),
 					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (16 * u).sp, lineHeight = (23 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Color.White,
 					modifier = Modifier.topInset((rows.headline * u).dp),
@@ -892,7 +917,11 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 					color = Disc.Teal,
 				)
 				Text(
-					text = card.tip,
+					// The tip keeps its one authored line (owner, 2026-11-15; CopyLimits.kt).
+					text = com.stak.demo.ui.components.CopyLimits.capped(
+						card.tip,
+						com.stak.demo.ui.components.CopyLimits.TIP_MAX_CHARS,
+					),
 					// Measured exception (user screenshot, 2026-09-04): the authored
 					// well (1:2061) is ONE line, 265 wide - the AAPL tip fits it by
 					// 11u and the advance-rounding compensation added 12u, so it

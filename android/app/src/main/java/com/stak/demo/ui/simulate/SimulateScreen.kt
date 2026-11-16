@@ -193,13 +193,19 @@ internal fun SimulateScreen(
 				val noTrades = PaperPortfolio.pickCount == 0
 				ScoreHero(onOpenLeaderboard = onOpenLeaderboard, empty = noTrades)
 				if (noTrades) {
-					com.stak.demo.ui.components.EmptyStateBlock(
-						title = "No practice trades yet",
-						body = "Pick a saved company and buy with paper money at real prices. Nothing here is real until you decide it is.",
-						bodyWidth = 270f,
-						link = "See Today’s Pick",
-						onLink = onOpenDiscover,
-					)
+					// 1:6571 sits centred, x 60-330 (owner audit 2026-11-15: this Column lays its children
+					// at the start, so the 270-wide block hugged the left padding, 40 off centre). The body
+					// keeps the frame's own line breaks - Geist sets a hair narrower here than in Figma, and
+					// "money" climbed onto the first line.
+					Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+						com.stak.demo.ui.components.EmptyStateBlock(
+							title = "No practice trades yet",
+							body = "Pick a saved company and buy with paper\nmoney at real prices. Nothing here is real until\nyou decide it is.",
+							bodyWidth = 270f,
+							link = "See Today’s Pick",
+							onLink = onOpenDiscover,
+						)
+					}
 				} else {
 				SectionHeader("Saved staks")
 				val savedRows = savedStakRows()

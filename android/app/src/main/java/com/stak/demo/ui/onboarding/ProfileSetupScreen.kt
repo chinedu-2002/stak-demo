@@ -5,6 +5,9 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -97,7 +100,12 @@ fun ProfileSetupScreen(onBack: () -> Unit, onProceed: () -> Unit, editing: Boole
 					val opts = BitmapFactory.Options().apply {
 						inSampleSize = maxOf(1, minOf(bounds.outWidth, bounds.outHeight) / 512)
 					}
-					context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
+					val decoded = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
+					// A camera often stores a portrait shot as sideways pixels with an EXIF note saying how to turn it. The
+					// decoder above does not read the note, so this preview lay on its side while Home and the Profile hub
+					// (their image loader reads it) showed the same photo upright. Turned by the upload's own helper
+					// (finish brief 2, A11, 2026-11-16); a file that cannot be read once more keeps its pixels as decoded.
+					decoded?.let { pixels -> runCatching { com.stak.demo.ui.live.League.upright(context.contentResolver, uri, pixels) }.getOrDefault(pixels) }
 				}.getOrNull()
 			}
 		}
@@ -182,20 +190,26 @@ fun ProfileSetupScreen(onBack: () -> Unit, onProceed: () -> Unit, editing: Boole
 						),
 					contentAlignment = Alignment.Center,
 				) {
-					val bmp = avatar
-					if (bmp != null) {
-						Image(
-							bitmap = bmp.asImageBitmap(),
-							contentDescription = "Profile photo",
-							contentScale = ContentScale.Crop,
-							modifier = Modifier.size((96 * u).dp),
-						)
-					} else {
-						Text(
-							text = name.firstOrNull()?.uppercase() ?: "",
-							style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (36 * u).sp),
-							color = Color(0xFF9EADC7),
-						)
+					// P1 (owner pick, 2026-11-16): the initial pops in when it appears or changes while typing (never on
+					// the first composition), and a picked photo crossfades in over 200 ms EaseOut.
+					val initial = name.firstOrNull()?.uppercase() ?: ""
+					val initialPop = rememberPopIn(key = initial, enabled = initial.isNotBlank())
+					Crossfade(targetState = avatar, animationSpec = tween(200, easing = EaseOut), label = "avatarPhoto") { bmp ->
+						if (bmp != null) {
+							Image(
+								bitmap = bmp.asImageBitmap(),
+								contentDescription = "Profile photo",
+								contentScale = ContentScale.Crop,
+								modifier = Modifier.size((96 * u).dp),
+							)
+						} else {
+							Text(
+								text = initial,
+								style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (36 * u).sp),
+								color = Color(0xFF9EADC7),
+								modifier = Modifier.popIn(initialPop),
+							)
+						}
 					}
 				}
 				Text(

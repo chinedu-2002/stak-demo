@@ -80,6 +80,26 @@ object MyStakHoldings {
 		persist()
 	}
 
+	/** The epoch day the stock was saved on THIS account; null when the save predates the record (Undo after Unsave, owner pick 2026-11-15). */
+	fun savedEpochDay(ticker: String): Long? = savedAt[symbolOf(ticker)]
+
+	/**
+	 * Undo after Unsave (owner pick, 2026-11-15: mock-up idea 5). The stock comes back at its old place in
+	 * the set, with the day it was ORIGINALLY saved, or with no day for a save that predates the record (the
+	 * persona's seed), so "Since you saved", the deck's pool and every count read as before the Unsave.
+	 * `at` is its old position (-1 = the end): this Set keeps insertion order and the Breakdown's ties follow it.
+	 */
+	fun restore(ticker: String, savedDay: Long?, at: Int = -1) {
+		val sym = symbolOf(ticker)
+		if (sym !in tickers) {
+			val order = tickers.toMutableList()
+			order.add(if (at in 0..order.size) at else order.size, sym)
+			tickers = order.toSet()
+		}
+		savedAt = if (savedDay != null) savedAt + (sym to savedDay) else savedAt - sym
+		persist()
+	}
+
 	// Deck cards carry "NVDA · NVIDIA Corp" - hold the bare symbol.
 	private fun symbolOf(ticker: String): String = ticker.substringBefore(" · ").trim()
 }

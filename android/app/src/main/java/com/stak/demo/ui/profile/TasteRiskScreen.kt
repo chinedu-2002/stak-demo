@@ -20,6 +20,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.stak.demo.ui.onboarding.PlanGoals
 import com.stak.demo.ui.onboarding.figmaUnit
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
 import com.stak.demo.ui.theme.Geist
@@ -34,11 +35,14 @@ private val ChipInk = Color(0xFF7FD4E8)
  * card (chips, "Your taste graph sharpens with every swipe.", Retake the taste quiz), the RISK
  * STYLE and GOAL cards with their Change links and captions, and the closing note. Retake /
  * Change re-enter the onboarding quiz frames (QuizRetake brings 07 Taste reveal back here).
+ * P9 (owner pick, 2026-11-16, "all"): a DAILY GOAL card after GOAL - the plan's goal and its detail, "Change" reopening
+ * Your plan alone - built only from this page's own parts and the plan's copy; 0 (the persona, older accounts) reads
+ * as the full deck.
  * Mirrors ios Profile/TasteRiskView.swift.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TasteRiskScreen(onBack: () -> Unit, onRetakeQuiz: () -> Unit = {}, onChangeRisk: () -> Unit = {}, onChangeGoal: () -> Unit = {}) {
+fun TasteRiskScreen(onBack: () -> Unit, onRetakeQuiz: () -> Unit = {}, onChangeRisk: () -> Unit = {}, onChangeGoal: () -> Unit = {}, onChangeDailyGoal: () -> Unit = {}) {
 	val u = figmaUnit()
 	ProfilePageScaffold(title = "Taste & risk", onBack = onBack) {
 		ProfileContent(scroll = rememberScrollState()) {
@@ -84,6 +88,9 @@ fun TasteRiskScreen(onBack: () -> Unit, onRetakeQuiz: () -> Unit = {}, onChangeR
 			SectionLabel("GOAL")
 			ProfileCard { ProfileRow(label = ProfileTaste.goalLabel(), value = "Change", valueColor = Prof.Accent, onClick = onChangeGoal) }
 			ProfileCaption(ProfileTaste.goalBlurb())
+			SectionLabel("DAILY GOAL")
+			ProfileCard { ProfileRow(label = PlanGoals.title(com.stak.demo.ui.UserProfile.dailyGoal), value = "Change", valueColor = Prof.Accent, onClick = onChangeDailyGoal) }
+			ProfileCaption(PlanGoals.detail(com.stak.demo.ui.UserProfile.dailyGoal))
 			ProfileCaption("Changing your risk style or goal rebuilds tomorrow’s deck. Your saves and paper portfolio stay as they are.")
 		}
 	}

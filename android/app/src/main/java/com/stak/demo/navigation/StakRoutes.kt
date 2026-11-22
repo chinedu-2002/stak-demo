@@ -4,20 +4,26 @@ package com.stak.demo.navigation
 object StakRoutes {
 	const val SPLASH = "splash"
 
-	/** 01 Welcome — `via` picks the prototype push direction (forward/back). */
+	/** 01 Welcome — `via` picks the prototype push direction (forward/back); "dissolve" when the splash, Sign in's "Create account" link or Delete account opens it (P13, owner pick 2026-11-16: the signed-out start). */
 	const val INTRO = "onboarding/intro?via={via}"
 	fun intro(via: String) = "onboarding/intro?via=$via"
 	const val BRAND_PICKS = "onboarding/brand-picks"
 	const val SWIPE_TUTORIAL = "onboarding/swipe-tutorial"
+	/** Quick check (P6, owner pick 2026-11-16): one question on the practice's NVDA card, between 03 Practice and 04 Goal. No frame: the clickable prototype. */
+	const val QUICK_CHECK = "onboarding/quick-check"
 	const val GOAL = "onboarding/goal"
 	const val RISK = "onboarding/risk"
 	const val PREPARING_DECK = "onboarding/preparing-deck"
 	const val TASTE_REVEAL = "onboarding/taste-reveal"
+	/** Your plan (P8 + P9, owner pick 2026-11-16): the daily goal, the streak week and the practice money, after 07 Taste reveal; also Taste & risk's Daily goal "Change". No frame: the clickable prototype. */
+	const val PLAN = "onboarding/plan"
+	/** You're all set (P11, owner pick 2026-11-16): the finish between 09 Profile setup and Home. No frame: the clickable prototype. */
+	const val ALL_SET = "onboarding/all-set"
 	const val SIGN_IN = "auth/sign-in"
-	/** Sign up — `via` = "back" when sign-in's post-logout back circle re-opens it (B21). */
+	/** Sign up — `via` = "back" when sign-in's post-logout back circle re-opens it (B21). P13 (owner pick 2026-11-16): it follows Your plan (`via` = "forward"); Sign in's back circle now opens 01 Welcome, and its "Create account" link returns here (`via` = "dissolve") only when Create account is below. */
 	const val CREATE_ACCOUNT = "onboarding/create-account?via={via}"
 	fun createAccount(via: String) = "onboarding/create-account?via=$via"
-	/** Email verification between an email sign-up and 01 Welcome (FigJam entry flow, 2026-09-14) - `email` is the address the code went to. */
+	/** Email verification between an email sign-up and 01 Welcome (FigJam entry flow, 2026-09-14) - `email` is the address the code went to. P13 (owner pick 2026-11-16): a verified address goes on to 08 Permissions now. */
 	const val VERIFY_EMAIL = "auth/verify-email?email={email}"
 	fun verifyEmail(email: String) = "auth/verify-email?email=" + android.net.Uri.encode(email)
 	const val PERMISSIONS = "onboarding/permissions"
@@ -25,6 +31,9 @@ object StakRoutes {
 	const val MAIN = "main" // bottom-tab shell (Home/News/Discover/My STAK/Simulate)
 	const val NEWS_DETAIL = "news/detail/{articleId}"
 	fun newsDetail(articleId: String) = "news/detail/$articleId"
+	/** The live story behind a real price move (owner, 2026-11-15, round 2) - `id` is its LiveStories id, "live-NVDA-20261115". No frame: it renders into the article template. */
+	const val NEWS_LIVE = "news/live/{id}"
+	fun newsLive(id: String) = "news/live/" + android.net.Uri.encode(id)
 	/** My STAK collection page - `id` is the tapped chip's catalogue id (Codex parity audit, 2026-09-04). */
 	const val COLLECTION = "mystak/collection/{id}"
 	fun collection(id: String) = "mystak/collection/$id"

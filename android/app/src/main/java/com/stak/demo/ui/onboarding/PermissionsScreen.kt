@@ -1,7 +1,29 @@
 package com.stak.demo.ui.onboarding
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import com.stak.demo.R
+import com.stak.demo.ui.theme.FIGMA_LINE_BOX
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -51,18 +73,26 @@ import com.stak.demo.ui.theme.StakColors
  * #181f30 cards with the teal 42x24 toggles (both on by default), the
  * settings footnote, and the gradient "Allow and continue" CTA over the
  * hairline "Not now".
+ *
+ * Owner picks 2026-11-16 ("all"): between the subtitle and the cards, a preview of the real 8:00 deck reminder and
+ * its limit (P10, notification priming in STAK's own words; the OS question keeps its moment after Allow); each
+ * toggle flip plays select (P1); the answers are kept mid-flow (P14). Headline, cards, footnote and buttons unchanged.
  */
 @Composable
 fun PermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 	val u = figmaUnit()
-	var notifications by rememberSaveable { mutableStateOf(true) }
-	var accountSecurity by rememberSaveable { mutableStateOf(true) }
+	// P14 (owner pick, 2026-11-16): answered before (Back from Profile setup, a resumed flow), the toggles start from
+	// the answer; otherwise on/on as drawn.
+	var notifications by rememberSaveable { mutableStateOf(OnboardingDraft.notif ?: true) }
+	var accountSecurity by rememberSaveable { mutableStateOf(OnboardingDraft.lock ?: true) }
+	val view = androidx.compose.ui.platform.LocalView.current
 	// Product audit (2026-09-05): "Allow and continue" really asks the OS
 	// (Android 13+ POST_NOTIFICATIONS); the grant is what the toggle meant.
 	val context = LocalContext.current
 	val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
 		notifications = granted
 		com.stak.demo.ui.UserProfile.notificationsOn = granted
+		OnboardingDraft.savePermissions(granted, accountSecurity)
 		onContinue()
 	}
 	fun allowAndContinue() {
@@ -71,7 +101,35 @@ fun PermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 		com.stak.demo.ui.UserProfile.notificationsOn = notifications
 		// The lock the toggle promises is real: enforced at the next launch (Codex review, PR #167 mirror).
 		com.stak.demo.ui.UserProfile.accountLock = accountSecurity
-		if (needsAsk) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS) else onContinue()
+		if (needsAsk) {
+			askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+		} else {
+			OnboardingDraft.savePermissions(notifications, accountSecurity)
+			onContinue()
+		}
+	}
+	// P10 (owner pick, 2026-11-16): arriving forward, the reminder preview drops in like a notification - 300 ms in it
+	// fades up (200 ms EaseOut) from 16u above with spring(0.8, 300) - and its caption fades in at 420 ms (200 ms).
+	// Reduce Motion: the card fades in (150 ms) at 300 ms. Back (the entry's saved state) shows both in place.
+	var previewShown by rememberSaveable { mutableStateOf(false) }
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	val previewAlpha = remember { Animatable(if (previewShown) 1f else 0f) }
+	val previewDrop = remember { Animatable(if (previewShown || reduceMotion) 0f else -16f) }
+	val captionAlpha = remember { Animatable(if (previewShown) 1f else 0f) }
+	LaunchedEffect(Unit) {
+		if (previewShown) return@LaunchedEffect
+		previewShown = true
+		launch {
+			delay(420)
+			captionAlpha.animateTo(1f, tween(200, easing = LinearEasing))
+		}
+		delay(300)
+		if (reduceMotion) {
+			previewAlpha.animateTo(1f, tween(150, easing = LinearEasing))
+		} else {
+			launch { previewAlpha.animateTo(1f, tween(200, easing = EaseOut)) }
+			previewDrop.animateTo(0f, spring(dampingRatio = 0.8f, stiffness = 300f))
+		}
 	}
 
 	Artboard(modifier = Modifier.background(StakColors.Bg)) {
@@ -102,18 +160,82 @@ fun PermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 				)
 			}
 
+			// P10 (owner pick, 2026-11-16): a preview of the real 8:00 reminder - its own title and body, so it cannot
+			// drift from what the phone shows (DeckReminder) - and the limit it keeps.
+			Column {
+				Column(
+					modifier = Modifier
+						.fillMaxWidth()
+						.graphicsLayer {
+							alpha = previewAlpha.value
+							translationY = previewDrop.value * u * this.density
+							// Fades each draw (card and shadow) so the shadow outside the card is never clipped.
+							compositingStrategy = CompositingStrategy.ModulateAlpha
+						}
+						// The prototype's soft shadow (y 8u, blur 24u, black 25%): a blurred round rect, radius half the
+						// CSS blur as the AuthCta glow draws it.
+						.drawBehind {
+							val r = (16 * u).dp.toPx()
+							val dy = (8 * u).dp.toPx()
+							val paint = android.graphics.Paint().apply {
+								isAntiAlias = true
+								color = android.graphics.Color.argb((0.25f * 255).toInt(), 0, 0, 0)
+								maskFilter = android.graphics.BlurMaskFilter((12 * u).dp.toPx(), android.graphics.BlurMaskFilter.Blur.NORMAL)
+							}
+							drawContext.canvas.nativeCanvas.drawRoundRect(0f, dy, size.width, dy + size.height, r, r, paint)
+						}
+						.background(Auth.InputBg, RoundedCornerShape((16 * u).dp))
+						.padding((12 * u).dp)
+						.clearAndSetSemantics {
+							contentDescription = "Preview of the reminder at 8:00. ${com.stak.demo.ui.DeckReminder.TITLE}. ${com.stak.demo.ui.DeckReminder.BODY}"
+						},
+				) {
+					Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy((6 * u).dp)) {
+						Image(painter = painterResource(R.drawable.ic_stak_logo_mark), contentDescription = null, modifier = Modifier.size((16 * u).dp))
+						Text(
+							text = buildAnnotatedString {
+								withStyle(SpanStyle(fontWeight = FontWeight.Medium, color = StakColors.TextPrimary)) { append("STAK") }
+								append(" · 8:00")
+							},
+							style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+							color = Auth.FaintText,
+						)
+					}
+					Spacer(modifier = Modifier.height((8 * u).dp))
+					Text(
+						text = com.stak.demo.ui.DeckReminder.TITLE,
+						style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (13 * u).sp, lineHeight = (17 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+						color = StakColors.TextPrimary,
+					)
+					Spacer(modifier = Modifier.height((2 * u).dp))
+					Text(
+						text = com.stak.demo.ui.DeckReminder.BODY,
+						style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+						color = Auth.SubtitleGray,
+					)
+				}
+				Spacer(modifier = Modifier.height((8 * u).dp))
+				Text(
+					text = "One nudge around 8:00, only on days you haven’t opened your deck.",
+					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+					color = Auth.FaintText,
+					modifier = Modifier.graphicsLayer { alpha = captionAlpha.value },
+				)
+			}
+
 			PermissionCard(
 				title = "Notifications",
 				description = "Price moves on your picks and your daily deck.",
 				checked = notifications,
-				onToggle = { notifications = !notifications },
+				// A light select on each flip (P1), here and not in StakToggle, which Settings also uses.
+				onToggle = { notifications = !notifications; com.stak.demo.ui.components.StakHaptics.select(view) },
 			)
 			PermissionCard(
 				title = "Account security",
 				// The frame says Face ID; on Android that is fingerprint or face unlock (product audit, 2026-09-05).
 				description = "Fingerprint or face unlock keeps your account locked to you.",
 				checked = accountSecurity,
-				onToggle = { accountSecurity = !accountSecurity },
+				onToggle = { accountSecurity = !accountSecurity; com.stak.demo.ui.components.StakHaptics.select(view) },
 			)
 
 			Text(
@@ -128,7 +250,12 @@ fun PermissionsScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 			modifier = Modifier.fillMaxWidth().padding(top = (8 * u).dp, bottom = (26 * u).dp),
 		) {
 			AuthCta(text = "Allow and continue", onClick = { allowAndContinue() })
-			AuthSecondaryButton(text = "Not now", onClick = { com.stak.demo.ui.UserProfile.notificationsOn = false; com.stak.demo.ui.UserProfile.accountLock = false; onContinue() })
+			AuthSecondaryButton(text = "Not now", onClick = {
+				com.stak.demo.ui.UserProfile.notificationsOn = false
+				com.stak.demo.ui.UserProfile.accountLock = false
+				OnboardingDraft.savePermissions(notifications = false, accountLock = false)
+				onContinue()
+			})
 		}
 	}
 }

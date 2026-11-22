@@ -1,6 +1,14 @@
 package com.stak.demo.ui.onboarding
 
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -74,16 +82,21 @@ fun BrandPicksScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 	// (Codex parity audit 2026-09-04). Every tile stays toggleable.
 	// Product audit (2026-09-05): a real first run starts with nothing picked
 	// (the frame's five were authored demo state).
-	var picked by rememberSaveable { mutableStateOf(setOf<String>()) }
+	// P14 (owner pick, 2026-11-16): a flow returned to or resumed shows the picks already made; a retake starts empty.
+	var picked by rememberSaveable { mutableStateOf(if (com.stak.demo.ui.QuizRetake.active) emptySet() else com.stak.demo.ui.UserProfile.brandPicks) }
+	val view = androidx.compose.ui.platform.LocalView.current
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	val scroll = rememberScrollState()
+	val reveal = remember(scroll) { RevealScroll(scroll) }
 
 	Artboard(modifier = Modifier.background(StakColors.Bg)) {
-		// Nav row — back circle + step label.
+		// Nav row — back circle + step bar (P2, owner pick 2026-11-16) + step label.
 		Row(
 			verticalAlignment = Alignment.CenterVertically,
 			modifier = Modifier.fillMaxWidth().padding(horizontal = (20 * u).dp).padding(top = (10 * u).dp, bottom = (4 * u).dp),
 		) {
 			AuthBackCircle(onClick = onBack)
-			androidx.compose.foundation.layout.Spacer(modifier = Modifier.weight(1f))
+			StepProgressBar(value = 2f / 6f, modifier = Modifier.weight(1f).padding(horizontal = (12 * u).dp))
 			Text(
 				text = "STEP 2 OF 6",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, letterSpacing = (0.9 * u).sp),
@@ -96,7 +109,8 @@ fun BrandPicksScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxWidth()
-				.verticalScroll(rememberScrollState())
+				.revealViewport(reveal)
+				.verticalScroll(scroll)
 				.padding(horizontal = (24 * u).dp)
 				.padding(top = (14 * u).dp),
 		) {
@@ -115,26 +129,42 @@ fun BrandPicksScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 				)
 			}
 
-			// 3-wide tile grid, 10dp gaps.
-			Column(
-				verticalArrangement = Arrangement.spacedBy((10 * u).dp),
-				modifier = Modifier.fillMaxWidth().padding(top = (6 * u).dp),
-			) {
-				BRANDS.chunked(3).forEach { row ->
-					Row(horizontalArrangement = Arrangement.spacedBy((10 * u).dp), modifier = Modifier.fillMaxWidth()) {
-						row.forEach { brand ->
-							val selected = brand.name in picked
-							BrandTile(
-								brand = brand,
-								selected = selected,
-								onClick = {
-									picked = if (selected) picked - brand.name else picked + brand.name
-								},
-								modifier = Modifier.weight(1f),
-							)
+			// The grid and the guide voice 16u under it (P3 + P4): the grid keeps its place.
+			Column(verticalArrangement = Arrangement.spacedBy((16 * u).dp)) {
+				// 3-wide tile grid, 10dp gaps.
+				Column(
+					verticalArrangement = Arrangement.spacedBy((10 * u).dp),
+					modifier = Modifier.fillMaxWidth().padding(top = (6 * u).dp),
+				) {
+					BRANDS.chunked(3).forEach { row ->
+						Row(horizontalArrangement = Arrangement.spacedBy((10 * u).dp), modifier = Modifier.fillMaxWidth()) {
+							row.forEach { brand ->
+								val selected = brand.name in picked
+								BrandTile(
+									brand = brand,
+									selected = selected,
+									reduceMotion = reduceMotion,
+									onClick = {
+										picked = if (selected) picked - brand.name else picked + brand.name
+										// A light select on choosing and on unchoosing (P1).
+										com.stak.demo.ui.components.StakHaptics.select(view)
+									},
+									modifier = Modifier.weight(1f),
+								)
+							}
 						}
 					}
 				}
+				GuideVoice(
+					text = when (picked.size) {
+						0 -> ""
+						1 -> "Good start. Pick 2 more."
+						2 -> "One more to go."
+						in 3..5 -> "That’s enough to start. Add more if you like."
+						else -> "Nice mix. You’ll see it in your taste."
+					},
+					reveal = reveal,
+				)
 			}
 		}
 
@@ -150,6 +180,7 @@ fun BrandPicksScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 				onClick = {
 					if (picked.size >= 3) {
 						com.stak.demo.ui.UserProfile.brandPicks = picked
+						OnboardingDraft.savePicks(picked)
 						onContinue()
 					}
 				},
@@ -164,40 +195,55 @@ fun BrandPicksScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 	}
 }
 
-/** One brand tile — white circle render + label; teal border when selected. */
+/**
+ * One brand tile — white circle render + label; teal border when selected.
+ * P1 (owner pick, 2026-11-16): the border and the label settle in 150 ms EaseOut both ways, and choosing pops the
+ * logo (only the logo; the tile never moves). At rest an unchosen tile draws its border transparent: as before.
+ */
 @Composable
 private fun BrandTile(
 	brand: Brand,
 	selected: Boolean,
+	reduceMotion: Boolean,
 	onClick: () -> Unit,
 	modifier: Modifier = Modifier,
 ) {
 	val u = figmaUnit()
 	val shape = RoundedCornerShape((14 * u).dp)
+	val scope = rememberCoroutineScope()
+	val border by animateFloatAsState(if (selected) 1f else 0f, tween(150, easing = EaseOut), label = "tileBorder")
+	val label by animateColorAsState(if (selected) StakColors.TextPrimary else StakColors.Muted, tween(150, easing = EaseOut), label = "tileLabel")
+	val logo = remember { Animatable(1f) }
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		verticalArrangement = Arrangement.spacedBy((7 * u).dp),
 		modifier = modifier
 			.background(Auth.InputBg, shape)
-			.then(
-				if (selected) Modifier.border((1.5 * u).dp, Color(0x8069B3CA), shape) else Modifier,
-			)
+			.border((1.5 * u).dp, Color(0x8069B3CA).let { it.copy(alpha = it.alpha * border) }, shape)
 			.clickable(
 				interactionSource = remember { MutableInteractionSource() },
 				indication = com.stak.demo.ui.theme.PressDim,
-				onClick = onClick,
+				onClick = {
+					if (!selected && !reduceMotion) scope.launch { logo.pop() }
+					onClick()
+				},
 			)
 			.padding(top = (13 * u).dp, bottom = (11 * u).dp, start = (4 * u).dp, end = (4 * u).dp),
 	) {
 		Image(
 			painter = painterResource(brand.iconRes),
 			contentDescription = brand.name,
-			modifier = Modifier.size((34 * u).dp),
+			modifier = Modifier
+				.size((34 * u).dp)
+				.graphicsLayer {
+					scaleX = logo.value
+					scaleY = logo.value
+				},
 		)
 		Text(
 			text = brand.name,
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
-			color = if (selected) StakColors.TextPrimary else StakColors.Muted,
+			color = label,
 		)
 	}
 }

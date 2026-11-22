@@ -23,6 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -68,6 +70,8 @@ fun NotificationsScreen(onBack: () -> Unit, onOpen: (StakNotifications.Item) -> 
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (20 * u).sp, lineHeight = (25 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Color.White,
 					textAlign = TextAlign.Center,
+					// The empty state's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+					modifier = Modifier.semantics { heading() },
 				)
 				Text(
 					text = "Price moves on your picks, your daily brief, and filled practice orders will show up here.",

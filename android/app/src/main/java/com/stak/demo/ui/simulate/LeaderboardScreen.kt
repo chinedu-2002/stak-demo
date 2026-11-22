@@ -26,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -60,6 +62,12 @@ private val NEAR = listOf(
  */
 @Composable
 fun LeaderboardScreen(onBack: () -> Unit) {
+	// Shared league (owner, 2026-11-16: "the ranking you see on figma. was a place holder"): a live account's board is
+	// the server's (LiveLeaderboardScreen); the persona and local accounts keep the authored board below.
+	if (com.stak.demo.ui.live.League.isLive) {
+		LiveLeaderboardScreen(onBack = onBack)
+		return
+	}
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	Column(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		Row(
@@ -76,6 +84,8 @@ fun LeaderboardScreen(onBack: () -> Unit) {
 				text = "Leaderboard",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (20 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Color.White,
+				// The page heading for screen readers (owner, 2026-11-15, round 2).
+				modifier = Modifier.semantics { heading() },
 			)
 			Spacer(modifier = Modifier.weight(1f))
 			Box(
@@ -106,6 +116,8 @@ fun LeaderboardScreen(onBack: () -> Unit) {
 					text = "RANKED BY RETURN",
 					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, letterSpacing = (0.9 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Sim.Faint,
+					// The board's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+					modifier = Modifier.semantics { heading() },
 				)
 				Spacer(modifier = Modifier.weight(1f))
 				Text("Trailing 7 days", style = TextStyle(fontFamily = Geist, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Sim.Faint)

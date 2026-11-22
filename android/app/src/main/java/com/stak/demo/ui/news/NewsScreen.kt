@@ -38,6 +38,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -107,6 +110,8 @@ fun NewsScreen(onOpenArticle: (String) -> Unit) {
 							text = "News",
 							style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (26 * u).sp, lineHeight = (33 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 							color = Color.White,
+							// The page heading for screen readers (owner, 2026-11-15, round 2).
+							modifier = Modifier.semantics { heading() },
 						)
 						// Authored date line (user, 2026-09-04 (CHINEDU 03 · News 1:1228): the authored look wins).
 						Text(
@@ -125,6 +130,7 @@ fun NewsScreen(onOpenArticle: (String) -> Unit) {
 							.clickable(
 								interactionSource = remember { MutableInteractionSource() },
 								indication = com.stak.demo.ui.theme.PressDim,
+								role = Role.Button,
 							) {
 								searching = !searching
 								if (!searching) query = ""
@@ -132,7 +138,9 @@ fun NewsScreen(onOpenArticle: (String) -> Unit) {
 					) {
 						Image(
 							painter = painterResource(R.drawable.ic_news_search),
-							contentDescription = "Search",
+							// The glass toggles: with the field open, the same tap closes and clears it -
+							// screen readers hear which (owner, 2026-11-15, round 2).
+							contentDescription = if (searching) "Close search" else "Search",
 							modifier = Modifier.size((20 * u).dp),
 						)
 					}
@@ -459,7 +467,8 @@ private fun NewsSection(
 			// Authored header: the 20-tall Sora 16 box + a 2 bottom pad (1:1293) - exact-design audit 2026-09-04.
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (20 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = News.HeaderGray,
-			modifier = Modifier.padding(bottom = (2 * u).dp),
+			// A section heading for screen readers (owner, 2026-11-15, round 2).
+			modifier = Modifier.padding(bottom = (2 * u).dp).semantics { heading() },
 		)
 		rows.forEach { row ->
 			Row(

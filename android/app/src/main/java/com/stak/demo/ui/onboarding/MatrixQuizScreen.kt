@@ -1,6 +1,13 @@
 package com.stak.demo.ui.onboarding
 
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -74,9 +81,17 @@ internal fun MatrixQuizScreen(
 	// 05 Risk 1554:8913); the caller names it (Codex parity audit
 	// 2026-09-04). -1 = start unselected.
 	initialSelection: Int = -1,
+	/** The step bar's value, beside the label (P2, owner pick 2026-11-16): Goal 4/6, Risk 5/6. */
+	progress: Float = 0f,
+	/** One line per card, said by the guide voice 16u under the matrix (P3 + P4, owner pick 2026-11-16). */
+	reactions: List<String> = emptyList(),
 ) {
 	val u = figmaUnit()
 	var selected by rememberSaveable { mutableIntStateOf(initialSelection) }
+	val view = androidx.compose.ui.platform.LocalView.current
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	val scroll = rememberScrollState()
+	val reveal = remember(scroll) { RevealScroll(scroll) }
 
 	Artboard(modifier = Modifier.background(StakColors.Bg)) {
 		Row(
@@ -84,7 +99,7 @@ internal fun MatrixQuizScreen(
 			modifier = Modifier.fillMaxWidth().padding(horizontal = (20 * u).dp).padding(top = (10 * u).dp, bottom = (4 * u).dp),
 		) {
 			AuthBackCircle(onClick = onBack)
-			Spacer(modifier = Modifier.weight(1f))
+			StepProgressBar(value = progress, modifier = Modifier.weight(1f).padding(horizontal = (12 * u).dp))
 			Text(
 				text = stepLabel,
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, letterSpacing = (0.9 * u).sp),
@@ -97,7 +112,8 @@ internal fun MatrixQuizScreen(
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxWidth()
-				.verticalScroll(rememberScrollState())
+				.revealViewport(reveal)
+				.verticalScroll(scroll)
 				.padding(horizontal = (24 * u).dp)
 				.padding(top = (14 * u).dp),
 		) {
@@ -114,19 +130,28 @@ internal fun MatrixQuizScreen(
 				)
 			}
 
-			Column(verticalArrangement = Arrangement.spacedBy((12 * u).dp), modifier = Modifier.padding(top = (4 * u).dp)) {
-				options.chunked(2).forEachIndexed { rowIndex, row ->
-					Row(horizontalArrangement = Arrangement.spacedBy((13 * u).dp)) {
-						row.forEachIndexed { colIndex, option ->
-							val index = rowIndex * 2 + colIndex
-							MatrixCard(
-								option = option,
-								selected = selected == index,
-								onClick = { selected = index },
-							)
+			// The matrix and the guide voice 16u under it (P3 + P4): the matrix keeps its place.
+			Column(verticalArrangement = Arrangement.spacedBy((16 * u).dp)) {
+				Column(verticalArrangement = Arrangement.spacedBy((12 * u).dp), modifier = Modifier.padding(top = (4 * u).dp)) {
+					options.chunked(2).forEachIndexed { rowIndex, row ->
+						Row(horizontalArrangement = Arrangement.spacedBy((13 * u).dp)) {
+							row.forEachIndexed { colIndex, option ->
+								val index = rowIndex * 2 + colIndex
+								MatrixCard(
+									option = option,
+									selected = selected == index,
+									reduceMotion = reduceMotion,
+									onClick = {
+										selected = index
+										// A light select on every tap (P1).
+										com.stak.demo.ui.components.StakHaptics.select(view)
+									},
+								)
+							}
 						}
 					}
 				}
+				GuideVoice(text = reactions.getOrNull(selected).orEmpty(), reveal = reveal)
 			}
 		}
 
@@ -140,10 +165,18 @@ internal fun MatrixQuizScreen(
 	}
 }
 
+/**
+ * One matrix card. P1 (owner pick, 2026-11-16): the 0.53u teal hairline settles in 150 ms EaseOut (in on the new
+ * card, out on the old one) and a new choice pops the glyph - only the glyph; the card and its #242B3D circle stay
+ * still. At rest an unchosen card's hairline is transparent: as before.
+ */
 @Composable
-private fun MatrixCard(option: MatrixOption, selected: Boolean, onClick: () -> Unit) {
+private fun MatrixCard(option: MatrixOption, selected: Boolean, reduceMotion: Boolean, onClick: () -> Unit) {
 	val u = figmaUnit()
 	val shape = RoundedCornerShape((16.85 * u).dp)
+	val scope = rememberCoroutineScope()
+	val hairline by animateFloatAsState(if (selected) 1f else 0f, tween(150, easing = EaseOut), label = "matrixHairline")
+	val glyph = remember { Animatable(1f) }
 	Column(
 		// Authored interior (1:597): content top-anchored at 15.27; the icon
 		// at its per-option dy; the text block 21 below the icon. Never
@@ -151,11 +184,14 @@ private fun MatrixCard(option: MatrixOption, selected: Boolean, onClick: () -> U
 		modifier = Modifier
 			.size((163.18 * u).dp, (155.81 * u).dp)
 			.background(Auth.InputBg, shape)
-			.then(if (selected) Modifier.border((0.53 * u).dp, Auth.LinkTeal, shape) else Modifier)
+			.border((0.53 * u).dp, Auth.LinkTeal.copy(alpha = hairline), shape)
 			.clickable(
 				interactionSource = remember { MutableInteractionSource() },
 				indication = com.stak.demo.ui.theme.PressDim,
-				onClick = onClick,
+				onClick = {
+					if (!selected && !reduceMotion) scope.launch { glyph.pop() }
+					onClick()
+				},
 			)
 			.padding(horizontal = (14.74 * u).dp, vertical = (15.27 * u).dp),
 	) {
@@ -167,7 +203,12 @@ private fun MatrixCard(option: MatrixOption, selected: Boolean, onClick: () -> U
 			Image(
 				painter = painterResource(option.iconRes),
 				contentDescription = null,
-				modifier = Modifier.size(option.iconSize * u),
+				modifier = Modifier
+					.size(option.iconSize * u)
+					.graphicsLayer {
+						scaleX = glyph.value
+						scaleY = glyph.value
+					},
 			)
 		}
 		Spacer(modifier = Modifier.height((21 * u).dp))

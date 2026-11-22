@@ -28,6 +28,12 @@ object NewsPip {
 	/** True while the activity sits in the OS PiP window. */
 	var inPip by mutableStateOf(false)
 
+	/**
+	 * True from the moment the app asks for the PiP window until the system answers: StakWindow keeps the full-size
+	 * fit meanwhile, so the shrinking window never lays the article out at a tiny u (owner pick C, 2026-11-16).
+	 */
+	var entering by mutableStateOf(false)
+
 	/** The hero player currently on screen (null when no article video is active). */
 	var player: androidx.media3.exoplayer.ExoPlayer? = null
 
@@ -64,7 +70,9 @@ object NewsPip {
 	/** Floats the video. No-op when no hero player is active. */
 	fun enter(activity: Activity) {
 		val p = player ?: return
-		runCatching { activity.enterPictureInPictureMode(params(activity, p.playWhenReady)) }
+		entering = true
+		val ok = runCatching { activity.enterPictureInPictureMode(params(activity, p.playWhenReady)) }.getOrDefault(false)
+		if (!ok) entering = false
 	}
 
 	/** Re-publishes the actions (play <-> pause glyph) while the window is up. */

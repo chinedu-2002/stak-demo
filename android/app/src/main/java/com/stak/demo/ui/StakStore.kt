@@ -2,6 +2,7 @@ package com.stak.demo.ui
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.core.content.edit
 
 /**
  * The user-state store (product audit, 2026-09-05: saves, practice buys,
@@ -31,6 +32,17 @@ object StakStore {
 	/** A set of ids, stored comma-joined; null = no record (an empty set is a record). */
 	fun getSet(name: String): Set<String>? = getString(name)?.split(",")?.filter { it.isNotBlank() }?.toSet()
 	fun putSet(name: String, value: Set<String>) = putString(name, value.joinToString(","))
+
+	/**
+	 * A phone-wide value outside both account buckets, kept through Log out: the uid of the last live account on this
+	 * phone (shared league, owner 2026-11-16; design 10.3), so signing back in to it keeps its "new." state and another
+	 * account clears it. Null removes it. Mirrors ios Session keyLiveUid ("stak.live.uid").
+	 */
+	fun getPhoneString(name: String): String? = prefs?.getString(name, null)
+	fun putPhoneString(name: String, value: String?) {
+		// `this` is the Editor: the raw key, without the account prefix StakStore.putString adds.
+		prefs?.edit { if (value == null) this.remove(name) else this.putString(name, value) }
+	}
 
 	/** Forgets one account kind's state - a brand-new account starts from nothing. */
 	fun clearAccount(demo: Boolean) {

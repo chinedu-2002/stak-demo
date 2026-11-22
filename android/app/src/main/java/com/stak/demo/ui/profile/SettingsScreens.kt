@@ -34,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -76,7 +78,8 @@ fun SettingsScaffold(title: String, onBack: () -> Unit, content: @Composable Col
 				text = title,
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (17 * u).sp, lineHeight = (22 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Color.White,
-				modifier = Modifier.align(Alignment.Center),
+				// The page heading for screen readers (owner, 2026-11-15, round 2).
+				modifier = Modifier.align(Alignment.Center).semantics { heading() },
 			)
 		}
 		content()
@@ -138,8 +141,23 @@ fun SettingsScreen(kind: String, onBack: () -> Unit) {
 private fun NotificationSettingsScreen(onBack: () -> Unit) {
 	val u = figmaUnit()
 	val context = LocalContext.current
+	// Honest state (owner, 2026-11-15, round 2): the off card follows what the phone allows as well as the
+	// account's own answer, read again every time the page comes back (from the phone's settings, say). It
+	// keyed off the stored answer alone, so a phone that blocked STAK showed no card at all.
+	var osAllows by remember { mutableStateOf(com.stak.demo.ui.SystemNotifier.osAllows(context)) }
+	androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { osAllows = com.stak.demo.ui.SystemNotifier.osAllows(context) }
+	val askNotifications = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted ->
+		osAllows = com.stak.demo.ui.SystemNotifier.osAllows(context)
+		if (granted) com.stak.demo.ui.SystemNotifier.turnOn(context)
+	}
+	// Turning price moves or the daily deck on asks the phone first while Android 13+ has not granted
+	// notifications (owner, 2026-11-15, round 2); where the phone allows them, the account's notifications are on.
+	fun turnedOn() {
+		if (osAllows) com.stak.demo.ui.SystemNotifier.turnOn(context)
+		else if (android.os.Build.VERSION.SDK_INT >= 33) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+	}
 	SettingsPage(title = "Notifications", onBack = onBack) {
-		if (!UserProfile.notificationsOn) {
+		if (!UserProfile.notificationsOn || !osAllows) {
 			Column(
 				verticalArrangement = Arrangement.spacedBy((8 * u).dp),
 				modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape((16 * u).dp)).background(CardBg).padding((16 * u).dp),
@@ -151,13 +169,17 @@ private fun NotificationSettingsScreen(onBack: () -> Unit) {
 					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (13 * u).sp),
 					color = Teal,
 					modifier = Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim) {
+						// The user is turning notifications on: the account's answer is on now, and the phone's own
+						// switch decides the rest - the card stays until the phone allows them (round 2, 2026-11-15).
+						com.stak.demo.ui.SystemNotifier.turnOn(context)
 						val intent = Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
 						runCatching { context.startActivity(intent) }
 					},
 				)
 			}
 		}
-		PermissionCard("Price moves on your picks", "A nudge when a saved or bought stock moves more than ${UserProfile.priceThreshold}%.", UserProfile.priceAlerts) { UserProfile.priceAlerts = !UserProfile.priceAlerts; Session.saveProfile() }
+		// The 30-minute price-move check follows the switch at once (PriceMoves, round 2 Stage 4).
+		PermissionCard("Price moves on your picks", "A nudge when a saved or bought stock moves more than ${UserProfile.priceThreshold}%.", UserProfile.priceAlerts) { UserProfile.priceAlerts = !UserProfile.priceAlerts; Session.saveProfile(); if (UserProfile.priceAlerts) turnedOn(); com.stak.demo.ui.live.PriceMoves.sync(context) }
 		// Price threshold (FigJam Profile board, 2026-09-14): how big a move earns the nudge.
 		Column(
 			verticalArrangement = Arrangement.spacedBy((10 * u).dp),
@@ -171,7 +193,8 @@ private fun NotificationSettingsScreen(onBack: () -> Unit) {
 				}
 			}
 		}
-		PermissionCard("Daily deck", "One reminder when a fresh deck lands each morning.", UserProfile.dailyDeck) { UserProfile.dailyDeck = !UserProfile.dailyDeck; Session.saveProfile() }
+		// The morning reminder follows the switch at once (DeckReminder).
+		PermissionCard("Daily deck", "One reminder when a fresh deck lands each morning.", UserProfile.dailyDeck) { UserProfile.dailyDeck = !UserProfile.dailyDeck; Session.saveProfile(); if (UserProfile.dailyDeck) turnedOn(); com.stak.demo.ui.DeckReminder.sync(context) }
 		PermissionCard("Market news", "The stories behind the moves, a few times a week.", UserProfile.marketNews) { UserProfile.marketNews = !UserProfile.marketNews; Session.saveProfile() }
 		Caption("You can change these any time.")
 	}

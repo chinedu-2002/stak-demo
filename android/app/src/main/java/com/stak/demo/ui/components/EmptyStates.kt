@@ -20,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -46,6 +48,8 @@ fun EmptyStateBlock(title: String, body: String, bodyWidth: Float, link: String,
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (20 * u).sp, lineHeight = (25 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
 			textAlign = TextAlign.Center,
+			// The empty state's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		Text(
 			text = body,

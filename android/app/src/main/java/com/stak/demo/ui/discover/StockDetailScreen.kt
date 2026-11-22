@@ -52,6 +52,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -75,6 +77,14 @@ private val Green = Color(0xFF2FD08A)
 // tickers; the same red the Simulate rows use, keyed on the ▼ glyph.
 private val Red = Color(0xFFFF5A6A)
 private val Teal = Color(0xFF69B3CA)
+
+/**
+ * Down moves in red, never in the gain colour (owner, 2026-11-15): a value that starts with ▼, ↓
+ * or "-" takes [Red] (NKE's "▼ -1.6% at yesterday's close", COST's "↓ 2.3% downside"); every
+ * other one stays green. Every authored frame value is ▲ or ↑, so no frame changes.
+ */
+private fun moveColor(value: String): Color =
+	if (value.startsWith("▼") || value.startsWith("↓") || value.startsWith("-")) Red else Green
 
 /**
  * Discover · Stock Detail (CHINEDU 1:2382 folded, 92:969 save success)
@@ -102,6 +112,8 @@ fun StockDetailScreen(
 	// B9 (1:2579): the Discover-entry OPEN state composes the shell tab
 	// bar; each tab pops the detail Instant and lands on that tab.
 	onTab: ((MainTab) -> Unit)? = null,
+	// Owner (2026-11-15): a News signal tile that is a story opens its article; null keeps every tile inert.
+	onOpenArticle: ((String) -> Unit)? = null,
 ) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	val f = detailFactsFor(symbol)
@@ -119,6 +131,7 @@ fun StockDetailScreen(
 	// B9/B13: hoisted Analyst state - the open state carries the tab bar
 	// (Discover entry) and the buy-success "Done" folds the section.
 	var analystOpen by rememberSaveable { mutableStateOf(false) }
+	val view = androidx.compose.ui.platform.LocalView.current
 
 	Box(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		Column(modifier = Modifier.fillMaxSize()) {
@@ -136,6 +149,8 @@ fun StockDetailScreen(
 					text = f.symbol,
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp),
 					color = Color.White,
+					// The page heading for screen readers (owner, 2026-11-15, round 2).
+					modifier = Modifier.semantics { heading() },
 				)
 				Spacer(modifier = Modifier.weight(1f))
 				Box(
@@ -161,7 +176,7 @@ fun StockDetailScreen(
 					Text(
 						f.change,
 						style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp),
-						color = if (f.change.startsWith("▼")) Red else Green,
+						color = moveColor(f.change),
 					)
 				}
 				val chartModifier = Modifier.align(Alignment.CenterHorizontally).size((345 * u).dp, (76 * u).dp)
@@ -220,7 +235,7 @@ fun StockDetailScreen(
 					RiskFitCard(f)
 					NumbersCard(f)
 					AnalystCard(f, open = analystOpen, fromMyStak = fromMyStak, onToggle = { analystOpen = !analystOpen })
-					NewsSignalCard(f)
+					NewsSignalCard(f, onOpenArticle = onOpenArticle)
 					CompareCard(f)
 					Row(
 						horizontalArrangement = Arrangement.spacedBy((8 * u).dp),
@@ -255,7 +270,9 @@ fun StockDetailScreen(
 						// Codex audit (2026-09-04): Unsave drops the stock from the
 						// holdings store, so the collection page and every count follow.
 						// Unsave clears this run's deck save too (Codex review, PR #167 mirror).
-						DetailSecondary("Unsave") { DeckSession.saved = DeckSession.saved - f.symbol; com.stak.demo.ui.MyStakHoldings.remove(f.symbol); com.stak.demo.ui.news.NewsSaves.removeStories(f.symbol); onBack() }
+						// The same three removals now run through SaveUndo, and the pill offers Undo on the page this
+						// pop lands on (owner pick, 2026-11-15: mock-up idea 5).
+						DetailSecondary("Unsave") { com.stak.demo.ui.SaveUndo.unsave(f.symbol); onBack() }
 					} else if (saved) {
 						// A saved stock reads the same from every entry: the authored
 						// saved block (16:1012) - Practice buy + Unsave. The "Saved to
@@ -266,8 +283,9 @@ fun StockDetailScreen(
 						DetailCta("Practice buy") { if (onPracticeBuy != null && hopsToSimulate(f.symbol)) onPracticeBuy() else showBuy = true }
 						DetailSecondary("Unsave") {
 							saved = false
-							DeckSession.saved = DeckSession.saved - f.symbol
-							com.stak.demo.ui.MyStakHoldings.remove(f.symbol); com.stak.demo.ui.news.NewsSaves.removeStories(f.symbol)
+							// The same three removals through SaveUndo (owner pick, 2026-11-15: mock-up idea 5); an Undo
+							// while this page is still up brings the saved block back with the stock.
+							com.stak.demo.ui.SaveUndo.unsave(f.symbol, onUndo = { saved = true })
 						}
 					} else {
 						// The save is committed on the tap itself (Codex review, PR #166): the
@@ -277,6 +295,8 @@ fun StockDetailScreen(
 							DeckSession.saved = DeckSession.saved + f.symbol
 							com.stak.demo.ui.MyStakHoldings.add(f.symbol)
 							showSuccess = true
+							// A confirm haptic on Save (owner, 2026-11-15, round 2).
+							com.stak.demo.ui.components.StakHaptics.confirm(view)
 						}
 						DetailSecondary("Practice buy") { if (onPracticeBuy != null && hopsToSimulate(f.symbol)) onPracticeBuy() else showBuy = true }
 					}
@@ -328,6 +348,8 @@ fun StockDetailScreen(
 		) {
 			DetailBuyHost(
 				spec = f.buySpec,
+				// System Back closes the ticket while it is up, never the page under it (owner, 2026-11-15).
+				open = showBuy,
 				onClose = { showBuy = false },
 				onViewInMyStak = { if (onViewInMyStak != null) onViewInMyStak() else { showBuy = false } },
 				// B13: "Done" also folds the Analyst section - the authored
@@ -352,6 +374,8 @@ private fun RiskFitCard(f: DetailFacts) {
 				"Risk fit",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp),
 				color = Bright,
+				// Card titles are headings for screen readers (owner, 2026-11-15, round 2).
+				modifier = Modifier.semantics { heading() },
 			)
 			Spacer(modifier = Modifier.weight(1f))
 			Box(
@@ -396,6 +420,7 @@ private fun NumbersCard(f: DetailFacts) {
 			"Numbers that matter",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp),
 			color = Bright,
+			modifier = Modifier.semantics { heading() },
 		)
 		Row(horizontalArrangement = Arrangement.spacedBy((8 * u).dp), modifier = Modifier.fillMaxWidth()) {
 			f.stats.forEach { st ->
@@ -453,7 +478,7 @@ private fun CollapsedCard(title: String, sub: String, subColor: Color) {
 }
 
 @Composable
-private fun NewsSignalCard(f: DetailFacts) {
+private fun NewsSignalCard(f: DetailFacts, onOpenArticle: ((String) -> Unit)? = null) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	Column(
 		verticalArrangement = Arrangement.spacedBy((12 * u).dp),
@@ -464,11 +489,12 @@ private fun NewsSignalCard(f: DetailFacts) {
 			"News signal",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp),
 			color = Bright,
+			modifier = Modifier.semantics { heading() },
 		)
 		Text(
 			f.newsClose,
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp),
-			color = Green,
+			color = moveColor(f.newsClose),
 		)
 		Text(
 			f.newsSignal,
@@ -481,11 +507,27 @@ private fun NewsSignalCard(f: DetailFacts) {
 			modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
 		) {
 			f.newsSources.forEachIndexed { i, (src, tag) ->
+				// Owner (2026-11-15): "Tap to see why" - a tile whose headline is a story the feed serves
+				// opens that story; every other tile stays as it is until the backend sends story ids.
+				// PressDim sits before the fill so the whole tile fades with the press.
+				val story = (if (i == 0) f.newsStory else f.newsStory2)
+					?.takeIf { onOpenArticle != null && com.stak.demo.ui.news.NewsArticleFeed.hasStory(it) }
+				val press = remember { MutableInteractionSource() }
 				Column(
 					verticalArrangement = Arrangement.spacedBy((8 * u).dp),
 					modifier = Modifier
 						.width((205 * u).dp)
 						.clip(RoundedCornerShape((12 * u).dp))
+						.then(
+							if (story != null && onOpenArticle != null) {
+								Modifier.clickable(
+									interactionSource = press,
+									indication = com.stak.demo.ui.theme.PressDim,
+								) { onOpenArticle(story) }
+							} else {
+								Modifier
+							},
+						)
 						.background(Card)
 						.padding((12 * u).dp),
 				) {
@@ -611,6 +653,8 @@ private fun DetailSavedSheet(f: DetailFacts, onDone: () -> Unit, onViewInMyStak:
 				"Saved to My STAK",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (18 * u).sp),
 				color = Color.White,
+				// The sheet's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 			Row(
 				verticalAlignment = Alignment.CenterVertically,
@@ -628,7 +672,7 @@ private fun DetailSavedSheet(f: DetailFacts, onDone: () -> Unit, onViewInMyStak:
 					Text(f.sheetName, style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (13 * u).sp), color = Color.White)
 					Text(f.sheetPrice, style = TextStyle(fontFamily = Geist, fontSize = (10 * u).sp), color = Muted)
 				}
-				Text(f.sheetChange, style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp), color = if (f.sheetChange.startsWith("▼")) Red else Green)
+				Text(f.sheetChange, style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp), color = moveColor(f.sheetChange))
 			}
 			Text(
 				"Watching from today · no money committed",
@@ -647,9 +691,10 @@ private fun DetailSavedSheet(f: DetailFacts, onDone: () -> Unit, onViewInMyStak:
 
 /** The practice-buy ticket reused from the deck (public host wrapper). */
 @Composable
-private fun DetailBuyHost(spec: BuySpec, onClose: () -> Unit, onViewInMyStak: () -> Unit, onDone: () -> Unit) {
+private fun DetailBuyHost(spec: BuySpec, open: Boolean, onClose: () -> Unit, onViewInMyStak: () -> Unit, onDone: () -> Unit) {
 	DiscoverBuyFlow(
 		onClose = onClose,
+		open = open,
 		spec = spec,
 		filledSecondary = "Done",
 		// 1:3460: the My STAK ticket's secondary is authored "Back".
@@ -694,6 +739,9 @@ private fun AnalystCard(f: DetailFacts, open: Boolean, fromMyStak: Boolean, onTo
 				"Analyst view",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp),
 				color = Bright,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16): the
+				// card's tap merges it, so the card reads as a heading that toggles.
+				modifier = Modifier.semantics { heading() },
 			)
 			Spacer(modifier = Modifier.weight(1f))
 			// The caret stays when the card is open, flipped into a drop-up so the user
@@ -714,7 +762,7 @@ private fun AnalystCard(f: DetailFacts, open: Boolean, fromMyStak: Boolean, onTo
 			Text(
 				f.upside,
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp),
-				color = Green,
+				color = moveColor(f.upside),
 			)
 		} else {
 			Kicker("PRICE TARGET RANGE", weight = FontWeight.Normal)
@@ -743,7 +791,7 @@ private fun AnalystCard(f: DetailFacts, open: Boolean, fromMyStak: Boolean, onTo
 			Text(
 				f.upside,
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp),
-				color = Green,
+				color = moveColor(f.upside),
 			)
 			Kicker(f.consensus)
 			// 1:2669 authors the consensus track in the card's own #181F30 (the
@@ -808,6 +856,8 @@ private fun CompareCard(f: DetailFacts) {
 				"Compare and learn",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp),
 				color = Bright,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16), merged into its toggle.
+				modifier = Modifier.semantics { heading() },
 			)
 			Spacer(modifier = Modifier.weight(1f))
 			// The caret stays when the card is open, flipped into a drop-up so the user
@@ -1066,6 +1116,12 @@ private data class DetailFacts(
 	val newsHeadline: String,
 	/** The second news card's own headline (product audit, 2026-09-05: both cards repeated one line). */
 	val newsHeadline2: String,
+	/**
+	 * The story each news card IS, by the story's own id - the card's headline leads with that
+	 * story's headline (owner, 2026-11-15: such a card opens it). Null = no served story; inert.
+	 */
+	val newsStory: String? = null,
+	val newsStory2: String? = null,
 	val peersLabel: String,
 	val peerA: String,
 	val peerB: String,
@@ -1154,6 +1210,7 @@ private val DETAIL_FACTS = mapOf(
 		newsSources = listOf("Reuters · 2h ago" to "Bullish", "CNBC · 9h ago" to "Neutral"),
 		newsHeadline = "Nvidia lags the chip rally it kicked off as orders pile up",
 		newsHeadline2 = "Nvidia's data-center backlog stretches into next year, analysts say",
+		newsStory = "nvda-lags-rally",
 		peersLabel = "vs AMD · TSM",
 		peerA = "AMD", peerB = "TSM",
 		compareRows = listOf(
@@ -1195,6 +1252,7 @@ private val DETAIL_FACTS = mapOf(
 		newsSources = listOf("Bloomberg · 5h ago" to "Bullish", "Yahoo · 1d ago" to "Neutral"),
 		newsHeadline = "Alphabet jumps after a blowout ad quarter as cloud accelerates",
 		newsHeadline2 = "Alphabet lifts its capex plan again as Gemini demand outruns capacity",
+		newsStory = "googl-ad-quarter",
 		peersLabel = "vs MSFT · META",
 		peerA = "MSFT", peerB = "META",
 		compareRows = listOf(
@@ -1242,6 +1300,7 @@ private val DETAIL_FACTS = mapOf(
 		newsSources = listOf("Bloomberg · 4h ago" to "Bullish", "Reuters · 11h ago" to "Neutral"),
 		newsHeadline = "Tech earnings week: what to watch",
 		newsHeadline2 = "Microsoft's Azure growth holds as Copilot seats climb",
+		newsStory = "tech-earnings-week",
 		peersLabel = "vs AAPL · GOOGL",
 		peerA = "AAPL", peerB = "GOOGL",
 		compareRows = listOf(
@@ -1283,6 +1342,7 @@ private val DETAIL_FACTS = mapOf(
 		newsSources = listOf("CNBC · 3h ago" to "Bullish", "Yahoo · 8h ago" to "Neutral"),
 		newsHeadline = "AMD rides the AI rotation to a yearly high",
 		newsHeadline2 = "AMD lands another hyperscaler for its MI-series chips",
+		newsStory = "amd-yearly-high",
 		peersLabel = "vs NVDA · TSM",
 		peerA = "NVDA", peerB = "TSM",
 		compareRows = listOf(

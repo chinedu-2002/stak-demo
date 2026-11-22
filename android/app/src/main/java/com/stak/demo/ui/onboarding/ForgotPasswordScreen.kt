@@ -25,6 +25,7 @@ import com.stak.demo.ui.theme.FIGMA_LINE_BOX
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
 import com.stak.demo.ui.theme.StakColors
+import kotlinx.coroutines.launch
 
 /**
  * 09 · Auth recovery — "Auth · Forgot password" (Chinedu_Mobile 1:5830, 2026-10-07; replaces
@@ -38,6 +39,11 @@ fun ForgotPasswordScreen(onBack: () -> Unit, onSent: (String) -> Unit = {}, onSi
 	var email by rememberSaveable { mutableStateOf("") }
 	var attempted by rememberSaveable { mutableStateOf(false) }
 	val emailError = AuthRules.emailError(email)
+	// Shared league (2026-11-16): the reset email is out - the CTA rests at its gated half strength; only a network
+	// failure shows here (design 10.3).
+	var busy by androidx.compose.runtime.remember { mutableStateOf(false) }
+	var serverError by rememberSaveable { mutableStateOf<String?>(null) }
+	val scope = androidx.compose.runtime.rememberCoroutineScope()
 
 	Box(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		AuthWatermark()
@@ -51,7 +57,7 @@ fun ForgotPasswordScreen(onBack: () -> Unit, onSent: (String) -> Unit = {}, onSi
 				modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = (24 * u).dp).padding(top = (14 * u).dp),
 			) {
 				AuthRecoveryTitle(title = "Forgot your password?", subtitle = "Enter the email you signed up with and we’ll send a reset link.")
-				AuthInput(value = email, onValueChange = { email = it }, placeholder = "Email address", keyboardType = KeyboardType.Email, error = if (attempted) emailError else null)
+				AuthInput(value = email, onValueChange = { email = it }, placeholder = "Email address", keyboardType = KeyboardType.Email, error = if (attempted) (emailError ?: serverError) else null)
 			}
 			// CTA (1:5856): 8 above, 12 to the switch row, 26 below.
 			Column(
@@ -59,9 +65,25 @@ fun ForgotPasswordScreen(onBack: () -> Unit, onSent: (String) -> Unit = {}, onSi
 				verticalArrangement = Arrangement.spacedBy((12 * u).dp),
 				modifier = Modifier.fillMaxWidth().padding(top = (8 * u).dp, bottom = (26 * u).dp),
 			) {
-				AuthCta(text = "Send reset link", enabled = email.isNotBlank(), onClick = {
+				AuthCta(text = "Send reset link", enabled = email.isNotBlank() && !busy, onClick = {
 					attempted = true
-					if (emailError == null) onSent(email.trim())
+					if (emailError == null) {
+						val typed = email.trim()
+						// Shared league (owner, 2026-11-16; design 10.3): with the live config file, the website account's reset
+						// email. Check your email follows whatever the address, so the page never says whether it has an
+						// account; only a network failure stays here.
+						if (!com.stak.demo.ui.live.LiveConfig.available) {
+							onSent(typed)
+						} else {
+							serverError = null
+							busy = true
+							scope.launch {
+								val failure = com.stak.demo.ui.live.LiveAuth.sendPasswordReset(typed)
+								busy = false
+								if (failure != null) serverError = failure.message else onSent(typed)
+							}
+						}
+					}
 				})
 				AuthSwitchRow(prefix = "Remembered it?", link = "Sign in", onClick = onSignIn)
 			}

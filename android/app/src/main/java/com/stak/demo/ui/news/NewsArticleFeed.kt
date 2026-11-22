@@ -47,7 +47,7 @@ object NewsArticleFeed {
 		val held = com.stak.demo.ui.MyStakHoldings.tickers
 		val apple = article(APPLE)
 		if (apple.relatedTickers.any { it in held }) return apple
-		return ARTICLES.firstOrNull { it.id != MARKET_TILE && it.relatedTickers.any { t -> t in held } }
+		return ARTICLES.firstOrNull { it.listed && it.id != MARKET_TILE && it.relatedTickers.any { t -> t in held } }
 	}
 
 	/** The served demo payload's off-topic story - see the gate below. */
@@ -81,6 +81,17 @@ object NewsArticleFeed {
 		 * is the stock a save adds to My STAK.
 		 */
 		val relatedTickers: List<String> = emptyList(),
+		/**
+		 * The story's own day move on its price card ("+4.2% today") when it reports another day
+		 * than the shared quote (owner, 2026-11-15: the NVDA up-day story); null = the quote's.
+		 */
+		val dayMove: String? = null,
+		/**
+		 * False for a story reached only by its id - an inbox row's "Tap to see why" (owner,
+		 * 2026-11-15). It stays out of the For You / Markets rows, the tiles and READ NEXT, so the
+		 * authored listing stands; the article pager still opens it.
+		 */
+		val listed: Boolean = true,
 	)
 
 	private fun demo(id: String, category: String, headline: String, subtitle: String, paragraphs: List<String>, gist: List<String>, pullQuote: String, explainer: String, tags: List<String>, source: String, age: String, sourceMeta: String, thumbRes: Int? = null, relatedTickers: List<String> = emptyList(), media: NewsMedia = NewsMedia.Image(posterRes = null, url = null)) = Article(
@@ -109,6 +120,10 @@ object NewsArticleFeed {
 		relatedTickers = relatedTickers,
 	)
 
+	// NVIDIA RTX graphics-card b-roll (Pexels, real-time 30fps, verified) - the hero of both NVDA
+	// stories (owner, 2026-11-15: the up-day story reuses nvda-lags-rally's art).
+	private val NVDA_HERO = NewsMedia.Video(url = "https://pdl-iphone-cnbc-com.akamaized.net/7000396229/a2927310-c652-11f0-afc8-d79487fce04e/1763671856-42633094871-hd_L.mp4", posterUrl = "https://image.cnbcfm.com/api/v1/image/108229488-17636718631763671856-42633094871-1080pnbcnews.jpg?v=1763671862&w=1280&h=720", sourceLink = "https://www.cnbc.com/video/2025/11/20/dan-ives-nvidia-put-up-a-masterpiece-quarter-and-threw-ai-bubble-out-the-window.html")
+
 	private val ARTICLES = listOf(
 		Article(
 			id = APPLE,
@@ -127,7 +142,9 @@ object NewsArticleFeed {
 				"The real verdict comes on July 30, when Apple reports fiscal third-quarter results. Wall Street is penciling in revenue of around 108 billion dollars, but the number everyone will hunt for is any early read on how the new lineup, and its price tags, are actually selling.",
 			),
 			media = NewsMedia.demo(),
-			shareText = "Apple climbs 5% on foldable iPhone push - read it on STAK: https://stak.app/news/apple-foldable-iphone-push",
+			// The link carries the story's own id, like every other story's (round 2 spec, 2026-11-15:
+			// it read apple-foldable-iphone-push, an id neither the app nor stak.app serves).
+			shareText = "Apple climbs 5% on foldable iPhone push - read it on STAK: https://stak.app/news/apple-foldable",
 			gist = listOf(
 				"Apple rose about 5% on plans for its widest iPhone lineup yet.",
 				"It raised foldable orders to 10 million units, a show of confidence.",
@@ -291,7 +308,7 @@ object NewsArticleFeed {
 			"Reuters", "2d", com.stak.demo.ui.StakClock.byline("2d", "3 min read"),
 			R.drawable.news_thumb_nvda, listOf("NVDA"),
 			// NVIDIA RTX graphics-card b-roll (Pexels, real-time 30fps, verified).
-			media = NewsMedia.Video(url = "https://pdl-iphone-cnbc-com.akamaized.net/7000396229/a2927310-c652-11f0-afc8-d79487fce04e/1763671856-42633094871-hd_L.mp4", posterUrl = "https://image.cnbcfm.com/api/v1/image/108229488-17636718631763671856-42633094871-1080pnbcnews.jpg?v=1763671862&w=1280&h=720", sourceLink = "https://www.cnbc.com/video/2025/11/20/dan-ives-nvidia-put-up-a-masterpiece-quarter-and-threw-ai-bubble-out-the-window.html"),
+			media = NVDA_HERO,
 		),
 		demo(
 			"tsla-drops-deliveries", "Tech & AI",
@@ -362,6 +379,34 @@ object NewsArticleFeed {
 			// Chip-fab engineer b-roll (Mixkit, verified direct stream).
 			media = NewsMedia.Video(url = "https://voa-video-ns.akamaized.net/pangeavideo/2024/04/0/01/01000000-0aff-0242-4978-08dc5a5cdef2_480p.mp4?cb=eddaa30b3", posterUrl = "https://gdb.voanews.com/89efc172-826e-45dd-ad20-df3a903817f7_w1080_h608.jpg", sourceLink = "https://www.voanews.com/a/7566533.html"),
 		),
+		// The story behind the persona's "NVDA is up 4.2% today" inbox row (owner, 2026-11-15:
+		// "Write an NVDA up-day story"; authored copy, identical on iOS). Reached by id only
+		// (listed = false): no News row, tile or READ NEXT shows it, so the authored listing
+		// stands, and it is the article pager's last page. Its price card reads the row's move.
+		// The body says "today", not "on Thursday", to agree with its "Today" byline and the
+		// row's "today" (round 2 review, 2026-11-16; the copy is the lead engineer's, same words on iOS).
+		demo(
+			"nvda-up-day", "Tech & AI",
+			"Nvidia climbs 4% as AI chip orders stack up",
+			"Big cloud buyers raised their spending plans again, and the stock that sells the shovels for the AI gold rush led the market higher.",
+			listOf(
+				"Nvidia shares climbed about 4 percent today after several of the biggest cloud companies said they would spend more on AI data centers next year. Those companies are Nvidia's largest customers, and their budgets decide how many of its chips get sold.",
+				"Demand has been running ahead of what Nvidia can ship for months, which lets it keep prices high. Investors read the new spending plans as a sign that the gap will not close soon.",
+				"Big single-day gains can fade. Chip stocks swing hard in both directions, so a strong day says more about expectations than about what Nvidia will earn next quarter.",
+			),
+			listOf(
+				"Nvidia rose about 4% as cloud companies lifted AI spending plans.",
+				"Orders for its data-center chips are running ahead of supply.",
+				"Chip stocks moved up with it, but Nvidia led the group.",
+			),
+			"When the biggest buyers raise their budgets, the company selling the chips feels it first.",
+			"A data center is a warehouse full of computers. AI models run on special chips inside them, and Nvidia makes most of those chips, so more data centers usually means more Nvidia sales.",
+			// NVDA's existing chips (nvda-lags-rally); the key stats come from NVDA's stock facts.
+			listOf("Nvidia", "Tech"),
+			"Reuters", "Today", "· Today · 3 min read",
+			null, listOf("NVDA"),
+			media = NVDA_HERO,
+		).copy(dayMove = "+4.2% today", listed = false),
 		// OFF-TOPIC by design: a general-pool story with no market topic
 		// and no related stock. It is SERVED (it sits in the For You
 		// payload) but [isStockNews] drops it, so it never renders -
@@ -401,6 +446,9 @@ object NewsArticleFeed {
 	 */
 	val PAGE_ORDER: List<String> = ARTICLES.filter { isStockNews(it) }.map { it.id }
 
+	/** True when the article pager can open the story: an unknown id would open its first page, Apple (owner, 2026-11-15). */
+	fun hasStory(id: String): Boolean = id in PAGE_ORDER
+
 	/**
 	 * Brief page index -> its article id (demo mapping). Served briefs
 	 * pass the same strict stock-news gate as the listing rows.
@@ -438,19 +486,19 @@ object NewsArticleFeed {
 		val curated = FOR_YOU.mapNotNull { id -> ARTICLES.firstOrNull { it.id == id } }
 		val rest = ARTICLES.filter { a -> curated.none { it.id == a.id } }
 		return (curated + rest)
-			.filter { isStockNews(it) && it.category != "Markets" && it.relatedTickers.any { t -> t in held } }
+			.filter { it.listed && isStockNews(it) && it.category != "Markets" && it.relatedTickers.any { t -> t in held } }
 	}
 
 	/** The Markets rows - strict stock news only. */
 	fun markets(): List<Article> {
 		val chosen = forYou().map { it.id }.toSet()
-		val pool = ARTICLES.filter { isStockNews(it) && it.id !in chosen }
+		val pool = ARTICLES.filter { it.listed && isStockNews(it) && it.id !in chosen }
 		return pool.filter { it.category == "Markets" } + pool.filter { it.category != "Markets" }
 	}
 
 	/** The article page's READ NEXT rows - two other row-presented stories. */
 	fun readNext(excluding: String): List<Article> =
-		ARTICLES.filter { isStockNews(it) && it.thumbRes != null && it.id != excluding }.take(2)
+		ARTICLES.filter { it.listed && isStockNews(it) && it.thumbRes != null && it.id != excluding }.take(2)
 
 	/**
 	 * The story's stock module - name, quote and key stats for the
@@ -519,5 +567,15 @@ object NewsArticleFeed {
 		val live = com.stak.demo.ui.mystak.COLLECTIONS.flatMap { it.stocks }.firstOrNull { it.ticker == ticker } ?: return facts
 		val pct = live.change.filter { it.isDigit() || it == '.' }
 		return facts.copy(price = live.price, change = (if (live.up) "+" else "-") + pct + "% today", up = live.up)
+	}
+
+	/**
+	 * A story page's price card: the shared quote, with the story's own day move when it carries
+	 * one (owner, 2026-11-15: the NVDA up-day story reads +4.2%, like the inbox row that opens it).
+	 */
+	fun storyFacts(article: Article): StockFacts {
+		val facts = stockFacts(article.ticker ?: "AAPL")
+		val move = article.dayMove ?: return facts
+		return facts.copy(change = move, up = !move.startsWith("-"))
 	}
 }

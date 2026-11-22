@@ -2,8 +2,23 @@ package com.stak.demo.ui.onboarding
 
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseInOut
 import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.StartOffset
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -78,7 +93,20 @@ private const val MID_SCALE = 273.5f / 305.75f
  */
 @Composable
 fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
-	var swiped by rememberSaveable { mutableIntStateOf(0) }
+	// Owner picks 2026-11-16 ("all"): the step bar at 3/6 (P2); until the first touch the chevrons breathe and the
+	// front card shows the swipe twice (P1); after a swipe or a Save the STAK mark speaks in the hint's place (P3 + P4);
+	// Save answers - "Saved", a firm tap, the line - and writes nothing to My STAK (P5); the third swipe makes Continue
+	// glow once (P1). The practice comes back as it was left (P14 draft); a Profile retake starts fresh, keeps nothing
+	// and leaves Save inert.
+	val retake = remember { com.stak.demo.ui.QuizRetake.active }
+	var swiped by rememberSaveable { mutableIntStateOf(if (retake) 0 else OnboardingDraft.practiceSwiped) }
+	// P5: the practice cards saved here, one way: never written to My STAK or the deck run.
+	var saved by rememberSaveable { mutableStateOf(if (retake) emptySet() else OnboardingDraft.practiceSaved) }
+	// P1: any touch on the deck ends the coaching for good.
+	var touched by rememberSaveable { mutableStateOf(if (retake) false else OnboardingDraft.practiceTouched) }
+	var glowed by rememberSaveable { mutableStateOf(if (retake) false else OnboardingDraft.practiceGlowed) }
+	// P3 + P4: the voice's line, kept so a return shows it at once.
+	var line by rememberSaveable { mutableStateOf(if (retake) "" else OnboardingDraft.practiceLine) }
 	// Swipes must NEVER be eaten (Discover, user 2026-09-02): the deck
 	// advances the moment a swipe commits, and the swiped card flies off as
 	// a non-interactive GHOST above the live deck - the finger owns the new
@@ -95,6 +123,68 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 	val density = LocalDensity.current
 	val u = figmaUnit()
 	val u2 = u * DECK_SCALE
+	// The practice swipe is Discover's swipe (user, 2026-09-07), haptic included: the same light
+	// tick as the swipe commits (owner, 2026-11-15, round 2).
+	val view = androidx.compose.ui.platform.LocalView.current
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	val reduceMotionNow by rememberUpdatedState(reduceMotion)
+	val moving = com.stak.demo.ui.components.rememberContinuousMotion()
+	// Continue's glow boost (P1): x3 once after the third swipe.
+	val glow = remember { Animatable(1f) }
+	val keep: () -> Unit = { OnboardingDraft.savePractice(swiped, saved, touched, glowed, line) }
+	val touch: () -> Unit = {
+		if (!touched) {
+			touched = true
+			// A nudge in flight hands the card back to the finger.
+			scope.launch { topOffset.snapTo(0f) }
+			keep()
+		}
+	}
+	// The voice's line after each committed swipe (prototype lineAfter), and the glow at the third.
+	val afterSwipe: (Int) -> Unit = { n ->
+		line = when (n) {
+			1 -> "That’s it. One swipe, next card."
+			// In a Profile retake Save stays inert, so swipe 2 never asks for it: the spec's line without P5 (review,
+			// 2026-11-16).
+			2 -> if (saved.isNotEmpty() || retake) "One more." else "Like one? Tap Save on the card."
+			else -> "You’ve got it. Your daily deck has 12 cards like these."
+		}
+		if (n == 3 && !glowed) {
+			glowed = true
+			if (!reduceMotionNow) {
+				scope.launch {
+					glow.animateTo(3f, tween(250, easing = EaseOut))
+					glow.animateTo(1f, tween(600, easing = EaseInOut))
+				}
+			}
+		}
+		keep()
+	}
+	// P5: Save answers once per card - the chip reads "Saved" on every card of that stock, a firm tap, the line.
+	val practiceSave: (DeckCard) -> Unit = { card ->
+		touch()
+		if (card.symbol !in saved) {
+			saved = saved + card.symbol
+			com.stak.demo.ui.components.StakHaptics.confirm(view)
+			line = "That’s a save. On your real deck it goes to My STAK."
+			keep()
+		}
+	}
+	// P1 coaching until the first touch: 1800 ms in (the 300 ms push + 1500) the front card slides 24 deck units
+	// down (350 ms EaseInOut) and springs back (spring(0.6, 400)), driving the same offset a finger drives, so the
+	// next card shows through; again 4000 ms after, if still untouched; never more. Off under Reduce Motion.
+	val coaching = !touched && !reduceMotion
+	val nudge: suspend () -> Unit = {
+		topOffset.animateTo(with(density) { (24 * u2).dp.toPx() }, tween(350, easing = EaseInOut))
+		topOffset.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 400f))
+	}
+	LaunchedEffect(coaching) {
+		if (!coaching) return@LaunchedEffect
+		delay(1800)
+		launch { nudge() }
+		delay(4000)
+		nudge()
+	}
 
 	Artboard(modifier = Modifier.background(StakColors.Bg)) {
 		Row(
@@ -102,7 +192,7 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 			modifier = Modifier.fillMaxWidth().padding(horizontal = (20 * u).dp).padding(top = (10 * u).dp, bottom = (4 * u).dp),
 		) {
 			AuthBackCircle(onClick = onBack)
-			Spacer(modifier = Modifier.weight(1f))
+			StepProgressBar(value = 3f / 6f, modifier = Modifier.weight(1f).padding(horizontal = (12 * u).dp))
 			Text(
 				text = "STEP 3 OF 6",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, letterSpacing = (0.9 * u).sp),
@@ -152,7 +242,9 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 						// or flying card stays WHOLE past the deck bounds, passing
 						// over the hint/CTA zone like a real card deck.
 						.zIndex(1f)
-						.pointerInput(Unit) {
+						// Keyed on u (owner pick C, 2026-11-16): a resize, fold or rotation restarts the detector with the
+						// new commit distances and fly-off.
+						.pointerInput(u) {
 							// The commit decision reads a PLAIN var written in the
 							// drag callback itself - never the animatable, whose
 							// queued snapTo can lag the finger on starved frames.
@@ -168,6 +260,7 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 										// Commit on distance OR on a fling - a fast short
 										// flick advances too (the Instagram rule).
 										if (committed > commitPx || (flung && committed > with(density) { (20 * u2).dp.toPx() })) {
+											com.stak.demo.ui.components.StakHaptics.tick(view)
 											// The frame's card shuffle, commit-first: the swiped
 											// card becomes the ghost and the deck advances NOW -
 											// a second swipe grabs the next card even while the
@@ -176,6 +269,8 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 											flyFade.snapTo(1f)
 											flyOffset.snapTo(committed)
 											swiped += 1
+											// P3 + P4: the voice answers the swipe; the third makes Continue glow (P1).
+											afterSwipe(swiped)
 											topOffset.snapTo(0f)
 											// The new front takes over at the mid-slab geometry
 											// the finger just revealed, then promotes forward.
@@ -204,6 +299,14 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 								val target = dragTotal
 								scope.launch { topOffset.snapTo(target) }
 							}
+						}
+						// P1: the first touch anywhere on the deck (a drag, a tap, the Save chip) ends the coaching for
+						// good. Observes the down on the Initial pass and consumes nothing; keyed on u like the drag.
+						.pointerInput(u) {
+							awaitEachGesture {
+								awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+								touch()
+							}
 						},
 				) {
 					val commitPx = with(density) { (110 * u2).dp.toPx() }
@@ -226,6 +329,8 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 					FrontDeckCard(
 						card = DECK[(swiped + 1) % 3],
 						onSave = {},
+						// P5: every card of a saved stock reads "Saved".
+						saved = DECK[(swiped + 1) % 3].symbol in saved,
 						u = u2,
 						rows = rows,
 						modifier = Modifier
@@ -240,7 +345,11 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 					)
 					FrontDeckCard(
 						card = DECK[swiped % 3],
-						onSave = {},
+						// P5 (owner pick, 2026-11-16): Save answers, one way (no onUnsave: a Saved chip has no tap
+						// target - the 2026-11-15 ruling keeps the tutorial's chip one-way). Nothing reaches My STAK.
+						// In a Profile retake the chip stays inert, as before.
+						onSave = if (retake) ({}) else ({ practiceSave(DECK[swiped % 3]) }),
+						saved = DECK[swiped % 3].symbol in saved,
 						u = u2,
 						rows = rows,
 						modifier = Modifier
@@ -266,6 +375,7 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 						FrontDeckCard(
 							card = ghost,
 							onSave = {},
+							saved = ghost.symbol in saved,
 							u = u2,
 							rows = rows,
 							modifier = Modifier
@@ -277,23 +387,51 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 					}
 				}
 				Spacer(modifier = Modifier.size((9 * u).dp))
-				// Gesture hint — twin chevrons at 50% + "Swipe down".
-				Column(
-					horizontalAlignment = Alignment.CenterHorizontally,
-					verticalArrangement = Arrangement.spacedBy((4 * u).dp),
-				) {
-					Column(
-						verticalArrangement = Arrangement.spacedBy((1 * u).dp),
-						modifier = Modifier.alpha(0.5f),
-					) {
-						ChevronDown(u)
-						ChevronDown(u)
+				// The hint and the guide voice share one slot (P3 + P4): after the first swipe or Save the hint fades
+				// (150 ms) and the STAK mark speaks in its place, centred; two lines grow into the free space under it.
+				val hintGone = swiped > 0 || saved.isNotEmpty()
+				val hintAlpha = remember { Animatable(if (hintGone) 0f else 1f) }
+				LaunchedEffect(hintGone) {
+					if (hintGone) {
+						if (reduceMotion) hintAlpha.snapTo(0f) else hintAlpha.animateTo(0f, tween(150, easing = LinearEasing))
 					}
-					Text(
-						text = "Swipe down",
-						style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (8.73 * u).sp),
-						color = Auth.FaintText,
-					)
+				}
+				Box(contentAlignment = Alignment.TopCenter, modifier = Modifier.fillMaxWidth()) {
+					// Gesture hint — twin chevrons at 50% + "Swipe down".
+					Column(
+						horizontalAlignment = Alignment.CenterHorizontally,
+						verticalArrangement = Arrangement.spacedBy((4 * u).dp),
+						modifier = Modifier
+							.graphicsLayer { alpha = hintAlpha.value }
+							.then(if (hintGone) Modifier.clearAndSetSemantics { } else Modifier),
+					) {
+						// P1: until the first touch the pair breathes (alpha 0.5 -> 1 -> 0.5, 3u down and back, 1200 ms,
+						// the lower one 150 ms behind); stopped, it is the authored still pair at 50%.
+						val breathing = coaching && moving
+						val upper: State<Float>?
+						val lower: State<Float>?
+						if (breathing) {
+							val breathe = rememberInfiniteTransition(label = "breathe")
+							upper = breathe.animateFloat(0f, 1f, infiniteRepeatable(tween(1200, easing = LinearEasing)), label = "breatheUpper")
+							lower = breathe.animateFloat(0f, 1f, infiniteRepeatable(tween(1200, easing = LinearEasing), initialStartOffset = StartOffset(150)), label = "breatheLower")
+						} else {
+							upper = null
+							lower = null
+						}
+						Column(
+							verticalArrangement = Arrangement.spacedBy((1 * u).dp),
+							modifier = Modifier.alpha(if (breathing) 1f else 0.5f),
+						) {
+							ChevronDown(u, upper)
+							ChevronDown(u, lower)
+						}
+						Text(
+							text = "Swipe down",
+							style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (8.73 * u).sp),
+							color = Auth.FaintText,
+						)
+					}
+					GuideVoice(text = line, centered = true)
 				}
 			}
 		}
@@ -302,7 +440,7 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 			verticalArrangement = Arrangement.spacedBy((10 * u).dp),
 			modifier = Modifier.fillMaxWidth().padding(top = (8 * u).dp, bottom = (26 * u).dp),
 		) {
-			AuthCta(text = "Continue", onClick = onContinue)
+			AuthCta(text = "Continue", glowBoost = { glow.value }, onClick = onContinue)
 			AuthSecondaryButton(text = "Back", onClick = onBack)
 		}
 	}
@@ -315,10 +453,25 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
  * (exact-design audit 2026-09-04).
  */
 @Composable
-private fun ChevronDown(u: Float) {
+private fun ChevronDown(u: Float, breath: State<Float>? = null) {
 	Image(
 		painter = painterResource(R.drawable.ic_swipe_chevron),
 		contentDescription = null,
-		modifier = Modifier.size((13.97 * u).dp, (6.98 * u).dp),
+		modifier = Modifier
+			.size((13.97 * u).dp, (6.98 * u).dp)
+			.then(
+				if (breath == null) {
+					Modifier
+				} else {
+					Modifier.graphicsLayer {
+						val b = breathOf(breath.value)
+						alpha = 0.5f + 0.5f * b
+						translationY = 3f * u * this.density * b
+					}
+				},
+			),
 	)
 }
+
+/** The breathe (P1): 0 -> 1 -> 0 over one loop, each half 600 ms EaseInOut. */
+private fun breathOf(phase: Float): Float = EaseInOut.transform(if (phase < 0.5f) phase * 2f else (1f - phase) * 2f)

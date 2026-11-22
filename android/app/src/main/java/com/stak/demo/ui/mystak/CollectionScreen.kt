@@ -40,6 +40,8 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -100,6 +102,8 @@ fun CollectionScreen(
 				text = c.name,
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp),
 				color = Color.White,
+				// The page heading for screen readers (owner, 2026-11-15, round 2).
+				modifier = Modifier.semantics { heading() },
 			)
 			Spacer(modifier = Modifier.weight(1f))
 			// No designed menu yet (Codex audit 2026-09-04) - decorative until the designer draws one.
@@ -173,10 +177,9 @@ fun CollectionScreen(
 						style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (13 * u).sp),
 						color = RedDown,
 						modifier = Modifier.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim) {
-							// The same three stores Stock Detail's Unsave clears.
-							com.stak.demo.ui.discover.DeckSession.saved = com.stak.demo.ui.discover.DeckSession.saved - ticker
-							com.stak.demo.ui.MyStakHoldings.remove(ticker)
-							com.stak.demo.ui.news.NewsSaves.removeStories(ticker)
+							// The same three stores Stock Detail's Unsave clears, through SaveUndo: the pill offers
+							// Undo on this page (owner pick, 2026-11-15: mock-up idea 5).
+							com.stak.demo.ui.SaveUndo.unsave(ticker)
 							removing = null
 						},
 					)

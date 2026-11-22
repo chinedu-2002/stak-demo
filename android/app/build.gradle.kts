@@ -30,13 +30,15 @@ val releaseStoreFile = signingValue("storeFile", "STAK_KEYSTORE_FILE")
 
 android {
     namespace = "com.stak.demo"
-    compileSdk = 35
+    // Android 16 (owner pick "now", 2026-11-16): API 36, inside AGP 8.13.2's range; the android-36 platform is installed.
+    compileSdk = 36
 
 
     defaultConfig {
         applicationId = "com.stak.demo"
         minSdk = 26
-        targetSdk = 35
+        // Owner pick "now" (2026-11-16): Android 16's behaviour; today's Back is kept in the manifest (enableOnBackInvokedCallback).
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 

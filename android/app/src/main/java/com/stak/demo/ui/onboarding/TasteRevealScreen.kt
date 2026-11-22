@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -25,6 +24,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -36,6 +44,14 @@ import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
 import com.stak.demo.ui.theme.StakColors
 
+/**
+ * The taste reveal's entrance (owner, 2026-11-16): the first bar starts once the page has settled, each next
+ * one 120 ms later, and each fills in 700 ms (FastOutSlowIn). Mirrors ios TasteRevealView's Reveal timings.
+ */
+private const val REVEAL_START_MS = 250
+private const val REVEAL_STAGGER_MS = 120
+private const val REVEAL_FILL_MS = 700
+
 /** One taste bar — label, strength word (its own gray), fill fraction of the track. */
 
 
@@ -43,16 +59,49 @@ import com.stak.demo.ui.theme.StakColors
  * Onboarding · 07 Taste reveal — Figma node 1554:9051 ("STEP 6 OF 6").
  *
  * The quiz result: teal eyebrow, "Here's what you're into." headline,
- * the #181f30 taste card with four strength bars drawn at their exact
- * Figma widths - the frame arrives already filled, so there is no
- * entry animation (Codex parity audit 2026-09-04) - the Risk style
- * chip ("Growth-Oriented" ›) and the "Let's go!" / Back CTAs.
+ * the #181f30 taste card with four strength bars that fill in on arrival
+ * and come to rest at their exact Figma widths (owner, 2026-11-16: "this
+ * should be animated"; supersedes the 2026-09-04 no-entry-animation note),
+ * the Risk style chip ("Growth-Oriented" ›) and the "Let's go!" / Back CTAs.
  */
 @Composable
 fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 	val u = figmaUnit()
 	// Product audit (2026-09-05): the Risk style row opens a picker sheet.
 	var showRisk by rememberSaveable { mutableStateOf(false) }
+	// Product audit (2026-09-05): the bars come from the user's picks and answers, not fixed copy.
+	val profile = com.stak.demo.ui.UserProfile
+	val bars = TasteModel.bars(profile.brandPicks, profile.goal, profile.risk)
+	// Owner, 2026-11-16 ("this should be animated. i dont like how it is static"): the bars fill in one after
+	// another, each strength word fades in as its bar lands, and a light tick marks the end; at rest the card is
+	// the frame exactly. Reduce Motion (or animations off) shows the filled card at once. Saveable, so it plays
+	// once per visit: Back from Your plan (P8, owner pick 2026-11-16; was "Back from 08 Permissions") or a
+	// rotation does not replay it. Mirrors ios TasteRevealView.
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	var revealed by rememberSaveable { mutableStateOf(reduceMotion) }
+	var settled by rememberSaveable { mutableStateOf(reduceMotion) }
+	val view = LocalView.current
+	LaunchedEffect(Unit) {
+		if (settled) return@LaunchedEffect
+		revealed = true
+		kotlinx.coroutines.delay((REVEAL_START_MS + (bars.size - 1) * REVEAL_STAGGER_MS + REVEAL_FILL_MS).toLong())
+		com.stak.demo.ui.components.StakHaptics.tick(view)
+		settled = true
+	}
+	// P1 (owner pick, 2026-11-16, from the prototype): with the entrance only, the Risk style row rises in as the last
+	// bar starts (610 ms) and "Your deck adjusts as you swipe." 40 ms later (6u, 220 ms EaseOut); a settled reveal or
+	// Reduce Motion shows them in place. Read in the draw phase.
+	val lastBarStart = REVEAL_START_MS + (bars.size - 1) * REVEAL_STAGGER_MS
+	val rowRise = animateFloatAsState(
+		targetValue = if (revealed) 1f else 0f,
+		animationSpec = if (reduceMotion || settled) snap() else tween(220, delayMillis = lastBarStart, easing = EaseOut),
+		label = "riskRowRise",
+	)
+	val lineRise = animateFloatAsState(
+		targetValue = if (revealed) 1f else 0f,
+		animationSpec = if (reduceMotion || settled) snap() else tween(220, delayMillis = lastBarStart + 40, easing = EaseOut),
+		label = "adjustLineRise",
+	)
 
 	Artboard(modifier = Modifier.background(StakColors.Bg)) {
 		Row(
@@ -60,7 +109,8 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 			modifier = Modifier.fillMaxWidth().padding(horizontal = (20 * u).dp).padding(top = (10 * u).dp, bottom = (4 * u).dp),
 		) {
 			AuthBackCircle(onClick = onBack)
-			Spacer(modifier = Modifier.weight(1f))
+			// P2 (owner pick, 2026-11-16): 5/6 -> 6/6 with the first taste bar, then one glow - the quiz is done.
+			StepProgressBar(value = 1f, glowOnFill = true, modifier = Modifier.weight(1f).padding(horizontal = (12 * u).dp))
 			Text(
 				text = "STEP 6 OF 6",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, letterSpacing = (0.9 * u).sp),
@@ -103,10 +153,24 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 					.background(Auth.InputBg, RoundedCornerShape((16 * u).dp))
 					.padding((16 * u).dp),
 			) {
-				// Product audit (2026-09-05): the bars come from the user's picks and
-				// answers, not fixed copy.
-				val profile = com.stak.demo.ui.UserProfile
-				TasteModel.bars(profile.brandPicks, profile.goal, profile.risk).forEach { bar ->
+				bars.forEachIndexed { i, bar ->
+					val start = REVEAL_START_MS + i * REVEAL_STAGGER_MS
+					val fill by animateFloatAsState(
+						targetValue = if (revealed) bar.fraction else 0f,
+						animationSpec = when {
+							reduceMotion -> snap()
+							// A Risk style change after the reveal moves the bar without the entrance's delay.
+							settled -> tween(400, easing = FastOutSlowInEasing)
+							else -> tween(REVEAL_FILL_MS, delayMillis = start, easing = FastOutSlowInEasing)
+						},
+						label = "tasteBar$i",
+					)
+					val wordAlpha by animateFloatAsState(
+						targetValue = if (revealed) 1f else 0f,
+						// Linear, as the prototype fades the word (plan parity fix, 2026-11-16; was the default FastOutSlowIn).
+						animationSpec = if (reduceMotion || settled) snap() else tween(220, delayMillis = start + REVEAL_FILL_MS - 220, easing = LinearEasing),
+						label = "tasteWord$i",
+					)
 					Column(verticalArrangement = Arrangement.spacedBy((6 * u).dp)) {
 						Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
 							Text(
@@ -119,6 +183,7 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 								text = bar.strength,
 								style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 								color = bar.strengthColor,
+								modifier = Modifier.graphicsLayer { alpha = wordAlpha },
 							)
 						}
 						Box(
@@ -129,7 +194,7 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 						) {
 							Box(
 								modifier = Modifier
-									.fillMaxWidth(bar.fraction)
+									.fillMaxWidth(fill)
 									.height((5 * u).dp)
 									.background(Auth.LinkTeal, RoundedCornerShape((2.5 * u).dp)),
 							)
@@ -144,6 +209,10 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 				horizontalArrangement = Arrangement.spacedBy((10 * u).dp),
 				modifier = Modifier
 					.fillMaxWidth()
+					.graphicsLayer {
+						alpha = rowRise.value
+						translationY = (1f - rowRise.value) * 6f * u * this.density
+					}
 					.background(Auth.InputBg, RoundedCornerShape((14 * u).dp))
 					.clickable(
 						interactionSource = remember { MutableInteractionSource() },
@@ -174,7 +243,12 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 				text = "Your deck adjusts as you swipe.",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp, textAlign = TextAlign.Center),
 				color = Auth.FaintText,
-				modifier = Modifier.fillMaxWidth(),
+				modifier = Modifier
+					.fillMaxWidth()
+					.graphicsLayer {
+						alpha = lineRise.value
+						translationY = (1f - lineRise.value) * 6f * u * this.density
+					},
 			)
 		}
 
@@ -199,8 +273,13 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 @Composable
 internal fun RiskStyleSheet(onDismiss: () -> Unit) {
 	val u = figmaUnit()
+	val view = LocalView.current
 	androidx.compose.material3.ModalBottomSheet(
 		onDismissRequest = onDismiss,
+		// The phone column's width (owner pick C, 2026-11-16): on every phone 390u is the screen width, so the sheet
+		// is unchanged there. iOS's picker is a system sheet (a form sheet on iPad): Platform difference
+		// (system-owned, 2026-11-16).
+		sheetMaxWidth = (390 * u).dp,
 		containerColor = Auth.InputBg,
 		scrimColor = Color(0x80000000),
 		dragHandle = null,
@@ -226,8 +305,12 @@ internal fun RiskStyleSheet(onDismiss: () -> Unit) {
 						.background(StakColors.Bg, RoundedCornerShape((12 * u).dp))
 						.border((1 * u).dp, if (selected) Color(0x8069B3CA) else Color(0x1AFFFFFF), RoundedCornerShape((12 * u).dp))
 						.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim) {
+							// A light select (P1, owner pick 2026-11-16, from the prototype's sheet rows).
+							com.stak.demo.ui.components.StakHaptics.select(view)
 							com.stak.demo.ui.UserProfile.risk = index
 							com.stak.demo.ui.UserProfile.riskStyle = TasteModel.riskStyle(index)
+							// P14: the re-answered risk is kept on the phone too (not in a retake or signed in).
+							OnboardingDraft.saveRisk(index)
 							com.stak.demo.ui.Session.saveProfile()
 							onDismiss()
 						}

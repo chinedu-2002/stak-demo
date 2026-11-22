@@ -35,6 +35,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.requiredHeight
@@ -51,6 +52,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -91,6 +98,9 @@ private object Home {
 @Composable
 fun HomeScreen(firstRun: Boolean, onSeeTodaysPick: () -> Unit, onProfile: () -> Unit = {}, onBell: () -> Unit = {}, onOpenNews: () -> Unit = {}, onOpenMyStak: () -> Unit = {}, onOpenDeck: () -> Unit = {}, onOpenStock: (String) -> Unit = {}, onOpenSavedStock: (String) -> Unit = onOpenStock) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// The deck renews each morning (owner, 2026-11-15): Home turns a finished run over when it
+	// appears and on every resume, so Go to Deck never opens yesterday's deck.
+	androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { com.stak.demo.ui.discover.DeckSession.refreshDay() }
 	BoxWithConstraints(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		val statusPad = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 		Column(modifier = Modifier.fillMaxSize()) {
@@ -175,11 +185,14 @@ private fun TopNav(onProfile: () -> Unit, onBell: () -> Unit = {}, modifier: Mod
 					.clickable(
 						interactionSource = remember { MutableInteractionSource() },
 						indication = com.stak.demo.ui.theme.PressDim,
+						role = Role.Button,
 					) { onBell() },
 			) {
 				Image(
 					painter = painterResource(R.drawable.ic_nav_bell),
-					contentDescription = "Notifications",
+					// Screen readers (owner, 2026-11-15, round 2): the unread dot is colour only, so the
+					// bell's label carries it too.
+					contentDescription = if (com.stak.demo.ui.StakNotifications.hasUnread) "Notifications, ${com.stak.demo.ui.StakNotifications.unreadCount} new" else "Notifications",
 					modifier = Modifier.size((35 * u).dp),
 				)
 				if (com.stak.demo.ui.StakNotifications.hasUnread) {
@@ -200,6 +213,7 @@ private fun TopNav(onProfile: () -> Unit, onBell: () -> Unit = {}, modifier: Mod
 					.clickable(
 						interactionSource = remember { MutableInteractionSource() },
 						indication = com.stak.demo.ui.theme.PressDim,
+						role = Role.Button,
 						onClick = onProfile,
 					),
 			) {
@@ -239,6 +253,8 @@ private fun TopNav(onProfile: () -> Unit, onBell: () -> Unit = {}, modifier: Mod
 			text = "$greeting, ${com.stak.demo.ui.UserProfile.greetingName}",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (20 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
+			// Home's page heading for screen readers (owner, 2026-11-15, round 2).
+			modifier = Modifier.semantics { heading() },
 		)
 	}
 }
@@ -272,7 +288,10 @@ private fun MarketMoodCard(onOpenNews: () -> Unit) {
 				.align(Alignment.BottomCenter)
 				.fillMaxWidth()
 				.height((30 * u).dp)
-				.clipToBounds(),
+				.clipToBounds()
+				// A drawing of the same three cards: screen readers read the deck once, from the
+				// crisp copy above (owner, 2026-11-15, round 2).
+				.clearAndSetSemantics { },
 		) {
 			// An oversized child gets centered in the 30dp band; shift it up
 			// by (397-30)/2 so the stack's bottom edge lines up with the band.
@@ -314,6 +333,8 @@ private fun MarketMoodCard(onOpenNews: () -> Unit) {
 					text = "Market Mood",
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.Medium, fontSize = (20 * u).sp, lineHeight = (25 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Color.White,
+					// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+					modifier = Modifier.semantics { heading() },
 				)
 				Text(
 					// Backend-served with the mood score in production (the words
@@ -523,6 +544,8 @@ private fun WhyThisMattersCard(onOpenMyStak: () -> Unit) {
 				// Authored (1:1040): Sora Regular 14 / lh15.
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.Normal, fontSize = (14 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Color.White,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 			Text(
 				// Backend-served summary of why today's news matters to THIS
@@ -577,13 +600,21 @@ private fun DeckBanner(firstRun: Boolean, onOpenDeck: () -> Unit) {
 		) {
 			Text(
 				// Hard one sentence (owner, 2026-11-15): whatever copy this banner is given, it
-				// shows one sentence within the budget (ui/components/CopyLimits.kt).
+				// shows one sentence within the budget (ui/components/CopyLimits.kt). The sentence
+				// follows today's deck and the day streak (owner pick, 2026-11-15: mock-up idea 3).
 				text = com.stak.demo.ui.components.CopyLimits.hardSentence(
-					"Take your first deck to build your taste",
+					com.stak.demo.ui.discover.DeckSession.bannerLine(
+						seen = com.stak.demo.ui.discover.DeckSession.seen,
+						streak = com.stak.demo.ui.discover.DeckSession.currentStreak(),
+						deckEmpty = com.stak.demo.ui.discover.deckCards().isEmpty(),
+					),
 					com.stak.demo.ui.components.CopyLimits.BANNER_MAX_CHARS,
 				),
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Light, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Color.Black,
+				// Two lines kept, as authored (1:1090 / 1:951): a one-line deck sentence ("9 cards left in
+				// today's deck") no longer lifts the Go to Deck chip 15u (StakTest final walk, 2026-11-16).
+				minLines = 2,
 			)
 			// No clickable of its own: the authored connection is on the whole
 				// banner (1:1184), whose tap target includes this chip.
@@ -715,17 +746,20 @@ internal fun MarketMoodGauge(u: Float) {
 	androidx.compose.runtime.LaunchedEffect(moodAngleDeg) {
 		sweep.animateTo(moodAngleDeg, androidx.compose.animation.core.tween(900, easing = androidx.compose.animation.core.EaseOut))
 	}
-	val idle = androidx.compose.animation.core.rememberInfiniteTransition(label = "gaugeIdle")
-	val wobble by idle.animateFloat(
-		initialValue = -0.8f,
-		targetValue = 0.8f,
-		animationSpec = androidx.compose.animation.core.infiniteRepeatable<Float>(
-			animation = androidx.compose.animation.core.tween(2400, easing = androidx.compose.animation.core.EaseInOutSine),
-			repeatMode = androidx.compose.animation.core.RepeatMode.Reverse,
-		),
-		label = "gaugeWobble",
-	)
-	androidx.compose.foundation.Canvas(modifier = Modifier.size((56.9018 * u).dp, (28.8371 * u).dp)) {
+	// Reduce Motion and off-screen stop (owner, 2026-11-15, round 2): the idle breathe runs only
+	// while the phone allows motion, Home is on screen (not under a pushed page, the lock or the
+	// background) and the gauge sits inside the scroll viewport. Otherwise it leaves composition
+	// and the needle holds its reading exactly - the authored pose, no wobble.
+	var onScreen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(true) }
+	val breathe = com.stak.demo.ui.components.rememberContinuousMotion() && onScreen
+	val still = androidx.compose.runtime.remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+	val wobble: androidx.compose.runtime.State<Float> = if (breathe) gaugeIdleWobble() else still
+	androidx.compose.foundation.Canvas(
+		modifier = Modifier
+			.size((56.9018 * u).dp, (28.8371 * u).dp)
+			// Bounds clipped by the scroll viewport: empty once the card has scrolled out of view.
+			.onGloballyPositioned { onScreen = !it.boundsInWindow().isEmpty },
+	) {
 		val k = size.width / 56.9018f          // canvas px per authored unit
 		val cx = 28.4509f * k
 		val cy = 28.4509f * k
@@ -756,12 +790,30 @@ internal fun MarketMoodGauge(u: Float) {
 			lineTo(26.7526f * k, 25.6491f * k)
 			close()
 		}
-		val rotationCw = AUTHORED_AXIS_DEG - (sweep.value + wobble)
+		val rotationCw = AUTHORED_AXIS_DEG - (sweep.value + wobble.value)
 		withTransform({ rotate(rotationCw, pivot) }) {
 			drawPath(needle, Color.White)
 			drawCircle(color = Color.White, radius = 1.5806f * k, center = pivot)
 		}
 	}
+}
+
+/**
+ * The gauge's idle breathe (2026-08-21): +-0.8 deg about the reading, 2.4 s each way. Composed only
+ * while [MarketMoodGauge] lets it run; read in the draw phase, so it redraws the canvas alone.
+ */
+@Composable
+private fun gaugeIdleWobble(): androidx.compose.runtime.State<Float> {
+	val idle = androidx.compose.animation.core.rememberInfiniteTransition(label = "gaugeIdle")
+	return idle.animateFloat(
+		initialValue = -0.8f,
+		targetValue = 0.8f,
+		animationSpec = androidx.compose.animation.core.infiniteRepeatable<Float>(
+			animation = androidx.compose.animation.core.tween(2400, easing = androidx.compose.animation.core.EaseInOutSine),
+			repeatMode = androidx.compose.animation.core.RepeatMode.Reverse,
+		),
+		label = "gaugeWobble",
+	)
 }
 
 /** Authored needle axis (blob center -> tip) in math degrees. */

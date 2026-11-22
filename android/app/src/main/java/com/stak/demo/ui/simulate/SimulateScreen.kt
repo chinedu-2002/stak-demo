@@ -45,6 +45,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -131,6 +134,12 @@ internal fun SimulateScreen(
 	onOpenDiscover: () -> Unit = {},
 ) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// Shared league (2026-11-16; design 9.13): a live account's standing and this week's board on every open. Nothing
+	// runs for the persona or a local account.
+	androidx.compose.runtime.LaunchedEffect(Unit) {
+		com.stak.demo.ui.live.League.refreshMe()
+		com.stak.demo.ui.live.League.refreshBoard(com.stak.demo.ui.live.League.WEEK)
+	}
 	// The in-page ticket: null = closed, else the tapped row's spec.
 	var buySpec by rememberSaveable(stateSaver = SimBuySpecSaver) { mutableStateOf<BuySpec?>(null) }
 	val practiceBuy: (BuySpec) -> Unit = onPracticeBuy ?: { buySpec = it }
@@ -162,6 +171,8 @@ internal fun SimulateScreen(
 							text = "Simulate",
 							style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (26 * u).sp, lineHeight = (33 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 							color = Color.White,
+							// The page heading for screen readers (owner, 2026-11-15, round 2).
+							modifier = Modifier.semantics { heading() },
 						)
 						Text(
 							text = "Pick from your saves. Paper money does the talking.",
@@ -181,6 +192,8 @@ internal fun SimulateScreen(
 							.clickable(
 								interactionSource = remember { MutableInteractionSource() },
 								indication = com.stak.demo.ui.theme.PressDim,
+								// Announced as a button (owner, 2026-11-15, round 2).
+								role = Role.Button,
 								onClick = onOpenPortfolio,
 							),
 					) {
@@ -264,6 +277,7 @@ internal fun SimulateScreen(
 							// 1:4042: Sora SemiBold 16 on a 1.34 line (21.44).
 							style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (21.44 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 							color = Sim.HeaderGray,
+							modifier = Modifier.semantics { heading() },
 						)
 						Spacer(modifier = Modifier.weight(1f))
 						Row(
@@ -305,6 +319,8 @@ private fun SectionHeader(title: String) {
 		text = title,
 		style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (20 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 		color = Sim.HeaderGray,
+		// A section heading for screen readers (owner, 2026-11-15, round 2).
+		modifier = Modifier.semantics { heading() },
 	)
 }
 
@@ -374,6 +390,8 @@ internal fun EmptyStateCard(title: String, body: String, link: String? = null, o
 			text = title,
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp, lineHeight = (19 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
+			// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		Text(
 			text = body,
@@ -414,7 +432,8 @@ private fun ScoreHero(onOpenLeaderboard: () -> Unit, empty: Boolean = false) {
 			text = "PORTFOLIO VALUE",
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, letterSpacing = (0.9 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Sim.Faint,
-			modifier = Modifier.padding(horizontal = (20 * u).dp),
+			// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.padding(horizontal = (20 * u).dp).semantics { heading() },
 		)
 		Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(horizontal = (20 * u).dp)) {
 			Text(
@@ -625,6 +644,8 @@ private fun InsightCard() {
 				text = "INSIGHT",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, letterSpacing = (0.9 * u).sp),
 				color = Sim.Faint,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 		}
 		Text(
@@ -691,6 +712,8 @@ private fun HowItWorksCard() {
 			text = "HOW PAPER TRADING WORKS",
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, letterSpacing = (0.9 * u).sp),
 			color = Sim.Faint,
+			// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		listOf(
 			"1" to "Buy a stock with paper dollars. It starts that day.",
@@ -772,7 +795,8 @@ private fun SimAllocationCard() {
 			.background(Sim.CardBg)
 			.padding((18 * u).dp),
 	) {
-		Text("Allocation", style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp), color = Color.White)
+		// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+		Text("Allocation", style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp), color = Color.White, modifier = Modifier.semantics { heading() })
 		if (PaperPortfolio.demo) {
 			Image(painterResource(R.drawable.sim_donut), null, modifier = Modifier.size((150 * u).dp))
 			Column(verticalArrangement = Arrangement.spacedBy((12 * u).dp), modifier = Modifier.fillMaxWidth()) {
@@ -840,12 +864,22 @@ private fun BoardCard(onOpenLeaderboard: () -> Unit) {
 				text = "THIS WEEK’S BOARD",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, letterSpacing = (0.9 * u).sp),
 				color = Sim.Faint,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 			Spacer(modifier = Modifier.weight(1f))
 			Text("Trailing 7 days", style = TextStyle(fontFamily = Geist, fontSize = (10 * u).sp), color = Sim.Faint)
 		}
-		BoardRow("1", "Maya A.", "+9.4%", you = false)
-		BoardRow("2", "Jide O.", "+8.8%", you = false)
+		if (com.stak.demo.ui.live.League.isLive) {
+			// Shared league (owner, 2026-11-16; design 11.3): this week's first two players, real names and returns -
+			// none until the board arrives, never the persona's.
+			com.stak.demo.ui.live.League.weekBoard?.top?.take(2)?.forEach { row ->
+				BoardRow(row.rank.toString(), row.displayName, PaperPortfolio.signedPct(row.returnPct), you = false)
+			}
+		} else {
+			BoardRow("1", "Maya A.", "+9.4%", you = false)
+			BoardRow("2", "Jide O.", "+8.8%", you = false)
+		}
 		// Codex audit (2026-09-04): You reads the shared week figures (the
 		// hero's +1.9% / #47) instead of its own contradicting +4.2%.
 		// Authored board figures (1:4111 +4.2%; user, 2026-09-04 (CHINEDU 07 · Simulate 423:1007): the authored look wins).

@@ -49,6 +49,18 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		super.onCreate(savedInstanceState)
+		// A phone is locked to portrait; a display 600 dp or wider turns with the user (owner pick, 2026-11-16:
+		// "yes"). Both are asked for here: the manifest's nosensor only starts the activity in the display's
+		// natural orientation, from the activity record until this line (finish brief 3, A1, 2026-11-17). So a
+		// phone, in portrait already (a car or desk dock aside: see the manifest), asks for PORTRAIT - its lock from
+		// here on, and nothing turns - and a large screen asks for FULL_USER, an explicit value: this activity's
+		// translucent style (values-v31) makes Android 13 and 14 pass over an UNSPECIFIED request. Asked before the
+		// first frame, and again on every configuration change. It cannot make a cold start at tablet size come up
+		// the way the user holds it by itself - whatever the manifest asks is applied first, and its old "portrait"
+		// turned a large landscape display to portrait and this line turned it back (StakTest walk, 2026-11-16).
+		// With nosensor a large screen in its natural rotation starts with no turn; held any other way it still
+		// turns twice on Android 15 and older (the accepted remainder: see the manifest).
+		com.stak.demo.ui.components.StakOrientation.apply(this)
 		// The app is navy on every screen: force LIGHT status/navigation-bar
 		// icons. The parameterless call picks icon colours from the device
 		// theme, so a light-themed phone got black icons on the navy header
@@ -62,6 +74,12 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 		)
 		// The password-reset link (09 · Auth recovery): StakRoot opens Set a new password once the splash is done.
 		if (com.stak.demo.navigation.DeepLinks.isReset(intent?.data)) com.stak.demo.navigation.DeepLinks.pending = com.stak.demo.navigation.DeepLinks.RESET
+		// A notification tap or a stak://news, discover or stock link (owner, 2026-11-15, round 2): StakRoot
+		// opens it after the splash and the lock. Only a fresh start records it - a restored activity, or a
+		// relaunch from Recents, hands back the same intent and must not open the place again.
+		if (savedInstanceState == null && ((intent?.flags ?: 0) and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
+			com.stak.demo.navigation.DeepLinks.parse(intent?.data)?.let { com.stak.demo.navigation.DeepLinks.link = it }
+		}
 		if (savedInstanceState == null) {
 			// Cold start: the FIRST frame is the 00 Splash frame drawn with plain
 			// views (PreSplashView), so the OS launch window (a navy blank on
@@ -81,6 +99,12 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 					// convert to an ordinary opaque activity: the launcher behind gets stopped
 					// and picture-in-picture, recents and composition behave as before.
 					if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) setTranslucent(false)
+					// Asked once more with the first frame up. This is not what turns a large screen: setTranslucent(false)
+					// leaves the activity's STYLE translucent, and the style is what Android 13 and 14 read before they
+					// take an UNSPECIFIED request - so the request is the explicit FULL_USER (StakOrientation.base;
+					// StakTest walk, 2026-11-16), which onCreate's own call has made already. A request that stands is
+					// not sent again.
+					com.stak.demo.ui.components.StakOrientation.apply(this@MainActivity)
 					compose()
 				}
 			}
@@ -93,6 +117,8 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 		super.onNewIntent(intent)
 		// A running app opened by the reset mail's link.
 		if (com.stak.demo.navigation.DeepLinks.isReset(intent.data)) com.stak.demo.navigation.DeepLinks.pending = com.stak.demo.navigation.DeepLinks.RESET
+		// A running app opened by a notification tap or a stak:// link (owner, 2026-11-15, round 2).
+		com.stak.demo.navigation.DeepLinks.parse(intent.data)?.let { com.stak.demo.navigation.DeepLinks.link = it }
 	}
 
 	/** The app's Compose content; see onCreate for why it may come one frame late. */
@@ -100,7 +126,8 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 		setContent {
 			StakTheme {
 				Box(modifier = Modifier.fillMaxSize()) {
-					StakRoot()
+					// Owner pick C (2026-11-16): the app is drawn at the window's unit in a centred frame on navy.
+					com.stak.demo.ui.components.StakWindow { StakRoot() }
 					// The OS PiP window shows this activity scaled down: while
 					// shrunk, only the video renders. The article stays composed
 					// beneath (it owns the player); composed AFTER StakRoot, this
@@ -131,6 +158,9 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 		// must not keep talking invisibly in the background. In PiP the
 		// video is visible, so it keeps playing.
 		if (!NewsPip.inPip) NewsPip.player?.playWhenReady = false
+		// The morning deck reminder is re-armed with the account's current settings whenever the app
+		// leaves the screen (owner, 2026-11-15, round 2).
+		com.stak.demo.ui.DeckReminder.sync(this)
 	}
 
 	override fun onDestroy() {
@@ -138,9 +168,17 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 		super.onDestroy()
 	}
 
+	override fun onConfigurationChanged(newConfig: Configuration) {
+		super.onConfigurationChanged(newConfig)
+		// Folding, unfolding or moving to another display can cross the 600 dp line (owner pick, 2026-11-16).
+		com.stak.demo.ui.components.StakOrientation.apply(this)
+	}
+
 	override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
 		super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
 		NewsPip.inPip = isInPictureInPictureMode
+		// The system has answered the PiP request: StakWindow's freeze now follows inPip alone (owner pick C, 2026-11-16).
+		NewsPip.entering = false
 	}
 
 	override fun onUserLeaveHint() {

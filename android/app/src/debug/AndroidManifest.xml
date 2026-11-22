@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only (owner, 2026-11-15, round 2, Stage 4): the price-move alerts read the STAK backend
+     on the laptop over plain http (StakApi.BASE, 10.0.2.2:3001, the emulator's view of the host).
+     Release builds never get this config and keep the platform's https-only default. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application android:networkSecurityConfig="@xml/network_security_config" />
+
+</manifest>

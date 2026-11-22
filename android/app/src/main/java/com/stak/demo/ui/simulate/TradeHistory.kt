@@ -8,6 +8,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -26,6 +28,7 @@ import com.stak.demo.ui.theme.Geist
 internal fun PortfolioKicker(text: String) {
 	val u = figmaUnit()
 	Box(contentAlignment = Alignment.BottomStart, modifier = Modifier.fillMaxWidth().height((17 * u).dp).padding(start = (2 * u).dp)) {
-		Text(text, style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, letterSpacing = (0.9 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Sim.Faint)
+		// The section's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+		Text(text, style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, letterSpacing = (0.9 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Sim.Faint, modifier = Modifier.semantics { heading() })
 	}
 }

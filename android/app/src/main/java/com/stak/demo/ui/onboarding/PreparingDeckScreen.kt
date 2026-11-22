@@ -1,6 +1,21 @@
 package com.stak.demo.ui.onboarding
 
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -58,6 +73,17 @@ fun PreparingDeckScreen(onDone: () -> Unit) {
 		delay(1800) // prototype: "After delay 1800ms" → 07 Taste reveal
 		onDone()
 	}
+	// P7 (owner pick, 2026-11-16): inside the same 1800 ms the caption names the three inputs the taste reads - the
+	// authored line at 0 ms, then 600 and 1200 ms.
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	val density = LocalDensity.current
+	var step by remember { mutableIntStateOf(0) }
+	LaunchedEffect(Unit) {
+		delay(600)
+		step = 1
+		delay(600)
+		step = 2
+	}
 	// Authored rhythm (1:634, frame y minus the 44 status bar): the frame is
 	// TOP-anchored — illustration ink top 245, headline box 648 h28, caption
 	// row 694. The flattened hero render carries 66u of baked background
@@ -95,11 +121,36 @@ fun PreparingDeckScreen(onDone: () -> Unit) {
 				.offset(y = (650 * u).dp),
 		) {
 			Spinner()
-			Text(
-				text = "Reading your brand picks",
-				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
-				color = Auth.FaintText,
-			)
+			val caption = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX)
+			// The slot is as wide as the authored line (an invisible copy sizes it), so the spinner never moves and the
+			// row at rest is the frame. Each step: the old line fades out in 120 ms while the new one rises 4u and fades in
+			// over 180 ms EaseOut; Reduce Motion swaps them at once.
+			Box(contentAlignment = Alignment.CenterStart) {
+				Text(text = "Reading your brand picks", style = caption, color = Auth.FaintText, modifier = Modifier.alpha(0f).clearAndSetSemantics { })
+				AnimatedContent(
+					targetState = step,
+					transitionSpec = {
+						if (reduceMotion) {
+							EnterTransition.None togetherWith ExitTransition.None using SizeTransform(clip = false)
+						} else {
+							(fadeIn(tween(180, easing = EaseOut)) + slideInVertically(tween(180, easing = EaseOut)) { with(density) { (4 * u).dp.roundToPx() } }) togetherWith
+								fadeOut(tween(120, easing = LinearEasing)) using SizeTransform(clip = false)
+						}
+					},
+					contentAlignment = Alignment.CenterStart,
+					label = "loaderCaption",
+				) { s ->
+					Text(
+						text = when (s) {
+							0 -> "Reading your brand picks"
+							1 -> "Matching your goal"
+							else -> "Setting your risk style"
+						},
+						style = caption,
+						color = Auth.FaintText,
+					)
+				}
+			}
 		}
 	}
 }
@@ -108,13 +159,20 @@ fun PreparingDeckScreen(onDone: () -> Unit) {
 @Composable
 private fun Spinner() {
 	val u = figmaUnit()
-	val transition = rememberInfiniteTransition(label = "spinner")
-	val angle by transition.animateFloat(
-		initialValue = 0f,
-		targetValue = 360f,
-		animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing)),
-		label = "spinnerAngle",
-	)
+	// Reduce Motion and off-screen stop (owner, 2026-11-15, round 2): the arc turns only while the
+	// phone allows motion and this page is on screen; otherwise it rests in its authored pose (0).
+	val angle = if (com.stak.demo.ui.components.rememberContinuousMotion()) {
+		val transition = rememberInfiniteTransition(label = "spinner")
+		val turning by transition.animateFloat(
+			initialValue = 0f,
+			targetValue = 360f,
+			animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing)),
+			label = "spinnerAngle",
+		)
+		turning
+	} else {
+		0f
+	}
 	Canvas(modifier = Modifier.size((14 * u).dp).rotate(angle)) {
 		val stroke = (2.94 * u).dp.toPx()
 		drawArc(

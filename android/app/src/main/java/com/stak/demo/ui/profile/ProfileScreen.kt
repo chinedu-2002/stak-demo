@@ -43,6 +43,7 @@ import com.stak.demo.ui.simulate.PaperPortfolio
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
+import kotlinx.coroutines.launch
 
 /**
  * 08 · Profile — "Profile · hub" (Chinedu_Mobile 1:5665, 2026-10-07; replaces the
@@ -62,12 +63,24 @@ fun ProfileScreen(
 	onOpenTasteRisk: () -> Unit = {},
 	onOpenPortfolio: () -> Unit = {},
 	onOpenLeaderboard: () -> Unit = {},
-	/** Delete account confirmed: the session is gone (Session.deleteAccount ran). */
+	/**
+	 * Delete account confirmed on the persona or a local account: the session is gone (Session.deleteAccount ran). A
+	 * live account's wipe is StakRoot's, once the server has deleted it (AuthSession.ended).
+	 */
 	onAccountDeleted: () -> Unit = {},
 ) {
 	val u = figmaUnit()
 	val context = LocalContext.current
 	var confirmDelete by rememberSaveable { mutableStateOf(false) }
+	// Decision O9 (owner, 2026-11-16): a live account's server account is being deleted - the button rests at half strength.
+	var deleting by remember { mutableStateOf(false) }
+	// Why the last server delete did not go through; the account was left as it was (decision O9).
+	var deleteError by rememberSaveable { mutableStateOf<String?>(null) }
+	// The account this page opened for is a live one: its Delete account sentence says "everywhere" (lead ruling,
+	// 2026-11-16). Read once, so the sentence does not change under the page's exit once the delete has signed the
+	// account out.
+	val liveAccount = remember { com.stak.demo.ui.live.League.isLive }
+	val scope = androidx.compose.runtime.rememberCoroutineScope()
 	ProfilePageScaffold(
 		title = "Profile",
 		onBack = onBack,
@@ -161,7 +174,9 @@ fun ProfileScreen(
 					modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape((16 * u).dp)).background(Prof.CardBg).padding((14 * u).dp),
 				) {
 					Text(
-						text = "This removes your saves, paper portfolio and settings from this phone and signs you out. It can’t be undone.",
+						// Lead ruling (2026-11-16; decision O9): a live account is deleted on the STAK server too, so its sentence
+						// says everywhere; the persona and a local account keep the phone-only sentence (DeleteAccountText).
+						text = com.stak.demo.ui.live.DeleteAccountText.warning(liveAccount),
 						style = TextStyle(fontFamily = Geist, fontSize = (12 * u).sp, lineHeight = (17 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 						color = Prof.Body,
 					)
@@ -171,13 +186,42 @@ fun ProfileScreen(
 							.fillMaxWidth()
 							.height((44 * u).dp)
 							.clip(RoundedCornerShape((6 * u).dp))
+							// The gated look while a live account's server delete is out (O9).
+							.alpha(if (deleting) 0.5f else 1f)
 							.background(Color(0x33E5484D))
-							.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim) {
-								Session.deleteAccount()
-								onAccountDeleted()
+							.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim, enabled = !deleting) {
+								if (com.stak.demo.ui.live.League.isLive) {
+									// Decision O9 (owner, 2026-11-16; design 10.3): a live account's Delete also deletes the server
+									// account (DELETE /api/me) first; if that fails nothing is wiped, the account stays signed in and
+									// the line under the button says so.
+									deleting = true
+									deleteError = null
+									scope.launch {
+										val failed = com.stak.demo.ui.live.LiveAuth.deleteServerAccount()
+										// Gone on the server - by this call, or by an earlier one whose answer was lost (lead ruling L3,
+										// 2026-11-16): no failure to report. StakRoot wipes the phone and opens 01 Welcome
+										// (AuthSession.ended), and the button stays gated until this page leaves.
+										if (failed != null) {
+											deleting = false
+											deleteError = com.stak.demo.ui.live.DeleteAccountText.failed(failed)
+										}
+									}
+								} else {
+									Session.deleteAccount()
+									onAccountDeleted()
+								}
 							},
 					) {
 						Text("Delete my account", style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (13 * u).sp), color = Prof.Red)
+					}
+					deleteError?.let { line ->
+						// The auth kit's inline error caption (AuthInput): Geist 11 in the negative red (#E5484D).
+						Text(
+							text = line,
+							style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp),
+							color = Prof.Red,
+							modifier = Modifier.fillMaxWidth(),
+						)
 					}
 				}
 			}

@@ -30,6 +30,8 @@ object UserProfile {
 	var goal by mutableStateOf(-1)
 	/** 05 Risk card index, -1 until answered (TasteModel.RISK_*). */
 	var risk by mutableStateOf(-1)
+	/** Your plan's daily goal: 4, 8 or 12 cards; 0 = none (the persona, older accounts) - P9, owner pick 2026-11-16. */
+	var dailyGoal by androidx.compose.runtime.mutableIntStateOf(0)
 	/** 08 Permissions: the user's answer, and the OS grant when it was asked (product audit, 2026-09-05). */
 	var notificationsOn by mutableStateOf(true)
 	/** 08 Permissions "Account security": a signed-in user unlocks with biometrics / the device credential before Home (Codex review, PR #167 mirror). */
@@ -80,6 +82,9 @@ fun String.capitalizeWords(): String =
 /**
  * Profile · Taste & risk (1:5732): "Retake the taste quiz" / "Change" re-enter the onboarding quiz from the
  * profile; while this is set, 07 Taste reveal's Lets go returns to the profile page instead of going on to 08.
+ * Owner picks 2026-11-16: it also sends 03 Practice straight to 04 Goal (no Quick check), keeps the practice's Save
+ * inert, opens Your plan alone from the Daily goal row's "Change" (Continue returns to the page), and keeps the
+ * onboarding draft (P14) unread and unwritten.
  */
 object QuizRetake {
 	var active by mutableStateOf(false)

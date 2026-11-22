@@ -33,6 +33,7 @@ import com.stak.demo.R
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
 import com.stak.demo.ui.theme.StakColors
+import kotlinx.coroutines.launch
 
 /**
  * Auth · Sign in — Figma node 1554:11288. Same kit as Sign up:
@@ -48,6 +49,8 @@ fun SignInScreen(
 	onForgot: () -> Unit = {},
 	onSignIn: () -> Unit,
 	onCreateAccount: () -> Unit,
+	/** Shared league (2026-11-16; design 10.3): a website account whose email is not verified yet - the verification page, with the typed address. */
+	onVerifyEmail: (String) -> Unit = {},
 ) {
 	val u = figmaUnit()
 	var email by rememberSaveable { mutableStateOf("") }
@@ -59,6 +62,12 @@ fun SignInScreen(
 	val emailError = AuthRules.emailError(email)
 	val passwordError = if (password.isEmpty()) "Enter your password" else null
 	val filled = email.isNotBlank() && password.isNotEmpty()
+	// Shared league (2026-11-16): a live sign-in is out - the CTA rests at its gated half strength; what the website's
+	// account system answered shows under the field it belongs to (design 9.14).
+	var busy by remember { mutableStateOf(false) }
+	var emailServerError by rememberSaveable { mutableStateOf<String?>(null) }
+	var passwordServerError by rememberSaveable { mutableStateOf<String?>(null) }
+	val scope = androidx.compose.runtime.rememberCoroutineScope()
 
 	Box(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		AuthWatermark()
@@ -96,7 +105,7 @@ fun SignInScreen(
 
 				AuthOrDivider()
 
-				AuthInput(value = email, onValueChange = { email = it }, placeholder = "Email address", keyboardType = KeyboardType.Email, error = if (attempted) emailError else null)
+				AuthInput(value = email, onValueChange = { email = it }, placeholder = "Email address", keyboardType = KeyboardType.Email, error = if (attempted) (emailError ?: emailServerError) else null)
 				AuthInput(
 					value = password,
 					onValueChange = { password = it },
@@ -104,7 +113,7 @@ fun SignInScreen(
 					keyboardType = KeyboardType.Password,
 					hidden = !showPassword,
 					trailing = { ShowHideToggle(shown = showPassword, onToggle = { showPassword = !showPassword }) },
-					error = if (attempted) passwordError else null,
+					error = if (attempted) (passwordError ?: passwordServerError) else null,
 				)
 				Text(
 					text = "Forgot password?",
@@ -122,9 +131,32 @@ fun SignInScreen(
 				verticalArrangement = Arrangement.spacedBy((12 * u).dp),
 				modifier = Modifier.fillMaxWidth().padding(top = (8 * u).dp, bottom = (26 * u).dp),
 			) {
-				AuthCta(text = "Sign in", enabled = filled, onClick = {
+				AuthCta(text = "Sign in", enabled = filled && !busy, onClick = {
 					attempted = true
-					if (emailError == null && passwordError == null) onSignIn()
+					if (emailError == null && passwordError == null) {
+						val typed = email.trim()
+						// Shared league (owner, 2026-11-16; design 10.3): with the live config file every pair but the
+						// reserved demo one signs in to the website's account; the demo pair - and every sign-in without
+						// the file - opens the persona, as before.
+						if (!com.stak.demo.ui.live.LiveConfig.available || com.stak.demo.ui.live.LiveAuth.isDemoPair(typed, password)) {
+							onSignIn()
+						} else {
+							emailServerError = null
+							passwordServerError = null
+							busy = true
+							scope.launch {
+								val outcome = com.stak.demo.ui.live.LiveAuth.signIn(typed, password)
+								busy = false
+								when (outcome) {
+									com.stak.demo.ui.live.LiveAuth.SignIn.SignedIn -> onSignIn()
+									com.stak.demo.ui.live.LiveAuth.SignIn.Verify -> onVerifyEmail(typed)
+									is com.stak.demo.ui.live.LiveAuth.SignIn.Failed ->
+										if (outcome.failure == com.stak.demo.ui.live.AuthFailure.INVALID_EMAIL) emailServerError = outcome.failure.message
+										else passwordServerError = outcome.failure.message
+								}
+							}
+						}
+					}
 				})
 				AuthSwitchRow(prefix = "New to STAK?", link = "Create account", onClick = onCreateAccount)
 			}

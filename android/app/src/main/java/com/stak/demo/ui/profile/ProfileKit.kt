@@ -27,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -79,7 +81,8 @@ internal fun ProfilePageScaffold(
 				text = title,
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (20 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Color.White,
-				modifier = if (centred) Modifier.align(Alignment.Center) else Modifier.align(Alignment.CenterStart).padding(start = (168 * u).dp),
+				// The page heading for screen readers (owner, 2026-11-15, round 2).
+				modifier = (if (centred) Modifier.align(Alignment.Center) else Modifier.align(Alignment.CenterStart).padding(start = (168 * u).dp)).semantics { heading() },
 			)
 			if (trailing != null) {
 				Box(modifier = Modifier.align(Alignment.CenterEnd).padding(end = (20 * u).dp)) { trailing() }
@@ -97,7 +100,8 @@ internal fun SectionLabel(text: String) {
 		text = text,
 		style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 		color = Prof.Muted,
-		modifier = Modifier.fillMaxWidth(),
+		// A section heading for screen readers (owner, 2026-11-15, round 2).
+		modifier = Modifier.fillMaxWidth().semantics { heading() },
 	)
 }
 

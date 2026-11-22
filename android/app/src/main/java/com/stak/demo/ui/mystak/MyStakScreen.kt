@@ -41,6 +41,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -103,6 +105,8 @@ fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit)
 					text = "My STAK",
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (26 * u).sp, lineHeight = (33 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Color.White,
+					// The page heading for screen readers (owner, 2026-11-15, round 2).
+					modifier = Modifier.semantics { heading() },
 				)
 				Text(
 					text = "Your saved stocks, live.",
@@ -183,6 +187,7 @@ fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit)
 						text = "Your read",
 						style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (14 * u).sp, lineHeight = (18 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 						color = Color.White,
+						modifier = Modifier.semantics { heading() },
 					)
 				}
 				// Product audit (2026-09-05): a new account has no read yet.
@@ -271,7 +276,8 @@ private fun SectionHeader(title: String) {
 		text = title,
 		style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (20 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 		color = HeaderGray,
-		modifier = Modifier.fillMaxWidth(),
+		// A section heading for screen readers (owner, 2026-11-15, round 2).
+		modifier = Modifier.fillMaxWidth().semantics { heading() },
 	)
 }
 
@@ -360,6 +366,8 @@ private fun PortfolioSummary() {
 				text = "Performance this week",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Muted,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 			Text(
 				text = if (empty) "—" else if (demo) "+4.9%" else com.stak.demo.ui.StakInsights.signedPct(weekPct),
@@ -470,6 +478,7 @@ private fun AllocationCard() {
 			text = "Allocation",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp, lineHeight = (19 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
+			modifier = Modifier.semantics { heading() },
 		)
 		if (com.stak.demo.ui.Session.demoAccount) {
 			Image(painterResource(R.drawable.ms_donut), null, modifier = Modifier.size((150 * u).dp))

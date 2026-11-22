@@ -1,0 +1,19 @@
+<!-- The status-bar mark for STAK notifications (owner, 2026-11-15, round 2): the STAK logo mark's
+     silhouette - the first, white path of ic_stak_logo_mark (its #EFEFEF paths only shade inside
+     it) - white on transparent, as the status bar draws from alpha alone, scaled into the standard
+     24dp notification-icon box with 2dp of padding on every side (20 / 26.4784 = 0.75533). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <group
+        android:scaleX="0.75533"
+        android:scaleY="0.75533"
+        android:translateX="2"
+        android:translateY="2">
+        <path
+            android:pathData="M26.4783 13.2391C26.4783 16.0298 25.6153 18.6179 24.1413 20.7523L23.8337 20.7563L19.2379 23.7933L15.4575 26.2925C15.4575 26.2925 15.4567 26.2925 15.4559 26.2925C14.735 26.4144 13.994 26.4774 13.2384 26.4774C11.8289 26.4774 10.4719 26.257 9.19803 25.8494L9.89066 25.4724L23.7731 17.9035L20.7717 17.6799V17.6815L5.47977 23.9676C5.47977 23.9676 5.47735 23.966 5.47735 23.9652C4.35041 23.1483 3.35667 22.1586 2.5365 21.0348H2.53569L17.952 15.7594L18.6075 15.535L20.7257 14.81L17.374 14.6922V14.6938L1.02692 18.3676C0.57162 17.2843 0.25598 16.1283 0.103407 14.9214L17.3409 11.7917L8.04606 12.2478L7.76675e-05 12.9461C0.155879 5.76951 6.02306 0 13.2376 0C20.4521 0 26.4783 5.92773 26.4783 13.2391Z"
+            android:fillColor="#FFFFFFFF" />
+    </group>
+</vector>

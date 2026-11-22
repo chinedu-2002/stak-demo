@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.StakColors
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** Resend re-arms the same 30 s countdown as the email verification step. */
 private const val RESEND_SECONDS = 30
@@ -41,6 +42,11 @@ fun CheckEmailScreen(email: String, onBack: () -> Unit) {
 	val u = figmaUnit()
 	val context = LocalContext.current
 	var countdown by rememberSaveable { mutableIntStateOf(0) }
+	// Shared league (owner, 2026-11-16; design 10.3): with the live config file the link is Firebase's reset email - for
+	// the address typed on Forgot password (signed out) or a live account's own (Edit profile). The persona and a local
+	// account stay offline: no email ever goes to the persona's authored address.
+	val live = com.stak.demo.ui.live.LiveConfig.available && (!com.stak.demo.ui.Session.signedIn || com.stak.demo.ui.live.League.isLive)
+	val scope = androidx.compose.runtime.rememberCoroutineScope()
 	LaunchedEffect(countdown) {
 		if (countdown > 0) {
 			delay(1000)
@@ -55,7 +61,11 @@ fun CheckEmailScreen(email: String, onBack: () -> Unit) {
 				AuthBackCircle(onClick = onBack)
 			}
 			Column(modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = (24 * u).dp).padding(top = (14 * u).dp)) {
-				AuthRecoveryTitle(title = "Check your email", subtitle = "We sent a reset link to $email. It expires in 15 minutes.")
+				// Decision O11 (owner, 2026-11-16): Firebase's real link lifetime instead of the authored "15 minutes". Firebase's
+				// own documentation publishes no lifetime for its reset links (checked 2026-11-16: the Admin SDK email
+				// action links page, the Auth REST reference; its team calls the times unpublished and subject to change),
+				// so the live page states none rather than a number Firebase does not stand behind. The demo keeps 1:5862.
+				AuthRecoveryTitle(title = "Check your email", subtitle = if (live) "We sent a reset link to $email." else "We sent a reset link to $email. It expires in 15 minutes.")
 			}
 			Column(
 				horizontalAlignment = Alignment.CenterHorizontally,
@@ -72,7 +82,12 @@ fun CheckEmailScreen(email: String, onBack: () -> Unit) {
 						Text(text = "Resend link in ${countdown}s", style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp), color = StakColors.Muted)
 					}
 				} else {
-					AuthSwitchRow(prefix = "Didn’t get it?", link = "Resend link", onClick = { countdown = RESEND_SECONDS })
+					AuthSwitchRow(prefix = "Didn’t get it?", link = "Resend link", onClick = {
+						countdown = RESEND_SECONDS
+						// Shared league (2026-11-16; design 10.3): the reset email goes again; like Forgot password, the page
+						// never says whether the address has an account.
+						if (live) scope.launch { com.stak.demo.ui.live.LiveAuth.sendPasswordReset(email) }
+					})
 				}
 			}
 		}

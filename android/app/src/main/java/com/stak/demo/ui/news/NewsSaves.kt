@@ -32,4 +32,12 @@ object NewsSaves {
 		ids = next
 		StakStore.putSet("news.saved", ids)
 	}
+
+	/** Undo after Unsave (owner pick, 2026-11-15: mock-up idea 5): the stories that unsave forgot are saved again, persisted. */
+	fun restore(storyIds: Set<String>) {
+		val next = ids + storyIds
+		if (next.size == ids.size) return
+		ids = next
+		StakStore.putSet("news.saved", ids)
+	}
 }

@@ -4,12 +4,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,12 +35,25 @@ import kotlinx.coroutines.delay
  * Renders the frame's exact 390x844 composition — the tilted 2K glass
  * ball (394 square rotated 48.43°, center 380.1/217.1), swoosh logo,
  * "Welcome to STAK" and the Geist Light subtitle — as one canvas
- * scaled uniformly to the device width, so the balance between ball,
+ * scaled uniformly to the window's unit, so the balance between ball,
  * logo and type matches the design on every screen instead of
  * drifting apart on taller phones.
  *
  * Auto-advances after its 1200 ms hold - no tap-to-skip; the authored
  * motion is delay-only (1:926).
+ *
+ * On a large screen's window wider than the phone column (a tablet, an
+ * open foldable) the glass ball runs past the column's edge into the navy
+ * beside it, whole, until the window's edge clips it (owner, 2026-11-21:
+ * "Let it run past"): while the 00 Splash's page is composed StakWindow's
+ * frame and the splash's own column do not clip (phonePage's bleed, which
+ * sets LocalSplashBleed). The lock gate draws this canvas as its backdrop
+ * and lifts neither clip (review, 2026-11-21).
+ * The ball stays this canvas's child, so the 350 ms dissolve into 01
+ * Welcome takes the overflow with it. PreSplashView draws the same
+ * overflow, so the hand-over stays invisible. A phone changes by no
+ * pixel, a phone under "shrink" with thin navy sides included: its frame
+ * keeps its clip (StakFit.splashRunsPast; parity check, 2026-11-21).
  */
 @Composable
 fun SplashScreen(onContinue: () -> Unit) {
@@ -50,20 +62,27 @@ fun SplashScreen(onContinue: () -> Unit) {
 		onContinue()
 	}
 	// No touch transitions - the authored motion is delay-only (1:926).
-	BoxWithConstraints(
+	Box(
 		modifier = Modifier
 			.fillMaxSize()
 			.background(StakColors.Bg),
 	) {
-		val scale = maxWidth / 390.dp
+		// The window's unit (owner pick C, 2026-11-16), exactly what PreSplashView computes, so the hand-over stays
+		// invisible in a shrunk or centred column too (the column's own width would round to whole pixels).
+		val scale = figmaUnit()
 
 		// The design canvas: fixed 390x844 anchored to the TOP of the
 		// screen like the frame (taller devices gain bottom background),
 		// scaled about its top-center so y0 stays at the screen top.
+		// wrapContentSize(TopCenter, unbounded) then size, where requiredSize stood: requiredSize CENTRES a canvas
+		// larger than its parent, so in a window shorter than 844 dp the canvas sat (844 - height) / 2 dp above the
+		// top - 22 dp on a 360x800 dp phone, 102 dp at 360x640 - while PreSplashView anchors to the top, and the splash
+		// jumped at the hand-over (StakTest walk, 2026-11-16). Where the canvas fits (411x914 dp) not a pixel moves.
 		Box(
 			modifier = Modifier
 				.align(Alignment.TopCenter)
-				.requiredSize(390.dp, 844.dp)
+				.wrapContentSize(Alignment.TopCenter, unbounded = true)
+				.size(390.dp, 844.dp)
 				.graphicsLayer(
 					scaleX = scale,
 					scaleY = scale,

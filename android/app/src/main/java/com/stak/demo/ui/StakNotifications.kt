@@ -15,6 +15,11 @@ object StakNotifications {
 	/** Where a tapped row goes (user, 2026-10-07: a row "should take the user where the information is coming from"). */
 	sealed class Target {
 		data class Stock(val symbol: String) : Target()
+		/**
+		 * The story behind a move (owner, 2026-11-15: "Tap to see why" opens the news that explains
+		 * it). An id the feed does not serve keeps the stock route for [symbol].
+		 */
+		data class Story(val articleId: String, val symbol: String) : Target()
 		data class Pick(val symbol: String) : Target()
 		object Discover : Target()
 		object News : Target()
@@ -22,9 +27,10 @@ object StakNotifications {
 	}
 	data class Item(val id: String, val title: String, val body: String, val time: String, val today: Boolean = true, val target: Target = Target.Discover)
 
-	// The persona's inbox as authored (Chinedu_Mobile 1:5927, 2026-10-07).
+	// The persona's inbox as authored (Chinedu_Mobile 1:5927, 2026-10-07). The move row opens the
+	// story behind it, the NVDA up-day story (owner, 2026-11-15); its copy and look are unchanged.
 	private val DEMO = listOf(
-		Item("nvda-up", "NVDA is up 4.2% today", "One of your picks is moving. Tap to see why.", "2h", target = Target.Stock("NVDA")),
+		Item("nvda-up", "NVDA is up 4.2% today", "One of your picks is moving. Tap to see why.", "2h", target = Target.Story("nvda-up-day", "NVDA")),
 		Item("brief-ready", "Your daily brief is ready", "Three stories matter for your STAK this morning.", "8h", target = Target.News),
 		Item("order-filled", "Practice order filled", "0.2048 NVDA at $122.10 · paper", "9h", target = Target.Pick("NVDA")),
 		Item("weekly-recap", "Weekly recap", "Your paper portfolio gained +1.9% last week.", "1d", today = false, target = Target.Simulate),
@@ -62,8 +68,24 @@ object StakNotifications {
 		}
 	}
 
-	/** Derived from the account's live state, so a first save updates the inbox at once. */
-	val items: List<Item> get() = if (Session.demoAccount) DEMO else welcome()
+	/**
+	 * Real price moves (owner, 2026-11-15, round 2, Stage 4): each alert's live story is a row, newest
+	 * first, under TODAY or EARLIER by the day it was made - the alert's title over its one-sentence
+	 * reason, opening the live story (an id the article feed does not serve, so Target.Story's stock
+	 * route stays the fallback). Read state works as for every row.
+	 */
+	private fun live(): List<Item> = com.stak.demo.ui.live.LiveStories.stories
+		.sortedByDescending { it.createdAt }
+		.map { s ->
+			Item(
+				s.id, s.title, s.reason, com.stak.demo.ui.live.LiveStories.ago(s.createdAt),
+				today = com.stak.demo.ui.live.LiveStories.isToday(s.createdAt),
+				target = Target.Story(s.id, s.symbol),
+			)
+		}
+
+	/** Derived from the account's live state, so a first save updates the inbox at once; the live rows lead. */
+	val items: List<Item> get() = live() + (if (Session.demoAccount) DEMO else welcome())
 	var readIds by mutableStateOf(setOf<String>())
 		private set
 

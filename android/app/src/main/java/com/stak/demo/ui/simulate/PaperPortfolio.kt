@@ -56,6 +56,20 @@ internal data class Trade(
 	val isBuy: Boolean get() = side == "BUY"
 }
 
+/**
+ * A live account's standing from the server's books (shared league, owner 2026-11-16; design 11.1): value and gains
+ * in dollars, the trailing 7 days' return in percent, its rank on this week's board (null = unranked) and its open
+ * positions. Mirrors ios PaperPortfolio.LiveFigures.
+ */
+internal class LiveFigures(
+	val value: Double,
+	val allTimeGain: Double,
+	val weekGain: Double,
+	val weekPct: Double,
+	val weekRank: Int?,
+	val picks: Int,
+)
+
 /** A limit order waiting for its price (FigJam: Buy order -> Market or limit; Order pending). The stake is reserved from cash until it fills or is cancelled. */
 internal data class OpenOrder(
 	val id: String, val symbol: String, val badge: String, val name: String,
@@ -106,20 +120,29 @@ internal object PaperPortfolio {
 
 	/** Authored "+$240.00 all time" (1:3898). */
 	/** All-time gain = today's value over the paper start (the demo's authored $240 falls out of its $10,240). */
-	val allTimeGain: Double get() = portfolioValue - paperStart
+	/** A live account's comes from the server's books (shared league, 2026-11-16). */
+	val allTimeGain: Double get() = live?.allTimeGain ?: (portfolioValue - paperStart)
 
 	/** The authored demo account, or a fresh one (product audit, 2026-09-05). */
 	var demo by mutableStateOf(true)
 		private set
 
-	/** The leaderboard rank - the demo's authored #47; a new account is unranked until it has moves. */
-	val weekRank: Int? get() = if (demo) WEEK_RANK else null
-	val weekUp: Boolean get() = if (demo) true else allTimeGain >= 0
-	val weekGainText: String get() = if (demo) WEEK_GAIN else signedWhole(allTimeGain)
-	val weekPctText: String get() = if (demo) WEEK_PCT else signedPct(allTimeGain / paperStart * 100)
+	/**
+	 * Shared league (owner, 2026-11-16; design 11.1): a live account's figures from the server's books (GET
+	 * /api/league/me or an order's answer, League.apply). Null for the persona and local accounts, whose getters below
+	 * run exactly as before. Mirrors ios PaperPortfolio.live.
+	 */
+	var live by mutableStateOf<LiveFigures?>(null)
+		private set
 
-	/** "12 picks" is authored for the demo (its rows list six); a new account counts its own. */
-	val pickCountLabel: Int get() = if (demo) 12 + (positions.size - SEED_ROWS.size) else positions.size
+	/** The leaderboard rank - the demo's authored #47; a new account is unranked until it has moves; a live account's is its place on this week's board. */
+	val weekRank: Int? get() = live.let { l -> if (l != null) l.weekRank else if (demo) WEEK_RANK else null }
+	val weekUp: Boolean get() = live.let { l -> if (l != null) l.weekGain >= 0 else if (demo) true else allTimeGain >= 0 }
+	val weekGainText: String get() = live.let { l -> if (l != null) signedWhole(l.weekGain) else if (demo) WEEK_GAIN else signedWhole(allTimeGain) }
+	val weekPctText: String get() = live.let { l -> if (l != null) signedPct(l.weekPct) else if (demo) WEEK_PCT else signedPct(allTimeGain / paperStart * 100) }
+
+	/** "12 picks" is authored for the demo (its rows list six); a new account counts its own; a live account's is the server's. */
+	val pickCountLabel: Int get() = live?.picks ?: if (demo) 12 + (positions.size - SEED_ROWS.size) else positions.size
 
 	/** "1 pick" / "12 picks" (product audit, 2026-09-05: a first buy read "1 picks"). */
 	val pickCountText: String get() = pickCountLabel.let { if (it == 1) "1 pick" else "$it picks" }
@@ -154,6 +177,8 @@ internal object PaperPortfolio {
 	/** Seeds the authored demo history or clears everything to $10,000 of untouched paper cash. */
 	fun reset(demo: Boolean) {
 		this.demo = demo
+		// A live account's figures come back from League.load() (its cache) right after this reset (shared league, 2026-11-16).
+		live = null
 		openOrders = emptyList()
 		// The persona's authored history as a trade log: a buy per seeded row on its
 		// picked day, a sell per realized row (undated seeds order by their rows).
@@ -215,8 +240,21 @@ internal object PaperPortfolio {
 		persist()
 	}
 
+	/**
+	 * Shared league (design 11.1): a live account's ledger as the server keeps it - its figures, cash, positions and
+	 * realized rows replace the local ones and are never written to the local `portfolio` key. Mirrors ios applyLive.
+	 */
+	fun applyLive(figures: LiveFigures, cash: Double, positions: List<Position>, realized: List<Realized>) {
+		live = figures
+		this.cash = cash
+		this.positions = positions
+		this.realized = realized
+	}
+
 	// ---- persistence ------------------------------------------------------------------------
 	private fun persist() {
+		// A live account's ledger is the server's: nothing of it is written here (shared league, design 11.1).
+		if (live != null) return
 		val o = org.json.JSONObject()
 		o.put("cash", cash)
 		o.put("trades", org.json.JSONArray().also { arr ->
@@ -289,7 +327,8 @@ internal object PaperPortfolio {
 	 */
 	val portfolioValue: Double
 		// A reserved limit stake is still the account's money until it fills or is cancelled (review 2026-09-14).
-		get() = baseValue + (cash - baseCash) + (positions.sumOf { it.stake } - baseHoldings) + openOrders.sumOf { it.amount }
+		// A live account's value is the server's (shared league, 2026-11-16).
+		get() = live?.value ?: (baseValue + (cash - baseCash) + (positions.sumOf { it.stake } - baseHoldings) + openOrders.sumOf { it.amount })
 
 	val pickCount: Int get() = positions.size
 

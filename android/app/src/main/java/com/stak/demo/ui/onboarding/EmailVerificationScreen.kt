@@ -1,5 +1,11 @@
 package com.stak.demo.ui.onboarding
 
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.graphicsLayer
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -44,15 +50,40 @@ import kotlinx.coroutines.delay
  * error, and Resend re-arms a 30 s countdown. Google / Apple sign-ups skip
  * this step (the board's second Sign up edge). Mirrors ios
  * EmailVerificationView.swift.
+ * P13 (owner pick, 2026-11-16): the quiz comes first now, so a verified code goes on to 08 Permissions (the route
+ * wiring in StakNavHost decides it).
+ * `onAccountGone` (finish brief 2, A6, 2026-11-16) is the live link page's alone: the account it waited on no longer
+ * exists. The demo's code page below never calls it.
  */
 @Composable
-fun EmailVerificationScreen(email: String, onBack: () -> Unit, onVerified: () -> Unit) {
+fun EmailVerificationScreen(email: String, onBack: () -> Unit, onVerified: () -> Unit, onAccountGone: () -> Unit = onBack) {
+	// Shared league (owner, 2026-11-16; design 10.3): the website's accounts verify by link - with the live config file,
+	// the link page; without it, the demo's code page below, as before.
+	if (com.stak.demo.ui.live.LiveConfig.available) {
+		LiveEmailVerificationScreen(email = email, onBack = onBack, onVerified = onVerified, onAccountGone = onAccountGone)
+		return
+	}
 	val u = figmaUnit()
 	var code by rememberSaveable { mutableStateOf("") }
 	var attempted by rememberSaveable { mutableStateOf(false) }
 	var resent by rememberSaveable { mutableIntStateOf(0) }
 	var countdown by rememberSaveable { mutableIntStateOf(RESEND_SECONDS) }
 	val codeError = if (code.length == CODE_LENGTH) null else "Enter the 6-digit code from your email"
+	// P1 (owner pick, 2026-11-16): a code that verifies turns the field's hairline teal (150 ms) with a teal ✓ at
+	// its end, a firm confirm plays, and the page moves on 300 ms later; "New code sent" rises in (6u, 220 ms); the
+	// inline error fades in (150 ms).
+	var verified by remember { mutableStateOf(false) }
+	val view = androidx.compose.ui.platform.LocalView.current
+	val scope = rememberCoroutineScope()
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	val sentCard = remember { RiseState(shown = resent > 0) }
+	val sentShown = resent > 0
+	val wasShown = remember { booleanArrayOf(sentShown) }
+	LaunchedEffect(sentShown) {
+		if (sentShown && !wasShown[0]) sentCard.play(reduceMotion)
+		wasShown[0] = sentShown
+	}
+	val checkAlpha by animateFloatAsState(if (verified) 1f else 0f, tween(150, easing = EaseOut), label = "codeVerified")
 
 	// The resend timer restarts with every send.
 	LaunchedEffect(resent) {
@@ -91,7 +122,21 @@ fun EmailVerificationScreen(email: String, onBack: () -> Unit, onVerified: () ->
 					onValueChange = { code = it.filter { c -> c.isDigit() }.take(CODE_LENGTH) },
 					placeholder = "6-digit code",
 					keyboardType = KeyboardType.Number,
+					trailing = if (verified) {
+						{
+							Text(
+								text = "✓",
+								style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (14 * u).sp),
+								color = Auth.LinkTeal,
+								modifier = Modifier.graphicsLayer { alpha = checkAlpha },
+							)
+						}
+					} else {
+						null
+					},
 					error = if (attempted) codeError else null,
+					fadeError = true,
+					verified = verified,
 				)
 				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = (4 * u).dp)) {
 					if (countdown > 0) {
@@ -121,7 +166,7 @@ fun EmailVerificationScreen(email: String, onBack: () -> Unit, onVerified: () ->
 				if (resent > 0) {
 					Column(
 						verticalArrangement = Arrangement.spacedBy((6 * u).dp),
-						modifier = Modifier.fillMaxWidth().background(Auth.InputBg, RoundedCornerShape((14 * u).dp)).padding((16 * u).dp),
+						modifier = Modifier.fillMaxWidth().rise(sentCard, u).background(Auth.InputBg, RoundedCornerShape((14 * u).dp)).padding((16 * u).dp),
 					) {
 						Text("New code sent", style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (14 * u).sp), color = StakColors.TextPrimary)
 						Text("Check your spam folder if it isn’t in your inbox in a minute.", style = TextStyle(fontFamily = Geist, fontSize = (11 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Auth.SubtitleGray)
@@ -134,7 +179,14 @@ fun EmailVerificationScreen(email: String, onBack: () -> Unit, onVerified: () ->
 			) {
 				AuthCta(text = "Verify email", enabled = code.isNotEmpty(), onClick = {
 					attempted = true
-					if (codeError == null) onVerified()
+					if (codeError == null && !verified) {
+						verified = true
+						com.stak.demo.ui.components.StakHaptics.confirm(view)
+						scope.launch {
+							delay(300)
+							onVerified()
+						}
+					}
 				})
 			}
 		}

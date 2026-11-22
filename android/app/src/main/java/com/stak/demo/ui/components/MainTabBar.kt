@@ -2,8 +2,9 @@ package com.stak.demo.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -68,21 +70,27 @@ fun MainTabBar(selected: MainTab, onSelect: (MainTab) -> Unit) {
 			// the one-stable-bar ruling; majority spec wins (user, 2026-08-23).
 			horizontalArrangement = Arrangement.spacedBy((30 * u).dp),
 			verticalAlignment = Alignment.Top,
-			modifier = Modifier.align(Alignment.TopCenter).offset(x = (0.5 * u).dp).padding(top = (18 * u).dp),
+			// Screen readers (owner, 2026-11-15, round 2): the five tabs are one group.
+			modifier = Modifier.align(Alignment.TopCenter).offset(x = (0.5 * u).dp).padding(top = (18 * u).dp).selectableGroup(),
 		) {
 			MainTab.entries.forEach { tab ->
 				Column(
 					horizontalAlignment = Alignment.CenterHorizontally,
 					verticalArrangement = Arrangement.spacedBy((10 * u).dp),
 					// Authored: only Tab - Home has a fixed width (34); the rest hug.
-					modifier = (if (tab == MainTab.Home) Modifier.width((34 * u).dp) else Modifier).clickable(
+					// Each tab is announced as a tab, selected or not (owner, 2026-11-15, round 2);
+					// the press is still PressDim and every tap still reaches onSelect.
+					modifier = (if (tab == MainTab.Home) Modifier.width((34 * u).dp) else Modifier).selectable(
+						selected = tab == selected,
 						interactionSource = remember { MutableInteractionSource() },
 						indication = com.stak.demo.ui.theme.PressDim,
+						role = Role.Tab,
 					) { onSelect(tab) },
 				) {
 					Image(
 						painter = painterResource(if (tab == selected) tab.activeIcon else tab.inactiveIcon),
-						contentDescription = tab.label,
+						// The label under the glyph names the tab; the glyph is not read a second time.
+						contentDescription = null,
 						modifier = Modifier.size((24 * u).dp),
 					)
 					Text(

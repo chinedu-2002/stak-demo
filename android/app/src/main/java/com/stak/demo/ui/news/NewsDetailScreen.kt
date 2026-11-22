@@ -97,6 +97,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -187,6 +189,9 @@ fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Un
 		NewsSaves.add(target.id)
 		target.ticker?.let { com.stak.demo.ui.MyStakHoldings.add(it) }
 	}
+	// A confirm haptic on the story's two Save taps, the hero bookmark and Add to STAK (owner,
+	// 2026-11-15, round 2) - not on the sheet's paths, which re-save what the tap saved.
+	val view = androidx.compose.ui.platform.LocalView.current
 
 	// The hero's fullscreen player renders here, over everything in this
 	// screen (edge to edge - the activity window, not a Dialog).
@@ -217,6 +222,8 @@ fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Un
 						.clickable(
 							interactionSource = remember { MutableInteractionSource() },
 							indication = com.stak.demo.ui.theme.PressDim,
+							// Announced as a button (owner, 2026-11-15, round 2).
+							role = androidx.compose.ui.semantics.Role.Button,
 						) {
 							val send = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
 								type = "text/plain"
@@ -247,9 +254,9 @@ fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Un
 						active = pagerState.settledPage == page,
 						article = article,
 						saved = article.id in savedIds,
-						onSave = { save(article) },
+						onSave = { save(article); com.stak.demo.ui.components.StakHaptics.confirm(view) },
 						// The save is committed on the tap (Codex review, PR #166); the sheet's paths only navigate.
-						onAddToStak = { save(article); successId = article.id; showSuccess = true },
+						onAddToStak = { save(article); successId = article.id; showSuccess = true; com.stak.demo.ui.components.StakHaptics.confirm(view) },
 						onOpenArticle = onOpenArticle,
 					)
 				}
@@ -270,12 +277,25 @@ fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Un
 			// System Back dismisses the sheet like the scrim does (Codex review, PR #166).
 			androidx.activity.compose.BackHandler(enabled = showSuccess) { showSuccess = false }
 			SaveSuccessOverlay(
-				facts = NewsArticleFeed.stockFacts(successArticle.ticker ?: "AAPL"),
+				// The story's own day move when it carries one (owner, 2026-11-15), like its price card.
+				facts = NewsArticleFeed.storyFacts(successArticle),
 				onViewInMyStak = { save(successArticle); onViewInMyStak() },
 				onDismiss = { showSuccess = false; save(successArticle) },
 			)
 		}
-		fullscreenSlot.value?.let { (fsPlayer, fsExo) -> FullscreenPlayer(player = fsPlayer, exo = fsExo) }
+		// Owner pick C (2026-11-16): fullscreen covers the whole window, not the phone column the article sits in -
+		// StakWindow draws it in its window layer; with no layer (nothing composes outside StakWindow) it renders
+		// here as before.
+		val windowLayer = com.stak.demo.ui.components.LocalWindowLayer.current
+		val fsEntry = fullscreenSlot.value
+		if (windowLayer == null) {
+			fsEntry?.let { (fsPlayer, fsExo) -> FullscreenPlayer(player = fsPlayer, exo = fsExo) }
+		} else if (fsEntry != null) {
+			DisposableEffect(windowLayer, fsEntry) {
+				windowLayer.value = { FullscreenPlayer(player = fsEntry.first, exo = fsEntry.second) }
+				onDispose { windowLayer.value = null }
+			}
+		}
 	}
 	}
 }
@@ -337,6 +357,8 @@ private fun NewsArticlePage(
 					// wide (≈20sp), not the metadata's 24 — lh32 box stands.
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (20 * u).sp, lineHeight = (32 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Color.White,
+					// The story's heading for screen readers (owner, 2026-11-15, round 2).
+					modifier = Modifier.semantics { heading() },
 				)
 				Text(
 					text = article.subtitle,
@@ -356,7 +378,9 @@ private fun NewsArticlePage(
 				// article is the section's PLACEHOLDER - each block renders
 				// per story from served data; stock blocks appear whenever
 				// the story has a related ticker).
-				article.ticker?.let { StockCard(saved = saved, ticker = it, facts = NewsArticleFeed.stockFacts(it)) }
+				// The price card carries the story's own day move when it has one (owner, 2026-11-15:
+				// the NVDA up-day story reads +4.2%); every other story reads the shared quote.
+				article.ticker?.let { StockCard(saved = saved, ticker = it, facts = NewsArticleFeed.storyFacts(article)) }
 				if (article.gist.isNotEmpty()) GistCard(bullets = article.gist)
 				article.paragraphs.getOrNull(0)?.let { Paragraph(it, size = 15.sp, line = 24.sp) }
 				article.paragraphs.getOrNull(1)?.let { Paragraph(it) }
@@ -386,6 +410,116 @@ private fun NewsArticlePage(
 	}
 }
 
+/**
+ * 03 · News - the LIVE story behind a real price move (owner, 2026-11-15, round 2: the notification
+ * "directly take them to the news sections so they could read more about the specific news why
+ * change of the prices"). No frame authors it: the alert's story from the STAK backend
+ * (LiveStories) renders into this article page's own parts and tokens - the fixed top bar with Back
+ * only; the hero from the story's image, cropped like the article hero, with the chip "Your stocks"
+ * (no image, no hero); the headline (else the alert's title); the summary in one or two sentences
+ * (else the reason); "{source} · {time ago}"; the price card as the alert saw it; The gist; the
+ * article's explanation, then why it matters; and the Source row, which opens the original in the
+ * browser. No Save, share, Key stats, tags or READ NEXT. Mirrors ios News/NewsDetailView.swift
+ * (LiveStoryView and LiveStoryPage live there; round 2 parity, 2026-11-16).
+ */
+@Composable
+fun LiveStoryScreen(storyId: String, onBack: () -> Unit) {
+	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// Read once: a check that drops old stories must not blank the page under the reader.
+	val story = remember(storyId) { com.stak.demo.ui.live.LiveStories.story(storyId) }
+	Column(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
+		// The article's fixed top bar (NewsDetailScreen), Back only.
+		Row(
+			verticalAlignment = Alignment.CenterVertically,
+			modifier = Modifier
+				.fillMaxWidth()
+				.background(StakColors.Bg)
+				.statusBarsPadding()
+				.padding(start = (16 * u).dp, end = (18 * u).dp, top = (10 * u).dp, bottom = (12 * u).dp),
+		) {
+			AuthBackCircle(onClick = onBack)
+		}
+		if (story != null) LiveStoryPage(story)
+	}
+}
+
+/** The live story's scrolling body: the article page's column, gaps and parts (NewsArticlePage). */
+@Composable
+private fun LiveStoryPage(story: com.stak.demo.ui.live.LiveStory) {
+	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// An image hero needs no player: the article hero's poster path alone.
+	val heroPlayer = remember { HeroPlayer(null) }
+	// Without a summary the reason stands in - but never the generic line, which only invites the tap that led here.
+	val subtitle = twoSentences(story.summary).ifEmpty { story.reason.takeIf { it != com.stak.demo.ui.live.PriceMoves.GENERIC_REASON }.orEmpty() }
+	// The article's body: its explanation, then why it matters. The backend's explanation falls back to the summary: not twice.
+	val body = listOfNotNull(
+		story.explanation.takeIf { it.isNotEmpty() && it != story.summary },
+		story.whyItMatters.takeIf { it.isNotEmpty() },
+	)
+	Column(
+		horizontalAlignment = Alignment.CenterHorizontally,
+		modifier = Modifier
+			.fillMaxSize()
+			.verticalScroll(rememberScrollState()),
+	) {
+		if (story.image.isNotEmpty()) {
+			HeroImage(media = NewsMedia.Image(url = story.image), category = "Your stocks", saved = false, player = heroPlayer, onBookmark = {}, bookmark = false)
+		}
+		Column(
+			verticalArrangement = fractionalSpacedBy((15 * u).dp),
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(horizontal = (20 * u).dp)
+				.padding(top = (22 * u).dp, bottom = (28 * u).dp),
+		) {
+			// The article page's headline and subtitle styles.
+			Text(
+				text = story.headline.ifEmpty { story.title },
+				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (20 * u).sp, lineHeight = (32 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+				color = Color.White,
+				modifier = Modifier.semantics { heading() },
+			)
+			if (subtitle.isNotEmpty()) {
+				Text(
+					text = subtitle,
+					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (14.3 * u).sp, lineHeight = (22 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+					color = News.Muted,
+				)
+			}
+			if (story.source.isNotEmpty()) {
+				Byline(source = story.source, meta = "· " + com.stak.demo.ui.live.LiveStories.ago(if (story.datetime > 0) story.datetime * 1000 else story.createdAt))
+			}
+			Divider()
+			StockCard(saved = false, ticker = story.symbol, facts = liveFacts(story))
+			if (story.gist.isNotEmpty()) GistCard(bullets = story.gist)
+			body.getOrNull(0)?.let { Paragraph(it, size = 15.sp, line = 24.sp) }
+			body.drop(1).forEach { Paragraph(it) }
+			if (story.url.isNotEmpty()) SourceRow(link = story.url)
+		}
+	}
+}
+
+/** The price card at the alert: the template's StockCard with the move as the alert saw it ("+4.21% today", "-3.10% Friday"). */
+private fun liveFacts(story: com.stak.demo.ui.live.LiveStory): NewsArticleFeed.StockFacts = NewsArticleFeed.StockFacts(
+	name = story.company,
+	shortName = story.company,
+	price = "$" + String.format(java.util.Locale.US, "%,.2f", story.price),
+	change = String.format(java.util.Locale.US, "%+.2f%%", story.changePercent) + " " + com.stak.demo.ui.live.PriceMoves.moveWhen(story.title),
+	up = story.changePercent >= 0,
+	// No Key stats on the live page: the card reads only the name, the price and the move.
+	marketCap = "", peRatio = "", dayRange = "", volume = "", week52 = "", divYield = "",
+)
+
+/** The first one or two sentences of [text] (CopyLimits' sentence rule), within 300 characters so a run-on summary stays a subtitle. */
+private fun twoSentences(text: String): String {
+	val s = text.trim()
+	if (s.isEmpty()) return ""
+	val first = com.stak.demo.ui.components.CopyLimits.oneSentence(s)
+	val rest = s.substring(first.length).trim()
+	val both = if (rest.isEmpty()) first else first + " " + com.stak.demo.ui.components.CopyLimits.oneSentence(rest)
+	return com.stak.demo.ui.components.CopyLimits.capped(both, 300)
+}
+
 /** 360x208 r10 hero — phone art, Tech & AI toast, play badge, bookmark/saved chip. */
 @Composable
 // CONTRACT (user, 2026-08-25): this screen is the News info page TEMPLATE.
@@ -393,7 +527,8 @@ private fun NewsArticlePage(
 // story), so every authored news tap lands here in the demo. In
 // production the backend serves each story's own headline, subtitle,
 // body and media into this page - same slot pattern as NewsMedia.
-private fun HeroImage(media: NewsMedia, category: String, saved: Boolean, player: HeroPlayer, onBookmark: () -> Unit) {
+// `bookmark` = false leaves the top-right corner empty: the live story page has no Save (owner, 2026-11-15, round 2).
+private fun HeroImage(media: NewsMedia, category: String, saved: Boolean, player: HeroPlayer, onBookmark: () -> Unit, bookmark: Boolean = true) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	// The hero is a media slot: poster + play glyph at rest (frame-exact),
 	// the served video playing IN PLACE once tapped (user, 2026-08-23).
@@ -412,7 +547,9 @@ private fun HeroImage(media: NewsMedia, category: String, saved: Boolean, player
 			.height((208 * u).dp)
 			// Authored radius 10 (1:1517 Inspect) - the earlier 24 was wrong.
 			.clip(RoundedCornerShape((10 * u).dp))
-			.background(Color(0xFFC4C4C4)),
+			// Graceful offline stories (owner pick, 2026-11-15: mock-up idea 7): with no picture the box shows
+			// the card colour, not the bright #C4C4C4 placeholder grey; the bundled posters cover it at rest.
+			.background(News.CardBg),
 	) {
 		val video = media as? NewsMedia.Video
 		if (playing && video != null) {
@@ -617,7 +754,7 @@ private fun HeroImage(media: NewsMedia, category: String, saved: Boolean, player
 					color = Color.White,
 				)
 			}
-		} else {
+		} else if (bookmark) {
 			// Authored motion (1:1495): the hero bookmark -> News detail page
 			// saved, Instant - a direct save that skips the success sheet.
 			Image(
@@ -631,6 +768,8 @@ private fun HeroImage(media: NewsMedia, category: String, saved: Boolean, player
 					.clickable(
 						interactionSource = remember { MutableInteractionSource() },
 						indication = com.stak.demo.ui.theme.PressDim,
+						// Announced as a button (owner, 2026-11-15, round 2).
+						role = androidx.compose.ui.semantics.Role.Button,
 						onClick = onBookmark,
 					),
 			)
@@ -839,6 +978,8 @@ private fun GistCard(bullets: List<String>) {
 				text = "The gist",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (14 * u).sp, lineHeight = (18 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Color.White,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 		}
 		bullets.forEach { GistBullet(it) }
@@ -908,6 +1049,8 @@ private fun NewToThisCard(body: String) {
 				text = "New to this?",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (13 * u).sp, lineHeight = (18 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = News.Teal,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 		}
 		Text(
@@ -970,6 +1113,8 @@ private fun KeyStatsCard(facts: NewsArticleFeed.StockFacts) {
 				text = "Key stats",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (14 * u).sp, lineHeight = (18 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Color.White,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 		}
 		StatRow("Market cap", facts.marketCap, "P/E ratio", facts.peRatio)
@@ -1035,6 +1180,8 @@ private fun ReadNext(currentId: String, onOpen: (String) -> Unit) {
 			text = "READ NEXT",
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, letterSpacing = (0.5 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = News.Muted,
+			// The section's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		NewsArticleFeed.readNext(excluding = currentId).forEach { next ->
 			Row(
@@ -1119,6 +1266,8 @@ private fun SaveSuccessOverlay(facts: NewsArticleFeed.StockFacts, onViewInMyStak
 					text = "Saved to My STAK",
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (18 * u).sp),
 					color = Color.White,
+					// The sheet's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+					modifier = Modifier.semantics { heading() },
 				)
 			}
 			Row(
@@ -1216,6 +1365,8 @@ private fun SaveSuccessOverlay(facts: NewsArticleFeed.StockFacts, onViewInMyStak
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 private fun NewsVideoPlayer(video: NewsMedia.Video, modifier: Modifier = Modifier, paused: Boolean = false, onDone: () -> Unit = {}, onLoaded: () -> Unit = {}) {
+	// The window's unit (owner pick C, 2026-11-16) for the clip's corner radius below.
+	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	val embed = video.youTubeEmbedUrl
 	if (embed != null) {
 		androidx.compose.ui.viewinterop.AndroidView(
@@ -1295,7 +1446,8 @@ private fun NewsVideoPlayer(video: NewsMedia.Video, modifier: Modifier = Modifie
 					playWhenReady = true
 				}
 				// Aspect-correct, cropped to the hero (never stretched), r10 corners.
-				VideoSurfaceHost(ctx, player, zoom = true, cornerRadiusPx = 10f * ctx.resources.displayMetrics.widthPixels / 390f).also { it.tag = player }  // 10u in px (figmaUnit x density)
+				// The window's u, not the screen width (owner pick C, 2026-11-16): equal on every phone.
+				VideoSurfaceHost(ctx, player, zoom = true, cornerRadiusPx = 10f * u * ctx.resources.displayMetrics.density).also { it.tag = player }  // 10u in px (figmaUnit x density)
 			},
 			// Play/pause toggle: ExoPlayer.pause keeps the position, so
 			// resuming continues where the clip stopped.
@@ -1759,6 +1911,8 @@ private fun HeroControls(
 			u = u,
 			onPage = { sheet = it },
 			onDismiss = { sheet = null; visible = true; poke() },
+			// The column's width inline; Material's own in fullscreen (owner pick C, 2026-11-16).
+			sheetMaxWidth = if (fullscreen) null else (390 * u).dp,
 		)
 	}
 }
@@ -2071,27 +2225,42 @@ private fun trackLabel(group: Tracks.Group, index: Int): String {
  * (LocalFullscreenSlot) - a Dialog window is sized to the display minus
  * bars and cutout and left article strips. The controls keep their
  * portrait size - the artboard unit comes from the SHORT side, not the
- * width. Leaving from landscape restores portrait FIRST and drops the
+ * width, and never more than the window's long side allows: min(short /
+ * 390, long / 844) (owner pick C, 2026-11-16). Leaving from landscape
+ * restores the base orientation (portrait on a phone) FIRST and drops the
  * overlay once the turn has played, so the article underneath never shows
- * in landscape (its 390-wide artboard scaling is portrait-only); leaving
- * from portrait drops it at once.
+ * in landscape (StakWindow keeps its fit until then); leaving from
+ * portrait drops it at once.
  */
 @Composable
 private fun FullscreenPlayer(player: HeroPlayer, exo: ExoPlayer) {
 	val activity = LocalContext.current.findActivity()
 	val cfg = LocalConfiguration.current
-	val u = minOf(cfg.screenWidthDp, cfg.screenHeightDp) / 390f
+	// The controls keep one size however the device is held: the short side's unit, never more than the long side
+	// allows - min(short / 390, long / 844) (owner pick C, 2026-11-16). The long side is the WINDOW's (StakWindow's
+	// fit, kept while fullscreen is up): below Android 15 the configuration's height leaves out the system bars,
+	// which would have shrunk the controls on a phone. On a phone of standard size the short side sets it, as
+	// before (411 / 390 on a Pixel 7).
+	val fit = com.stak.demo.ui.components.LocalStakFit.current
+	val short = minOf(cfg.screenWidthDp, cfg.screenHeightDp) / 390f
+	val u = if (fit.u.isNaN()) short else minOf(short, maxOf(fit.windowWidth.value, fit.windowHeight.value) / 844f)
 	DisposableEffect(Unit) {
 		// Follow the phone (all four ways) while fullscreen is up - like a
-		// video app, the rotate lock does not pin the player.
+		// video app, the rotate lock does not pin the player. StakWindow
+		// keeps its fit while the device turns (owner pick C, 2026-11-16).
+		com.stak.demo.ui.components.StakOrientation.fullscreen = true
 		activity?.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
-		// Every exit path (glyph, back, PiP glyph, clip end) lands back in portrait.
-		onDispose { activity?.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT }
+		// Every exit path (glyph, back, PiP glyph, clip end) lands back on the base orientation: portrait on a
+		// phone, the user's own on a large screen (owner pick, 2026-11-16).
+		onDispose {
+			com.stak.demo.ui.components.StakOrientation.fullscreen = false
+			activity?.let { com.stak.demo.ui.components.StakOrientation.apply(it) }
+		}
 	}
 	val landscape = cfg.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE
 	LaunchedEffect(player.leavingFullscreen) {
 		if (player.leavingFullscreen) {
-			activity?.requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+			activity?.let { it.requestedOrientation = com.stak.demo.ui.components.StakOrientation.base(it) }
 			// Only a landscape exit has a turn to wait out.
 			if (landscape) delay(350)
 			player.fullscreen = false
@@ -2146,6 +2315,12 @@ private fun PlayerSheetHost(
 	u: Float,
 	onPage: (PlayerSheet) -> Unit,
 	onDismiss: () -> Unit,
+	/**
+	 * The sheet's widest: the phone column's width under the inline hero, null (Material's own 640 dp) over the
+	 * fullscreen player, which covers the whole window (owner pick C, 2026-11-16). On every phone 390u is the
+	 * screen width, so the sheet is unchanged there.
+	 */
+	sheetMaxWidth: androidx.compose.ui.unit.Dp? = null,
 ) {
 	val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 	val scope = rememberCoroutineScope()
@@ -2156,6 +2331,7 @@ private fun PlayerSheetHost(
 	ModalBottomSheet(
 		onDismissRequest = onDismiss,
 		sheetState = state,
+		sheetMaxWidth = sheetMaxWidth ?: androidx.compose.material3.BottomSheetDefaults.SheetMaxWidth,
 		shape = RoundedCornerShape(topStart = (16 * u).dp, topEnd = (16 * u).dp),
 		containerColor = Color(0xFF1B2030),
 		scrimColor = Color(0x80000000),

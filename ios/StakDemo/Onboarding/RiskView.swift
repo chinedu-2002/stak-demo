@@ -24,8 +24,21 @@ struct RiskView: View {
 			onContinue: { choice in
 				UserProfile.shared.risk = choice
 				UserProfile.shared.riskStyle = TasteModel.riskStyle(choice)
+				// P14 (owner pick, 2026-11-16): kept on the phone until the account exists (never in a retake).
+				if !QuizRetake.active { OnboardingDraft.shared.risk = choice }
 				onContinue()
-			}
+			},
+			// P14: a return or a relaunch shows the card last continued with; a retake still starts unselected.
+			initialSelection: QuizRetake.active ? -1 : UserProfile.shared.risk,
+			// P2 (owner pick, 2026-11-16): the step bar at 5/6.
+			progress: 5.0 / 6.0,
+			// P3 + P4: the STAK mark's line per card, in card order; none names the style or judges the answer.
+			reactions: [
+				"Got it. Checking why first is a good habit.",
+				"Makes sense. Watching before acting is steady.",
+				"Fair. Big swings aren’t for everyone.",
+				"Noted. Protecting part of your money is a plan too."
+			]
 		)
 	}
 }

@@ -99,14 +99,33 @@ final class DeckSession: ObservableObject {
 	/// Confirm -> "View in My STAK" -> back to the deck - and a view-local
 	/// `seen` would restart the deck while `bought` kept counting. One
 	/// lifetime, one reset.
-	@Published var seen = 0 { didSet { persist() } }
+	@Published var seen = 0 {
+		didSet {
+			// The run's FIRST swipe counts its day for the streak (owner's pick, idea 3, 2026-11-15): seen going
+			// 0 -> 1 or more. Loading a kept run is not a swipe, and a restart (back to 0) counts nothing itself.
+			if oldValue == 0, seen >= 1, !loading { countStreakDay() }
+			// P9 (owner pick, 2026-11-16): the swipe that brings the run to the daily goal marks it done - a restart
+			// (0, never a goal) and a load are not swipes.
+			if seen > oldValue, !loading { noteDailyGoal() }
+			persist()
+		}
+	}
 	@Published var saved: Set<String> = [] { didSet { persist() } }
 	@Published var bought = 0 { didSet { persist() } }
 	/// Where the run is in the cards still on the deck - swipes move it, a save-driven removal does not (Codex review, PR #167).
 	@Published var cursor = 0 { didSet { persist() } }
+	/// The day streak (owner's pick, idea 3, 2026-11-15; picks spec): how many days in a row a deck was swiped,
+	/// and the last day that counted (ISO yyyy-MM-dd, local date). A day counts at its run's first swipe - a
+	/// Save tap alone does not, nor a second run the same day. Kept per account kind (StakStore "deck.streak",
+	/// "deck.streak_day") and read in load(); Home reads it through currentStreak(). Mirrors android DeckSession.
+	@Published private(set) var streak = 0
+	@Published private(set) var streakDay = ""
 
 	/// "Swipe today's deck again" and the tab re-tap from the end.
 	func restart() {
+		// A restarted run is today's run (owner, 2026-11-15; round 2 spec 1d).
+		runDay = Self.today()
+		runDate = Date()
 		seen = 0
 		saved = []
 		bought = 0
@@ -119,15 +138,24 @@ final class DeckSession: ObservableObject {
 	private static func today() -> String {
 		let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; return f.string(from: Date())
 	}
+	/// The day THIS run belongs to (owner, 2026-11-15; round 2 spec 1d), set when a run starts - load()
+	/// and restart() - and the day every write persists, so a swipe after midnight stays on its own
+	/// run instead of relabelling yesterday's run as today's. Mirrors android DeckSession.
+	private var runDay = DeckSession.today()
+	/// When this run started (set with runDay, in load() and restart()): the streak reads the run's ISO day from
+	/// it (idea 3), whatever calendar today() formats in.
+	private var runDate = Date()
 
-	/// Re-entering Discover on a later day starts the day's deck without a relaunch (audit 2026-09-07).
+	/// Coming back on a later day starts that day's deck without a relaunch (audit 2026-09-07): Discover
+	/// and Home call this when they appear and when the app returns to the foreground (owner, 2026-11-15).
 	func refreshDay() {
-		if StakStore.string("deck.day") != Self.today() { load() }
+		if runDay != Self.today() { load() }
 	}
 
 	func load() {
 		loading = true
-		if StakStore.string("deck.day") == Self.today() {
+		let day = Self.today()
+		if StakStore.string("deck.day") == day {
 			seen = StakStore.int("deck.seen", default: 0)
 			saved = StakStore.stringSet("deck.saved") ?? []
 			bought = StakStore.int("deck.bought", default: 0)
@@ -135,12 +163,109 @@ final class DeckSession: ObservableObject {
 		} else {
 			seen = 0; saved = []; bought = 0; cursor = 0
 		}
+		runDay = day
+		runDate = Date()
+		// The streak belongs to the account, not to the run: whatever day it last counted (idea 3).
+		streak = StakStore.int("deck.streak", default: 0)
+		streakDay = StakStore.string("deck.streak_day") ?? ""
 		loading = false
+	}
+
+	/// The streak as Home shows it (idea 3): the kept count while its last day is today or yesterday - the
+	/// chain still holds - else 0.
+	func currentStreak() -> Int {
+		let now = Date()
+		return (streakDay == Self.isoDay(now) || streakDay == Self.isoDayBefore(now)) ? streak : 0
+	}
+
+	/// The run's first swipe (idea 3): its day already counted -> nothing; the day before it counted -> one
+	/// more; anything else starts again at one. Then the run's day is the streak's last day.
+	private func countStreakDay() {
+		let day = Self.isoDay(runDate)
+		guard streakDay != day else { return }
+		streak = streakDay == Self.isoDayBefore(runDate) ? streak + 1 : 1
+		streakDay = day
+		StakStore.set(streak, for: "deck.streak")
+		StakStore.set(streakDay, for: "deck.streak_day")
+		// P12 (owner pick, 2026-11-16): a created account's first counted day says "Day 1 of your streak", once per
+		// account (StakStore "deck.day1_shown"); never the persona (StakStore.demoAccount - a store never reads
+		// Session.shared). An older account whose streak restarts at 1 sees it once too (flag F-A).
+		if !StakStore.demoAccount, streak == 1, !StakStore.bool("deck.day1_shown", default: false) {
+			StakStore.set(true, for: "deck.day1_shown")
+			pendingDayOne = true
+		}
+	}
+
+	/// The Day 1 and Daily goal done pills a swipe earned, waiting for Discover (P12, P9).
+	private var pendingDayOne = false
+	private var pendingGoalDone = false
+
+	/// P9 (owner pick, 2026-11-16): the run reached the plan's daily goal of 4 or 8 - "Daily goal done", once a day
+	/// (StakStore "deck.goal_day", the run's ISO day). A goal of 12 (or none) has no pill: the authored Deck complete
+	/// page marks the full deck.
+	private func noteDailyGoal() {
+		let goal = UserProfile.shared.dailyGoal
+		guard goal == 4 || goal == 8, seen == goal else { return }
+		let day = Self.isoDay(runDate)
+		guard StakStore.string("deck.goal_day") != day else { return }
+		StakStore.set(day, for: "deck.goal_day")
+		pendingGoalDone = true
+	}
+
+	/// The pill the last swipe earned, Day 1 first, each taken once (P12, P9). File-private: DeckToast is.
+	fileprivate func takeToast() -> DeckToast? {
+		if pendingDayOne {
+			pendingDayOne = false
+			return .dayOne
+		}
+		if pendingGoalDone {
+			pendingGoalDone = false
+			return .goalDone
+		}
+		return nil
+	}
+
+	/// "2026-11-16" - the ISO calendar day the streak keeps (picks spec: ISO yyyy-MM-dd, local date): Gregorian
+	/// digits whatever the phone's calendar, like SystemNotifier.dayKey.
+	private static func isoDay(_ date: Date) -> String {
+		let f = DateFormatter()
+		f.calendar = Calendar(identifier: .gregorian)
+		f.locale = Locale(identifier: "en_US_POSIX")
+		f.dateFormat = "yyyy-MM-dd"
+		return f.string(from: date)
+	}
+
+	/// The ISO day before the one `date` falls on - calendar arithmetic, so a month's end or a clock change
+	/// still lands on yesterday.
+	private static func isoDayBefore(_ date: Date) -> String {
+		let yesterday = Calendar(identifier: .gregorian).date(byAdding: .day, value: -1, to: date) ?? date.addingTimeInterval(-86_400)
+		return isoDay(yesterday)
+	}
+
+	/// No designed card is left on this account's deck - Discover shows its end state (DiscoverView's `cards`
+	/// is empty), and Home reads the deck as done (idea 3).
+	func noCardsLeft(holdings: MyStakHoldings) -> Bool {
+		cardsOnDeck(saved: saved, holdings: holdings).isEmpty
+	}
+
+	/// Home's Go to Deck sentence for today's deck (owner's pick, idea 3, 2026-11-15; picks spec) - one pure
+	/// function, the twin of android DeckSession's. `left` = 12 - seen; done = the run is through or the
+	/// account's deck holds no cards. Before the first swipe the authored line stays (with no streak to tell),
+	/// so the persona's Home is the frame. Home still cuts it to one sentence of 48 (CopyLimits); the longest
+	/// real line, "11 cards left today, day 365 of your streak", is 43 (12 never shows: at seen 0 the streak line is used).
+	static func bannerLine(seen: Int, streak: Int, deckEmpty: Bool) -> String {
+		if seen >= deckSize || deckEmpty { return "Deck done, fresh cards tomorrow" }
+		if seen == 0 {
+			return streak >= 2 ? "\(streak)-day streak, keep it going today" : "Take your first deck to build your taste"
+		}
+		let left = deckSize - seen
+		let cards: String = left == 1 ? "1 card" : "\(left) cards"
+		return streak >= 2 ? "\(cards) left today, day \(streak) of your streak" : "\(cards) left in today's deck"
 	}
 
 	private func persist() {
 		guard !loading else { return }
-		StakStore.set(Self.today(), for: "deck.day")
+		StakStore.set(runDay, for: "deck.day")
 		StakStore.set(seen, for: "deck.seen")
 		StakStore.set(saved, for: "deck.saved")
 		StakStore.set(bought, for: "deck.bought")
@@ -189,7 +314,8 @@ private let deck: [DeckCard] = [
 		headline: "Two billion devices, and every one of them keeps paying Apple.",
 		price: "$229.35", change: "▲ 1.2% today",
 		tip: "Steady giants move slower. Stable stocks often do.",
-		cardTop: Color(argb: 0xFF283E5D), artBg: Color(argb: 0xFF253A59)
+		// One colour for every card, the Figma front card's (1:1854; owner, 2026-11-15: "make same colour for all cards").
+		cardTop: Color(argb: 0xFF152A47), artBg: Color(argb: 0xFF142844)
 	),
 	DeckCard(
 		art: "DiscCardGOOGL", ticker: "GOOGL · Alphabet Inc",
@@ -198,14 +324,38 @@ private let deck: [DeckCard] = [
 		// One authored line (1:2061, 265 wide): the peek-card/tutorial copy
 		// "Ad money moves with the economy, so some quarters just drift." runs 315u.
 		tip: "Ad money tracks the economy. Some quarters drift.",
-		cardTop: Color(argb: 0xFF263D5D), artBg: Color(argb: 0xFF2F486E)
+		// One colour for every card (owner, 2026-11-15), as above.
+		cardTop: Color(argb: 0xFF152A47), artBg: Color(argb: 0xFF142844)
 	)
 ]
 
 /// user, 2026-09-04 (DE-STAK 04 · Discover 1:1916): the authored deck look
 /// wins - a twelve-card run ("1/12") cycling the three designed cards, as
 /// the frames author it.
+/// Owner, 2026-11-21 ("Count swipes: 0/12"): the ring counts the cards SWIPED, no longer the card on screen - 0/12
+/// and an empty ring before any swipe, k/12 after k swipes, 12/12 at the end (the frame's "1/12" was the old count).
+/// The run is still twelve cards and the end-of-deck receipt is unchanged. Mirrors android DECK_SIZE.
 private let deckSize = 12
+
+/// The designed cards still on this account's deck: a card this account saved in an earlier run (its save
+/// carries a day) is off the deck until it is unsaved; one saved in THIS run (`saved`) stays with its Saved
+/// chip, and the persona's seeded saves (no day) keep the authored deck (user, 2026-09-08; 1:1910). Discover's
+/// `cards` and Home's banner line (DeckSession.noCardsLeft, idea 3) read the same rule.
+private func cardsOnDeck(saved: Set<String>, holdings: MyStakHoldings) -> [DeckCard] {
+	deck.filter { saved.contains($0.symbol) || !holdings.tickers.contains($0.symbol) || holdings.daysSinceSaved($0.symbol) == nil }
+}
+
+/// The front card's ticker while the run is on - nil once it has ended (the receipt shows) - read by the wide window's
+/// stock pane beside the deck (owner pick C, 2026-11-16; MainTabsView's DiscoverStockPane). The rule of DiscoverView's
+/// card(at: cursor) and its end state. Mirrors android deckCardAt(DeckSession.cursor) in DiscoverStockPane.
+extension DeckSession {
+	func frontSymbol(holdings: MyStakHoldings) -> String? {
+		let cards = cardsOnDeck(saved: saved, holdings: holdings)
+		guard seen < deckSize, !cards.isEmpty else { return nil }
+		let index: Int = ((cursor % cards.count) + cards.count) % cards.count
+		return cards[index].symbol
+	}
+}
 
 struct DiscoverView: View {
 	// Property order IS the memberwise-init argument order (Swift); the
@@ -224,6 +374,11 @@ struct DiscoverView: View {
 	/// saves"), raised to the shell.
 	var onReviewSaves: () -> Void = {}
 	var onPracticeBuySaves: () -> Void = {}
+	/// A page pushed over the tabs, or the account lock's gate, covers the deck (MainTabsView keeps this page
+	/// mounted under both). A covered deck is not on screen, so it does not count as today's deck opened for the
+	/// morning reminder until it shows again (owner, 2026-11-15; round 2 spec stage 3, follow-up I21) -
+	/// android's ON_RESUME never reaches a covered shell either. Declared last - memberwise order.
+	var covered: Bool = false
 
 	/// The run's position - proxies DeckSession so a tab hop keeps the deck.
 	private var seen: Int {
@@ -251,6 +406,9 @@ struct DiscoverView: View {
 	@ObservedObject private var session = DeckSession.shared
 	/// Observed so a save (or an Unsave in My STAK) re-reads the cards on the deck.
 	@ObservedObject private var holdings = MyStakHoldings.shared
+	/// The app coming back to the foreground renews the day's deck (owner, 2026-11-15; round 2 spec 1d).
+	/// Private wrapped state - not a memberwise argument; resetKey stays first.
+	@Environment(\.scenePhase) private var scenePhase
 	@State private var dragOffset: CGFloat = 0
 	@State private var frontOpacity: Double = 1
 	// Promote progress: 0 = the authored mid-slab geometry (1:1701,
@@ -264,6 +422,17 @@ struct DiscoverView: View {
 	@State private var flyOffset: CGFloat = 0
 	@State private var flyFade: Double = 0
 	@State private var flyGen = 0
+	/// One light tap in the hand each time a swipe commits or the Saved chip unsaves (owner, 2026-11-15;
+	/// round 2 spec stage 2; the tick, follow-up I8) - only at those moments, never while dragging. The
+	/// phone's own haptics setting decides whether it is felt. Private wrapped state - not a memberwise
+	/// argument; resetKey stays first.
+	@State private var feelTick = 0
+	/// One firm tap each time the Save chip saves - the medium confirm a Save plays on every page (round 2
+	/// follow-up I8; android's StakHaptics.confirm). Private wrapped state - not a memberwise argument.
+	@State private var feelSave = 0
+	/// The swipe that reaches the daily goal plays success instead of its tick (P9, owner pick 2026-11-16). Private
+	/// wrapped state - not a memberwise argument.
+	@State private var feelGoal = 0
 
 	/// The front card's index - the twelve-card run cycles the three designed
 	/// cards (user, 2026-09-04, 1:1916); past the twelfth the receipt (1:2330)
@@ -276,7 +445,8 @@ struct DiscoverView: View {
 	private var cards: [DeckCard] {
 		// 1:1910 (prototype read 2026-10-07): a card saved in THIS run stays on the deck with its Saved
 		// chip until the swipe moves on; it leaves the pool from the next run (restart clears the run).
-		deck.filter { session.saved.contains($0.symbol) || !holdings.tickers.contains($0.symbol) || holdings.daysSinceSaved($0.symbol) == nil }
+		// The rule lives in cardsOnDeck, shared with Home's banner line (idea 3).
+		cardsOnDeck(saved: session.saved, holdings: holdings)
 	}
 
 	/// The card at a run position over the cards still on the deck (the full design set when none are).
@@ -347,6 +517,9 @@ struct DiscoverView: View {
 	/// the deck, this run's saves and its fills all return to zero.
 	private func restart() { session.restart() }
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack {
@@ -365,9 +538,12 @@ struct DiscoverView: View {
 							.stakLineHeight(33 * u, size: 26 * u, face: .sora)
 							.foregroundStyle(atEnd ? Disc.brightInk : Color.white)
 							.offset(y: atEnd ? -7.5 * u : 0)
+							// Page and sheet titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+							.accessibilityAddTraits(.isHeader)
 						Spacer()
-						// The authored "1/12" counter and ring (1:1627; user, 2026-09-04).
-						let count = min(seen + 1, deckSize)
+						// The counter and ring (1:1627 draws "1/12"; user, 2026-09-04) count the cards swiped (owner,
+						// 2026-11-21, "Count swipes: 0/12"): 0/12 and an empty ring before any swipe, 12/12 at the end.
+						let count = min(seen, deckSize)
 						ZStack {
 							ProgressRing(progress: CGFloat(count) / CGFloat(deckSize))
 							Text("\(count)/\(deckSize)")
@@ -375,6 +551,10 @@ struct DiscoverView: View {
 								.foregroundStyle(Color.white)
 						}
 						.frame(width: 44 * u, height: 44 * u)
+						// A screen reader hears one phrase, "0 of 12 swiped", not the glyphs "0/12" (owner, 2026-11-21; the
+						// same words on android, its clearAndSetSemantics, and on the website). No pixel changes.
+						.accessibilityElement(children: .ignore)
+						.accessibilityLabel("\(count) of \(deckSize) swiped")
 					}
 					// 1:1656 authors the kicker #5C6B85 / tracking 0.9, inset 2 (Context
 					// row px-2); 1:2362 authors it #819ABB / tracking 0.8, flush at x20 -
@@ -445,13 +625,14 @@ struct DiscoverView: View {
 							// unsaves - the same Unsave as the stock page; the chip reads Save again, the card stays.
 							FrontDeckCard(
 								card: frontCard,
-								onSave: { savedCards.insert(frontCard.symbol); deckToast = .saved; MyStakHoldings.shared.add(frontCard.symbol) },
+								onSave: { savedCards.insert(frontCard.symbol); deckToast = .saved; MyStakHoldings.shared.add(frontCard.symbol); feelSave += 1 },
 								u: u,
 								saved: savedCards.contains(frontCard.symbol),
 								onUnsave: {
 									savedCards.remove(frontCard.symbol)
 									deckToast = .removed
 									MyStakHoldings.shared.remove(frontCard.symbol); NewsSaves.shared.removeStories(ticker: frontCard.symbol)
+									feelTick += 1
 								}
 							)
 								.scaleEffect(0.8947 + 0.1053 * promote, anchor: .top)
@@ -486,6 +667,13 @@ struct DiscoverView: View {
 									let flung = value.predictedEndTranslation.height > 110 * u && committed > 20 * u
 									if committed > 110 * u || flung {
 										advance(committed: committed)
+										// P12 + P9 (owner picks, 2026-11-16): the pill this swipe earned - Day 1 of a new
+										// account's streak, or Daily goal done - in the toast's slot.
+										let earned = session.takeToast()
+										if let earned { deckToast = earned }
+										// The swipe commits: one light tap (round 2 spec stage 2); the swipe that reaches the
+										// daily goal plays success instead (P9). Day 1 adds no haptic of its own.
+										if earned == .goalDone { feelGoal += 1 } else { feelTick += 1 }
 									} else {
 										withAnimation(.easeOut(duration: 0.18)) { dragOffset = 0 }
 									}
@@ -547,11 +735,10 @@ struct DiscoverView: View {
 						// Toast 1:1965 authors rgba(36,43,61,0.48), r18, px16 py11, gap 9
 						// and a 17 bookmark (1:1966) - exact-design audit 2026-09-04. The removed
 						// pill (owner, 2026-11-15; no frame) is the same pill with the chip's outline bookmark.
+						// Day 1 (P12) and Daily goal done (P9; owner picks 2026-11-16) are the same pill with a ring.
 						HStack(spacing: 9 * u) {
-							Image(toast == .saved ? "IcSavedBookmark" : "IcSaveBookmark")
-								.resizable()
-								.frame(width: 17 * u, height: 17 * u)
-							Text(toast == .saved ? "Saved to My STAK" : "Removed from My STAK")
+							toastIcon(toast, u)
+							Text(toastText(toast))
 								.font(StakFont.geist(12 * u, .medium))
 								.foregroundStyle(Color.white)
 						}
@@ -578,12 +765,93 @@ struct DiscoverView: View {
 
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// Today's deck on screen is today's deck opened (owner, 2026-11-15; round 2 spec stage 3): the morning
+		// reminder skips to tomorrow (SystemNotifier.deckOpened). A deck under a pushed page, or under the lock gate
+		// a protected account meets coming back to the app, is not on screen (follow-up I21).
+		.onAppear {
+			DeckSession.shared.refreshDay()
+			if !covered { SystemNotifier.deckOpened() }
+		}
+		// The deck renews each morning (owner, 2026-11-15; round 2 spec 1d): reopening the app on a later
+		// day, still in memory and on this tab, lands that day's deck instead of yesterday's receipt.
+		// Mirrors android DiscoverScreen.kt (ON_RESUME).
+		.onChange(of: scenePhase) { _, phase in
+			guard phase == .active else { return }
+			DeckSession.shared.refreshDay()
+			if !covered { SystemNotifier.deckOpened() }
+		}
+		// Back from a pushed page, or unlocked, the deck shows again: android's ON_RESUME on the uncovered shell.
+		.onChange(of: covered) { _, isCovered in
+			guard !isCovered else { return }
+			DeckSession.shared.refreshDay()
+			SystemNotifier.deckOpened()
+		}
 		// Only a CHANGE of the key restarts a finished deck - never the re-entry
 		// itself, so a deck the user comes back to from My STAK / Simulate keeps
 		// its end state (prototype walk 2026-09-05; Android mirrors this with a
 		// remembered initial key).
-		.onAppear { DeckSession.shared.refreshDay() }
 		.onChange(of: resetKey) { if seen >= deckSize { restart() } }
+		// Save, unsave and a committed swipe (round 2 spec stage 2): SwiftUI's own haptics (iOS 17), by
+		// meaning (follow-up I8) - the light tick for a swipe and an unsave (android's StakHaptics.tick),
+		// the medium confirm for a save (StakHaptics.confirm).
+		.sensoryFeedback(.impact(weight: .light), trigger: feelTick)
+		.sensoryFeedback(.impact(weight: .medium), trigger: feelSave)
+		// P9 (owner pick, 2026-11-16): the swipe that reaches the daily goal (StakHaptics.success on android).
+		.sensoryFeedback(.success, trigger: feelGoal)
+	}
+
+	/// The pill's 17u icon (1:1966): the filled bookmark for a save, the chip's outline one for an unsave; Day 1's
+	/// ring fills as the pill appears (P12), Daily goal done's is full (P9).
+	@ViewBuilder
+	private func toastIcon(_ toast: DeckToast, _ u: CGFloat) -> some View {
+		switch toast {
+		case .saved:
+			Image("IcSavedBookmark")
+				.resizable()
+				.frame(width: 17 * u, height: 17 * u)
+		case .removed:
+			Image("IcSaveBookmark")
+				.resizable()
+				.frame(width: 17 * u, height: 17 * u)
+		case .dayOne:
+			DeckToastRing(fills: true)
+				.frame(width: 17 * u, height: 17 * u)
+		case .goalDone:
+			DeckToastRing(fills: false)
+				.frame(width: 17 * u, height: 17 * u)
+		}
+	}
+
+	/// The pill's words; the goal's count comes from the plan (UserProfile.dailyGoal: 4 or 8).
+	private func toastText(_ toast: DeckToast) -> String {
+		switch toast {
+		case .saved: return "Saved to My STAK"
+		case .removed: return "Removed from My STAK"
+		case .dayOne: return "Day 1 of your streak"
+		case .goalDone: return "Daily goal done: \(UserProfile.shared.dailyGoal) cards"
+		}
+	}
+}
+
+/// The Day 1 and Daily goal done pills' 17u ring (P12, P9; owner picks 2026-11-16): a 2u stroke (radius 7.5u), the
+/// #2A3346 track and the #69B3CA arc from 12 o'clock with a round cap - Discover's deck-ring colours. Day 1's fills
+/// 0 -> full over 400 ms FastOutSlowIn as the pill appears (Reduce Motion: full at once); the goal's is full.
+private struct DeckToastRing: View {
+	let fills: Bool
+
+	@State private var filled = false
+	/// Private wrapped state - not a memberwise argument.
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
+	var body: some View {
+		let u = figmaUnit
+		FillRing(progress: !fills || filled || reduceMotion ? 1 : 0, lineWidth: 2 * u, track: Disc.divider, arc: Disc.teal)
+			.onAppear {
+				guard fills, !filled, !reduceMotion else { return }
+				withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.4)) { filled = true }
+			}
 	}
 }
 
@@ -591,6 +859,9 @@ struct DiscoverView: View {
 /// 4u round stroke inset 4u.
 struct ProgressRing: View {
 	let progress: CGFloat
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -601,6 +872,10 @@ struct ProgressRing: View {
 				.trim(from: 0, to: progress)
 				.stroke(Disc.teal, style: StrokeStyle(lineWidth: 4 * u, lineCap: .round))
 				.rotationEffect(.degrees(-90))
+				// Owner, 2026-11-21 ("Count swipes"): before any swipe the ring is empty - the track alone. A zero-length
+				// arc with round caps could still leave a dot at 12 o'clock, so at 0 the arc is not drawn at all (android's
+				// ProgressRing skips its drawArc at 0 the same way).
+				.opacity(progress > 0 ? 1 : 0)
 		}
 		.padding(4 * u)
 	}
@@ -616,6 +891,10 @@ struct ProgressRing: View {
 private enum DeckToast {
 	case saved
 	case removed
+	/// "Day 1 of your streak": a new account's first counted swipe (P12, owner pick 2026-11-16).
+	case dayOne
+	/// "Daily goal done: 4 cards" / "8 cards": the swipe that reaches the plan's goal (P9).
+	case goalDone
 }
 
 private struct FrontDeckCard: View {
@@ -670,6 +949,9 @@ private struct DeckCardBody: View {
 	var onUnsave: (() -> Void)? = nil
 
 	var body: some View {
+		// A down move (▼, ↓ or "-") reads red, never in the gain green (owner, 2026-11-15; round 2
+		// spec 1c). The authored cards are all up. Mirrors android DiscoverScreen.kt DeckCardBody.
+		let changeDown = card.change.hasPrefix("\u{25BC}") || card.change.hasPrefix("\u{2193}") || card.change.hasPrefix("-")
 		// The authored card template (1:1740, shared by all three designs):
 		// art 340x229 at y4, overlay at 258 -> gap 25.
 		VStack(spacing: 25 * u) {
@@ -687,6 +969,8 @@ private struct DeckCardBody: View {
 					SaveChip(u: u, saved: saved)
 						.padding(.top, 6 * u)
 						.padding(.trailing, 4 * u)
+						// The hit box below speaks for the chip (round 2 spec stage 2): read once, as a button.
+						.accessibilityHidden(true)
 				}
 				// The chip toggles (owner, 2026-11-15): Save saves; Saved unsaves where the host passes
 				// onUnsave. Mirrors android DiscoverScreen.kt DeckCardBody.
@@ -695,6 +979,10 @@ private struct DeckCardBody: View {
 						Color.clear.frame(width: 86 * u, height: 38 * u)
 					}
 					.buttonStyle(.pressDim)
+					// Screen readers (owner, 2026-11-15; round 2 spec stage 2): the clear hit box says what the
+					// chip shows, and what a double tap does - android's onClickLabel (follow-up I14). No pixel changes.
+					.accessibilityLabel(saved ? "Saved" : "Save")
+					.accessibilityHint(saved ? "Remove from My STAK" : "Save to My STAK")
 					.padding(.top, 2 * u)
 					.padding(.trailing, 6 * u)
 				}
@@ -719,7 +1007,7 @@ private struct DeckCardBody: View {
 						Text(card.change)
 							.font(StakFont.geist(11 * u, .medium))
 							.stakLineHeight(14 * u, size: 11 * u, face: .geist)
-							.foregroundStyle(Disc.green)
+							.foregroundStyle(changeDown ? Disc.red : Disc.green)
 							.padding(.bottom, 2 * u)
 					}
 				}
@@ -813,6 +1101,9 @@ private struct EndOfDeck: View {
 	/// No replay when every card is saved (Codex review, PR #167).
 	var canReplay = true
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 0) {
@@ -821,6 +1112,7 @@ private struct EndOfDeck: View {
 			Text("Deck complete")
 				.font(StakFont.sora(22 * u, .semiBold))
 				.foregroundStyle(Disc.brightInk)
+				.accessibilityAddTraits(.isHeader)
 			Spacer().frame(height: 8 * u)
 			// Authored copy (1:2330) - the twelve-card run reads it literally
 			// (user, 2026-09-04, 1:1916).
@@ -891,6 +1183,9 @@ struct SheetScaffold<Content: View>: View {
 	let onDismiss: () -> Void
 	@ViewBuilder let content: Content
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack(alignment: .bottom) {
@@ -914,7 +1209,11 @@ struct SheetScaffold<Content: View>: View {
 			.padding(.bottom, 30 * u)
 			.frame(maxWidth: .infinity)
 			.background(Disc.sheetBg, in: UnevenRoundedRectangle(topLeadingRadius: 24 * u, topTrailingRadius: 24 * u))
-			.ignoresSafeArea(edges: .bottom)
+			// Keyboard-safe (owner, 2026-11-15; round 2 spec 1e): the sheet still runs under the home
+			// indicator (the 30 pad includes it), but the Custom field's keyboard lifts it, so the field
+			// and Confirm stay above the keys. Nothing moves while the keyboard is down. Mirrors android
+			// SheetScaffold (imePadding).
+			.ignoresSafeArea(.container, edges: .bottom)
 		}
 	}
 }
@@ -923,8 +1222,12 @@ struct SheetScaffold<Content: View>: View {
 struct SheetStockRow: View {
 	let spec: BuySpec
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
+		let changeDown: Bool = spec.change.hasPrefix("\u{25BC}") || spec.change.hasPrefix("\u{2193}") || spec.change.hasPrefix("-")
 		HStack(spacing: 12 * u) {
 			ZStack {
 				Circle().fill(Disc.chipBg)
@@ -944,7 +1247,9 @@ struct SheetStockRow: View {
 			.frame(maxWidth: .infinity, alignment: .leading)
 			Text(spec.change)
 				.font(StakFont.geist(12 * u, .medium))
-				.foregroundStyle(spec.change.hasPrefix("▼") ? Disc.red : Disc.green)
+				// A down move (▼, ↓ or "-") reads red, never in the gain green - the shared rule (owner,
+				// 2026-11-15; round 2 spec 1c, follow-up I15). Mirrors android NvdaStockRow's moveColor.
+				.foregroundStyle(changeDown ? Disc.red : Disc.green)
 		}
 		.padding(.horizontal, 14 * u)
 		.padding(.vertical, 12 * u)
@@ -955,6 +1260,9 @@ struct SheetStockRow: View {
 struct SheetCta: View {
 	let text: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -983,6 +1291,9 @@ struct SheetCta: View {
 struct SheetSecondary: View {
 	let text: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -1018,9 +1329,16 @@ struct PracticeBuySheet: View {
 	/// passes them last.
 	var amount: Double = 25
 	var onAmount: (Double) -> Void = { _ in }
+	/// Shared league (2026-11-16; design 11.2): a live account's order is out to the server - Confirm rests in its
+	/// gated half-strength look and takes no taps. Declared last - memberwise order.
+	var placing: Bool = false
 
 	@State private var selected = 1   // the authored $25 pill (1:1970); DiscoverBuyFlow opens at 25
 	@State private var customText = ""
+	/// The Custom field's keyboard (owner, 2026-11-15; round 2 spec 1e): picking Custom focuses the
+	/// field; the keyboard's Done and Confirm clear it. Mirrors android DiscoverScreen.kt
+	/// (FocusRequester, ImeAction.Done).
+	@FocusState private var customFocused: Bool
 
 	/// A pill selects its stake; Custom re-applies whatever valid amount
 	/// its field already holds (else the last pill value stands).
@@ -1033,6 +1351,8 @@ struct PracticeBuySheet: View {
 		} else {
 			selected = i
 			applyCustom()
+			// The field appears with this pick: focus it once it is in the hierarchy (NewsView's search precedent).
+			DispatchQueue.main.async { customFocused = true }
 		}
 	}
 
@@ -1049,13 +1369,22 @@ struct PracticeBuySheet: View {
 		if let value = Double(raw), value > 0, value <= PaperPortfolio.shared.cash { onAmount(value) } else { onAmount(0) }
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
+		// Confirm only with a stake the cash covers (Codex review, PR #167) - and, for a live account, one the server
+		// takes: at least its minimum buy, $1.00 (LeagueOrders; design 9.12; finish brief 2, A9/I13). Under it the
+		// order would be refused with 400 invalid_amount, and Custom can type less. The persona and a local account
+		// are gated as before.
+		let confirmable: Bool = PaperPortfolio.shared.canBuy(amount) && !placing && LeagueOrders.confirmable(live: League.shared.isLive, amount: amount)
 		Group {
 			VStack(alignment: .leading, spacing: 14 * u) {
 				Text(spec.title)
 					.font(StakFont.sora(18 * u, .semiBold))
 					.foregroundStyle(Color.white)
+					.accessibilityAddTraits(.isHeader)
 				SheetStockRow(spec: spec)
 				// The authored 14 column gap alone (1:1970 / 1:4232): the old +1 / +1.5
 				// ink nudges predate the full line boxes (mirrors Android, 2026-09-05).
@@ -1101,6 +1430,7 @@ struct PracticeBuySheet: View {
 								.foregroundStyle(Disc.amountInk)
 							TextField("0.00", text: $customText)
 								.keyboardType(.decimalPad)
+								.focused($customFocused)
 								// Digits and one point, nine characters at most (mirrors android).
 								.onChange(of: customText) { _, new in
 									let clean = String(new.filter { $0.isNumber || $0 == "." }.prefix(9))
@@ -1109,6 +1439,14 @@ struct PracticeBuySheet: View {
 								.textFieldStyle(.plain)
 								.font(StakFont.geist(12 * u, .medium))
 								.foregroundStyle(Disc.amountInk)
+								// The decimal pad has no return key: a Done above the keys clears the focus (owner,
+								// 2026-11-15; round 2 spec 1e). System keyboard chrome keeps the system button.
+								.toolbar {
+									ToolbarItemGroup(placement: .keyboard) {
+										Spacer()
+										Button("Done") { customFocused = false }
+									}
+								}
 						}
 						.padding(.horizontal, 12 * u)
 						.padding(.vertical, 8 * u)
@@ -1132,10 +1470,11 @@ struct PracticeBuySheet: View {
 				.frame(maxWidth: .infinity)
 				.padding(.top, 10 * u)
 				VStack(spacing: 16 * u) {
-					// Confirm only with a stake the cash covers (Codex review, PR #167).
-					SheetCta(text: "Confirm practice buy", action: onConfirm)
-						.disabled(!PaperPortfolio.shared.canBuy(amount))
-						.opacity(PaperPortfolio.shared.canBuy(amount) ? 1 : 0.5)
+					// Confirm only with a stake the cash covers (Codex review, PR #167) and, live, the server takes
+					// (`confirmable` above). It also drops the Custom field's keyboard (owner, 2026-11-15; spec 1e).
+					SheetCta(text: "Confirm practice buy", action: { customFocused = false; onConfirm() })
+						.disabled(!confirmable)
+						.opacity(confirmable ? 1 : 0.5)
 					SheetSecondary(text: secondary, action: onDismiss)
 				}
 			}
@@ -1154,6 +1493,9 @@ struct OrderFilledSheet: View {
 	var onPrimary: (() -> Void)? = nil
 	var onSecondary: (() -> Void)? = nil
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Group {
@@ -1164,6 +1506,7 @@ struct OrderFilledSheet: View {
 				Text("Order filled")
 					.font(StakFont.sora(18 * u, .semiBold))
 					.foregroundStyle(Color.white)
+					.accessibilityAddTraits(.isHeader)
 				SheetStockRow(spec: spec)
 				// Authored status line (85:1407): Geist 12 / lh 18, left-aligned, 14 below
 				// the stock row - exact-design audit 2026-09-04 (was 14).
@@ -1206,23 +1549,33 @@ struct OrderFilledSheet: View {
 
 /// "Couldn't place that trade" (Chinedu_Mobile 1:6036 · Practice buy · Failed, 2026-10-07): the
 /// title, the red "Order not placed" line, the stock row, the reassurance, Try again (back to the
-/// ticket) and Not now (close). Same 14 rhythm as the other sheets. Mirrors android OrderFailedContent.
+/// ticket) and Not now (close). Same 14 rhythm as the other sheets. A live account's refused sell
+/// shows it too (SellFlowHost; owner, 2026-11-16, decision O5). Mirrors android OrderFailedContent.
 struct OrderFailedSheet: View {
 	let spec: BuySpec
 	let onTryAgain: () -> Void
 	let onNotNow: () -> Void
+	/// The server refused the order because the US market is closed (owner, 2026-11-16; decision O3: orders are
+	/// blocked while it is closed, no extended-hours fills): the reassurance says when orders open instead of
+	/// "Prices are refreshing". Declared last - memberwise order.
+	var marketClosed: Bool = false
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
+		let reassurance: String = marketClosed ? "The market is closed. Orders open at 9:30 ET." : "Prices are refreshing. Your paper cash wasn’t touched."
 		VStack(alignment: .leading, spacing: 14 * u) {
 			Text("Couldn’t place that trade")
 				.font(StakFont.sora(18 * u, .semiBold))
 				.foregroundStyle(Color.white)
+				.accessibilityAddTraits(.isHeader)
 			Text("Order not placed")
 				.font(StakFont.geist(12 * u))
 				.foregroundStyle(Color(argb: 0xFFE5484D))
 			SheetStockRow(spec: spec)
-			Text("Prices are refreshing. Your paper cash wasn’t touched.")
+			Text(reassurance)
 				.font(StakFont.geist(12 * u))
 				.stakLineHeight(18 * u, size: 12 * u, face: .geist)
 				.foregroundStyle(Disc.body)
@@ -1266,13 +1619,24 @@ struct DiscoverBuyFlow: View {
 	/// read once, so the receipt's cash after (85:1205) holds still after
 	/// the buy lands in PaperPortfolio.
 	@State private var cashAtOpen: Double = PaperPortfolio.shared.cash
+	/// Shared league (2026-11-16; design 11.2): a live account's order is out to the server.
+	@State private var placing = false
+	/// The server's fill - the receipt's price and cash after.
+	@State private var fill: LeagueOrderResult? = nil
+	/// The ticket's live quote: the price and the day's move in percent; nil until it arrives.
+	@State private var quotePrice: Double? = nil
+	@State private var quoteChange: Double? = nil
+	/// One id per ticket: a retry of the same confirm replays on the server and never fills twice (design 9.4).
+	@State private var orderId = UUID().uuidString
+	/// The server's refusal was a closed market (decision O3): the failed sheet says when orders open.
+	@State private var marketClosed = false
 
 	var body: some View {
-		let live = spec.withAmount(amount, cash: cashAtOpen)
+		let live = ticket()
 		SheetScaffold(onDismiss: onClose) {
 			ZStack(alignment: .top) {
 				if failed {
-					OrderFailedSheet(spec: live, onTryAgain: { failed = false }, onNotNow: onClose)
+					OrderFailedSheet(spec: live, onTryAgain: { failed = false }, onNotNow: onClose, marketClosed: marketClosed)
 						.transition(.opacity)
 				} else if !filled {
 					// Codex audit (2026-09-04): every host (Discover, Simulate, Stock
@@ -1281,7 +1645,32 @@ struct DiscoverBuyFlow: View {
 					PracticeBuySheet(
 						spec: live,
 						onConfirm: {
-							guard !filled else { return }
+							guard !filled, !placing else { return }
+							// Shared league (owner, 2026-11-16; design 11.2): a live account's order fills on the
+							// server at the live price - Confirm dims while it is out; the answer is the receipt, or
+							// the failed sheet (1:6036) for a refusal (a closed market, no live price, cash).
+							if League.shared.isLive {
+								placing = true
+								League.shared.buy(symbol: spec.symbol, amount: amount, orderId: orderId) { outcome in
+									placing = false
+									switch outcome {
+									case .filled(let result):
+										fill = result
+										// The order filled: whatever this ticket sends next is another order and takes a
+										// new id, so one sheet can never replay this fill for a second order (finish
+										// brief 2, I15; android OrderIds.next). A refusal keeps the id for Try again.
+										orderId = UUID().uuidString
+										onFilled()
+										filled = true
+									case .refused(let code):
+										// The market is closed (owner, 2026-11-16; decision O3): the sheet says when orders
+										// open. Every other refusal keeps the authored line.
+										marketClosed = code == "market_closed"
+										failed = true
+									}
+								}
+								return
+							}
 							let placed: Bool
 							if !PaperPortfolio.shared.canBuy(amount) {
 								placed = false
@@ -1291,17 +1680,20 @@ struct DiscoverBuyFlow: View {
 							// Practice buy · Failed (1:6036): the ledger would not take the order - the cash is untouched.
 							if placed { filled = true } else { failed = true }
 						},
-						onDismiss: onTicketSecondary ?? onClose, secondary: ticketSecondary, amount: amount, onAmount: { amount = $0 }
+						onDismiss: onTicketSecondary ?? onClose, secondary: ticketSecondary, amount: amount, onAmount: { amount = $0 }, placing: placing
 					)
 						.transition(.opacity)
 				} else {
 					// Review (2026-09-04): "You now hold" is the FULL holding after the
 					// buy - a top-up shows the position's shares, not the ticket's.
 					let held = PaperPortfolio.shared.pickSpec(spec.symbol)?.shares ?? live.shares
+					// A live account's receipt reads the server's fill: its price and the cash after (design 11.2).
+					let filledPrice: String = fill.map { PaperPortfolio.money($0.trade.price) + " today" } ?? live.priceLine
+					let filledCash: String = fill.map { PaperPortfolio.money($0.trade.cashAfter) } ?? live.cashAfter
 					OrderFilledSheet(
 						spec: BuySpec(
-							title: live.title, badge: live.badge, name: live.name, priceLine: live.priceLine, change: live.change,
-							cashBefore: live.cashBefore, cashAfter: live.cashAfter, shares: held, symbol: live.symbol
+							title: live.title, badge: live.badge, name: live.name, priceLine: filledPrice, change: live.change,
+							cashBefore: live.cashBefore, cashAfter: filledCash, shares: held, symbol: live.symbol
 						),
 						onDismiss: onClose, primary: filledPrimary, secondary: filledSecondary, onPrimary: onFilledPrimary, onSecondary: onFilledSecondary
 					)
@@ -1311,5 +1703,37 @@ struct DiscoverBuyFlow: View {
 			.animation(.easeOut(duration: 0.35), value: filled)
 			.animation(.easeOut(duration: 0.35), value: failed)
 		}
+		// The paper order filled: a success tap in the hand as the receipt comes up (owner, 2026-11-15;
+		// round 2 spec stage 2) - every host's ticket fills here. A refused order plays nothing.
+		.sensoryFeedback(.success, trigger: filled, condition: { _, isFilled in isFilled })
+		// Shared league (2026-11-16; design 11.2): a live account's ticket prices off the live quote.
+		.task {
+			guard League.shared.isLive else { return }
+			LeagueApi.quote(spec.symbol) { price, change in
+				quotePrice = price
+				quoteChange = change
+			}
+		}
+	}
+
+	/// The ticket at the chosen stake. A live account's prices off the live quote - "— today" and "You get —" until
+	/// it arrives or when it cannot be read (the catalogue ticket's form); the server fills at its own price, so the
+	/// receipt may differ by the move in between (design 11.2). Every other account: the authored or catalogue
+	/// ticket, exactly as before.
+	private func ticket() -> BuySpec {
+		let atAmount = spec.withAmount(amount, cash: cashAtOpen)
+		guard League.shared.isLive else { return atAmount }
+		guard let price = quotePrice, price > 0 else {
+			return BuySpec(
+				title: spec.title, badge: spec.badge, name: spec.name, priceLine: "\u{2014} today", change: "\u{2014}",
+				cashBefore: atAmount.cashBefore, cashAfter: atAmount.cashAfter, shares: "\u{2014}", symbol: spec.symbol
+			)
+		}
+		let move = quoteChange ?? 0
+		let change: String = (move < 0 ? "\u{25BC} " : "\u{25B2} ") + String(format: "%.1f%%", abs(move))
+		return BuySpec(
+			title: spec.title, badge: spec.badge, name: spec.name, priceLine: PaperPortfolio.money(price) + " today", change: change,
+			cashBefore: atAmount.cashBefore, cashAfter: atAmount.cashAfter, shares: String(format: "%.4f", amount / price), symbol: spec.symbol
+		)
 	}
 }

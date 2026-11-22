@@ -33,7 +33,22 @@ struct LeaderboardView: View {
 	/// figures and pick count - the same numbers as the Simulate hero.
 	@ObservedObject private var portfolio = PaperPortfolio.shared
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
+		// Shared league (owner, 2026-11-16: "the ranking you see on figma. was a place holder"): a live account's board
+		// is the server's (LiveLeaderboardView); the persona and local accounts keep the authored board below.
+		if League.shared.isLive {
+			LiveLeaderboardView(onBack: onBack)
+		} else {
+			authoredBoard
+		}
+	}
+
+	/// The authored board (1:4124): the persona's literals, a local account's own unranked row.
+	@ViewBuilder
+	private var authoredBoard: some View {
 		let u = figmaUnit
 		VStack(spacing: 0) {
 			HStack {
@@ -42,6 +57,8 @@ struct LeaderboardView: View {
 				Text("Leaderboard")
 					.font(StakFont.sora(16 * u, .semiBold))
 					.foregroundStyle(Color.white)
+					// Page and section titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+					.accessibilityAddTraits(.isHeader)
 				Spacer()
 				ZStack {
 					Circle().fill(Sim.cardBg)
@@ -50,6 +67,9 @@ struct LeaderboardView: View {
 						.frame(width: 18 * u, height: 18 * u) // 1:4145 icon/share is 18 (exact-design audit 2026-09-04)
 				}
 				.frame(width: 40 * u, height: 40 * u)
+				// Drawn but inert (an open owner question): VoiceOver skips it rather than offer a Share that
+				// does nothing, like Collection's menu circle (round 2 spec stage 2).
+				.accessibilityHidden(true)
 			}
 			.padding(.horizontal, 18 * u)
 			.padding(.vertical, 8 * u)
@@ -66,6 +86,7 @@ struct LeaderboardView: View {
 							.font(StakFont.geist(10 * u, .medium))
 							.tracking(0.9 * u)
 							.foregroundStyle(Sim.faint)
+							.accessibilityAddTraits(.isHeader)
 						Spacer()
 						Text("Trailing 7 days")
 							.font(StakFont.geist(10 * u))
@@ -148,6 +169,9 @@ private struct PeriodChip: View {
 	let label: String
 	let selected: Bool
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(label)
@@ -162,6 +186,9 @@ private struct PeriodChip: View {
 
 private struct LeaderRow: View {
 	let r: Rank
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

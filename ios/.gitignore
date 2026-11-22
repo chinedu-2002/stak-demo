@@ -32,3 +32,5 @@ fastlane/test_output
 # Env / secrets
 *.xcconfig.local
 Secrets.swift
+# Shared league live config (owner, 2026-11-16): written from frontend/.env, never committed (README, Live mode)
+StakDemo/Resources/StakLive.json

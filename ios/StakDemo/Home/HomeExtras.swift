@@ -14,11 +14,16 @@ private let badgeInk = Color(argb: 0xFF9EADC7)
 /// untouched. Mirrors android ui/home/HomeExtras.kt.
 struct SectionKicker: View {
 	let text: String
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		Text(text)
 			.font(StakFont.geist(11 * figmaUnit, .medium))
 			.foregroundStyle(muted)
 			.frame(maxWidth: .infinity, alignment: .leading)
+			// Section titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+			.accessibilityAddTraits(.isHeader)
 	}
 }
 
@@ -26,11 +31,16 @@ struct SectionKicker: View {
 struct TrendingStrip: View {
 	let onOpenStock: (String) -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 10 * u) {
 			SectionKicker(text: "TRENDING TODAY")
-			ScrollView(.horizontal, showsIndicators: false) {
+			// The strip keeps its place across tab hops, as android's saved scroll state does (round 2
+			// follow-up I7; Components/TabScrollPlaces.swift). It draws what the bare horizontal ScrollView drew.
+			TabStripScroll(place: "home.trending") {
 				HStack(spacing: 8 * u) {
 					ForEach(StockCatalogue.trending()) { s in
 						Button { onOpenStock(s.ticker) } label: {
@@ -73,6 +83,9 @@ struct SavedPeekCard: View {
 	let onOpenDeck: () -> Void
 	@ObservedObject private var holdings = MyStakHoldings.shared
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		let held = holdings.tickers
@@ -82,6 +95,7 @@ struct SavedPeekCard: View {
 				Text("IN YOUR STAK")
 					.font(StakFont.geist(11 * u, .medium))
 					.foregroundStyle(muted)
+					.accessibilityAddTraits(.isHeader)
 				Spacer()
 				Button { if held.isEmpty { onOpenDeck() } else { onOpenMyStak() } } label: {
 					Text(held.isEmpty ? "Go to deck ›" : "See all \(held.count) ›")

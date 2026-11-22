@@ -56,11 +56,15 @@ struct SimulateView: View {
 	/// the saved rows' "In portfolio" line follow it.
 	@ObservedObject private var portfolio = PaperPortfolio.shared
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack {
 			VStack(spacing: 0) {
-				ScrollView(showsIndicators: false) {
+				// The page keeps its scroll place across tab hops (owner, 2026-11-15; round 2 spec stage 2).
+				TabPageScroll(place: "simulate", showsIndicators: false) {
 					VStack(spacing: 18 * u) {
 						Group {
 							// The header scrolls with the content like Home's top nav (user, 2026-09-14:
@@ -71,6 +75,8 @@ struct SimulateView: View {
 										.font(StakFont.sora(26 * u, .semiBold))
 										.foregroundStyle(Color.white)
 										.frame(height: 33 * u) // 1:3916 line box (exact-design audit 2026-09-04)
+										// Page, section and card titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+										.accessibilityAddTraits(.isHeader)
 									Text("Pick from your saves. Paper money does the talking.")
 										.font(StakFont.geist(12 * u))
 										.foregroundStyle(Sim.muted)
@@ -161,6 +167,7 @@ struct SimulateView: View {
 								Text("Portfolio breakdown")
 									.font(StakFont.sora(16 * u, .semiBold))
 									.foregroundStyle(Sim.headerGray)
+									.accessibilityAddTraits(.isHeader)
 								Spacer()
 								Button(action: onOpenPortfolio) {
 									HStack(spacing: 5 * u) {
@@ -192,6 +199,12 @@ struct SimulateView: View {
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// Shared league (2026-11-16; design 9.13): a live account's standing and this week's board on every open.
+		// Nothing runs for the persona or a local account.
+		.task {
+			League.shared.refreshMe()
+			League.shared.refreshBoard("week")
+		}
 	}
 
 	/// The tapped row's ticket: raised to the shell when it hosts the
@@ -258,6 +271,7 @@ struct SimulateView: View {
 			.font(StakFont.sora(16 * figmaUnit, .semiBold))
 			.foregroundStyle(Sim.headerGray)
 			.frame(maxWidth: .infinity, alignment: .leading)
+			.accessibilityAddTraits(.isHeader)
 	}
 }
 
@@ -270,8 +284,10 @@ private struct ScoreHero: View {
 	var empty: Bool = false
 
 	@ObservedObject private var portfolio = PaperPortfolio.shared
-	/// Codex audit (2026-09-04): the live range - 3M as authored (1:3935).
-	@State private var range = "3M"
+	/// Codex audit (2026-09-04): the live range - 3M as authored (1:3935). Keep place (round 2 follow-up I7): the
+	/// pill picked last this session comes back with the page a tab hop rebuilds, as android's saved state keeps it
+	/// (TabScrollPlaces).
+	@State private var range = TabScrollPlaces.shared.simulateRange
 
 	/// "$10,240.00" split at the point: the 44 figure and the 18 cents.
 	private var figure: (whole: String, cents: String) {
@@ -280,14 +296,20 @@ private struct ScoreHero: View {
 		return (String(value[..<dot]), String(value[dot...]))
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
+		// The week line's ink: muted before any trade, else green up and red down (spec 1c).
+		let weekInk: Color = empty ? Sim.muted : (portfolio.weekUp ? Sim.green : Sim.red)
 		VStack(alignment: .leading, spacing: 11 * u) {
 			Group {
 				Text("PORTFOLIO VALUE")
 					.font(StakFont.geist(10 * u, .medium))
 					.tracking(0.9 * u)
 					.foregroundStyle(Sim.faint)
+					.accessibilityAddTraits(.isHeader)
 				HStack(alignment: .bottom, spacing: 0) {
 					Text(figure.whole)
 						.font(StakFont.sora(44 * u, .semiBold))
@@ -320,7 +342,9 @@ private struct ScoreHero: View {
 				// 1:6556: an account with no trades reads "No moves yet" in the muted ink.
 				Text(empty ? "No moves yet" : "\(portfolio.weekUp ? "▲" : "▼") \(portfolio.weekGainText) (\(portfolio.weekPctText)) this week")
 					.font(StakFont.geist(12 * u, .medium))
-					.foregroundStyle(empty ? Sim.muted : Sim.green)
+					// A losing week reads red, like its ▼ (owner, 2026-11-15; round 2 spec 1c) - mirrors
+					// android SimulateScreen.kt, which already follows weekUp.
+					.foregroundStyle(weekInk)
 				// The "#47 this week" chip sits on its own row of the column.
 				Button(action: onOpenLeaderboard) {
 					// 1:6559 authors the rankless chip as "Unranked".
@@ -345,7 +369,7 @@ private struct ScoreHero: View {
 			}
 			HStack(spacing: 37 * u) {
 				ForEach(["1D", "1W", "1M", "3M", "YTD", "1Y"], id: \.self) { label in
-					Button { range = label } label: {
+					Button { range = label; TabScrollPlaces.shared.simulateRange = label } label: {
 						if label == range {
 							// The authored 39x22.5 teal chrome follows the selection.
 							Text(label)
@@ -384,6 +408,9 @@ private struct SavedStakRow: View {
 	let spec: BuySpec
 	let onBuy: (BuySpec) -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		HStack(spacing: 12 * u) {
@@ -416,6 +443,9 @@ struct BuyPill: View {
 	let text: String
 	let action: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Button(action: action) {
@@ -442,6 +472,9 @@ struct CenterLink: View {
 	let action: () -> Void
 	var centered: Bool = true
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Button(action: action) {
@@ -461,6 +494,9 @@ struct CenterLink: View {
 }
 
 private struct InsightCard: View {
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 8 * u) {
@@ -472,6 +508,7 @@ private struct InsightCard: View {
 					.font(StakFont.geist(10 * u, .medium))
 					.tracking(0.9 * u)
 					.foregroundStyle(Sim.faint)
+					.accessibilityAddTraits(.isHeader)
 			}
 			// The demo's authored insight; a new account reads its own picks (product audit, 2026-09-05).
 			Text(PaperPortfolio.shared.demo ? "Three chip stocks drove 70% of your gains this month. Your taste has a type." : StakInsights.simInsight())
@@ -494,6 +531,9 @@ private struct PickDuo: View {
 	let ticker: String
 	let sub: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -542,6 +582,9 @@ private struct HowItWorksCard: View {
 		("3", "Sell anytime and the cash returns to your balance.")
 	]
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 10 * u) {
@@ -549,6 +592,7 @@ private struct HowItWorksCard: View {
 				.font(StakFont.geist(10 * u, .medium))
 				.tracking(0.9 * u)
 				.foregroundStyle(Sim.faint)
+				.accessibilityAddTraits(.isHeader)
 			ForEach(rules, id: \.0) { n, rule in
 				// 1:3995 (exact-design audit 2026-09-04): pill and line share the row's top edge.
 				HStack(alignment: .top, spacing: 10 * u) {
@@ -606,6 +650,9 @@ struct PortfolioRow<Trailing: View>: View {
 		self.subLight = subLight
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Button(action: action) {
@@ -661,12 +708,16 @@ extension PortfolioRow where Trailing == EmptyView {
 
 /// Allocation — Simulate's donut + the 42/25/17/8/8 sector bars.
 private struct SimAllocationCard: View {
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 16 * u) {
 			Text("Allocation")
 				.font(StakFont.sora(15 * u, .semiBold))
 				.foregroundStyle(Color.white)
+				.accessibilityAddTraits(.isHeader)
 			if PaperPortfolio.shared.demo {
 				Image("SimDonut")
 					.resizable()
@@ -714,6 +765,9 @@ struct SimSector: View {
 	let color: Color
 	let fill: CGFloat
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 6 * u) {
@@ -740,6 +794,11 @@ struct SimSector: View {
 private struct BoardCard: View {
 	let onOpenLeaderboard: () -> Void
 	@ObservedObject private var portfolio = PaperPortfolio.shared
+	/// Shared league (2026-11-16): a live account's week board. Private wrapped state - not a memberwise argument.
+	@ObservedObject private var league = League.shared
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -749,13 +808,22 @@ private struct BoardCard: View {
 					.font(StakFont.geist(10 * u, .medium))
 					.tracking(0.9 * u)
 					.foregroundStyle(Sim.faint)
+					.accessibilityAddTraits(.isHeader)
 				Spacer()
 				Text("Trailing 7 days")
 					.font(StakFont.geist(10 * u))
 					.foregroundStyle(Sim.faint)
 			}
-			boardRow(rank: "1", name: "Maya A.", pct: "+9.4%", you: false)
-			boardRow(rank: "2", name: "Jide O.", pct: "+8.8%", you: false)
+			if league.isLive {
+				// Shared league (owner, 2026-11-16; design 11.3): this week's first two players, real names and returns -
+				// none until the board arrives, never the persona's.
+				ForEach(Array((league.weekBoard?.top ?? []).prefix(2))) { row in
+					boardRow(rank: String(row.rank), name: row.displayName, pct: PaperPortfolio.signedPct(row.returnPct), you: false)
+				}
+			} else {
+				boardRow(rank: "1", name: "Maya A.", pct: "+9.4%", you: false)
+				boardRow(rank: "2", name: "Jide O.", pct: "+8.8%", you: false)
+			}
 			// Audit item 6: the You row quotes the hero's week (1:3898 authored +4.2% here, +1.9% above).
 			// Authored board figures (1:4111 +4.2%; user, 2026-09-04 (CHINEDU 07 · Simulate 423:1007): the authored look wins).
 			boardRow(rank: portfolio.rank.map(String.init) ?? "—", name: "You", pct: portfolio.demo ? "+4.2%" : portfolio.weekPctText, you: true)
@@ -796,8 +864,22 @@ private struct BoardCard: View {
 /// after the fill so the wash sits under it.
 extension View {
 	func tealShadow(dy: CGFloat, blur: CGFloat, alpha: Double, radius: CGFloat = 6) -> some View {
+		modifier(TealShadow(dy: dy, blur: blur, alpha: alpha, radius: radius))
+	}
+}
+
+/// tealShadow's drawing as a modifier, so it reads the window's unit like every view (owner pick C, 2026-11-16).
+private struct TealShadow: ViewModifier {
+	let dy: CGFloat
+	let blur: CGFloat
+	let alpha: Double
+	let radius: CGFloat
+	/// The window's artboard unit (StakWindow). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
+	func body(content: Content) -> some View {
 		let u = figmaUnit
-		return background {
+		return content.background {
 			RoundedRectangle(cornerRadius: radius * u)
 				.fill(Color(argb: 0xFF52AAC7))
 				.opacity(alpha)
@@ -815,12 +897,16 @@ struct EmptyStateCard: View {
 	var link: String? = nil
 	var onLink: () -> Void = {}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 6 * u) {
 			Text(title)
 				.font(StakFont.sora(15 * u, .semiBold))
 				.foregroundStyle(StakColors.textPrimary)
+				.accessibilityAddTraits(.isHeader)
 			Text(text)
 				.font(StakFont.geist(13 * u))
 				.stakLineHeight(19 * u, size: 13 * u, face: .geist)

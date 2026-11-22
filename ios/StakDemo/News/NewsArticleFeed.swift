@@ -40,8 +40,17 @@ enum NewsArticleFeed {
 		let held = MyStakHoldings.shared.tickers
 		let appleStory = article(apple)
 		if appleStory.relatedTickers.contains(where: { held.contains($0) }) { return appleStory }
-		return articles.first { $0.id != marketTile && $0.relatedTickers.contains(where: { held.contains($0) }) }
+		return articles.first { isListed($0) && $0.id != marketTile && $0.relatedTickers.contains(where: { held.contains($0) }) }
 	}
+
+	/// Stories reached by id only (owner, 2026-11-15: the NVDA up-day story behind the persona's "NVDA is
+	/// up 4.2% today" inbox row; round 2 spec 1b). The article pager opens them - they stay in `pageOrder` -
+	/// but no For You / Markets row, tile, search result or READ NEXT lists them, so the authored News
+	/// listing stands at rest (stak-rules 2.6). Mirrors android Article.listed = false.
+	private static let unlisted: Set<String> = ["nvda-up-day"]
+
+	/// True when a News listing may show the story.
+	private static func isListed(_ article: Article) -> Bool { !unlisted.contains(article.id) }
 
 	/// The served demo payload's off-topic story - see the gate below.
 	private static let offTopic = "wimbledon-final"
@@ -120,7 +129,9 @@ enum NewsArticleFeed {
 				"The real verdict comes on July 30, when Apple reports fiscal third-quarter results. Wall Street is penciling in revenue of around 108 billion dollars, but the number everyone will hunt for is any early read on how the new lineup, and its price tags, are actually selling.",
 			],
 			media: NewsMedia.demo(),
-			shareText: "Apple climbs 5% on foldable iPhone push - read it on STAK: https://stak.app/news/apple-foldable-iphone-push",
+			// The link names the story's own id, like every other story's (owner, 2026-11-15; round 2 spec stage 3:
+			// it read "apple-foldable-iphone-push", an id no page carries).
+			shareText: "Apple climbs 5% on foldable iPhone push - read it on STAK: https://stak.app/news/apple-foldable",
 			gist: [
 				"Apple rose about 5% on plans for its widest iPhone lineup yet.",
 				"It raised foldable orders to 10 million units, a show of confidence.",
@@ -355,6 +366,35 @@ enum NewsArticleFeed {
 			// Chip-fab engineer b-roll (Mixkit, verified direct stream).
 			media: .video(url: "https://voa-video-ns.akamaized.net/pangeavideo/2024/04/0/01/01000000-0aff-0242-4978-08dc5a5cdef2_480p.mp4?cb=eddaa30b3", posterAsset: nil, posterUrl: "https://gdb.voanews.com/89efc172-826e-45dd-ad20-df3a903817f7_w1080_h608.jpg", sourceLink: "https://www.voanews.com/a/7566533.html")
 		),
+		// "Tap to see why" (owner, 2026-11-15): the persona's inbox row "NVDA is up 4.2% today" opens
+		// the story behind the move - the owner's up-day story, authored copy identical on both
+		// platforms (round 2 spec 1b). Reached by id only (`unlisted` above): no News row lists it,
+		// and it is the article pager's last page. The hero reuses NVDA's clip and poster from
+		// nvda-lags-rally; the byline is the spec's literal "Today"; its price card reads the day's
+		// move (storyMoves below). Mirrors android NewsArticleFeed.kt.
+		demo(
+			"nvda-up-day", "Tech & AI",
+			"Nvidia climbs 4% as AI chip orders stack up",
+			"Big cloud buyers raised their spending plans again, and the stock that sells the shovels for the AI gold rush led the market higher.",
+			[
+				// "today", not "on Thursday": the byline reads "Today" (round 2 follow-up I27; the same words on android).
+				"Nvidia shares climbed about 4 percent today after several of the biggest cloud companies said they would spend more on AI data centers next year. Those companies are Nvidia's largest customers, and their budgets decide how many of its chips get sold.",
+				"Demand has been running ahead of what Nvidia can ship for months, which lets it keep prices high. Investors read the new spending plans as a sign that the gap will not close soon.",
+				"Big single-day gains can fade. Chip stocks swing hard in both directions, so a strong day says more about expectations than about what Nvidia will earn next quarter.",
+			],
+			[
+				"Nvidia rose about 4% as cloud companies lifted AI spending plans.",
+				"Orders for its data-center chips are running ahead of supply.",
+				"Chip stocks moved up with it, but Nvidia led the group.",
+			],
+			"When the biggest buyers raise their budgets, the company selling the chips feels it first.",
+			"A data center is a warehouse full of computers. AI models run on special chips inside them, and Nvidia makes most of those chips, so more data centers usually means more Nvidia sales.",
+			["Nvidia", "Tech"],
+			"Reuters", "Today", "· Today · 3 min read",
+			nil, ["NVDA"],
+			// nvda-lags-rally's NVIDIA RTX graphics-card b-roll and poster, reused as written.
+			media: .video(url: "https://pdl-iphone-cnbc-com.akamaized.net/7000396229/a2927310-c652-11f0-afc8-d79487fce04e/1763671856-42633094871-hd_L.mp4", posterAsset: nil, posterUrl: "https://image.cnbcfm.com/api/v1/image/108229488-17636718631763671856-42633094871-1080pnbcnews.jpg?v=1763671862&w=1280&h=720", sourceLink: "https://www.cnbc.com/video/2025/11/20/dan-ives-nvidia-put-up-a-masterpiece-quarter-and-threw-ai-bubble-out-the-window.html")
+		),
 		// OFF-TOPIC by design: a general-pool story with no market topic
 		// and no related stock. It is SERVED (it sits in the For You
 		// payload) but `isStockNews` drops it, so it never renders -
@@ -386,6 +426,19 @@ enum NewsArticleFeed {
 
 	/// The story's primary ticker, or nil for an unknown id (never the fallback story's).
 	static func ticker(of id: String) -> String? { articles.first { $0.id == id }?.ticker }
+
+	/// True when the article pager can open the story (`pageOrder`, the strict stock-news gate): an inbox
+	/// row's story target opens only such an id, because `article(_:)` falls back to the Apple story and the
+	/// off-topic story never renders (owner, 2026-11-15; round 2 spec 1a). Mirrors android hasStory.
+	static func hasArticle(_ id: String) -> Bool { pageOrder.contains(id) }
+
+	/// The stock story a headline belongs to - a stock page's News signal tile opens it (owner,
+	/// 2026-11-15: "Tap to see why"; round 2 spec 1a). The tile reads the story's own headline, whole
+	/// or as the start of its longer tile line ("Nvidia lags the chip rally it kicked off as orders
+	/// pile up"); nil leaves the tile as drawn until the backend serves story ids. Mirrors android.
+	static func storyId(headline: String) -> String? {
+		articles.first { a in isStockNews(a) && (headline == a.headline || headline.hasPrefix(a.headline + " ")) }?.id
+	}
 
 	/// The article page's swipe order (user, 2026-08-31: "swipe to get the
 	/// previous/next news - social media vibes"): every served story in the
@@ -425,19 +478,19 @@ enum NewsArticleFeed {
 		let curated = forYouIds.compactMap { id in articles.first { $0.id == id } }
 		let rest = articles.filter { a in !curated.contains { $0.id == a.id } }
 		return (curated + rest)
-			.filter { a in isStockNews(a) && a.category != "Markets" && a.relatedTickers.contains { held.contains($0) } }
+			.filter { a in isListed(a) && isStockNews(a) && a.category != "Markets" && a.relatedTickers.contains { held.contains($0) } }
 	}
 
 	/// The Markets rows - strict stock news only.
 	static func markets() -> [Article] {
 		let chosen = Set(forYou().map(\.id))
-		let pool = articles.filter { isStockNews($0) && !chosen.contains($0.id) }
+		let pool = articles.filter { isListed($0) && isStockNews($0) && !chosen.contains($0.id) }
 		return pool.filter { $0.category == "Markets" } + pool.filter { $0.category != "Markets" }
 	}
 
 	/// The article page's READ NEXT rows - two other row-presented stories.
 	static func readNext(excluding: String) -> [Article] {
-		Array(articles.filter { isStockNews($0) && $0.thumb != nil && $0.id != excluding }.prefix(2))
+		Array(articles.filter { isListed($0) && isStockNews($0) && $0.thumb != nil && $0.id != excluding }.prefix(2))
 	}
 
 	/// The story's stock module - name, quote and key stats for the
@@ -506,6 +559,21 @@ enum NewsArticleFeed {
 		let pct = live.change.filter { $0.isNumber || $0 == "." }
 		return StockFacts(
 			name: facts.name, shortName: facts.shortName, price: live.price, change: (live.up ? "+" : "-") + pct + "% today", up: live.up,
+			marketCap: facts.marketCap, peRatio: facts.peRatio, dayRange: facts.dayRange, volume: facts.volume, week52: facts.week52, divYield: facts.divYield
+		)
+	}
+
+	/// A story written about one day's move shows that move on its price card, whatever the shared quote
+	/// reads (owner, 2026-11-15: the NVDA up-day story reads NVDA up 4.2% today; round 2 spec 1b). Same
+	/// "+N% today" form as the quotes above. Mirrors android NewsArticleFeed.kt.
+	private static let storyMoves: [String: String] = ["nvda-up-day": "+4.2% today"]
+
+	/// The stock module on a story's page: the ticker's served facts, carrying the story's own move when it has one.
+	static func stockFacts(_ ticker: String, story: String) -> StockFacts {
+		let facts = stockFacts(ticker)
+		guard let move = storyMoves[story] else { return facts }
+		return StockFacts(
+			name: facts.name, shortName: facts.shortName, price: facts.price, change: move, up: !move.hasPrefix("-"),
 			marketCap: facts.marketCap, peRatio: facts.peRatio, dayRange: facts.dayRange, volume: facts.volume, week52: facts.week52, divYield: facts.divYield
 		)
 	}

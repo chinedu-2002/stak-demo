@@ -32,7 +32,11 @@ final class PaperPortfolio: ObservableObject {
 	/// Limit orders waiting for their price, newest first (FigJam: Order pending).
 	@Published private(set) var openOrders: [OpenOrder] = []
 	/// All-time gain = today's value over the paper start (the demo's authored $240 falls out of its $10,240).
-	var allTimeGain: Double { portfolioValue - paperStart }
+	/// A live account's comes from the server's books (shared league, 2026-11-16).
+	var allTimeGain: Double {
+		if let live { return live.allTimeGain }
+		return portfolioValue - paperStart
+	}
 	@Published var cash: Double = 8800
 
 	/// The authored demo account, or a fresh one (product audit, 2026-09-05; mirrors Android).
@@ -40,13 +44,54 @@ final class PaperPortfolio: ObservableObject {
 	private var baseValue = 10240.0
 	private var baseCash = 8800.0
 
-	/// The leaderboard rank - the demo's authored #47; a new account is unranked until it has moves.
-	var rank: Int? { demo ? PaperPortfolio.weekRank : nil }
-	var weekUp: Bool { demo ? true : allTimeGain >= 0 }
-	var weekGainText: String { demo ? PaperPortfolio.weekGain : PaperPortfolio.signedWhole(allTimeGain) }
-	var weekPctText: String { demo ? PaperPortfolio.weekPct : PaperPortfolio.signedPct(allTimeGain / paperStart * 100) }
+	/// Shared league (owner, 2026-11-16; design 11.1): a live account's figures from the server's books (GET
+	/// /api/league/me or an order's answer, League.apply). Nil for the persona and local accounts, whose getters
+	/// below run exactly as before. Mirrors android PaperPortfolio.live.
+	@Published private(set) var live: LiveFigures? = nil
+
+	/// A live account's standing: value and gains in dollars, the trailing 7 days' return in percent, its rank on
+	/// this week's board (nil = unranked) and its open positions.
+	struct LiveFigures {
+		let value: Double
+		let allTimeGain: Double
+		let weekGain: Double
+		let weekPct: Double
+		let weekRank: Int?
+		let picks: Int
+	}
+
+	/// The leaderboard rank - the demo's authored #47; a new account is unranked until it has moves; a live
+	/// account's is its place on this week's board.
+	var rank: Int? {
+		if let live { return live.weekRank }
+		return demo ? PaperPortfolio.weekRank : nil
+	}
+	var weekUp: Bool {
+		if let live { return live.weekGain >= 0 }
+		return demo ? true : allTimeGain >= 0
+	}
+	var weekGainText: String {
+		if let live { return PaperPortfolio.signedWhole(live.weekGain) }
+		return demo ? PaperPortfolio.weekGain : PaperPortfolio.signedWhole(allTimeGain)
+	}
+	var weekPctText: String {
+		if let live { return PaperPortfolio.signedPct(live.weekPct) }
+		return demo ? PaperPortfolio.weekPct : PaperPortfolio.signedPct(allTimeGain / paperStart * 100)
+	}
 	/// "12 picks" is authored for the demo (its rows list six); a new account counts its own.
-	var pickCountLabel: Int { demo ? 12 + (positions.count - PaperPortfolio.authoredRows.count) : positions.count }
+	var pickCountLabel: Int {
+		if let live { return live.picks }
+		return demo ? 12 + (positions.count - PaperPortfolio.authoredRows.count) : positions.count
+	}
+
+	/// Shared league (design 11.1): a live account's ledger as the server keeps it - its figures, cash, positions
+	/// and realized rows replace the local ones and are never written to the local `portfolio` key.
+	func applyLive(_ figures: LiveFigures, cash: Double, positions: [Position], realized: [Realized]) {
+		live = figures
+		self.cash = cash
+		self.positions = positions
+		self.realized = realized
+	}
 
 	/// "1 pick" / "12 picks" (product audit, 2026-09-05: a first buy read "1 picks").
 	var pickCountText: String { pickCountLabel == 1 ? "1 pick" : "\(pickCountLabel) picks" }
@@ -54,6 +99,8 @@ final class PaperPortfolio: ObservableObject {
 	/// Seeds the authored demo history or clears everything to $10,000 of untouched paper cash.
 	func reset(demo: Bool) {
 		self.demo = demo
+		// A live account's figures come back from League.load() (its cache) right after this reset.
+		live = nil
 		newStake = 0
 		openOrders = []
 		// The persona's authored history as a trade log: a buy per seeded row on its
@@ -104,6 +151,8 @@ final class PaperPortfolio: ObservableObject {
 	}
 
 	private func persist() {
+		// A live account's ledger is the server's: nothing of it is written here (design 11.1).
+		guard live == nil else { return }
 		let ledger = Ledger(cash: cash, newStake: newStake, positions: positions, realized: realized, trades: trades, orders: openOrders)
 		if let data = try? JSONEncoder().encode(ledger) { StakStore.set(data, for: "portfolio") }
 	}
@@ -238,7 +287,11 @@ final class PaperPortfolio: ObservableObject {
 
 	/// The authored $10,240.00 (1:3898) plus whatever cash moved since. A reserved limit
 	/// stake stays the account's money until it fills or is cancelled (review 2026-09-14).
-	var portfolioValue: Double { baseValue + (cash - baseCash) + newStake + openOrders.reduce(0) { $0 + $1.amount } }
+	/// A live account's value is the server's (shared league, 2026-11-16).
+	var portfolioValue: Double {
+		if let live { return live.value }
+		return baseValue + (cash - baseCash) + newStake + openOrders.reduce(0) { $0 + $1.amount }
+	}
 	var pickCount: Int { positions.count }
 
 	func holds(_ symbol: String) -> Bool {

@@ -25,6 +25,10 @@ final class UserProfile: ObservableObject {
 	@Published var goal: Int = -1
 	/// 05 Risk card index, -1 until answered (TasteModel.risk*).
 	@Published var risk: Int = -1
+	/// Your plan's daily goal: 4, 8 or 12 cards; 0 = none (the persona, older accounts) - P9, owner pick 2026-11-16.
+	/// Read by Discover's "Daily goal done" pill (DeckSession) and Profile · Taste & risk's Daily goal row. Mirrors android
+	/// UserProfile.dailyGoal.
+	@Published var dailyGoal: Int = 0
 	/// 08 Permissions: the user's answer, and the OS grant when it was asked (product audit, 2026-09-05).
 	@Published var notificationsOn: Bool = true
 	/// 08 Permissions "Account security": a signed-in user unlocks with Face ID / Touch ID / the passcode before Home (Codex review, PR #167).

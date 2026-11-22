@@ -9,6 +9,9 @@ struct DonutRing: View {
 	let colors: [Color]
 	let size: CGFloat
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		let stroke = 28 * u

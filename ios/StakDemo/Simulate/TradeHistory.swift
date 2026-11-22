@@ -6,6 +6,9 @@ import SwiftUI
 struct PortfolioKicker: View {
 	let text: String
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(text)

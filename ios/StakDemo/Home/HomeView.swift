@@ -97,6 +97,17 @@ struct HomeView: View {
 	var onOpenStock: (String) -> Void = { _ in }
 	/// A saved stock opens the My STAK flavour of Stock Detail (review 2026-09-14).
 	var onOpenSavedStock: (String) -> Void = { _ in }
+	/// The app coming back to the foreground renews the day's deck, so Go to Deck never opens a stale
+	/// day (owner, 2026-11-15; round 2 spec 1d). Private wrapped state - not a memberwise argument.
+	@Environment(\.scenePhase) private var scenePhase
+	/// A page pushed over the tabs, or the account lock's gate, covers Home (MainTabsView keeps this page
+	/// mounted under both): the Market Mood gauge's idle breathe stops until Home is seen again (owner,
+	/// 2026-11-15; round 2 spec stage 2, follow-up I20), and Home shown again refreshes the deck's day like
+	/// android's ON_RESUME (follow-up I21). Declared last - memberwise order.
+	var covered: Bool = false
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -104,13 +115,14 @@ struct HomeView: View {
 			ZStack(alignment: .bottom) {
 				// Dev-ready Home Main (118:1633): the top nav SCROLLS with the
 				// content — the greeting block lives inside scroll content.
-				ScrollView {
+				// The page keeps its scroll place across tab hops (owner, 2026-11-15; round 2 spec stage 2).
+				TabPageScroll(place: "home") {
 					VStack(spacing: 0) {
 						TopNav(onProfile: onProfile, onBell: onBell)
 							.padding(.horizontal, 17 * u)
 						Spacer().frame(height: 21 * u)
 						VStack(spacing: 0) {
-							MarketMoodCard(onOpenNews: onOpenNews)
+							MarketMoodCard(onOpenNews: onOpenNews, covered: covered)
 							Spacer().frame(height: 10 * u)
 							WhyThisMattersCard(onOpenMyStak: onOpenMyStak)
 							Spacer().frame(height: 20 * u)
@@ -148,6 +160,17 @@ struct HomeView: View {
 			.frame(maxWidth: .infinity, maxHeight: .infinity)
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// The deck renews each morning (owner, 2026-11-15; round 2 spec 1d): Home appearing, or the app
+		// returning to the foreground, starts a later day's deck. Mirrors android HomeScreen.kt.
+		.onAppear { DeckSession.shared.refreshDay() }
+		.onChange(of: scenePhase) { _, phase in
+			if phase == .active { DeckSession.shared.refreshDay() }
+		}
+		// Back from a pushed page, or unlocked, Home shows again: android's ON_RESUME refreshes it there too
+		// (round 2 follow-up I21).
+		.onChange(of: covered) { _, isCovered in
+			if !isCovered { DeckSession.shared.refreshDay() }
+		}
 	}
 }
 
@@ -162,6 +185,9 @@ private struct TopNav: View {
 	/// 30s so an open app rolls over at noon / 5pm.
 	@State private var greeting = Greeting.now()
 	private let clock = Timer.publish(every: 30, on: .main, in: .common).autoconnect()
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -192,7 +218,13 @@ private struct TopNav: View {
 				}
 				.contentShape(Rectangle())
 				.onTapGesture { onBell() }
+				// Screen readers (owner, 2026-11-15; round 2 spec stage 2): one element announced as a
+				// button, the unread dot spoken as its value, activated like the tap. No pixel changes.
+				.accessibilityElement(children: .ignore)
 				.accessibilityLabel("Notifications")
+				.accessibilityValue(notifications.hasUnread ? "\(notifications.unreadCount) new" : "")
+				.accessibilityAddTraits(.isButton)
+				.accessibilityAction { onBell() }
 				Spacer().frame(width: 4 * u)
 				Button(action: onProfile) {
 					ZStack {
@@ -228,6 +260,8 @@ private struct TopNav: View {
 				.font(StakFont.sora(16 * u, .semiBold))
 				.stakLineHeight(20 * u, size: 16 * u, face: .sora)
 				.foregroundStyle(Color.white)
+				// The page's heading for screen readers, as android marks it (round 2 follow-up I10). No pixel changes.
+				.accessibilityAddTraits(.isHeader)
 		}
 		.padding(.top, 22 * u)
 		.frame(maxWidth: .infinity, alignment: .leading)
@@ -238,8 +272,14 @@ private struct TopNav: View {
 /// Market Mood — 350x397 #171d2c card with the clipped news-deck stack.
 private struct MarketMoodCard: View {
 	let onOpenNews: () -> Void
+	/// A pushed page or the lock gate covers Home: the gauge stops breathing (owner, 2026-11-15; round 2 spec
+	/// stage 2, follow-up I20). Declared after onOpenNews - memberwise order; HomeView passes it second.
+	var covered: Bool = false
 
 	@StateObject private var deckDrags = DeckDragState()
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -269,12 +309,17 @@ private struct MarketMoodCard: View {
 				// Decorative copy: clipped() limits drawing, not hit testing -
 				// without this the band eats the deck's drags (audit 2026-08-25).
 				.allowsHitTesting(false)
+				// Nor does VoiceOver read the copy: the crisp deck above already reads each story once
+				// (android clears the band's semantics; round 2 follow-up I12).
+				.accessibilityHidden(true)
 			HStack(spacing: 0) {
 				VStack(alignment: .leading, spacing: 4 * u) {
 					Text("Market Mood")
 						.font(StakFont.sora(20 * u, .medium))
 						.stakLineHeight(25 * u, size: 20 * u, face: .sora)
 						.foregroundStyle(Color.white)
+						// Card titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+						.accessibilityAddTraits(.isHeader)
 					// Backend-served with the mood score in production (the words
 					// change with the market); authored demo copy this phase.
 					(
@@ -290,7 +335,7 @@ private struct MarketMoodCard: View {
 				}
 				.frame(width: 180 * u, alignment: .leading)
 				Spacer().frame(width: 46 * u)
-				MarketMoodGauge()
+				MarketMoodGauge(covered: covered)
 			}
 			// 118:1690 centres at 50%+0.45 (row left 34, gauge at 260 in the
 			// render); plain centring lands at 33.55 - exact-design audit 2026-09-04.
@@ -319,6 +364,9 @@ private struct NewsDeck: View {
 	/// Absolute-translation tracker so drags accumulate clamped DELTAS like
 	/// the Android build (reversing after over-drag responds immediately).
 	@State private var lastDragY: CGFloat = 0
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -389,6 +437,9 @@ private struct NewsDeckCard: View {
 	let card: DeckCard
 	let story: NewsDeckFeed.Story
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: card.titleBodyGap * u) {
@@ -416,6 +467,9 @@ private struct NewsDeckCard: View {
 private struct WhyThisMattersCard: View {
 	let onOpenMyStak: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack {
@@ -437,6 +491,7 @@ private struct WhyThisMattersCard: View {
 					// exact-design audit 2026-09-04.
 					.frame(height: 15 * u)
 					.foregroundStyle(Color.white)
+					.accessibilityAddTraits(.isHeader)
 				// Backend-served summary of why today's news matters to THIS
 				// user (holdings + risk profile); authored demo copy this phase.
 				Text(WhyThisMattersFeed.body())
@@ -467,9 +522,22 @@ private struct DeckBanner: View {
 	let onOpenDeck: () -> Void
 	/// Added 2026-11-15, after onOpenDeck: callers pass (onOpenDeck:, firstRun:) in this order.
 	let firstRun: Bool
+	/// Observed (owner's pick, idea 3, 2026-11-15): the sentence follows today's run and the streak, and HomeView's
+	/// refreshDay() (appear, foreground, uncovered) lands a new day's run here. Private wrapped state - not a
+	/// memberwise argument; callers keep passing (onOpenDeck:, firstRun:).
+	@ObservedObject private var session = DeckSession.shared
+	/// Observed: a save or an Unsave can empty the account's deck, which reads as done (idea 3).
+	@ObservedObject private var holdings = MyStakHoldings.shared
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
+		// Today's deck in one sentence (owner's pick, idea 3, 2026-11-15; picks spec): the cards left, the day
+		// streak, or done until tomorrow - and before the first swipe the authored line, so the persona's Home
+		// stays the frame. DeckSession.bannerLine is the one pure function, mirrored by android's.
+		let line: String = DeckSession.bannerLine(seen: session.seen, streak: session.currentStreak(), deckEmpty: session.noCardsLeft(holdings: holdings))
 		ZStack {
 			// The illustration zone of the frame (box + coins + shadow), cropped
 			// from the banner render so its pose is exact; the teal it carries is
@@ -485,8 +553,11 @@ private struct DeckBanner: View {
 			VStack(alignment: .leading, spacing: (firstRun ? 10 : 8) * u) {
 				// Hard one sentence (owner, 2026-11-15): whatever copy this banner is given, it
 				// shows one sentence within the budget (Components/CopyLimits.swift).
-				Text(CopyLimits.hardSentence("Take your first deck to build your taste", maxChars: CopyLimits.bannerMaxChars))
+				Text(CopyLimits.hardSentence(line, maxChars: CopyLimits.bannerMaxChars))
 					.font(StakFont.geist(12 * u, .light))
+					// Two lines kept, as authored (1:1090 / 1:951): a one-line deck sentence no longer lifts
+					// the Go to Deck chip 15u. Mirrors android HomeScreen.kt DeckBanner minLines = 2 (2026-11-16).
+					.lineLimit(2, reservesSpace: true)
 					// 118:1722 pitch 15 vs Geist's natural 15.6: additive lineSpacing
 					// cannot go negative, so 0 (was +3 -> 18.6) - exact-design audit
 					// 2026-09-04.
@@ -524,6 +595,9 @@ private struct DeckBanner: View {
 /// pill 105px below the overlay's top edge (1:958: overlay y629, pill y734).
 private struct FirstRunOverlay: View {
 	let onSeeTodaysPick: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -602,11 +676,37 @@ struct MarketMoodGauge: View {
 	/// Shared with the News mood row (Codex audit 2026-09-04), which passes
 	/// 40.97 / 56.9018 so the compact gauge is this same drawing.
 	var scale: CGFloat = 1
+	/// A pushed page or the lock gate covers Home: the breathe stops until the gauge is seen again (owner,
+	/// 2026-11-15; round 2 spec stage 2, follow-up I20). Declared after scale - memberwise order;
+	/// MarketMoodCard passes it alone.
+	var covered: Bool = false
 	/// Needle pose in math degrees CCW from +x — rests at the authored
 	/// default; no entry sweep (the frame's pose is the rest state).
 	@State private var sweepDeg: Double = MarketMoodFeed.demoAngleDeg
-	/// Breathe offset in math degrees, -0.8...0.8 autoreversing over 2.4s.
+	/// Breathe offset in math degrees, -0.8...0.8 autoreversing over 2.4s; 0 (the authored pose) while
+	/// the breathe is off.
 	@State private var wobbleDeg: Double = -0.8
+	/// Which start of the breathe is current: a stop made before a queued start lands cancels that start
+	/// (the deck's flyGen guard, Discover/DiscoverView.swift).
+	@State private var breathGen = 0
+	/// Reduce Motion (Settings > Accessibility > Motion) holds the needle still on its authored pose
+	/// (owner, 2026-11-15; round 2 spec stage 2). Private wrapped state - not a memberwise argument.
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	/// The gauge is inside the screen: Home scrolled past the Market Mood card stops the breathe until the card
+	/// comes back (round 2 follow-up I20; android tests the gauge's bounds in its window the same way). Measured
+	/// in the global space against the window (stakFit) - it saves work only, nothing on screen changes. Private wrapped
+	/// state - not a memberwise argument.
+	@State private var onScreen = true
+
+	/// The idle breathe runs only while the gauge can be seen and motion is wanted: not under a pushed page or
+	/// the lock gate (`covered`), and not scrolled out of the screen.
+	private var breathes: Bool { !reduceMotion && !covered && onScreen }
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+	/// The window the on-screen test measures against (StakWindow; owner pick C, 2026-11-16): a Split View or Stage
+	/// Manager window is smaller than the iPad's screen. Private wrapped state - not a memberwise argument.
+	@Environment(\.stakFit) private var stakFit
 
 	var body: some View {
 		let u = figmaUnit * scale
@@ -628,16 +728,47 @@ struct MarketMoodGauge: View {
 				)
 		}
 		.frame(width: 56.9018 * u, height: 28.8371 * u)
-		.onAppear {
-			// Idle breathe, tween 2400 EaseInOutSine reversing (cubic-bezier
-			// 0.37, 0, 0.63, 1 is the sine ease-in-out curve).
-			withAnimation(.timingCurve(0.37, 0, 0.63, 1, duration: 2.4).repeatForever(autoreverses: true)) {
-				wobbleDeg = 0.8
+		.background {
+			// Where the gauge is on the screen, read as the page scrolls (round 2 follow-up I20). A background
+			// takes the gauge's own frame and draws nothing.
+			GeometryReader { g in
+				let visible: Bool = g.frame(in: CoordinateSpace.global).intersects(CGRect(origin: .zero, size: stakFit.window))
+				Color.clear
+					.onAppear { onScreen = visible }
+					.onChange(of: visible) { _, now in onScreen = now }
 			}
+		}
+		.onAppear {
+			breathe(breathes)
 			// Moves to the live worldwide reading once it arrives (user's
 			// call, 2026-08-21); no-op while MarketMoodFeed.live is false.
 			MarketMoodFeed.refresh { angle in
 				withAnimation(.easeOut(duration: 0.9)) { sweepDeg = angle }
+			}
+		}
+		// Reduce Motion switched on, a page pushed over Home, the lock gate or the card scrolled off the
+		// screen stops the breathe; seen again (and with motion wanted) it starts again (owner, 2026-11-15;
+		// round 2 spec stage 2, follow-up I20).
+		.onChange(of: breathes) { _, on in breathe(on) }
+	}
+
+	/// Starts or stops the idle breathe. A change made without animation replaces the running repeat,
+	/// so a stop settles the needle on the authored pose (wobble 0); a start snaps to the low end and
+	/// begins the repeat one run-loop turn later, after that pose is drawn - the breathe then spans
+	/// -0.8...0.8 exactly as before. Android's gauge (ui/home/HomeScreen.kt) follows the same spec.
+	private func breathe(_ on: Bool) {
+		breathGen += 1
+		let gen = breathGen
+		var still = Transaction()
+		still.disablesAnimations = true
+		withTransaction(still) { wobbleDeg = on ? -0.8 : 0 }
+		guard on else { return }
+		DispatchQueue.main.async {
+			guard gen == breathGen else { return }
+			// Idle breathe, tween 2400 EaseInOutSine reversing (cubic-bezier
+			// 0.37, 0, 0.63, 1 is the sine ease-in-out curve).
+			withAnimation(.timingCurve(0.37, 0, 0.63, 1, duration: 2.4).repeatForever(autoreverses: true)) {
+				wobbleDeg = 0.8
 			}
 		}
 	}

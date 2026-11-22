@@ -21,12 +21,25 @@ final class StakNotifications: ObservableObject {
 		var target: Target = .discover
 	}
 
-	/// The stock, the paper pick, or the tab the information came from.
-	enum Target { case stock(String), pick(String), discover, news, simulate }
+	/// The stock, the paper pick, the story, or the tab the information came from.
+	enum Target {
+		case stock(String), pick(String), discover, news, simulate
+		/// The story behind a move (owner, 2026-11-15: a price-move row's "Tap to see why" opens the news
+		/// that explains it): the article page for `articleId`, pushed over the inbox so Back returns
+		/// there; an id the feed does not carry keeps the stock route for `symbol`. For move rows this
+		/// replaces the 2026-10-07 stock-page mapping. Mirrors android StakNotifications.kt Target.Story.
+		case story(articleId: String, symbol: String)
+		/// A price-move alert's own story page (owner, 2026-11-15: "it should be real based event happening";
+		/// round 2 spec stage 4): the live story `id` ("live-NVDA-20261113"), pushed over the inbox. A story the
+		/// account no longer keeps opens the stock page for `symbol` instead, as android's Target.Story does
+		/// (round 2 follow-up I24).
+		case live(id: String, symbol: String)
+	}
 
-	// The persona's inbox as authored (Chinedu_Mobile 1:5927, 2026-10-07).
+	// The persona's inbox as authored (Chinedu_Mobile 1:5927, 2026-10-07). The move row opens the owner's
+	// NVDA up-day story (round 2 spec 1a/1b, owner 2026-11-15); its copy and look are unchanged.
 	private static let demo: [Item] = [
-		Item(id: "nvda-up", title: "NVDA is up 4.2% today", body: "One of your picks is moving. Tap to see why.", time: "2h", target: .stock("NVDA")),
+		Item(id: "nvda-up", title: "NVDA is up 4.2% today", body: "One of your picks is moving. Tap to see why.", time: "2h", target: .story(articleId: "nvda-up-day", symbol: "NVDA")),
 		Item(id: "brief-ready", title: "Your daily brief is ready", body: "Three stories matter for your STAK this morning.", time: "8h", target: .news),
 		Item(id: "order-filled", title: "Practice order filled", body: "0.2048 NVDA at $122.10 · paper", time: "9h", target: .pick("NVDA")),
 		Item(id: "weekly-recap", title: "Weekly recap", body: "Your paper portfolio gained +1.9% last week.", time: "1d", today: false, target: .simulate),
@@ -60,9 +73,14 @@ final class StakNotifications: ObservableObject {
 		return "\(days / 7)w"
 	}
 
-	/// Derived from the account's live state, so a first save updates the inbox at once.
-	var items: [Item] { StakStore.demoAccount ? Self.demo : Self.welcome() }
+	/// Derived from the account's live state, so a first save updates the inbox at once. Price-move alerts come
+	/// first, newest first (round 2 spec stage 4).
+	var items: [Item] { live.map { Self.liveRow($0) } + (StakStore.demoAccount ? Self.demo : Self.welcome()) }
 	@Published private(set) var readIds: Set<String> = []
+	/// Price-move alerts from the STAK backend, newest first (owner, 2026-11-15; round 2 spec stage 4;
+	/// Live/PriceMoves.swift finds them): each one is an inbox row and the live story page it opens. Kept per
+	/// account (StakStore "live.stories"): the newest 20, none older than three days.
+	@Published private(set) var live: [LiveStory] = []
 
 	var unreadCount: Int { items.filter { !readIds.contains($0.id) }.count }
 	/// The Home bell's dot.
@@ -72,6 +90,47 @@ final class StakNotifications: ObservableObject {
 	func load() {
 		// StakStore.demoAccount, never Session.shared: this runs inside Session's init (Codex review, PR #167).
 		readIds = StakStore.stringSet("notif.read") ?? (StakStore.demoAccount ? Self.demoRead : [])
+		live = Self.kept(Self.storedLive())
+	}
+
+	/// A check's new alerts (PriceMoves): an alert for the same stock and trading day replaces the old one.
+	func addLive(_ stories: [LiveStory]) {
+		let ids = Set(stories.map(\.id))
+		live = Self.kept(stories + live.filter { !ids.contains($0.id) })
+		if let data = try? JSONEncoder().encode(live) { StakStore.set(data, for: "live.stories") }
+	}
+
+	/// The live story behind an alert id ("live-NVDA-20261113"), while the account keeps it.
+	func liveStory(_ id: String) -> LiveStory? {
+		live.first { $0.id == id }
+	}
+
+	/// "Just now", "5m", "2h", "1d": an alert row's age, and its story's on the live story page.
+	static func age(_ date: Date) -> String {
+		let minutes = Int(Date().timeIntervalSince(date) / 60)
+		if minutes < 1 { return "Just now" }
+		if minutes < 60 { return "\(minutes)m" }
+		if minutes < 24 * 60 { return "\(minutes / 60)h" }
+		return "\(minutes / (24 * 60))d"
+	}
+
+	/// An alert as a row: its title and its one-sentence reason, under TODAY when it came in today; it opens its
+	/// live story. Read state works as for every row: opening the inbox reads it.
+	private static func liveRow(_ story: LiveStory) -> Item {
+		let made = Date(timeIntervalSince1970: story.createdAt)
+		return Item(id: story.id, title: story.title, body: story.reason, time: age(made), today: Calendar.current.isDateInToday(made), target: .live(id: story.id, symbol: story.symbol))
+	}
+
+	private static func storedLive() -> [LiveStory] {
+		guard let data = StakStore.data("live.stories"), let stories = try? JSONDecoder().decode([LiveStory].self, from: data) else { return [] }
+		return stories
+	}
+
+	/// The newest 20, none older than three days.
+	private static func kept(_ stories: [LiveStory]) -> [LiveStory] {
+		let oldest = Date().timeIntervalSince1970 - 3 * 86400
+		let fresh = stories.filter { $0.createdAt >= oldest }
+		return Array(fresh.sorted { $0.createdAt > $1.createdAt }.prefix(20))
 	}
 
 	/// Opening the inbox reads everything - like an activity feed.

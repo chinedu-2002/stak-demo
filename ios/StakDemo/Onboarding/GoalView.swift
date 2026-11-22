@@ -20,7 +20,23 @@ struct GoalView: View {
 			onBack: onBack,
 			// Product audit (2026-09-05): nothing pre-selected; the answer shapes the
 			// taste reveal and the Profile chips.
-			onContinue: { choice in UserProfile.shared.goal = choice; onContinue() }
+			// P14 (owner pick, 2026-11-16): kept on the phone until the account exists (never in a retake).
+			onContinue: { choice in
+				UserProfile.shared.goal = choice
+				if !QuizRetake.active { OnboardingDraft.shared.goal = choice }
+				onContinue()
+			},
+			// P14: a return or a relaunch shows the card last continued with; a retake still starts unselected.
+			initialSelection: QuizRetake.active ? -1 : UserProfile.shared.goal,
+			// P2 (owner pick, 2026-11-16): the step bar at 4/6.
+			progress: 4.0 / 6.0,
+			// P3 + P4: the STAK mark's line per card, in card order (onboarding spec section 7).
+			reactions: [
+				"Good place to start. Every card ends with a plain tip.",
+				"Slow and steady. Try ideas first with practice money.",
+				"Then the deck is for you. Each card is one company.",
+				"No plan needed. Swipe, and save what catches your eye."
+			]
 		)
 	}
 }

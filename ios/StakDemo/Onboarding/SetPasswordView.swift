@@ -17,6 +17,9 @@ struct SetPasswordView: View {
 	}
 	private var confirmError: String? { AuthRules.confirmError(password, confirm) }
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack {

@@ -10,6 +10,9 @@ struct EmptyStateBlock: View {
 	let link: String
 	let onLink: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 10 * u) {
@@ -17,6 +20,8 @@ struct EmptyStateBlock: View {
 				.font(StakFont.sora(20 * u, .semiBold))
 				.foregroundStyle(StakColors.textPrimary)
 				.multilineTextAlignment(.center)
+				// The empty state's title reads as a heading (owner, 2026-11-15; round 2 spec stage 2).
+				.accessibilityAddTraits(.isHeader)
 			Text(body_)
 				.font(StakFont.geist(12 * u))
 				.stakLineHeight(16 * u, size: 12 * u, face: .geist)
@@ -32,6 +37,9 @@ struct EmptyStateBlock: View {
 struct DeckPill: View {
 	let text: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

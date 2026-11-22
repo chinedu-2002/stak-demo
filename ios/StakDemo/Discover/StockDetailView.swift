@@ -14,6 +14,12 @@ private let green = Color(argb: 0xFF2FD08A)
 /// Down moves (Codex parity audit 2026-09-04): the template only ever served up
 /// tickers; the same red the Simulate rows use, keyed on the ▼ glyph.
 private let red = Color(argb: 0xFFFF5A6A)
+/// Down moves read red, never in the gain colour (owner, 2026-11-15; round 2 spec 1c): a value that
+/// starts with ▼, ↓ or "-" (NKE's "▼ -1.6% at yesterday’s close", COST's "↓ 2.3% downside") takes the
+/// down red; every other value keeps the green. Mirrors android StockDetailScreen.kt.
+private func moveTint(_ value: String) -> Color {
+	(value.hasPrefix("\u{25BC}") || value.hasPrefix("\u{2193}") || value.hasPrefix("-")) ? red : green
+}
 /// "WALL ST. CONSENSUS · 42 ANALYSTS" -> "42" (every DetailFacts entry carries that form).
 /// Mirrors android StockDetailScreen.kt analystCount() (owner audit 2026-11-15).
 private func analystCountOf(_ consensus: String) -> String {
@@ -37,6 +43,9 @@ struct StockDetailView: View {
 	var onKeepExploring: (() -> Void)? = nil
 	var onPracticeBuyToSimulate: (() -> Void)? = nil
 	var onTab: ((MainTab) -> Void)? = nil
+	/// A News signal tile whose headline is a feed story opens that story (owner, 2026-11-15: "Tap to
+	/// see why"); nil leaves every tile as drawn. The init takes it last, defaulting to nil.
+	let onOpenArticle: ((String) -> Void)?
 
 	@State private var saved: Bool
 	@State private var showSuccess = false
@@ -54,7 +63,8 @@ struct StockDetailView: View {
 		onViewInMyStak: (() -> Void)? = nil,
 		onKeepExploring: (() -> Void)? = nil,
 		onPracticeBuyToSimulate: (() -> Void)? = nil,
-		onTab: ((MainTab) -> Void)? = nil
+		onTab: ((MainTab) -> Void)? = nil,
+		onOpenArticle: ((String) -> Void)? = nil
 	) {
 		self.onBack = onBack
 		self.fromMyStak = fromMyStak
@@ -63,6 +73,7 @@ struct StockDetailView: View {
 		self.onKeepExploring = onKeepExploring
 		self.onPracticeBuyToSimulate = onPracticeBuyToSimulate
 		self.onTab = onTab
+		self.onOpenArticle = onOpenArticle
 		// Codex audit (2026-09-04): saved follows the holdings store, like the deck card.
 		// The Discover entry follows THIS RUN's saves, like the deck's Save chip:
 		// 1:2382/1:2579 author "Unsaved" for a stock My STAK already lists, and
@@ -71,6 +82,9 @@ struct StockDetailView: View {
 		// opens saved. Mirrors android.
 		self._saved = State(initialValue: fromMyStak || DeckSession.shared.saved.contains(symbol))
 	}
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -86,6 +100,8 @@ struct StockDetailView: View {
 					Text(f.symbol)
 						.font(StakFont.sora(16 * u, .semiBold))
 						.foregroundStyle(Color.white)
+						// Page and card titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+						.accessibilityAddTraits(.isHeader)
 					Spacer()
 					ZStack {
 						Circle().fill(card)
@@ -98,6 +114,10 @@ struct StockDetailView: View {
 							.frame(width: 17 * u, height: 17 * u)
 					}
 					.frame(width: 40 * u, height: 40 * u)
+					// Drawn but inert (whether it is decorative is the owner's open question): VoiceOver skips
+					// it rather than offer a Share that does nothing, like Collection's menu circle; Android's
+					// glyph carries no description either (round 2 spec stage 2).
+					.accessibilityHidden(true)
 				}
 				.padding(.horizontal, 18 * u)
 				.padding(.vertical, 8 * u)
@@ -113,7 +133,8 @@ struct StockDetailView: View {
 								.foregroundStyle(bright)
 							Text(f.change)
 								.font(StakFont.geist(12 * u, .medium))
-								.foregroundStyle(f.change.hasPrefix("▼") ? red : green)
+								// The same down rule as every move on this page (owner, 2026-11-15; spec 1c).
+								.foregroundStyle(moveTint(f.change))
 						}
 						.frame(maxWidth: .infinity, alignment: .leading)
 						.padding(.horizontal, 20 * u)
@@ -131,7 +152,7 @@ struct StockDetailView: View {
 							RiskFitCard(f: f)
 							NumbersCard(f: f)
 							AnalystCard(f: f, open: $analystOpen, fromMyStak: fromMyStak)
-							NewsSignalCard(f: f)
+							NewsSignalCard(f: f, onOpenArticle: onOpenArticle)
 							CompareCard(f: f)
 							HStack(alignment: .top, spacing: 8 * u) {
 								Text("TIP")
@@ -158,9 +179,10 @@ struct StockDetailView: View {
 								// the authored Back -> Collection, Instant (16:1012).
 								// Mirrors android ui/discover/StockDetailScreen.kt.
 								DetailSecondary(text: "Unsave") {
-									// Unsave clears this run's deck save too (Codex review, PR #167).
-									DeckSession.shared.saved.remove(f.symbol)
-									MyStakHoldings.shared.remove(f.symbol); NewsSaves.shared.removeStories(ticker: f.symbol)
+									// Unsave clears this run's deck save too (Codex review, PR #167). Undo after Unsave
+									// (owner's pick, idea 5, 2026-11-15): SaveUndo makes the same three removals and the
+									// shell's pill offers Undo on the page Back lands on.
+									SaveUndo.shared.unsave(f.symbol)
 									onBack()
 								}
 							} else if saved {
@@ -172,8 +194,10 @@ struct StockDetailView: View {
 								DetailCta(text: "Practice buy", action: practiceBuy)
 								DetailSecondary(text: "Unsave") {
 									saved = false
-									DeckSession.shared.saved.remove(f.symbol)
-									MyStakHoldings.shared.remove(f.symbol); NewsSaves.shared.removeStories(ticker: f.symbol)
+									// The same three removals through SaveUndo, whose pill offers Undo (owner's pick,
+									// idea 5, 2026-11-15); the pill's Undo turns this page back to the saved block
+									// (Practice buy + Unsave), as android's does.
+									SaveUndo.shared.unsave(f.symbol, onUndo: { saved = true })
 								}
 							} else {
 								// Authored (1:2382 -> 92:969, SMART_ANIMATE 350): the
@@ -248,6 +272,13 @@ struct StockDetailView: View {
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// Save tapped: one firm tap in the hand as the success sheet rises (owner, 2026-11-15; round 2
+		// spec stage 2). Haptics by meaning (follow-up I8): a Save is the medium confirm, android's
+		// StakHaptics.confirm.
+		.sensoryFeedback(.impact(weight: .medium), trigger: showSuccess, condition: { _, shown in shown })
+		// Swipe back waits while the save sheet or the buy ticket is up (owner's pick, idea 4, 2026-11-15): Back
+		// sits under their scrim.
+		.edgeSwipeBlocked(showSuccess || showBuy)
 	}
 
 	/// Authored (1:2382): the Discover entry's Practice buy leaves the
@@ -265,6 +296,9 @@ struct StockDetailView: View {
 private struct DetailCta: View {
 	let text: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -289,6 +323,9 @@ private struct DetailSecondary: View {
 	let action: () -> Void
 	var size: CGFloat = 13
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Button(action: action) {
@@ -310,6 +347,9 @@ private struct Kicker: View {
 	let text: String
 	var weight: StakFont.Weight = .medium
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(text)
@@ -322,6 +362,9 @@ private struct Kicker: View {
 private struct RiskFitCard: View {
 	let f: DetailFacts
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 12 * u) {
@@ -330,6 +373,7 @@ private struct RiskFitCard: View {
 				Text("Risk fit")
 					.font(StakFont.sora(15 * u, .semiBold))
 					.foregroundStyle(bright)
+					.accessibilityAddTraits(.isHeader)
 				Spacer()
 				Text(riskFitFor(f).0)
 					.font(StakFont.geist(11 * u, .medium))
@@ -365,12 +409,16 @@ private struct RiskFitCard: View {
 private struct NumbersCard: View {
 	let f: DetailFacts
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 12 * u) {
 			Text("Numbers that matter")
 				.font(StakFont.sora(15 * u, .semiBold))
 				.foregroundStyle(bright)
+				.accessibilityAddTraits(.isHeader)
 			HStack(spacing: 8 * u) {
 				ForEach(f.stats, id: \.label) { st in
 					StatCell(label: st.label, value: st.value, verdict: st.verdict, verdictColor: st.good ? green : muted, border: st.border)
@@ -392,6 +440,9 @@ private struct StatCell: View {
 	let verdict: String
 	let verdictColor: Color
 	var border: Bool = false
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -420,6 +471,9 @@ private struct AnalystCard: View {
 	/// Added 2026-11-15, after open: callers pass (f:, open:, fromMyStak:) in this order.
 	let fromMyStak: Bool
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 12 * u) {
@@ -428,6 +482,7 @@ private struct AnalystCard: View {
 				Text("Analyst view")
 					.font(StakFont.sora(15 * u, .semiBold))
 					.foregroundStyle(bright)
+					.accessibilityAddTraits(.isHeader)
 				Spacer()
 				// The caret stays when the card is open, flipped into a drop-up so the user
 				// sees it folds back (user, 2026-09-06); the open frames (1:2651 / 1:2719)
@@ -447,7 +502,8 @@ private struct AnalystCard: View {
 			} else if !open {
 				Text(f.upside)
 					.font(StakFont.geist(11 * u, .medium))
-					.foregroundStyle(green)
+					// A downside ("↓ 2.3% downside") reads red (owner, 2026-11-15; spec 1c).
+					.foregroundStyle(moveTint(f.upside))
 			} else {
 				Kicker(text: "PRICE TARGET RANGE", weight: .regular)
 				// 1:2656: a 14 circle at y-3 inside the 8-tall clipped track renders as
@@ -480,7 +536,7 @@ private struct AnalystCard: View {
 				}
 				Text(f.upside)
 					.font(StakFont.geist(11 * u, .medium))
-					.foregroundStyle(green)
+					.foregroundStyle(moveTint(f.upside))
 				Kicker(text: f.consensus)
 				// 1:2669 authors the consensus track in the card's own #181F30 (the
 				// render shows only the green fill) - exact-design audit 2026-09-04.
@@ -527,6 +583,12 @@ private struct AnalystCard: View {
 
 private struct NewsSignalCard: View {
 	let f: DetailFacts
+	/// A tile whose headline is a feed story opens that story (owner, 2026-11-15: "Tap to see why");
+	/// nil keeps every tile inert. Declared last - memberwise order.
+	var onOpenArticle: ((String) -> Void)? = nil
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -534,9 +596,11 @@ private struct NewsSignalCard: View {
 			Text("News signal")
 				.font(StakFont.sora(15 * u, .semiBold))
 				.foregroundStyle(bright)
+				.accessibilityAddTraits(.isHeader)
 			Text(f.newsClose)
 				.font(StakFont.geist(11 * u, .medium))
-				.foregroundStyle(green)
+				// A down close ("▼ -0.3% at yesterday’s close") reads red (owner, 2026-11-15; spec 1c).
+				.foregroundStyle(moveTint(f.newsClose))
 			Text(f.newsSignal)
 				.font(StakFont.geist(11 * u))
 				.foregroundStyle(muted)
@@ -546,7 +610,15 @@ private struct NewsSignalCard: View {
 			ScrollView(.horizontal, showsIndicators: false) {
 				HStack(spacing: 12 * u) {
 					ForEach(f.newsSources, id: \.0) { src, tag in
-						newsChip(source: src, tag: tag)
+						// Owner (2026-11-15, "Tap to see why"): only a tile whose headline is a feed story
+						// opens it, pressed with the house dim; at rest it is the drawn tile. Mirrors android
+						// StockDetailScreen.kt NewsSignalCard.
+						if let onOpenArticle, let story = NewsArticleFeed.storyId(headline: headline(src)) {
+							Button { onOpenArticle(story) } label: { newsChip(source: src, tag: tag) }
+								.buttonStyle(.pressDim)
+						} else {
+							newsChip(source: src, tag: tag)
+						}
 					}
 				}
 			}
@@ -554,6 +626,11 @@ private struct NewsSignalCard: View {
 		.padding(.horizontal, 16 * u)
 		.padding(.vertical, 14 * u)
 		.background(card, in: RoundedRectangle(cornerRadius: 16 * u))
+	}
+
+	/// The tile's headline: the lead source carries the lead story, the second its own line (product audit, 2026-09-05).
+	private func headline(_ source: String) -> String {
+		source == f.newsSources.first?.0 ? f.newsHeadline : f.newsHeadline2
 	}
 
 	private func newsChip(source: String, tag: String) -> some View {
@@ -569,7 +646,7 @@ private struct NewsSignalCard: View {
 					.padding(.vertical, 3 * u)
 					.background(Color(argb: 0x14FFFFFF), in: Capsule())
 			}
-			Text(source == f.newsSources.first?.0 ? f.newsHeadline : f.newsHeadline2)
+			Text(headline(source))
 				.font(StakFont.geist(12 * u))
 				.foregroundStyle(bright)
 				.frame(width: 173 * u, alignment: .leading)
@@ -586,6 +663,9 @@ private struct CompareCard: View {
 
 	@State private var open = false
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		// Both states author a 23 gap under the title (1:2526 / 1:2719); the open
@@ -596,6 +676,7 @@ private struct CompareCard: View {
 				Text("Compare and learn")
 					.font(StakFont.sora(15 * u, .semiBold))
 					.foregroundStyle(bright)
+					.accessibilityAddTraits(.isHeader)
 				Spacer()
 				// The caret stays when the card is open, flipped into a drop-up so the user
 				// sees it folds back (user, 2026-09-06); the open frames (1:2651 / 1:2719)
@@ -710,6 +791,9 @@ private func sinceSavedFor(_ f: DetailFacts) -> (String, String, Bool) {
 private struct SinceYouSavedCard: View {
 	let f: DetailFacts
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		let since = sinceSavedFor(f)
@@ -748,6 +832,9 @@ private struct DetailSavedSheet: View {
 	let onViewInMyStak: () -> Void
 	let onKeepExploring: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack(alignment: .bottom) {
@@ -766,6 +853,7 @@ private struct DetailSavedSheet: View {
 				Text("Saved to My STAK")
 					.font(StakFont.sora(18 * u, .semiBold))
 					.foregroundStyle(Color.white)
+					.accessibilityAddTraits(.isHeader)
 				HStack(spacing: 11 * u) {
 					ZStack {
 						Circle().fill(Color(argb: 0xFF242B3D))
@@ -785,7 +873,8 @@ private struct DetailSavedSheet: View {
 					.frame(maxWidth: .infinity, alignment: .leading)
 					Text(f.sheetChange)
 						.font(StakFont.geist(12 * u, .medium))
-						.foregroundStyle(f.sheetChange.hasPrefix("▼") ? red : green)
+						// The same down rule as every move on this page (owner, 2026-11-15; spec 1c).
+						.foregroundStyle(moveTint(f.sheetChange))
 				}
 				.padding(.horizontal, 14 * u)
 				.padding(.vertical, 12 * u)

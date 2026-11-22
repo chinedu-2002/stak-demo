@@ -37,6 +37,11 @@ struct ProfileSetupView: View {
 	/// The same thumbnail decoded once, so the avatar does not re-decode
 	/// on every keystroke of the name field.
 	@State private var photo: UIImage? = nil
+	/// P1 (owner pick, 2026-11-16): true from the turn after the first composition - a new initial then pops in.
+	@State private var initialPops = false
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -69,19 +74,28 @@ struct ProfileSetupView: View {
 						ZStack {
 							Circle().fill(Color(argb: 0xFF242B3D))
 							if let photo {
+								// P1: a picked photo crossfades in over 200 ms EaseOut (the animation below).
 								Image(uiImage: photo)
 									.resizable()
 									.scaledToFill()
 									.frame(width: 96 * u, height: 96 * u)
 									.clipShape(Circle())
+									.transition(.opacity)
 							} else {
-								Text(name.first.map { String($0).uppercased() } ?? "")
-									.font(StakFont.sora(36 * u, .semiBold))
-									.foregroundStyle(Color(argb: 0xFF9EADC7))
+								// P1: the initial pops in when it appears or changes while typing (alpha 120 ms, scale 0.6 -> 1
+								// spring); the first composition shows it at rest. Keyed by the letter, so each new one pops.
+								let initial: String = name.first.map { String($0).uppercased() } ?? ""
+								PopIn(animate: initialPops) {
+									Text(initial)
+										.font(StakFont.sora(36 * u, .semiBold))
+										.foregroundStyle(Color(argb: 0xFF9EADC7))
+								}
+								.id(initial)
 							}
 							Circle().strokeBorder(Auth.linkTeal, lineWidth: 2 * u)
 						}
 						.frame(width: 96 * u, height: 96 * u)
+						.animation(.easeOut(duration: 0.2), value: photoData)
 					}
 					.buttonStyle(.pressDim)
 					.accessibilityLabel(photoData == nil ? "Add a photo" : "Profile photo")
@@ -147,6 +161,9 @@ struct ProfileSetupView: View {
 		}
 		.background(StakColors.bg.ignoresSafeArea())
 		.onAppear {
+			// P1: from the next turn on, a new initial pops in (the first composition, and an edit page's seeded name,
+			// show it at rest).
+			DispatchQueue.main.async { initialPops = true }
 			// Edit mode arrives with the account's current name and photo.
 			guard editing, !seeded else { return }
 			seeded = true

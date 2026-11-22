@@ -12,6 +12,9 @@ private struct DeckCard {
 	let tip: String
 	let cardTop: Color
 	let artBg: Color
+
+	/// "NVDA · NVIDIA Corp" -> "NVDA": the practice Save keeps symbols (P5), as Discover's DeckCard.symbol does.
+	var symbol: String { ticker.components(separatedBy: " · ").first ?? ticker }
 }
 
 private let deck: [DeckCard] = [
@@ -27,14 +30,16 @@ private let deck: [DeckCard] = [
 		headline: "Two billion devices, and every one of them keeps paying Apple.",
 		price: "$229.35", change: "▲ 1.2% today",
 		tip: "Steady giants move slower. Stable stocks often do.",
-		cardTop: Color(argb: 0xFF283E5D), artBg: Color(argb: 0xFF253A59)
+		// One colour for every card, the Figma front card's (1:1854; owner, 2026-11-15: "make same colour for all cards").
+		cardTop: Color(argb: 0xFF152A47), artBg: Color(argb: 0xFF142844)
 	),
 	DeckCard(
 		art: "DiscCardGOOGL", ticker: "GOOGL · Alphabet Inc",
 		headline: "Search pays for everything, and nine billion-user products ride behind it.",
 		price: "$178.90", change: "▲ 0.8% today",
 		tip: "Ad money tracks the economy. Some quarters drift.",
-		cardTop: Color(argb: 0xFF263D5D), artBg: Color(argb: 0xFF2F486E)
+		// One colour for every card (owner, 2026-11-15), as above.
+		cardTop: Color(argb: 0xFF152A47), artBg: Color(argb: 0xFF142844)
 	)
 ]
 
@@ -61,12 +66,40 @@ private let midScale: CGFloat = 273.5 / 305.75
 /// as the drag reveals it, the new front promoting from the slab geometry;
 /// a dragged or flying card stays whole past the deck bounds. Same numbers
 /// as DiscoverView at this deck's 87.4% unit.
+///
+/// Owner picks of 2026-11-16 ("all"): P2 - the step bar (3/6) beside the label. P1 - until the first touch the
+/// chevrons breathe and the front card shows the swipe (24 deck units down at 1.8 s and again 4 s later, springing
+/// back; never more than twice); after the third swipe Continue's glow brightens once. P3 + P4 - after the first
+/// swipe or Save the STAK mark's line takes the hint's slot, centred. P5 - Save responds, one way: the chip reads
+/// "Saved" with the filled glyph on every card of that stock, a firm tap plays and the mark says so; nothing is
+/// written to My STAK or the deck. In a retake the chip stays inert and nothing is kept. P14 - outside a retake the
+/// swipes, saves, the first touch, the glow and the line are kept on the phone, so a return or a relaunch picks up
+/// where the practice was. Reduce Motion: no breathe, no nudge, no glow.
 /// Ported from android/ ui/onboarding/SwipeTutorialScreen.kt.
 struct SwipeTutorialView: View {
 	let onBack: () -> Void
 	let onContinue: () -> Void
 
-	@State private var swiped = 0
+	/// Committed swipes - the deck position (P14: from the draft outside a retake). Defaults read statics only.
+	@State private var swiped: Int = QuizRetake.active ? 0 : OnboardingDraft.shared.practiceSwiped
+	/// The practice saves (symbols), one way (P5); never in a retake.
+	@State private var saved: Set<String> = QuizRetake.active ? [] : OnboardingDraft.shared.practiceSaved
+	/// The first touch ends the coaching for good (P1).
+	@State private var touched: Bool = QuizRetake.active ? false : OnboardingDraft.shared.practiceTouched
+	/// The one-time Continue glow has played (P1).
+	@State private var glowed: Bool = QuizRetake.active ? false : OnboardingDraft.shared.practiceGlowed
+	/// What the STAK mark says in the hint's slot; "" = the hint shows (P3 + P4).
+	@State private var line: String = SwipeTutorialView.startLine()
+	/// Continue's glow multiplier: 1 as authored, 3 at the glow's peak (P1).
+	@State private var ctaGlow: CGFloat = 1
+	/// Bumped by the first touch, so a nudge's spring-back never fires late.
+	@State private var nudgeGen = 0
+	/// When the coaching started: the chevrons breathe from it.
+	@State private var breatheStart = Date()
+	/// One firm tap per practice Save (P5; StakHaptics.confirm on android).
+	@State private var feelSave = 0
+	/// Private wrapped state - not a memberwise argument.
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@State private var dragOffset: CGFloat = 0
 	@State private var frontOpacity: Double = 1
 	// Promote progress: 0 = the authored mid-slab geometry (y 21 / 273.5
@@ -81,13 +114,18 @@ struct SwipeTutorialView: View {
 	@State private var flyFade: Double = 0
 	@State private var flyGen = 0
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		let u2 = u * deckScale
 		Artboard {
-			HStack {
+			// P2 (owner pick, 2026-11-16): the step bar between the back circle and the label, 12u from each.
+			HStack(spacing: 0) {
 				AuthBackCircle(action: onBack)
-				Spacer()
+				StepProgressBar(value: 3.0 / 6.0)
+					.padding(.horizontal, 12 * u)
 				Text("STEP 3 OF 6")
 					.font(StakFont.geist(10 * u, .medium))
 					.tracking(0.9 * u)
@@ -128,7 +166,8 @@ struct SwipeTutorialView: View {
 							.frame(width: 273.5 * u, height: 309.5 * u)
 							.offset(x: 15.5 * u, y: 21 * u)
 							.opacity(1 - reveal)
-						FrontDeckCard(card: deck[(swiped + 1) % 3], onSave: {}, u: u2)
+						let next = deck[(swiped + 1) % 3]
+						FrontDeckCard(card: next, onSave: {}, u: u2, saved: saved.contains(next.symbol))
 							.scaleEffect(midScale, anchor: .top)
 							.opacity(reveal)
 							.frame(maxWidth: .infinity, alignment: .top)
@@ -137,7 +176,9 @@ struct SwipeTutorialView: View {
 						// The promote: from the authored mid-slab geometry (y 21,
 						// 273.5 wide) into the front slot as `promote` settles - the
 						// queue visibly steps forward.
-						FrontDeckCard(card: deck[swiped % 3], onSave: {}, u: u2)
+						// P5 (owner pick, 2026-11-16): its chip saves the practice card, one way (practiceSave).
+						let front = deck[swiped % 3]
+						FrontDeckCard(card: front, onSave: { practiceSave(front) }, u: u2, saved: saved.contains(front.symbol))
 							.scaleEffect(midScale + (1 - midScale) * promote, anchor: .top)
 							.opacity(frontOpacity)
 							.frame(maxWidth: .infinity, alignment: .top)
@@ -145,7 +186,7 @@ struct SwipeTutorialView: View {
 						if let ghost = flyingCard {
 							// The swiped-away card flying off above the live deck;
 							// input falls through to the front card.
-							FrontDeckCard(card: ghost, onSave: {}, u: u2)
+							FrontDeckCard(card: ghost, onSave: {}, u: u2, saved: saved.contains(ghost.symbol))
 								.opacity(flyFade)
 								.frame(maxWidth: .infinity, alignment: .top)
 								.offset(y: 47.5 * u + flyOffset)
@@ -170,6 +211,8 @@ struct SwipeTutorialView: View {
 								// the Instagram rule (Discover, 2026-09-02).
 								let flung = value.predictedEndTranslation.height > 110 * u2 && committed > 20 * u2
 								if committed > 110 * u2 || flung {
+									// The swipe count once this one lands (P3 reactions, P1 glow, P14 draft).
+									let count = swiped + 1
 									// The frame's card shuffle, commit-first: the swiped
 									// card becomes the ghost and the deck advances NOW - a
 									// second swipe grabs the next card even while the
@@ -200,25 +243,36 @@ struct SwipeTutorialView: View {
 									DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
 										if gen == flyGen { flyingCard = nil }
 									}
+									afterSwipe(count)
 								} else {
 									// Compose tween(180) — default FastOutSlowIn curve.
 									withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.18)) { dragOffset = 0 }
 								}
 							}
 					)
+					// P1: any touch on the deck - a drag, a tap, the chip - ends the coaching for good. Outermost, so it
+					// runs beside the swipe and the chip and never takes their touches.
+					.simultaneousGesture(
+						DragGesture(minimumDistance: 0)
+							.onChanged { _ in touch() }
+					)
 
 					Spacer().frame(height: 9 * u)
 
-					// Gesture hint — twin chevrons at 50% + "Swipe down".
-					VStack(spacing: 4 * u) {
-						VStack(spacing: 1 * u) {
-							ChevronDown(u: u)
-							ChevronDown(u: u)
+					// Gesture hint — twin chevrons at 50% + "Swipe down". P1: they breathe until the first touch.
+					// P3 + P4: after the first swipe or Save the hint fades out (150 ms) and the STAK mark's line takes
+					// its slot, centred; a two-line bubble grows into the free space below (up to 52u).
+					ZStack(alignment: .top) {
+						VStack(spacing: 4 * u) {
+							PracticeChevrons(breathing: !touched && !reduceMotion, start: breatheStart, u: u)
+							Text("Swipe down")
+								.font(StakFont.geist(8.73 * u))
+								.foregroundStyle(Auth.faintText)
 						}
-						.opacity(0.5)
-						Text("Swipe down")
-							.font(StakFont.geist(8.73 * u))
-							.foregroundStyle(Auth.faintText)
+						.opacity(line.isEmpty ? 1 : 0)
+						.animation(reduceMotion ? nil : .linear(duration: 0.15), value: line.isEmpty)
+						.accessibilityHidden(!line.isEmpty)
+						GuideVoice(text: line, centered: true)
 					}
 
 					Spacer(minLength: 0)
@@ -230,13 +284,142 @@ struct SwipeTutorialView: View {
 			.padding(.top, 14 * u)
 
 			VStack(spacing: 10 * u) {
-				AuthCta(text: "Continue", action: onContinue)
+				// P1: the glow brightens once after the third swipe (glow x3, then back).
+				AuthCta(text: "Continue", glow: ctaGlow, action: onContinue)
 				AuthSecondaryButton(text: "Back", action: onBack)
 			}
 			.padding(.top, 8 * u)
 			.padding(.bottom, 26 * u)
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// A practice swipe that commits plays Discover's light tick (round 2 follow-up I9; android's
+		// SwipeTutorialScreen plays StakHaptics.tick there). `swiped` changes only when a swipe commits.
+		.sensoryFeedback(.impact(weight: .light), trigger: swiped)
+		// P5: a practice Save plays the firm confirm, as a Save does everywhere (StakHaptics.confirm on android).
+		.sensoryFeedback(.impact(weight: .medium), trigger: feelSave)
+		// P1 nudge: 1.8 s in (the 300 ms push plus 1.5 s) the front card shows the swipe, and again 4 s after that,
+		// while nothing has been touched.
+		.task {
+			guard !touched, !reduceMotion else { return }
+			try? await Task.sleep(for: .seconds(1.8))
+			if Task.isCancelled { return }
+			// The UI work hops to the main queue, the house form after an await.
+			DispatchQueue.main.async { nudge() }
+			try? await Task.sleep(for: .seconds(4))
+			if Task.isCancelled { return }
+			DispatchQueue.main.async { nudge() }
+		}
+	}
+
+	/// The line already said when the practice comes back (P14); "" on a first visit or in a retake.
+	private static func startLine() -> String {
+		guard !QuizRetake.active else { return "" }
+		let draft = OnboardingDraft.shared
+		if !draft.practiceLine.isEmpty { return draft.practiceLine }
+		guard draft.practiceSwiped > 0 || !draft.practiceSaved.isEmpty else { return "" }
+		return lineAfter(max(1, draft.practiceSwiped), saved: !draft.practiceSaved.isEmpty)
+	}
+
+	/// The STAK mark's line after swipe n (P3; the prototype's lineAfter).
+	private static func lineAfter(_ n: Int, saved: Bool) -> String {
+		if n == 1 { return "That’s it. One swipe, next card." }
+		if n == 2 { return saved ? "One more." : "Like one? Tap Save on the card." }
+		return "You’ve got it. Your daily deck has 12 cards like these."
+	}
+
+	/// The mark says a line; outside a retake it is kept (P14).
+	private func say(_ text: String) {
+		line = text
+		if !QuizRetake.active { OnboardingDraft.shared.practiceLine = text }
+	}
+
+	/// A swipe committed (`count` = swipes so far): the line, the kept count, and after the third the one-time glow.
+	private func afterSwipe(_ count: Int) {
+		// In a Profile retake Save stays inert, so swipe 2 never asks for it: the spec's line without P5 (review,
+		// 2026-11-16). Mirrors android SwipeTutorialScreen afterSwipe.
+		say(Self.lineAfter(count, saved: !saved.isEmpty || QuizRetake.active))
+		if !QuizRetake.active { OnboardingDraft.shared.practiceSwiped = count }
+		guard count == 3, !glowed else { return }
+		glowed = true
+		if !QuizRetake.active { OnboardingDraft.shared.practiceGlowed = true }
+		guard !reduceMotion else { return }
+		// Continue's two authored teal shadows brighten to 3x over 250 ms EaseOut, back over 600 ms EaseInOut.
+		withAnimation(.easeOut(duration: 0.25)) { ctaGlow = 3 }
+		DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+			withAnimation(.easeInOut(duration: 0.6)) { ctaGlow = 1 }
+		}
+	}
+
+	/// The first touch ends the coaching for good: the breathing stops, a nudge in flight goes home, nothing nudges
+	/// again (outside a retake it is kept).
+	private func touch() {
+		guard !touched else { return }
+		touched = true
+		nudgeGen += 1
+		if !QuizRetake.active { OnboardingDraft.shared.practiceTouched = true }
+		// A nudge in flight hands the card back at once - android's snapTo(0f), the prototype's stopNudge (review,
+		// 2026-11-16; was a spring back) - and a drag then takes the offset over from rest.
+		if dragOffset != 0 {
+			var still = Transaction()
+			still.disablesAnimations = true
+			withTransaction(still) { dragOffset = 0 }
+		}
+	}
+
+	/// P5 (owner pick, 2026-11-16): Save on a practice card, one way - the chip reads Saved on every card of that
+	/// stock, a firm tap, the mark's line. Nothing goes to My STAK or the deck. Inert in a retake.
+	private func practiceSave(_ card: DeckCard) {
+		touch()
+		guard !QuizRetake.active, !saved.contains(card.symbol) else { return }
+		saved.insert(card.symbol)
+		OnboardingDraft.shared.practiceSaved = saved
+		feelSave += 1
+		say("That’s a save. On your real deck it goes to My STAK.")
+	}
+
+	/// P1 nudge: the front card slides 24 deck units down over 350 ms EaseInOut, driving the offset a finger drives
+	/// (so the next card shows through as under a finger), then springs back (response 0.31, damping 0.6; about 2
+	/// units of overshoot). A touch on the way takes over.
+	private func nudge() {
+		guard !touched, !reduceMotion else { return }
+		let u2 = figmaUnit * deckScale
+		let gen = nudgeGen
+		withAnimation(.easeInOut(duration: 0.35)) { dragOffset = 24 * u2 }
+		DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+			guard gen == nudgeGen, !touched else { return }
+			withAnimation(.spring(response: 0.31, dampingFraction: 0.6)) { dragOffset = 0 }
+		}
+	}
+}
+
+/// The hint's twin chevrons (1:487 / 1:489). Still: the authored pair at 50%. Breathing (P1, until the first touch;
+/// never under Reduce Motion): the pair at full strength while each chevron runs 0.5 -> 1 -> 0.5 alpha and 0 -> 3u ->
+/// 0 down over 1.2 s (ease in and out each way), the lower one 150 ms behind - only while the page is up (the
+/// timeline pauses when it stops). Mirrors android's breathe.
+private struct PracticeChevrons: View {
+	let breathing: Bool
+	let start: Date
+	let u: CGFloat
+
+	var body: some View {
+		TimelineView(.animation(minimumInterval: nil, paused: !breathing)) { context in
+			let t = context.date.timeIntervalSince(start)
+			VStack(spacing: 1 * u) {
+				ChevronDown(u: u)
+					.opacity(breathing ? 0.5 + 0.5 * Self.wave(t) : 1)
+					.offset(y: breathing ? 3 * u * CGFloat(Self.wave(t)) : 0)
+				ChevronDown(u: u)
+					.opacity(breathing ? 0.5 + 0.5 * Self.wave(t - 0.15) : 1)
+					.offset(y: breathing ? 3 * u * CGFloat(Self.wave(t - 0.15)) : 0)
+			}
+			.opacity(breathing ? 1 : 0.5)
+		}
+	}
+
+	/// 0 -> 1 -> 0 over 1.2 s, eased in and out each way; 0 before the chevron's start.
+	private static func wave(_ t: Double) -> Double {
+		guard t > 0 else { return 0 }
+		return (1 - cos(2 * Double.pi * t / 1.2)) / 2
 	}
 }
 
@@ -251,9 +434,11 @@ private struct FrontDeckCard: View {
 	let card: DeckCard
 	let onSave: () -> Void
 	let u: CGFloat
+	/// The practice saved this stock (P5): the chip reads "Saved". Declared last - memberwise order.
+	var saved = false
 
 	var body: some View {
-		DeckCardBody(card: card, onSave: onSave, u: u)
+		DeckCardBody(card: card, onSave: onSave, u: u, saved: saved)
 			.background {
 				// Concentric 1pt strokes fading out over a 6u reach.
 				let reach = 6 * u
@@ -274,6 +459,8 @@ private struct DeckCardBody: View {
 	let card: DeckCard
 	let onSave: (() -> Void)?
 	let u: CGFloat
+	/// The practice saved this stock (P5): the chip reads "Saved". Declared last - memberwise order.
+	var saved = false
 
 	var body: some View {
 		VStack(spacing: 25 * u) {
@@ -283,13 +470,13 @@ private struct DeckCardBody: View {
 					.frame(width: 340 * u, height: 229 * u)
 					.background(card.artBg)
 					.clipShape(RoundedRectangle(cornerRadius: 18 * u))
-				if card.art != "DiscCardNVDA" {
-					// NVDA's chip is baked into its art; the others draw it live
-					// at the template's authored spot (art x264 y6, 340-264-72=4).
-					SaveChip(u: u)
-						.padding(.top, 6 * u)
-						.padding(.trailing, 4 * u)
-				}
+				// Every card draws the chip live at the template's authored spot (art x264 y6, 340-264-72=4), as
+				// Android does. F11 (onboarding spec, 2026-11-16): the old note "NVDA's chip is baked into its art" was
+				// stale - disc_card_nvda.png is byte-identical on both platforms (md5 5f914715...) and carries no chip
+				// (Discover calls it "the chip-less export of 1:1910"), so the practice NVDA card drew none on iOS.
+				SaveChip(u: u, saved: saved)
+					.padding(.top, 6 * u)
+					.padding(.trailing, 4 * u)
 				if let onSave {
 					Button(action: onSave) {
 						Color.clear.frame(width: 86 * u, height: 38 * u)
@@ -356,16 +543,19 @@ private struct DeckCardBody: View {
 	}
 }
 
-/// rgba(255,255,255,0.09) Save pill with the small bookmark.
+/// rgba(255,255,255,0.09) Save pill with the small bookmark; "Saved" with the filled glyph once the practice saved
+/// the stock (P5, owner pick 2026-11-16 - the 1:2042 state Discover's chip draws; one way here).
 private struct SaveChip: View {
 	let u: CGFloat
+	/// The 1:2042 "Saved" state. Declared last - memberwise order.
+	var saved = false
 
 	var body: some View {
 		HStack(spacing: 6 * u) {
-			Text("Save")
+			Text(saved ? "Saved" : "Save")
 				.font(StakFont.geist(12 * u, .medium))
 				.foregroundStyle(Color.white)
-			Image("IcSaveBookmark")
+			Image(saved ? "IcDeckSavedBookmark" : "IcSaveBookmark")
 				.resizable()
 				.frame(width: 12 * u, height: 12 * u)
 		}

@@ -6,12 +6,14 @@ import SwiftUI
 // AuthKit.kt so both apps speak the same dialect; every authored metric is
 // multiplied by `figmaUnit` (1 design px = figmaUnit pt).
 
-/// Figma-artboard scale: 1 design px = `figmaUnit` pt. The CHINEDU
-/// frames are fixed 390pt artboards; fixed compositions (hero renders,
-/// the swipe deck) multiply by this so their proportions hold on wider
-/// devices instead of shrinking relative to the screen.
+/// Figma-artboard scale: 1 design px = `figmaUnit` pt, for every size, type included. Owner pick C (2026-11-16): the
+/// unit is the WINDOW's, min(window width / 390, window height / 844), measured by StakWindow and carried down as the
+/// environment value `\.figmaUnit`; every view that sizes anything declares
+/// `@Environment(\.figmaUnit) private var figmaUnit`, which shadows this global, so `let u = figmaUnit` reads the
+/// window's unit and re-renders when it changes. This global stands in only outside a view (the last fit measured).
+/// Mirrors android figmaUnit() (ui/onboarding/AuthKit.kt).
 var figmaUnit: CGFloat {
-	UIScreen.main.bounds.width / 390
+	StakFit.current.u
 }
 
 /// Frame-exact vertical composition (user ruling 2026-08-30, "just what's
@@ -28,6 +30,9 @@ var figmaUnit: CGFloat {
 struct Artboard<Content: View>: View {
 	@ViewBuilder let content: () -> Content
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		GeometryReader { proxy in
@@ -40,6 +45,9 @@ struct Artboard<Content: View>: View {
 
 /// 10%-alpha glass ball behind the lower half of the auth screens.
 struct AuthWatermark: View {
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		// The authored node render (1:831): the tilt AND the 10% opacity are
@@ -58,6 +66,9 @@ struct AuthWatermark: View {
 /// 40pt #192238 circle with the #AEAEAE back chevron.
 struct AuthBackCircle: View {
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -81,6 +92,9 @@ struct AuthBackCircle: View {
 struct OnboardingKicker: View {
 	let text: String
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(text)
@@ -99,6 +113,9 @@ struct OnboardingKicker: View {
 struct StepLabel: View {
 	let text: String
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(text)
@@ -113,6 +130,9 @@ struct SocialPill: View {
 	let text: String
 	let icon: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -135,6 +155,9 @@ struct SocialPill: View {
 
 /// The 1px #2a3346 "or" divider row.
 struct AuthOrDivider: View {
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		HStack(spacing: 10 * u) {
@@ -156,10 +179,21 @@ struct AuthInput<Trailing: View>: View {
 	var trailing: Trailing
 	/// Inline validation (product audit, 2026-09-05): a red hairline and a caption under the field.
 	var error: String? = nil
+	/// The red hairline and the caption fade in over 150 ms EaseOut instead of appearing (P1, owner pick 2026-11-16);
+	/// the caption's room appears at once. Set by `fadingError()` on Create account and Email verification. Not an
+	/// init parameter: the explicit inits leave it at its default.
+	var fadeError = false
 
 	func error(_ message: String?) -> AuthInput {
 		var copy = self
 		copy.error = message
+		return copy
+	}
+
+	/// This field's inline error fades in (P1; Create account and Email verification).
+	func fadingError() -> AuthInput {
+		var copy = self
+		copy.fadeError = true
 		return copy
 	}
 
@@ -177,8 +211,17 @@ struct AuthInput<Trailing: View>: View {
 		self.trailing = trailing()
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
+		let shownError: String? = error
+		// P1 (owner pick, 2026-11-16): a fading field keeps its hairline at 1u and fades it with the caption; the
+		// others draw it as before (0 without an error), with no animation.
+		let strokeWidth: CGFloat = fadeError ? 1 * u : (shownError == nil ? 0 : 1 * u)
+		let strokeAlpha: Double = fadeError && shownError == nil ? 0 : 1
+		let fade: Animation? = fadeError ? .easeOut(duration: 0.15) : nil
 		HStack {
 			Group {
 				if hidden {
@@ -199,18 +242,24 @@ struct AuthInput<Trailing: View>: View {
 		.background(Auth.inputBg, in: RoundedRectangle(cornerRadius: 14 * u))
 		.overlay(
 			RoundedRectangle(cornerRadius: 14 * u)
-				.strokeBorder(Auth.errorRed, lineWidth: error == nil ? 0 : 1 * u)
+				.strokeBorder(Auth.errorRed, lineWidth: strokeWidth)
+				.opacity(strokeAlpha)
+				.animation(fade, value: shownError)
 		)
 		.overlay(alignment: .bottomLeading) {
-			if let error {
-				Text(error)
-					.font(StakFont.geist(11 * u))
-					.foregroundStyle(Auth.errorRed)
-					.padding(.leading, 4 * u)
-					.offset(y: 6 * u + 14 * u)
+			ZStack(alignment: .bottomLeading) {
+				if let shownError {
+					Text(shownError)
+						.font(StakFont.geist(11 * u))
+						.foregroundStyle(Auth.errorRed)
+						.padding(.leading, 4 * u)
+						.offset(y: 6 * u + 14 * u)
+						.transition(.opacity)
+				}
 			}
+			.animation(fade, value: shownError)
 		}
-		.padding(.bottom, error == nil ? 0 : 6 * u + 14 * u)
+		.padding(.bottom, shownError == nil ? 0 : 6 * u + 14 * u)
 	}
 
 	private var prompt: Text {
@@ -233,6 +282,9 @@ extension AuthInput where Trailing == EmptyView {
 struct ShowHideToggle: View {
 	@Binding var shown: Bool
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		Button { shown.toggle() } label: {
 			Text(shown ? "Hide" : "Show")
@@ -250,33 +302,46 @@ struct AuthCta: View {
 	/// and swallows the tap (product audit, 2026-09-05). Declared before `action` so
 	/// trailing-closure callers keep working.
 	var enabled: Bool = true
+	/// The practice's one-time Continue glow (P1, owner pick 2026-11-16): multiplies the two authored glow alphas
+	/// (0.03, 0.01); 1 = as authored. Declared before `action` with a default so trailing-closure callers keep
+	/// working - memberwise order.
+	var glow: CGFloat = 1
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
 		Button(action: action) {
-			Text(text)
-				.font(StakFont.geist(14 * u, .medium))
-				.foregroundStyle(StakColors.textPrimary)
-				.frame(maxWidth: .infinity)
-				.frame(height: 52 * u)
-				.background(
-					LinearGradient(
-						stops: [
-							.init(color: Color(argb: 0xFFA6E4F7), location: 0.0889),
-							.init(color: Color(argb: 0xFF5DA8BF), location: 0.3919),
-							.init(color: Color(argb: 0xFF3C98B4), location: 0.7255),
-							.init(color: Color(argb: 0xFF3C98B4), location: 1)
-						],
-						startPoint: .top,
-						endPoint: .bottom
-					),
-					in: RoundedRectangle(cornerRadius: 6 * u)
-				)
-				.overlay(
-					RoundedRectangle(cornerRadius: 6 * u)
-						.strokeBorder(StakColors.ctaBorderGradient, lineWidth: 0.36 * u)
-				)
+			// A new label crossfades over 120 ms linear (P1: "Continue · 3 picked", "Check" -> "Continue").
+			ZStack {
+				Text(text)
+					.id(text)
+					.transition(.opacity)
+			}
+			.animation(.linear(duration: 0.12), value: text)
+			.font(StakFont.geist(14 * u, .medium))
+			.foregroundStyle(StakColors.textPrimary)
+			.frame(maxWidth: .infinity)
+			.frame(height: 52 * u)
+			.background(
+				LinearGradient(
+					stops: [
+						.init(color: Color(argb: 0xFFA6E4F7), location: 0.0889),
+						.init(color: Color(argb: 0xFF5DA8BF), location: 0.3919),
+						.init(color: Color(argb: 0xFF3C98B4), location: 0.7255),
+						.init(color: Color(argb: 0xFF3C98B4), location: 1)
+					],
+					startPoint: .top,
+					endPoint: .bottom
+				),
+				in: RoundedRectangle(cornerRadius: 6 * u)
+			)
+			.overlay(
+				RoundedRectangle(cornerRadius: 6 * u)
+					.strokeBorder(StakColors.ctaBorderGradient, lineWidth: 0.36 * u)
+			)
 		}
 		.buttonStyle(.pressDim)
 		// Authored glow (1:873): teal drop shadows cast downward — the
@@ -284,11 +349,11 @@ struct AuthCta: View {
 		.background(
 			ZStack {
 				RoundedRectangle(cornerRadius: 6 * u)
-					.fill(Color(argb: 0xFF52AAC7).opacity(0.03))
+					.fill(Color(argb: 0xFF52AAC7).opacity(Double(0.03 * glow)))
 					.blur(radius: 8.31 * u)
 					.offset(y: 28.18 * u)
 				RoundedRectangle(cornerRadius: 6 * u)
-					.fill(Color(argb: 0xFF52AAC7).opacity(0.01))
+					.fill(Color(argb: 0xFF52AAC7).opacity(Double(0.01 * glow)))
 					.blur(radius: 9.76 * u)
 					.offset(y: 49.86 * u)
 			}
@@ -298,6 +363,8 @@ struct AuthCta: View {
 		// The whole button - glow, fill and label - dims while gated.
 		.disabled(!enabled)
 		.opacity(enabled ? 1 : 0.5)
+		// A gated CTA unlocks (and locks) over 200 ms EaseOut (P1, owner pick 2026-11-16); kept under Reduce Motion.
+		.animation(.easeOut(duration: 0.2), value: enabled)
 	}
 }
 
@@ -305,6 +372,9 @@ struct AuthCta: View {
 struct AuthSecondaryButton: View {
 	let text: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -330,6 +400,9 @@ struct AuthSwitchRow: View {
 	let prefix: String
 	let link: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

@@ -15,8 +15,13 @@ struct TasteRiskView: View {
 	var onRetakeQuiz: () -> Void = {}
 	var onChangeRisk: () -> Void = {}
 	var onChangeGoal: () -> Void = {}
+	/// P9 (owner pick, 2026-11-16): the Daily goal row's "Change" reopens Your plan. Declared last - memberwise order.
+	var onChangeDailyGoal: () -> Void = {}
 	/// Observed so a retaken quiz re-renders the chips and labels on return.
 	@ObservedObject private var profile = UserProfile.shared
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -55,6 +60,14 @@ struct TasteRiskView: View {
 				SectionLabel(text: "GOAL")
 				ProfileCard { ProfileRow(label: ProfileTaste.goalLabel(), value: "Change", valueColor: Prof.accent, action: onChangeGoal) }
 				ProfileCaption(text: ProfileTaste.goalBlurb())
+				// P9 (owner pick, 2026-11-16): the plan's daily goal, built from the page's own parts and Your plan's
+				// copy; 0 (the persona, older accounts) reads as the full deck (flag F-B).
+				// Grouped: a ViewBuilder block takes ten children at most (Swift 5.9).
+				Group {
+					SectionLabel(text: "DAILY GOAL")
+					ProfileCard { ProfileRow(label: PlanGoals.title(profile.dailyGoal), value: "Change", valueColor: Prof.accent, action: onChangeDailyGoal) }
+					ProfileCaption(text: PlanGoals.detail(profile.dailyGoal))
+				}
 				ProfileCaption(text: "Changing your risk style or goal rebuilds tomorrow’s deck. Your saves and paper portfolio stay as they are.")
 			}
 		}

@@ -91,6 +91,9 @@ struct PickDetailView: View {
 	/// an authored one topped up) - authored fallback for anything not held.
 	private var pick: PickSpec { selling ?? portfolio.pickSpec(symbol) ?? PickSpecs.pick(symbol) }
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack {
@@ -101,6 +104,8 @@ struct PickDetailView: View {
 					Text(pick.symbol)
 						.font(StakFont.sora(16 * u, .semiBold))
 						.foregroundStyle(Color.white)
+						// Page and card titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+						.accessibilityAddTraits(.isHeader)
 					Spacer()
 					ZStack {
 						Circle().fill(Sim.cardBg)
@@ -109,6 +114,9 @@ struct PickDetailView: View {
 							.frame(width: 18 * u, height: 18 * u) // 1:4652 icon/share is 18 (exact-design audit 2026-09-04)
 					}
 					.frame(width: 40 * u, height: 40 * u)
+					// Drawn but inert (an open owner question): VoiceOver skips it rather than offer a Share that
+					// does nothing, like Collection's menu circle (round 2 spec stage 2).
+					.accessibilityHidden(true)
 				}
 				.padding(.horizontal, 18 * u)
 				.padding(.vertical, 8 * u)
@@ -197,6 +205,7 @@ struct PickDetailView: View {
 									.font(StakFont.geist(10 * u, .medium))
 									.tracking(0.9 * u)
 									.foregroundStyle(Sim.faint)
+									.accessibilityAddTraits(.isHeader)
 							}
 							// Same authored sentence for a losing pick - only the symbol swaps.
 							Text("Your stake tracks the move live. If \(pick.symbol) gives back gains, the dollars follow it down.")
@@ -257,6 +266,8 @@ struct PickDetailView: View {
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// Swipe back waits while the sell flow is up (owner's pick, idea 4, 2026-11-15): its scrim covers Back.
+		.edgeSwipeBlocked(selling != nil)
 	}
 }
 
@@ -264,6 +275,9 @@ private struct StatBox: View {
 	let label: String
 	let value: String
 	let valueColor: Color
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

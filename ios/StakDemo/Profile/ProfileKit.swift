@@ -28,6 +28,9 @@ struct ProfilePageScaffold<Content: View, Trailing: View>: View {
 	@ViewBuilder let trailing: () -> Trailing
 	@ViewBuilder let content: () -> Content
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 0) {
@@ -37,16 +40,19 @@ struct ProfilePageScaffold<Content: View, Trailing: View>: View {
 					Spacer()
 				}
 				.padding(.leading, 20 * u)
+				// The page title reads as a heading (owner, 2026-11-15; round 2 spec stage 2).
 				if centred {
 					Text(title)
 						.font(StakFont.sora(16 * u, .semiBold))
 						.foregroundStyle(StakColors.textPrimary)
+						.accessibilityAddTraits(.isHeader)
 				} else {
 					HStack {
 						Text(title)
 							.font(StakFont.sora(16 * u, .semiBold))
 							.foregroundStyle(StakColors.textPrimary)
 							.padding(.leading, 168 * u)
+							.accessibilityAddTraits(.isHeader)
 						Spacer()
 					}
 				}
@@ -74,6 +80,9 @@ extension ProfilePageScaffold where Trailing == EmptyView {
 /// "YOUR STAK" / "ACCOUNT" / "SECURITY": Geist Medium 11 on a 14 box, full width.
 struct SectionLabel: View {
 	let text: String
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(text)
@@ -81,6 +90,8 @@ struct SectionLabel: View {
 			.stakLineHeight(14 * u, size: 11 * u, face: .geist)
 			.foregroundStyle(Prof.muted)
 			.frame(maxWidth: .infinity, alignment: .leading)
+			// Section labels read as headings (owner, 2026-11-15; round 2 spec stage 2).
+			.accessibilityAddTraits(.isHeader)
 	}
 }
 
@@ -88,6 +99,9 @@ struct SectionLabel: View {
 struct ProfileCaption: View {
 	let text: String
 	var color: Color = Prof.muted
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(text)
@@ -101,6 +115,9 @@ struct ProfileCaption: View {
 /// The #10182B r16 card with its 4 vertical inset ("Settings card").
 struct ProfileCard<Content: View>: View {
 	@ViewBuilder let content: () -> Content
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 0) { content() }
@@ -120,6 +137,9 @@ struct ProfileRow: View {
 	var valueColor: Color = Prof.muted
 	var horizontalPadding: CGFloat = 14
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -154,6 +174,9 @@ struct ProfileRow: View {
 struct ProfileContent<Content: View>: View {
 	var alignment: HorizontalAlignment = .leading
 	@ViewBuilder let content: () -> Content
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ScrollView(showsIndicators: false) {

@@ -25,6 +25,9 @@ struct EditProfileView: View {
 	@State private var loadGen = 0
 	@State private var photo: UIImage? = nil
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ProfilePageScaffold(title: "Edit profile", onBack: onBack) {
@@ -136,6 +139,9 @@ private struct EditField: View {
 	@Binding var text: String
 	var keyboard: UIKeyboardType = .default
 	var capitalization: TextInputAutocapitalization = .never
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

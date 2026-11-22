@@ -6,8 +6,27 @@
   declared reason for every "required reason" API the app uses; this
   build touches exactly one: UserDefaults (Session.swift - sign-in flag,
   display name, risk style). CA92.1 = the app's own data, not shared.
-  No tracking, no tracking domains, no collected data types yet: the
-  demo never calls the STAK backend. Revisit when auth/analytics land.
+  No tracking, no tracking domains.
+  Collected data (shared league, owner 2026-11-16; lead ruling I4 the
+  same day). In live mode, the build that bundles
+  Resources/StakLive.json, the app sends the STAK account system and
+  API four things about the user: the email address (Firebase Auth
+  sign-up, sign-in and password reset), the display name and the
+  profile photo (PUT /api/league/me/profile and /photo: other players
+  see them on the leaderboard) and a user id (the Firebase uid inside
+  the ID token every league call carries). A fifth is kept on the
+  STAK server against the account (finish brief 2, I16): the practice
+  trades the user places (POST /api/league/orders) and the league
+  standing computed from them - declared as gameplay content
+  (NSPrivacyCollectedDataTypeGameplayContent: "saved games, multiplayer
+  matching or gameplay logic, or user-generated content in-game";
+  identifier read on Apple's NSPrivacyCollectedDataType page,
+  2026-11-16). Each one is linked to the
+  user, used for app functionality only and never for tracking.
+  Without the config file none of it leaves the phone.
+  The App Store privacy labels (App Store Connect) must agree with
+  this list; they are the owner's to update. Revisit when analytics
+  or an SDK lands.
   XcodeGen adds it to the app bundle root as a resource.
 -->
 <dict>
@@ -16,7 +35,68 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeEmailAddress</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeName</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePhotosorVideos</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeUserID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeGameplayContent</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>

@@ -25,5 +25,14 @@ final class NewsSaves: ObservableObject {
 		StakStore.set(ids, for: "news.saved")
 	}
 
+	/// Undo after Unsave (owner's pick, idea 5, 2026-11-15): the stock's saved stories back, kept across
+	/// relaunches. Mirrors android NewsSaves.restore.
+	func restore(_ restored: [String]) {
+		let next = ids.union(restored)
+		guard next != ids else { return }
+		ids = next
+		StakStore.set(ids, for: "news.saved")
+	}
+
 	private init() {}
 }

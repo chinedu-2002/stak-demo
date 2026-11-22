@@ -6,8 +6,24 @@ import SwiftUI
 /// the intro), "Building your first deck..." in Sora SemiBold 22, and a
 /// live spinner with "Reading your brand picks". Auto-advances into the
 /// account flow once the deck is "ready".
+///
+/// P7 (owner pick, 2026-11-16): inside the same 1.8 s the caption steps "Reading your brand picks" (authored, so the
+/// screen at rest is the frame) -> "Matching your goal" at 600 ms -> "Setting your risk style" at 1200 ms - the
+/// taste model's three real inputs. Each step fades the old line out over 120 ms while the new one rises 4u and fades
+/// in over 180 ms EaseOut; Reduce Motion swaps them at once. The line's slot is as wide as the authored line, so the
+/// spinner never moves. No haptics. Mirrors android PreparingDeckScreen.kt.
 struct PreparingDeckView: View {
 	let onDone: () -> Void
+
+	/// Which caption shows: 0 the authored line, then 1 and 2 (P7).
+	@State private var captionStep = 0
+	/// Private wrapped state - not a memberwise argument.
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+	private static let captions: [String] = ["Reading your brand picks", "Matching your goal", "Setting your risk style"]
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -31,10 +47,14 @@ struct PreparingDeckView: View {
 				.offset(y: 604 * u)
 			HStack(spacing: 5 * u) {
 				Spinner()
-				Text("Reading your brand picks")
-					.font(StakFont.geist(12 * u))
-					.stakLineHeight(15 * u, size: 12 * u, face: .geist)
-					.foregroundStyle(Auth.faintText)
+				// P7: a hidden copy of the authored line holds the slot's width; the live line sits over it.
+				ZStack(alignment: .leading) {
+					captionText(Self.captions[0], u)
+						.hidden()
+					captionText(Self.captions[captionStep], u)
+						.id(captionStep)
+						.transition(captionSwap(u))
+				}
 			}
 			.offset(y: 650 * u)
 		}
@@ -46,12 +66,52 @@ struct PreparingDeckView: View {
 			try? await Task.sleep(for: .seconds(1.8))
 			onDone()
 		}
+		// P7: the caption steps at 600 and 1200 ms, inside the same hold.
+		.task {
+			try? await Task.sleep(for: .seconds(0.6))
+			if Task.isCancelled { return }
+			DispatchQueue.main.async { stepCaption(1) }
+			try? await Task.sleep(for: .seconds(0.6))
+			if Task.isCancelled { return }
+			DispatchQueue.main.async { stepCaption(2) }
+		}
+	}
+
+	private func captionText(_ s: String, _ u: CGFloat) -> some View {
+		Text(s)
+			.font(StakFont.geist(12 * u))
+			.stakLineHeight(15 * u, size: 12 * u, face: .geist)
+			.foregroundStyle(Auth.faintText)
+			.lineLimit(1)
+	}
+
+	/// The old line fades out over 120 ms; the new one rises 4u and fades in over 180 ms EaseOut. Reduce Motion: none.
+	private func captionSwap(_ u: CGFloat) -> AnyTransition {
+		if reduceMotion { return .identity }
+		return .asymmetric(
+			insertion: AnyTransition.opacity.combined(with: .offset(y: 4 * u)).animation(.easeOut(duration: 0.18)),
+			removal: AnyTransition.opacity.animation(.linear(duration: 0.12))
+		)
+	}
+
+	private func stepCaption(_ step: Int) {
+		if reduceMotion {
+			captionStep = step
+		} else {
+			withAnimation(.easeOut(duration: 0.18)) { captionStep = step }
+		}
 	}
 }
 
 /// 14pt rotating three-quarter arc in the caption gray.
 private struct Spinner: View {
 	@State private var spinning = false
+	/// Reduce Motion holds the arc still in its authored pose (owner, 2026-11-15; round 2 spec stage 2:
+	/// every repeatForever stops when Reduce Motion is on). Private wrapped state - not a memberwise argument.
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -64,6 +124,7 @@ private struct Spinner: View {
 			.rotationEffect(.degrees(-90))
 			.rotationEffect(.degrees(spinning ? 360 : 0))
 			.animation(.linear(duration: 0.9).repeatForever(autoreverses: false), value: spinning)
-			.onAppear { spinning = true }
+			// The screen lives 1.8 s and is removed when the flow moves on, so it never spins unseen.
+			.onAppear { spinning = !reduceMotion }
 	}
 }

@@ -34,10 +34,12 @@ struct NewsView: View {
 
 	// Designer's call (2026-08-22): the search icon opens a search bar that
 	// word-matches the news content; empty when nothing matches.
-	@State private var searching = false
+	// Keep place (round 2 follow-up I7): an open search and its words come back with the page a tab hop
+	// rebuilds, as android's saved state keeps them (TabScrollPlaces; reset with each session).
+	@State private var searching = TabScrollPlaces.shared.newsSearching
 	/// Product audit (2026-09-05): opening search focuses the field and raises the keyboard.
 	@FocusState private var searchFocused: Bool
-	@State private var query = ""
+	@State private var query = TabScrollPlaces.shared.newsQuery
 
 	private var q: String { query.trimmingCharacters(in: .whitespaces) }
 	private func matches(_ text: String) -> Bool {
@@ -50,10 +52,14 @@ struct NewsView: View {
 		matches(b.title) || matches(b.body) || matches(b.source)
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 0) {
-			ScrollView {
+			// The page keeps its scroll place across tab hops (owner, 2026-11-15; round 2 spec stage 2).
+			TabPageScroll(place: "news") {
 				VStack(spacing: 22 * u) {
 					// The header scrolls with the content like Home's top nav (user, 2026-09-14:
 					// "I don't want a fixed top bar") - title, date, the search glass and its
@@ -64,6 +70,8 @@ struct NewsView: View {
 							Text("News")
 								.font(StakFont.sora(26 * u, .semiBold))
 								.foregroundStyle(StakColors.textPrimary)
+								// Page and section titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+								.accessibilityAddTraits(.isHeader)
 							// Authored date line (user, 2026-09-04 (CHINEDU 03 · News 1:1228): the authored look wins).
 							// Product audit (2026-09-05): today's date, on the authored line.
 							Text(StakClock.todayLong())
@@ -85,7 +93,9 @@ struct NewsView: View {
 							.frame(width: 40 * u, height: 40 * u)
 						}
 						.buttonStyle(.pressDim)
-						.accessibilityLabel("Search")
+						// The glass toggles: with the field open, the same tap closes and clears it - screen
+						// readers hear which, as on android (round 2 follow-up I13).
+						.accessibilityLabel(searching ? "Close search" : "Search")
 					}
 					.padding(.top, 22 * u)
 
@@ -138,6 +148,14 @@ struct NewsView: View {
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// Keep place (round 2 follow-up I7): the search's state is written through for the next rebuild.
+		.onChange(of: searching) { _, open in TabScrollPlaces.shared.newsSearching = open }
+		.onChange(of: query) { _, words in TabScrollPlaces.shared.newsQuery = words }
+		// A search kept open raises its keyboard again when the page comes back, as android's NewsScreen does
+		// whenever it is composed with the search open.
+		.onAppear {
+			if searching { DispatchQueue.main.async { searchFocused = true } }
+		}
 	}
 }
 
@@ -152,6 +170,9 @@ private func articleMatches(_ a: NewsArticleFeed.Article, _ q: String) -> Bool {
 /// gauge (the baked NewsGaugeSmall asset), exactly as authored (user, 2026-09-04 (CHINEDU 03 · News 1:1228): the authored look wins);
 /// Home's card keeps its own live line.
 private struct MoodMiniRow: View {
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		HStack {
@@ -181,7 +202,12 @@ private struct BriefCarousel: View {
 	/// The briefs on this ride - the search's hits, or every brief.
 	let briefs: [NewsBriefFeed.Brief]
 	let onRead: (Int) -> Void
+	/// The brief on screen, by id. Keep place (round 2 follow-up I7): a rebuilt News page comes back on the
+	/// brief the user left, as android's saved pager state does (TabScrollPlaces).
 	@State private var page: Int? = 0
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -198,6 +224,12 @@ private struct BriefCarousel: View {
 			}
 			.scrollTargetBehavior(.paging)
 			.scrollPosition(id: $page)
+			.onAppear {
+				// The kept brief, one run-loop turn later, once the lazy row is laid out (TabPageScroll's rule).
+				let kept = TabScrollPlaces.shared.newsBriefPage
+				if kept != 0 { DispatchQueue.main.async { page = kept } }
+			}
+			.onChange(of: page) { _, now in TabScrollPlaces.shared.newsBriefPage = now ?? 0 }
 
 			// Pager dots — the active page is the 16x6 teal pill, the rest
 			// 6pt #5c6b85 dots, 6pt gaps: the authored 52x6 strip.
@@ -226,6 +258,9 @@ private struct BriefCarousel: View {
 private struct BriefCard: View {
 	let brief: NewsBriefFeed.Brief
 	let onRead: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -287,6 +322,9 @@ private struct StoryGrid: View {
 		NewsArticleFeed.isStockNews(a) && articleMatches(a, query)
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		let market = NewsArticleFeed.article(NewsArticleFeed.marketTile)
@@ -331,6 +369,9 @@ private struct StoryTile: View {
 	let source: String
 	let onTap: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Button(action: onTap) {
@@ -362,6 +403,9 @@ struct NewsTag: View {
 	let text: String
 	var tracking: CGFloat = 0
 	var weight: StakFont.Weight = .medium
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -397,6 +441,9 @@ private struct NewsSectionView: View {
 		}
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 10 * u) {
@@ -405,6 +452,7 @@ private struct NewsSectionView: View {
 				.foregroundStyle(News.headerGray)
 				// Authored header: the 20-tall Sora 16 box + a 2 bottom pad (1:1293) - exact-design audit 2026-09-04.
 				.padding(.bottom, 2 * u)
+				.accessibilityAddTraits(.isHeader)
 			ForEach(rows, id: \.id) { row in
 				// Every row opens its story's article (user, 2026-08-25).
 				Button {

@@ -39,15 +39,32 @@ struct BrandPicksView: View {
 	// (Codex parity audit 2026-09-04). Every tile stays toggleable.
 	// Product audit (2026-09-05): a real first run starts with nothing picked (the
 	// frame's five were authored demo state).
-	@State private var picked: Set<String> = []
+	// P14 (owner pick, 2026-11-16): a return or a relaunch shows the picks last continued with; a retake still starts
+	// empty. The default reads statics only.
+	@State private var picked: Set<String> = QuizRetake.active ? [] : UserProfile.shared.brandPicks
+	/// One selection tick per tile tap, picked or unpicked (P1).
+	@State private var feelSelect = 0
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
+	/// The STAK mark's line for the count (P3 + P4, owner picks 2026-11-16); none at 0.
+	private static func reaction(_ count: Int) -> String {
+		if count == 0 { return "" }
+		if count == 1 { return "Good start. Pick 2 more." }
+		if count == 2 { return "One more to go." }
+		if count <= 5 { return "That’s enough to start. Add more if you like." }
+		return "Nice mix. You’ll see it in your taste."
+	}
 
 	var body: some View {
 		let u = figmaUnit
 		Artboard {
-			// Nav row — back circle + step label.
-			HStack {
+			// Nav row — back circle + step label; P2 (owner pick, 2026-11-16): the step bar between them, 12u from each.
+			HStack(spacing: 0) {
 				AuthBackCircle(action: onBack)
-				Spacer()
+				StepProgressBar(value: 2.0 / 6.0)
+					.padding(.horizontal, 12 * u)
 				Text("STEP 2 OF 6")
 					.font(StakFont.geist(10 * u, .medium))
 					.tracking(0.9 * u)
@@ -57,42 +74,50 @@ struct BrandPicksView: View {
 			.padding(.top, 10 * u)
 			.padding(.bottom, 4 * u)
 
-			ScrollView {
-				VStack(alignment: .leading, spacing: 18 * u) {
-					VStack(alignment: .leading, spacing: 12 * u) {
-						Text("Which brands do you know or use?")
-							.font(StakFont.sora(24 * u, .semiBold))
-							.stakLineHeight(31 * u, size: 24 * u, face: .sora)
-							.foregroundStyle(StakColors.textPrimary)
-						Text("Pick a few. STAK uses this to learn what feels familiar to you.")
-							// Authored box (1:255): 303 wide -> the designed two-line wrap.
-							.font(StakFont.geist(12 * u))
-							.stakLineHeight(16 * u, size: 12 * u, face: .geist)
-							.foregroundStyle(Auth.subtitleGray)
-							.frame(width: 303 * u, alignment: .leading)
-					}
+			ScrollViewReader { proxy in
+				ScrollView {
+					VStack(alignment: .leading, spacing: 18 * u) {
+						VStack(alignment: .leading, spacing: 12 * u) {
+							Text("Which brands do you know or use?")
+								.font(StakFont.sora(24 * u, .semiBold))
+								.stakLineHeight(31 * u, size: 24 * u, face: .sora)
+								.foregroundStyle(StakColors.textPrimary)
+							Text("Pick a few. STAK uses this to learn what feels familiar to you.")
+								// Authored box (1:255): 303 wide -> the designed two-line wrap.
+								.font(StakFont.geist(12 * u))
+								.stakLineHeight(16 * u, size: 12 * u, face: .geist)
+								.foregroundStyle(Auth.subtitleGray)
+								.frame(width: 303 * u, alignment: .leading)
+						}
 
-					// 3-wide tile grid, 10pt gaps.
-					VStack(spacing: 10 * u) {
-						ForEach(0..<4) { row in
-							HStack(spacing: 10 * u) {
-								ForEach(brands[row * 3..<(row * 3 + 3)]) { brand in
-									BrandTile(brand: brand, selected: picked.contains(brand.name)) {
-										if picked.contains(brand.name) {
-											picked.remove(brand.name)
-										} else {
-											picked.insert(brand.name)
+						// The grid keeps its place; the STAK mark's line shows 16u under it once a tile is picked (P3 + P4).
+						// At rest its empty 16u slot sits under that gap at the scroll's end (prototype .grid-wrap; android).
+						VStack(alignment: .leading, spacing: 0) {
+							// 3-wide tile grid, 10pt gaps.
+							VStack(spacing: 10 * u) {
+								ForEach(0..<4) { row in
+									HStack(spacing: 10 * u) {
+										ForEach(brands[row * 3..<(row * 3 + 3)]) { brand in
+											BrandTile(brand: brand, selected: picked.contains(brand.name)) {
+												if picked.contains(brand.name) {
+													picked.remove(brand.name)
+												} else {
+													picked.insert(brand.name)
+												}
+												feelSelect += 1
+											}
 										}
 									}
 								}
 							}
+							.padding(.top, 6 * u)
+							GuideVoice(text: Self.reaction(picked.count), gap: 16, scroll: proxy)
 						}
 					}
-					.padding(.top, 6 * u)
+					.frame(maxWidth: .infinity, alignment: .leading)
+					.padding(.horizontal, 24 * u)
+					.padding(.top, 14 * u)
 				}
-				.frame(maxWidth: .infinity, alignment: .leading)
-				.padding(.horizontal, 24 * u)
-				.padding(.top, 14 * u)
 			}
 
 			VStack(spacing: 10 * u) {
@@ -100,6 +125,8 @@ struct BrandPicksView: View {
 					// User's call (2026-08-21): Continue unlocks at three picks.
 					if picked.count >= 3 {
 						UserProfile.shared.brandPicks = picked
+						// P14: kept on the phone until the account exists (never in a retake).
+						if !QuizRetake.active { OnboardingDraft.shared.picks = picked }
 						onContinue()
 					}
 				}
@@ -112,25 +139,41 @@ struct BrandPicksView: View {
 			.padding(.bottom, 26 * u)
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		.sensoryFeedback(.selection, trigger: feelSelect)
 	}
 }
 
 /// One brand tile — white circle render + label; teal border when selected.
+/// P1 (owner pick, 2026-11-16): choosing fades the border in and the label to white over 150 ms EaseOut and pops the
+/// logo (1.00 -> 1.15 -> 1.00 over 260 ms; the tile never moves); unchoosing fades them back with no pop. At rest an
+/// unchosen tile draws its border fully transparent - the frame's pixels. Reduce Motion keeps the fades, no pop.
 private struct BrandTile: View {
 	let brand: Brand
 	let selected: Bool
 	let action: () -> Void
 
+	@State private var logoScale: CGFloat = 1
+	/// Private wrapped state - not a memberwise argument.
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
-		Button(action: action) {
+		Button(action: {
+			if !selected && !reduceMotion { OnboardingFeel.pop($logoScale) }
+			action()
+		}) {
 			VStack(spacing: 7 * u) {
 				Image(brand.asset)
 					.resizable()
 					.frame(width: 34 * u, height: 34 * u)
+					.scaleEffect(logoScale)
 				Text(brand.name)
 					.font(StakFont.geist(11 * u))
 					.foregroundStyle(selected ? StakColors.textPrimary : StakColors.muted)
+					.animation(.easeOut(duration: 0.15), value: selected)
 					// lh14 — a fixed 14u line box so the tile lands at the
 					// authored 79u height (13 + 34 + 7 + 14 + 11).
 					.frame(height: 14 * u)
@@ -140,12 +183,12 @@ private struct BrandTile: View {
 			.padding(.bottom, 11 * u)
 			.padding(.horizontal, 4 * u)
 			.background(Auth.inputBg, in: RoundedRectangle(cornerRadius: 14 * u))
-			.overlay {
-				if selected {
-					RoundedRectangle(cornerRadius: 14 * u)
-						.strokeBorder(Color(argb: 0x8069B3CA), lineWidth: 1.5 * u)
-				}
-			}
+			.overlay(
+				RoundedRectangle(cornerRadius: 14 * u)
+					.strokeBorder(Color(argb: 0x8069B3CA), lineWidth: 1.5 * u)
+					.opacity(selected ? 1 : 0)
+					.animation(.easeOut(duration: 0.15), value: selected)
+			)
 		}
 		.buttonStyle(.pressDim)
 	}

@@ -28,6 +28,9 @@ struct SimPortfolioView: View {
 		}
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack {
@@ -38,6 +41,8 @@ struct SimPortfolioView: View {
 					Text("Your portfolio")
 						.font(StakFont.sora(16 * u, .semiBold))
 						.foregroundStyle(Color.white)
+						// Page, section and sheet titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+						.accessibilityAddTraits(.isHeader)
 					Spacer()
 					ZStack {
 						Circle().fill(Sim.cardBg)
@@ -46,6 +51,9 @@ struct SimPortfolioView: View {
 							.frame(width: 18 * u, height: 18 * u) // 1:4517 icon/share is 18 (exact-design audit 2026-09-04)
 					}
 					.frame(width: 40 * u, height: 40 * u)
+					// Drawn but inert (an open owner question): VoiceOver skips it rather than offer a Share that
+					// does nothing, like Collection's menu circle (round 2 spec stage 2).
+					.accessibilityHidden(true)
 				}
 				.padding(.horizontal, 18 * u)
 				.padding(.vertical, 8 * u)
@@ -97,6 +105,7 @@ struct SimPortfolioView: View {
 								.frame(height: 17 * u, alignment: .bottom)
 								.frame(maxWidth: .infinity, alignment: .leading)
 								.padding(.leading, 2 * u)
+								.accessibilityAddTraits(.isHeader)
 							ForEach(portfolio.realized) { r in
 								RealizedRow(badge: r.badge, ticker: r.ticker, sub: r.sub, amount: r.amount, up: r.up)
 							}
@@ -124,6 +133,9 @@ private struct FilterChip: View {
 	let selected: Bool
 	let action: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Button(action: action) {
@@ -144,6 +156,9 @@ private struct FilterChip: View {
 /// #DCE7F7 under the sheets' 0.36 #343B4F).
 private struct SellPill: View {
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -167,6 +182,9 @@ private struct RealizedRow: View {
 	let sub: String
 	let amount: String
 	let up: Bool
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -208,6 +226,9 @@ private struct SimSheet<Content: View>: View {
 	let onDismiss: () -> Void
 	@ViewBuilder let content: Content
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack(alignment: .bottom) {
@@ -229,7 +250,10 @@ private struct SimSheet<Content: View>: View {
 			.padding(.bottom, 30 * u)
 			.frame(maxWidth: .infinity)
 			.background(Sim.cardBg, in: UnevenRoundedRectangle(topLeadingRadius: 24 * u, topTrailingRadius: 24 * u))
-			.ignoresSafeArea(edges: .bottom)
+			// Keyboard-safe (owner, 2026-11-15; round 2 spec 1e): still under the home indicator, but the
+			// Custom field's keyboard lifts the sheet so the field and Confirm sell stay above the keys.
+			// Nothing moves while the keyboard is down. Mirrors android SimSheet (imePadding).
+			.ignoresSafeArea(.container, edges: .bottom)
 		}
 	}
 }
@@ -239,6 +263,9 @@ private struct SimSheet<Content: View>: View {
 /// serves the tapped pick (PickSpec) into the same row.
 private struct PickSellRow: View {
 	let pick: PickSpec
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -276,9 +303,17 @@ struct SellConfirmSheet: View {
 	let pick: PickSpec
 	let onConfirm: (Double) -> Void
 	let onDismiss: () -> Void
-
-	@State private var mode = 0
-	@State private var customText = ""
+	/// Shared league (2026-11-16; design 11.2): a live account's sell is out to the server - Confirm sell rests in
+	/// its gated half-strength look and takes no taps. Declared last - memberwise order.
+	var placing: Bool = false
+	/// The chosen slice (0 All, 1 Half, 2 Custom) and Custom's dollars, held by the host (SellFlowHost) so a refused
+	/// sell's Try again brings the confirm back as the player left it (owner, 2026-11-16; decision O5). Declared after
+	/// `placing`, where the one caller passes them - memberwise order.
+	@Binding var mode: Int
+	@Binding var customText: String
+	/// The Custom field's keyboard (owner, 2026-11-15; round 2 spec 1e): picking Custom focuses the
+	/// field; the keyboard's Done and Confirm sell clear it. Mirrors android SimPortfolioScreen.kt.
+	@FocusState private var customFocused: Bool
 
 	private var positionValue: Double { PaperPortfolio.amount(pick.stakeValue) }
 
@@ -295,6 +330,9 @@ struct SellConfirmSheet: View {
 		}
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Group {
@@ -302,6 +340,7 @@ struct SellConfirmSheet: View {
 				Text("Sell \(pick.symbol)?")
 					.font(StakFont.sora(18 * u, .semiBold))
 					.foregroundStyle(Color.white)
+					.accessibilityAddTraits(.isHeader)
 				PickSellRow(pick: pick)
 				// Review (2026-09-04): the pick's own cost basis ("$100" authored).
 				Text("You hold \(pick.shares) shares from your \(pick.stakeBasis) stake.")
@@ -322,7 +361,11 @@ struct SellConfirmSheet: View {
 					HStack(spacing: 8 * u) {
 						ForEach(Array(["All", "Half", "Custom"].enumerated()), id: \.offset) { i, label in
 							let sel = i == mode
-							Button { mode = i } label: {
+							Button {
+								mode = i
+								// Custom brings its field up focused, once it is in the hierarchy (spec 1e).
+								if i == 2 { DispatchQueue.main.async { customFocused = true } }
+							} label: {
 								Text(label)
 									.font(StakFont.geist(12 * u, .medium))
 									.foregroundStyle(sel ? Color(argb: 0xFFA6E4F7) : Color(argb: 0xFFDCE7F7))
@@ -352,6 +395,7 @@ struct SellConfirmSheet: View {
 								.foregroundStyle(Color(argb: 0xFFDCE7F7))
 							TextField("0.00", text: $customText)
 								.keyboardType(.decimalPad)
+								.focused($customFocused)
 								.onChange(of: customText) { _, new in
 									let clean = String(new.filter { $0.isNumber || $0 == "." }.prefix(9))
 									if clean != new { customText = clean }
@@ -359,6 +403,14 @@ struct SellConfirmSheet: View {
 								.textFieldStyle(.plain)
 								.font(StakFont.geist(12 * u, .medium))
 								.foregroundStyle(Color(argb: 0xFFDCE7F7))
+								// The decimal pad has no return key: a Done above the keys clears the focus (owner,
+								// 2026-11-15; round 2 spec 1e). System keyboard chrome keeps the system button.
+								.toolbar {
+									ToolbarItemGroup(placement: .keyboard) {
+										Spacer()
+										Button("Done") { customFocused = false }
+									}
+								}
 						}
 						.padding(.horizontal, 12 * u)
 						.padding(.vertical, 8 * u)
@@ -383,7 +435,7 @@ struct SellConfirmSheet: View {
 				VStack(spacing: 16 * u) {
 					// 1:4866 (exact-design audit 2026-09-04): #12203e, 51 tall, under the 0.361 CTA
 					// hairline and the 4% teal wash; the label is Sora Regular 14 (was Geist Medium, 52, no hairline).
-					Button(action: { if portion > 0 { onConfirm(portion) } }) {
+					Button(action: { customFocused = false; if portion > 0 { onConfirm(portion) } }) {
 						Text("Confirm sell")
 							.font(StakFont.sora(14 * u))
 							.foregroundStyle(Color.white)
@@ -394,6 +446,11 @@ struct SellConfirmSheet: View {
 							.tealShadow(dy: 12.285, blur: 12.285, alpha: 0.04)
 					}
 					.buttonStyle(.pressDim)
+					// Gated like the buy ticket's Confirm (owner, 2026-11-15; round 2 spec 1e): drawn at 50%
+					// and inert while the amount is 0 or over the position (portion is 0 then). All and
+					// Half always carry a portion, so the authored ticket is unchanged at rest.
+					.disabled(portion <= 0 || placing)
+					.opacity(portion > 0 && !placing ? 1 : 0.5)
 					SimSheetSecondary(text: "Back", action: onDismiss)
 				}
 			}
@@ -407,6 +464,9 @@ struct SellConfirmSheet: View {
 private struct SimSheetSecondary: View {
 	let text: String
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -435,6 +495,9 @@ struct PositionClosedSheet: View {
 	let onBackToSimulate: () -> Void
 	let onViewPortfolio: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Group {
@@ -445,6 +508,7 @@ struct PositionClosedSheet: View {
 				Text(full ? "Position closed" : "Position reduced")
 					.font(StakFont.sora(18 * u, .semiBold))
 					.foregroundStyle(Color.white)
+					.accessibilityAddTraits(.isHeader)
 				PickSellRow(pick: pick)
 				Text("Sold \(pick.shares) shares from your \(pick.stakeBasis) stake.")
 					.font(StakFont.geist(12 * u))
@@ -517,22 +581,40 @@ struct SellFlowHost: View {
 	@State private var closed = false
 	/// The slice that was sold - the receipt shows it (PR #167).
 	@State private var soldPortion = 1.0
+	/// Shared league (2026-11-16; design 11.2): a live account's sell is out to the server.
+	@State private var selling = false
+	/// The server's fill for a live sell - the receipt's shares, proceeds and gain.
+	@State private var sold: LeagueOrderResult? = nil
+	/// One id per sheet: a retry of the same confirm replays on the server and never sells twice (design 9.4).
+	@State private var orderId = UUID().uuidString
+	/// The confirm's chosen slice (0 All, 1 Half, 2 Custom) and Custom's dollars, kept here so they survive a refusal.
+	@State private var sellMode = 0
+	@State private var sellCustom = ""
+	/// A live sell the server refused (owner, 2026-11-16; decision O5): the buy's failed sheet (1:6036) in the confirm's place.
+	@State private var failed = false
+	/// The refusal was a closed market (decision O3): the failed sheet says when orders open.
+	@State private var marketClosed = false
 
 	var body: some View {
 		SimSheet(onDismiss: {
 			if closed { (onViewPortfolio ?? onClose)() } else { onClose() }
 		}) {
 			ZStack(alignment: .top) {
-				if !closed {
+				if failed {
+					// Try again goes back to the confirm (the slice kept); Not now closes, as on the buy ticket.
+					OrderFailedSheet(spec: failedSpec, onTryAgain: { failed = false }, onNotNow: onClose, marketClosed: marketClosed)
+						.transition(.opacity)
+				} else if !closed {
 					// Codex audit (2026-09-04): the confirm closes the position in
 					// PaperPortfolio exactly once - here, where the receipt appears.
 					// Review (2026-09-04): the receipt only follows a real sell.
-					SellConfirmSheet(pick: pick, onConfirm: { portion in guard !closed else { return }; if PaperPortfolio.shared.sell(pick.symbol, portion: portion) { soldPortion = portion; closed = true } }, onDismiss: onClose)
+					SellConfirmSheet(pick: pick, onConfirm: { portion in sell(portion) }, onDismiss: onClose, placing: selling, mode: $sellMode, customText: $sellCustom)
 						.transition(.opacity)
 				} else {
 					PositionClosedSheet(
-						pick: pick.scaled(soldPortion),
-						full: soldPortion >= 0.999,
+						// A live sell's receipt reads the server's fill (design 11.2).
+						pick: sold.map { League.soldSpec(pick, $0.trade) } ?? pick.scaled(soldPortion),
+						full: sold.map { $0.trade.closedPosition } ?? (soldPortion >= 0.999),
 						onBackToSimulate: onBackToSimulate ?? onClose,
 						onViewPortfolio: onViewPortfolio ?? onClose
 					)
@@ -540,6 +622,52 @@ struct SellFlowHost: View {
 				}
 			}
 			.animation(.easeOut(duration: 0.35), value: closed)
+			// The failed sheet cross-fades in and out like the buy ticket's (DiscoverBuyFlow, 350 ms).
+			.animation(.easeOut(duration: 0.35), value: failed)
+		}
+		// The sell went through: a success tap in the hand as the receipt comes up (owner, 2026-11-15;
+		// round 2 spec stage 2). A sell the ledger refused leaves `closed` false and plays nothing.
+		.sensoryFeedback(.success, trigger: closed, condition: { _, isClosed in isClosed })
+	}
+
+	/// The failed sheet's stock row (1:6036) for this pick: its badge, company, price and day's move, as the sell
+	/// rows show them. The sheet reads nothing else of a BuySpec.
+	private var failedSpec: BuySpec {
+		BuySpec(
+			title: "Sell \(pick.symbol)?", badge: pick.badge, name: pick.company, priceLine: "\(pick.priceNow) today",
+			change: pick.dayChange, cashBefore: "", cashAfter: "", shares: pick.shares, symbol: pick.symbol
+		)
+	}
+
+	/// Confirm sell. Shared league (owner, 2026-11-16; design 11.2): a live account's sell fills on the server at
+	/// the live price, by portion (All 1, Half 0.5, Custom's dollars as their share); a refusal shows the buy's failed
+	/// sheet (owner, 2026-11-16; decision O5), whose line says when orders open for a closed market (O3). Every other
+	/// account sells on the local ledger as before.
+	private func sell(_ portion: Double) {
+		guard !closed, !selling else { return }
+		guard League.shared.isLive else {
+			if PaperPortfolio.shared.sell(pick.symbol, portion: portion) {
+				soldPortion = portion
+				closed = true
+			}
+			return
+		}
+		selling = true
+		League.shared.sell(symbol: pick.symbol, portion: portion, orderId: orderId) { outcome in
+			selling = false
+			switch outcome {
+			case .filled(let result):
+				sold = result
+				// The sell filled: whatever this sheet sends next is another order and takes a new id, so one sheet
+				// can never replay this fill for a second order (finish brief 2, I15; android OrderIds.next). A
+				// refusal keeps the id for Try again.
+				orderId = UUID().uuidString
+				soldPortion = portion
+				closed = true
+			case .refused(let code):
+				marketClosed = code == "market_closed"
+				failed = true
+			}
 		}
 	}
 }

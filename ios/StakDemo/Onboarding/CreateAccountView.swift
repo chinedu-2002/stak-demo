@@ -12,6 +12,11 @@ struct CreateAccountView: View {
 	let onSignIn: () -> Void
 	/// The email path goes through Email verification first (FigJam entry flow, 2026-09-14); Google / Apple skip it via `onCreateAccount`.
 	var onVerifyEmail: (String) -> Void = { _ in }
+	/// Shared league (finish brief 2, A5/I9; live config only): this phone's own pending sign-up, picked up again with
+	/// its address already verified, goes on as the verification page continues a verified new account (08
+	/// Permissions) - the pending sign-up kept, where the pills' `onCreateAccount` drops it. Android's
+	/// `onAccountVerified`. Declared last - memberwise order.
+	var onAccountVerified: () -> Void = {}
 
 	@State private var email = ""
 	@State private var password = ""
@@ -20,10 +25,23 @@ struct CreateAccountView: View {
 	// Product audit (2026-09-05): the form validates on the tap - the CTA waits for
 	// all three fields, then the rules speak inline under the field.
 	@State private var attempted = false
+	/// Shared league (2026-11-16): the website account is being made - the CTA rests at its gated half strength.
+	@State private var busy = false
+	/// What the website's account system answered, under the field it belongs to (design 9.14).
+	@State private var emailServerError: String? = nil
+	@State private var passwordServerError: String? = nil
+	/// Shared league (finish brief 3, I3): this page's word that it is still on screen, as Sign in keeps one. A live
+	/// sign-up whose answer lands after the page was left still keeps its account on the phone (LiveAuth.signUp); only
+	/// this page's own reaction is skipped - the push to the verification page or to 08 Permissions, the error lines -
+	/// as android's page scope stops waiting for its answer. Private wrapped state - not a memberwise argument.
+	@State private var watch = LiveAuth.PageWatch()
 	private var emailError: String? { AuthRules.emailError(email) }
 	private var passwordError: String? { AuthRules.passwordError(password) }
 	private var confirmError: String? { AuthRules.confirmError(password, confirm) }
 	private var filled: Bool { !email.trimmingCharacters(in: .whitespaces).isEmpty && !password.isEmpty && !confirm.isEmpty }
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -46,26 +64,33 @@ struct CreateAccountView: View {
 								.font(StakFont.sora(26 * u, .semiBold))
 								.stakLineHeight(33 * u, size: 26 * u, face: .sora)
 								.foregroundStyle(StakColors.textPrimary)
-							Text("Enter your details below to continue")
+							// P13 (owner pick, 2026-11-16): the account now comes after the quiz and the plan. Was "Enter your
+							// details below to continue".
+							Text("Save your taste and plan to your account.")
 								.font(StakFont.geist(12 * u))
 								.stakLineHeight(16 * u, size: 12 * u, face: .geist)
 								.foregroundStyle(Auth.subtitleGray)
 						}
 						Spacer().frame(height: 4 * u)
 
-						SocialPill(text: "Continue with Google", icon: "IcGoogleG", action: onCreateAccount)
-						SocialPill(text: "Continue with Apple", icon: "IcAppleLogo", action: onCreateAccount)
+						// The pills keep making a local account (decision O10): an email sign-up still waiting here is dropped.
+						SocialPill(text: "Continue with Google", icon: "IcGoogleG", action: { LiveAuth.forget(); onCreateAccount() })
+						SocialPill(text: "Continue with Apple", icon: "IcAppleLogo", action: { LiveAuth.forget(); onCreateAccount() })
 
 						AuthOrDivider()
 
+						// P1 (owner pick, 2026-11-16): the inline errors fade in over 150 ms instead of popping.
 						AuthInput("Email address", text: $email, keyboard: .emailAddress)
-							.error(attempted ? emailError : nil)
+							.error(attempted ? (emailError ?? emailServerError) : nil)
+							.fadingError()
 						AuthInput("Password", text: $password, hidden: !showPassword) {
 							ShowHideToggle(shown: $showPassword)
 						}
-						.error(attempted ? passwordError : nil)
+						.error(attempted ? (passwordError ?? passwordServerError) : nil)
+						.fadingError()
 						AuthInput("Confirm Password", text: $confirm, hidden: !showPassword)
 							.error(attempted ? confirmError : nil)
+							.fadingError()
 					}
 					.frame(maxWidth: .infinity, alignment: .leading)
 					.padding(.horizontal, 24 * u)
@@ -74,9 +99,39 @@ struct CreateAccountView: View {
 
 				// CTA block — sharp-cornered gradient button, switch link, fine print.
 				VStack(spacing: 12 * u) {
-					AuthCta(text: "Create account", enabled: filled, action: {
+					AuthCta(text: "Create account", enabled: filled && !busy, action: {
 						attempted = true
-						if emailError == nil && passwordError == nil && confirmError == nil { onVerifyEmail(email.trimmingCharacters(in: .whitespaces)) }
+						guard emailError == nil && passwordError == nil && confirmError == nil else { return }
+						let typed = email.trimmingCharacters(in: .whitespaces)
+						// Shared league (owner, 2026-11-16; design 10.3): with the live config file the account is made in
+						// the website's account system and its verification link goes out; without it, as before.
+						guard LiveConfig.available else {
+							onVerifyEmail(typed)
+							return
+						}
+						emailServerError = nil
+						passwordServerError = nil
+						busy = true
+						// The answer may land after this page was left (finish brief 2, A4/I8): an account that was made
+						// keeps its session and its pending marker on the phone either way (LiveAuth.signUp), and the
+						// router skips the push when Create account is no longer on top (RootFlowView).
+						// Finish brief 3, I3: a left page reacts to nothing of it. A Create account opened again is a new
+						// page, and the first one's late answer used to push its own address's verification page from
+						// under it. Sign-ups also run one at a time now (LiveAuth.signUp).
+						let page = watch
+						LiveAuth.signUp(email: typed, password: password) { outcome in
+							guard !page.left else { return }
+							busy = false
+							switch outcome {
+							case .verify:
+								onVerifyEmail(typed)
+							case .verified:
+								// A5/I9: this phone's own pending sign-up, already verified - on, as the verification page goes on.
+								onAccountVerified()
+							case .failed(let failure):
+								if failure == .emailExists || failure == .invalidEmail { emailServerError = failure.message } else { passwordServerError = failure.message }
+							}
+						}
 					})
 					AuthSwitchRow(prefix: "Already have an account?", link: "Sign in", action: onSignIn)
 					Text("By continuing you agree to the Terms and Privacy Policy.")
@@ -91,5 +146,8 @@ struct CreateAccountView: View {
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// I3: the page is on screen, or it was left (Back, the Sign in link, a pill, a reset link).
+		.onAppear { watch.left = false }
+		.onDisappear { watch.left = true }
 	}
 }

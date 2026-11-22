@@ -15,6 +15,9 @@ struct NotificationsView: View {
 	@ObservedObject private var inbox = StakNotifications.shared
 	@State private var readBefore: Set<String> = []
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		let items = inbox.items
@@ -25,6 +28,8 @@ struct NotificationsView: View {
 					Text("Nothing yet")
 						.font(StakFont.sora(20 * u, .semiBold))
 						.foregroundStyle(StakColors.textPrimary)
+						// The empty state's title reads as a heading (owner, 2026-11-15; round 2 spec stage 2).
+						.accessibilityAddTraits(.isHeader)
 					Text("Price moves on your picks, your daily brief, and filled practice orders will show up here.")
 						.font(StakFont.geist(12 * u))
 						.stakLineHeight(16 * u, size: 12 * u, face: .geist)
@@ -63,6 +68,9 @@ private struct NotificationCard: View {
 	let inset: CGFloat
 	let onOpen: (StakNotifications.Item) -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 10 * u) {
@@ -82,6 +90,9 @@ private struct NotificationRow: View {
 	let item: StakNotifications.Item
 	let unread: Bool
 	let onOpen: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

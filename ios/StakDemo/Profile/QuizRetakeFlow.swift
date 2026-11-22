@@ -4,8 +4,10 @@ import SwiftUI
 /// 02 Brand picks, "Change" on the risk / goal cards from 05 / 04. The steps are the onboarding
 /// frames themselves with their house pushes (mirrors android: the quiz routes under QuizRetake);
 /// 07 Taste reveal's Lets go ends the retake (`onDone`) instead of going on to 08.
+/// P9 (owner pick, 2026-11-16): the Daily goal row's "Change" opens Your plan alone in change mode; its Continue
+/// writes the goal and ends the retake. A retake never shows the Quick check or You're all set (the `default` arm).
 struct QuizRetakeFlow: View {
-	enum Start { case brandPicks, goal, risk }
+	enum Start { case brandPicks, goal, risk, dailyGoal }
 	let start: Start
 	let onDone: () -> Void
 	@State private var stack: [FlowScreen]
@@ -19,6 +21,7 @@ struct QuizRetakeFlow: View {
 		case .brandPicks: first = .brandPicks
 		case .goal: first = .goal
 		case .risk: first = .risk
+		case .dailyGoal: first = .plan
 		}
 		self._stack = State(initialValue: [first])
 	}
@@ -74,6 +77,9 @@ struct QuizRetakeFlow: View {
 			.id(FlowScreen.preparingDeck)
 		case .tasteReveal:
 			TasteRevealView(onBack: { pop() }, onLetsGo: { finish() }).id(FlowScreen.tasteReveal)
+		case .plan:
+			// P9: change mode - the current goal preselected; Continue saves it and returns to Taste & risk.
+			PlanView(onBack: { pop() }, onContinue: { finish() }).id(FlowScreen.plan)
 		default:
 			BrandPicksView(onBack: { pop() }, onContinue: { push(.swipeTutorial) }).id(FlowScreen.brandPicks)
 		}

@@ -62,6 +62,9 @@ struct CollectionView: View {
 		return stride(from: 0, to: cells.count, by: 2).map { Array(cells[$0..<$0 + 2]) }
 	}
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 0) {
@@ -71,6 +74,8 @@ struct CollectionView: View {
 				Text(collection.name)
 					.font(StakFont.sora(16 * u, .semiBold))
 					.foregroundStyle(StakColors.textPrimary)
+					// The page title reads as a heading (owner, 2026-11-15; round 2 spec stage 2).
+					.accessibilityAddTraits(.isHeader)
 				Spacer()
 				// No designed menu yet (Codex audit 2026-09-04) - decorative until the designer draws one.
 				ZStack {
@@ -100,10 +105,9 @@ struct CollectionView: View {
 							}
 							.buttonStyle(.pressDim)
 							Button {
-								// The same three stores Stock Detail's Unsave clears.
-								DeckSession.shared.saved.remove(ticker)
-								MyStakHoldings.shared.remove(ticker)
-								NewsSaves.shared.removeStories(ticker: ticker)
+								// The same three stores Stock Detail's Unsave clears, through SaveUndo: the shell's
+								// pill offers Undo (owner's pick, idea 5, 2026-11-15).
+								SaveUndo.shared.unsave(ticker)
 								removing = nil
 							} label: {
 								Text("Remove").font(StakFont.geist(13 * u, .medium)).foregroundStyle(redDown)
@@ -204,6 +208,9 @@ private struct StockTile: View {
 	let stock: CollStock
 	let action: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Button(action: action) {
@@ -245,6 +252,9 @@ private struct StockTile: View {
 /// A plain Button (Codex audit 2026-09-04): adding = the Discover deck.
 private struct AddStockTile: View {
 	var action: () -> Void = {}
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

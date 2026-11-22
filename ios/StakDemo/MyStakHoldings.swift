@@ -81,6 +81,21 @@ final class MyStakHoldings: ObservableObject {
 		persist()
 	}
 
+	/// The day this account saved the stock (days since 1970); nil when the save has no day - the persona's
+	/// seeded saves. SaveUndo keeps it, so Undo puts the save back on its own day (owner's pick, idea 5, 2026-11-15).
+	func savedDay(_ ticker: String) -> Int? { savedAt[bare(ticker)] }
+
+	/// Undo after Unsave (idea 5): the stock back in My STAK with the day it was first saved - "Since you saved"
+	/// reads on as before - or with no day for a seeded save. Mirrors android MyStakHoldings.restore, which also puts
+	/// the stock back at its old insertion position (its Set keeps insertion order); this Set has no order to restore.
+	func restore(_ ticker: String, savedDay: Int?) {
+		let sym = bare(ticker)
+		tickers.insert(sym)
+		savedAt[sym] = savedDay
+		persistSavedAt()
+		persist()
+	}
+
 	/// Deck cards carry "NVDA · NVIDIA Corp" - hold the bare symbol.
 	private func bare(_ ticker: String) -> String {
 		ticker.components(separatedBy: " · ").first ?? ticker

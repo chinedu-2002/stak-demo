@@ -11,6 +11,9 @@ struct SignInView: View {
 	let onCreateAccount: () -> Void
 	/// "Forgot password?" -> the reset flow (product audit, 2026-09-05).
 	var onForgot: () -> Void = {}
+	/// Shared league (2026-11-16; design 10.3): a website account whose email is not verified yet - the verification
+	/// page, with the typed address. Declared last - memberwise order.
+	var onVerifyEmail: (String) -> Void = { _ in }
 
 	@State private var email = ""
 	@State private var password = ""
@@ -18,9 +21,21 @@ struct SignInView: View {
 	// Product audit (2026-09-05): validates on the tap - the CTA waits for both
 	// fields, then the email rule speaks inline under the field.
 	@State private var attempted = false
+	/// Shared league (2026-11-16): a live sign-in is out - the CTA rests at its gated half strength.
+	@State private var busy = false
+	/// What the website's account system answered, under the field it belongs to (design 9.14).
+	@State private var emailServerError: String? = nil
+	@State private var passwordServerError: String? = nil
+	/// Shared league (finish brief 2, A4/I8): this page's word that it is still on screen. A live sign-in whose answer
+	/// lands after the page was left is discarded before its session is kept (LiveAuth.signIn) - android's page scope
+	/// cancels its call the same way. Private wrapped state - not a memberwise argument.
+	@State private var watch = LiveAuth.PageWatch()
 	private var emailError: String? { AuthRules.emailError(email) }
 	private var passwordError: String? { password.isEmpty ? "Enter your password" : nil }
 	private var filled: Bool { !email.trimmingCharacters(in: .whitespaces).isEmpty && !password.isEmpty }
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -56,11 +71,11 @@ struct SignInView: View {
 						AuthOrDivider()
 
 						AuthInput("Email address", text: $email, keyboard: .emailAddress)
-							.error(attempted ? emailError : nil)
+							.error(attempted ? (emailError ?? emailServerError) : nil)
 						AuthInput("Password", text: $password, hidden: !showPassword) {
 							ShowHideToggle(shown: $showPassword)
 						}
-						.error(attempted ? passwordError : nil)
+						.error(attempted ? (passwordError ?? passwordServerError) : nil)
 						Button(action: onForgot) {
 							Text("Forgot password?")
 								.font(StakFont.geist(12 * u, .medium))
@@ -74,9 +89,31 @@ struct SignInView: View {
 				}
 
 				VStack(spacing: 12 * u) {
-					AuthCta(text: "Sign in", enabled: filled, action: {
+					AuthCta(text: "Sign in", enabled: filled && !busy, action: {
 						attempted = true
-						if emailError == nil && passwordError == nil { onSignIn() }
+						guard emailError == nil && passwordError == nil else { return }
+						emailServerError = nil
+						passwordServerError = nil
+						let typed = email.trimmingCharacters(in: .whitespaces)
+						// Shared league (owner, 2026-11-16; design 10.3): with the live config file every pair but the
+						// reserved demo one signs in to the website's account; the demo pair - and every sign-in
+						// without the file - opens the persona, as before.
+						guard LiveConfig.available, !LiveAuth.isDemoPair(email: typed, password: password) else {
+							onSignIn()
+							return
+						}
+						busy = true
+						LiveAuth.signIn(email: typed, password: password, page: watch) { outcome in
+							busy = false
+							switch outcome {
+							case .signedIn:
+								onSignIn()
+							case .verify:
+								onVerifyEmail(typed)
+							case .failed(let failure):
+								if failure == .invalidEmail { emailServerError = failure.message } else { passwordServerError = failure.message }
+							}
+						}
 					})
 					AuthSwitchRow(prefix: "New to STAK?", link: "Create account", action: onCreateAccount)
 				}
@@ -85,5 +122,8 @@ struct SignInView: View {
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// A4/I8: the page is on screen, or it was left (Back, the Create account link, Forgot password, a reset link).
+		.onAppear { watch.left = false }
+		.onDisappear { watch.left = true }
 	}
 }

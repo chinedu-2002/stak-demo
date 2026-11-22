@@ -23,6 +23,9 @@ struct SettingsScaffold<Content: View>: View {
 	let onBack: () -> Void
 	@ViewBuilder let content: () -> Content
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 0) {
@@ -35,6 +38,8 @@ struct SettingsScaffold<Content: View>: View {
 				Text(title)
 					.font(StakFont.sora(17 * u, .semiBold))
 					.foregroundStyle(StakColors.textPrimary)
+					// The page title reads as a heading (owner, 2026-11-15; round 2 spec stage 2).
+					.accessibilityAddTraits(.isHeader)
 			}
 			.padding(.top, 8 * u)
 			.padding(.bottom, 16 * u)
@@ -52,6 +57,9 @@ struct SettingsLinkRow: View {
 	/// Off for a value row with nothing to open behind it (product audit, 2026-09-05).
 	var chevron: Bool = true
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -82,6 +90,9 @@ struct SettingsLinkRow: View {
 
 private struct Caption: View {
 	let text: String
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(text)
@@ -96,6 +107,9 @@ private struct SettingsPage<Content: View>: View {
 	let title: String
 	let onBack: () -> Void
 	@ViewBuilder let content: () -> Content
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -124,11 +138,20 @@ struct SettingsView: View {
 private struct NotificationSettingsView: View {
 	let onBack: () -> Void
 	@ObservedObject private var profile = UserProfile.shared
+	/// The phone's own answer, read live (owner, 2026-11-15; round 2 spec stage 3): the "off" card shows
+	/// while the account's notifications are off OR the phone does not let STAK notify, so it tells the truth.
+	@State private var phoneAllows = SystemNotifier.phoneAllows
+	/// The card sent the user to the phone's settings: back with the phone allowing STAK, they are on.
+	@State private var awaitingPhone = false
+	@Environment(\.scenePhase) private var scenePhase
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
 		SettingsPage(title: "Notifications", onBack: onBack) {
-			if !profile.notificationsOn {
+			if !profile.notificationsOn || !phoneAllows {
 				VStack(alignment: .leading, spacing: 8 * u) {
 					Text("Notifications are off for STAK")
 						.font(StakFont.sora(15 * u, .semiBold))
@@ -137,7 +160,7 @@ private struct NotificationSettingsView: View {
 						.font(StakFont.geist(13 * u))
 						.foregroundStyle(bodyInk)
 					Button {
-						if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+						openPhoneSettings()
 					} label: {
 						Text("Open phone settings ›")
 							.font(StakFont.geist(13 * u, .medium))
@@ -149,7 +172,7 @@ private struct NotificationSettingsView: View {
 				.padding(16 * u)
 				.background(cardBg, in: RoundedRectangle(cornerRadius: 16 * u))
 			}
-			PermissionCard(title: "Price moves on your picks", description: "A nudge when a saved or bought stock moves more than \(profile.priceThreshold)%.", isOn: binding(\.priceAlerts))
+			PermissionCard(title: "Price moves on your picks", description: "A nudge when a saved or bought stock moves more than \(profile.priceThreshold)%.", isOn: binding(\.priceAlerts, asks: true))
 			// Price threshold (FigJam Profile board, 2026-09-14): how big a move earns the nudge.
 			VStack(alignment: .leading, spacing: 10 * u) {
 				Text("Price threshold")
@@ -167,19 +190,63 @@ private struct NotificationSettingsView: View {
 			.frame(maxWidth: .infinity, alignment: .leading)
 			.padding(16 * u)
 			.background(Auth.inputBg, in: RoundedRectangle(cornerRadius: 14 * u))
-			PermissionCard(title: "Daily deck", description: "One reminder when a fresh deck lands each morning.", isOn: binding(\.dailyDeck))
+			PermissionCard(title: "Daily deck", description: "One reminder when a fresh deck lands each morning.", isOn: binding(\.dailyDeck, asks: true, deck: true))
 			PermissionCard(title: "Market news", description: "The stories behind the moves, a few times a week.", isOn: binding(\.marketNews))
 			Caption(text: "You can change these any time.")
 		}
+		.onAppear { readPhone() }
+		// Back from the phone's settings, the card follows what the phone now says.
+		.onChange(of: scenePhase) { _, phase in
+			if phase == .active { readPhone() }
+		}
 	}
 
-	private func binding(_ key: ReferenceWritableKeyPath<UserProfile, Bool>) -> Binding<Bool> {
-		Binding(get: { profile[keyPath: key] }, set: { profile[keyPath: key] = $0; Session.shared.saveProfile() })
+	/// `asks`: turning it on is a moment STAK asks the phone (owner, 2026-11-15; round 2 spec stage 3).
+	/// `deck`: the morning deck reminder follows it (armed when on, removed when off).
+	private func binding(_ key: ReferenceWritableKeyPath<UserProfile, Bool>, asks: Bool = false, deck: Bool = false) -> Binding<Bool> {
+		Binding(get: { profile[keyPath: key] }, set: { on in
+			profile[keyPath: key] = on
+			Session.shared.saveProfile()
+			if on, asks { SystemNotifier.turnOn { allowed in phoneAllows = allowed } }
+			if deck { SystemNotifier.rescheduleDeckReminder() }
+		})
+	}
+
+	/// "Open phone settings ›" (owner, 2026-11-15; round 2 spec stage 3): the user is turning notifications
+	/// on, so the account's answer is on at once and the phone's own switch decides the rest - the card stays
+	/// until the phone allows STAK (android's SettingsScreens.kt; round 2 follow-up I6). A phone never asked
+	/// shows the system's own question - the phone's settings list no notification switch for STAK until it
+	/// has asked; otherwise the phone's settings page for STAK opens.
+	private func openPhoneSettings() {
+		SystemNotifier.setOn(true)
+		SystemNotifier.permission { answer in
+			if answer == .unasked {
+				SystemNotifier.ask { allowed in phoneAllows = allowed }
+			} else if let url = URL(string: UIApplication.openSettingsURLString) {
+				awaitingPhone = true
+				UIApplication.shared.open(url)
+			}
+		}
+	}
+
+	/// Reads the phone's answer. Back from the phone's settings with STAK allowed, the card leaves and the
+	/// morning reminder the account asked for is queued at once (the account's switch is already on).
+	private func readPhone() {
+		SystemNotifier.permission { answer in
+			phoneAllows = (answer == .allowed)
+			if awaitingPhone {
+				awaitingPhone = false
+				if answer == .allowed { SystemNotifier.setOn(true) }
+			}
+		}
 	}
 }
 
 private struct HelpSupportView: View {
 	let onBack: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -211,6 +278,9 @@ private struct FaqRow: View {
 	let question: String
 	let answer: String
 	@State private var open = false
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -248,6 +318,8 @@ private struct FaqRow: View {
 struct RiskStyleSheet: View {
 	let onDismiss: () -> Void
 	@ObservedObject private var profile = UserProfile.shared
+	/// One selection tick per row tap (P1, owner pick 2026-11-16; this sheet opens only from 07 Taste reveal).
+	@State private var feelSelect = 0
 
 	private let options: [(Int, String, String)] = [
 		(TasteModel.riskBuyMore, "Buy more after checking why", "Comfortable with dips if the story holds"),
@@ -255,6 +327,9 @@ struct RiskStyleSheet: View {
 		(TasteModel.riskStepAway, "Step away for now", "Big drops make me uncomfortable"),
 		(TasteModel.riskSellSome, "Sell some, reduce risk", "I’d rather protect part of my money")
 	]
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -271,7 +346,10 @@ struct RiskStyleSheet: View {
 				Button {
 					profile.risk = index
 					profile.riskStyle = TasteModel.riskStyle(index)
+					// P14 (owner pick, 2026-11-16): during onboarding the re-answered risk is kept on the phone too.
+					if !QuizRetake.active && !Session.shared.signedIn { OnboardingDraft.shared.risk = index }
 					Session.shared.saveProfile()
+					feelSelect += 1
 					onDismiss()
 				} label: {
 					HStack {
@@ -306,6 +384,7 @@ struct RiskStyleSheet: View {
 		.background(Auth.inputBg.ignoresSafeArea())
 		.presentationDetents([.medium, .large])
 		.presentationDragIndicator(.hidden)
+		.sensoryFeedback(.selection, trigger: feelSelect)
 	}
 }
 
@@ -319,6 +398,9 @@ struct SettingsChip: View {
 	let label: String
 	let selected: Bool
 	let action: () -> Void
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

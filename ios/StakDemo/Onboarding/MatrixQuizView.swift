@@ -31,17 +31,33 @@ struct MatrixQuizView: View {
 	/// 2026-09-04). -1 = start unselected. Declared last: memberwise-init
 	/// argument order is declaration order, and callers pass it last.
 	var initialSelection: Int = -1
+	/// The step bar's value (P2, owner pick 2026-11-16): Goal 4/6, Risk 5/6. Declared last - memberwise order.
+	var progress: CGFloat = 0
+	/// The STAK mark's line for each card (P3 + P4), in card order; none when empty. Declared last - memberwise order.
+	var reactions: [String] = []
 
 	/// The user's own tap, once made; until then the authored selection shows.
 	@State private var chosen: Int? = nil
 	private var selected: Int { chosen ?? initialSelection }
+	/// One selection tick per card tap (P1).
+	@State private var feelSelect = 0
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
+		let reaction: String = selected >= 0 && selected < reactions.count ? reactions[selected] : ""
 		Artboard {
-			HStack {
+			// P2: the step bar between the back circle and the label, 12u from each.
+			HStack(spacing: 0) {
 				AuthBackCircle(action: onBack)
-				Spacer()
+				if progress > 0 {
+					StepProgressBar(value: progress)
+						.padding(.horizontal, 12 * u)
+				} else {
+					Spacer()
+				}
 				Text(stepLabel)
 					.font(StakFont.geist(10 * u, .medium))
 					.tracking(0.9 * u)
@@ -51,36 +67,44 @@ struct MatrixQuizView: View {
 			.padding(.top, 10 * u)
 			.padding(.bottom, 4 * u)
 
-			ScrollView {
-				VStack(alignment: .leading, spacing: 16 * u) {
-					VStack(alignment: .leading, spacing: 12 * u) {
-						Text(headline)
-							.font(StakFont.sora(24 * u, .semiBold))
-							.stakLineHeight(31 * u, size: 24 * u, face: .sora)
-							.foregroundStyle(StakColors.textPrimary)
-						Text(subtitle)
-							.font(StakFont.geist(12 * u))
-							.stakLineHeight(16 * u, size: 12 * u, face: .geist)
-							.foregroundStyle(Auth.subtitleGray)
-					}
+			ScrollViewReader { proxy in
+				ScrollView {
+					VStack(alignment: .leading, spacing: 16 * u) {
+						VStack(alignment: .leading, spacing: 12 * u) {
+							Text(headline)
+								.font(StakFont.sora(24 * u, .semiBold))
+								.stakLineHeight(31 * u, size: 24 * u, face: .sora)
+								.foregroundStyle(StakColors.textPrimary)
+							Text(subtitle)
+								.font(StakFont.geist(12 * u))
+								.stakLineHeight(16 * u, size: 12 * u, face: .geist)
+								.foregroundStyle(Auth.subtitleGray)
+						}
 
-					VStack(alignment: .leading, spacing: 12 * u) {
-						ForEach(0..<2) { row in
-							HStack(spacing: 13 * u) {
-								ForEach(0..<2) { col in
-									let index = row * 2 + col
-									MatrixCard(option: options[index], selected: selected == index) {
-										chosen = index
+						// The matrix keeps its place; the STAK mark's line shows 16u under it once a card is chosen
+						// (P3 + P4). At rest its empty 16u slot sits under that gap at the scroll's end (prototype; android).
+						VStack(alignment: .leading, spacing: 0) {
+							VStack(alignment: .leading, spacing: 12 * u) {
+								ForEach(0..<2) { row in
+									HStack(spacing: 13 * u) {
+										ForEach(0..<2) { col in
+											let index = row * 2 + col
+											MatrixCard(option: options[index], selected: selected == index) {
+												chosen = index
+												feelSelect += 1
+											}
+										}
 									}
 								}
 							}
+							.padding(.top, 4 * u)
+							GuideVoice(text: reaction, gap: 16, scroll: proxy)
 						}
 					}
-					.padding(.top, 4 * u)
+					.frame(maxWidth: .infinity, alignment: .leading)
+					.padding(.horizontal, 24 * u)
+					.padding(.top, 14 * u)
 				}
-				.frame(maxWidth: .infinity, alignment: .leading)
-				.padding(.horizontal, 24 * u)
-				.padding(.top, 14 * u)
 			}
 
 			VStack(spacing: 10 * u) {
@@ -93,20 +117,34 @@ struct MatrixQuizView: View {
 			.padding(.bottom, 26 * u)
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		.sensoryFeedback(.selection, trigger: feelSelect)
 	}
 }
 
+/// P1 (owner pick, 2026-11-16): the 0.53u teal hairline fades in over 150 ms EaseOut on the chosen card and out on the
+/// last one (always drawn, transparent at rest - the frame's pixels), and the glyph inside a newly chosen card pops;
+/// the card and its #242B3D circle stay still. Reduce Motion keeps the fades, no pop.
 private struct MatrixCard: View {
 	let option: MatrixOption
 	let selected: Bool
 	let action: () -> Void
+
+	@State private var glyphScale: CGFloat = 1
+	/// Private wrapped state - not a memberwise argument.
+	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
 		// Authored interior (1:597): content top-anchored at 15.27; the icon
 		// at its per-option dy; the text block 21 below the icon. Never
 		// vertically centered — row 2 reads lower by design.
-		Button(action: action) {
+		Button(action: {
+			if !selected && !reduceMotion { OnboardingFeel.pop($glyphScale) }
+			action()
+		}) {
 			VStack(alignment: .leading, spacing: 0) {
 				Spacer().frame(height: option.iconDy * u)
 				ZStack {
@@ -114,6 +152,7 @@ private struct MatrixCard: View {
 					Image(option.icon)
 						.resizable()
 						.frame(width: option.iconSize * u, height: option.iconSize * u)
+						.scaleEffect(glyphScale)
 				}
 				.frame(width: option.circleSize * u, height: option.circleSize * u)
 				Spacer().frame(height: 21 * u)
@@ -134,12 +173,12 @@ private struct MatrixCard: View {
 			.padding(.vertical, 15.27 * u)
 			.frame(width: 163.18 * u, height: 155.81 * u, alignment: .topLeading)
 			.background(Auth.inputBg, in: RoundedRectangle(cornerRadius: 16.85 * u))
-			.overlay {
-				if selected {
-					RoundedRectangle(cornerRadius: 16.85 * u)
-						.strokeBorder(Auth.linkTeal, lineWidth: 0.53 * u)
-				}
-			}
+			.overlay(
+				RoundedRectangle(cornerRadius: 16.85 * u)
+					.strokeBorder(Auth.linkTeal, lineWidth: 0.53 * u)
+					.opacity(selected ? 1 : 0)
+					.animation(.easeOut(duration: 0.15), value: selected)
+			)
 		}
 		.buttonStyle(.pressDim)
 	}

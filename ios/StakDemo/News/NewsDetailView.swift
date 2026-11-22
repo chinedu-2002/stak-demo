@@ -64,6 +64,10 @@ struct NewsDetailView: View {
 	private var savedIds: Set<String> { saves.ids }
 	/// The story whose save-success sheet is up (nil = none).
 	@State private var successId: String? = nil
+	/// One firm tap in the hand per save made on this page - the hero bookmark or Add to STAK (owner,
+	/// 2026-11-15; round 2 spec stage 2; a Save is the medium "confirm", follow-up I8). Counted here, not read
+	/// off NewsSaves, so a covered article under a READ NEXT push never taps too. The init leaves it at its default.
+	@State private var saveTick = 0
 
 	init(articleId: String = NewsArticleFeed.apple, onBack: @escaping () -> Void, onViewInMyStak: @escaping () -> Void = {}, onOpenArticle: @escaping (String) -> Void = { _ in }, isTop: Bool = true) {
 		self.articleId = articleId
@@ -84,6 +88,9 @@ struct NewsDetailView: View {
 	private var currentArticle: NewsArticleFeed.Article {
 		NewsArticleFeed.article(pages[min(max(index, 0), pages.count - 1)])
 	}
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -120,12 +127,12 @@ struct NewsDetailView: View {
 							// a covered article (READ NEXT) releases its player.
 							isActive: isTop && index == i,
 							saved: savedIds.contains(id),
-							onSave: { save(id) },
+							onSave: { save(id); saveTick += 1 },
 							// Designer's call (2026-08-22): the sheet scale-ins; its
 							// authored entry is Smart Animate 350 (1:1359, Codex parity
 							// audit 2026-09-04) - the dismiss below stays the 300 dissolve.
 							// The save is committed on the tap (Codex review, PR #167); the sheet's paths only navigate.
-							onAddToStak: { save(id); withAnimation(.easeOut(duration: 0.35)) { successId = id } },
+							onAddToStak: { save(id); saveTick += 1; withAnimation(.easeOut(duration: 0.35)) { successId = id } },
 							onOpenArticle: onOpenArticle
 						)
 						.tag(i)
@@ -139,7 +146,8 @@ struct NewsDetailView: View {
 			// Animate 350 (Codex parity audit 2026-09-04) - see onAddToStak.
 			if let sheetId = successId {
 				SaveSuccessOverlay(
-					facts: NewsArticleFeed.stockFacts(NewsArticleFeed.article(sheetId).ticker ?? "AAPL"),
+					// The story's own move when it carries one (the NVDA up-day story; owner, 2026-11-15).
+					facts: NewsArticleFeed.stockFacts(NewsArticleFeed.article(sheetId).ticker ?? "AAPL", story: sheetId),
 					onViewInMyStak: { save(sheetId); onViewInMyStak() },
 					onDismiss: {
 						save(sheetId)
@@ -150,6 +158,13 @@ struct NewsDetailView: View {
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
+		// A save on this page (round 2 spec stage 2): SwiftUI's own haptics (iOS 17); the phone's
+		// haptics setting decides whether it is felt. Haptics by meaning (round 2 follow-up I8): a Save is
+		// the medium confirm, android's StakHaptics.confirm.
+		.sensoryFeedback(.impact(weight: .medium), trigger: saveTick)
+		// Swipe back waits while the save-success sheet is up (owner's pick, idea 4, 2026-11-15): its scrim
+		// covers the top bar's Back.
+		.edgeSwipeBlocked(successId != nil)
 	}
 
 	/// The save itself - the hero bookmark's direct save, the sheet's Back
@@ -175,6 +190,9 @@ private struct NewsArticlePage: View {
 	/// READ NEXT rows push the next story's article (user, 2026-08-25).
 	let onOpenArticle: (String) -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ScrollView {
@@ -190,6 +208,9 @@ private struct NewsArticlePage: View {
 							.font(StakFont.sora(20 * u, .semiBold))
 							.stakLineHeight(32 * u, size: 20 * u, face: .sora)
 							.foregroundStyle(StakColors.textPrimary)
+							// The story's title and its card titles read as headings (owner, 2026-11-15;
+							// round 2 spec stage 2).
+							.accessibilityAddTraits(.isHeader)
 						Text(article.subtitle)
 							// 14.3 keeps the authored line-1 break after "lineup".
 							.font(StakFont.geist(14.3 * u))
@@ -209,7 +230,9 @@ private struct NewsArticlePage: View {
 						// Apple article is the section's PLACEHOLDER - each
 						// block renders per story from served data; stock
 						// blocks appear whenever the story has a ticker).
-						if let ticker = article.ticker { StockCard(saved: saved, ticker: ticker, facts: NewsArticleFeed.stockFacts(ticker)) }
+						// The price card carries the story's own move when it has one - the NVDA up-day
+						// story reads NVDA up 4.2% today (owner, 2026-11-15; round 2 spec 1b).
+						if let ticker = article.ticker { StockCard(saved: saved, ticker: ticker, facts: NewsArticleFeed.stockFacts(ticker, story: article.id)) }
 						if !article.gist.isEmpty { GistCard(bullets: article.gist) }
 						if let first = article.paragraphs.first {
 							Paragraph(text: first, size: 15, line: 24)
@@ -227,7 +250,7 @@ private struct NewsArticlePage: View {
 						}
 						// The Source row opens where the story came from (user, 2026-09-08).
 						SourceRow(link: article.media.sourceLink)
-						if let ticker = article.ticker { KeyStatsCard(facts: NewsArticleFeed.stockFacts(ticker)) }
+						if let ticker = article.ticker { KeyStatsCard(facts: NewsArticleFeed.stockFacts(ticker, story: article.id)) }
 						NewsHairline()
 						HStack(spacing: 8 * u) {
 							if let first = article.tags.first { ArticleTag(text: first) }
@@ -247,6 +270,141 @@ private struct NewsArticlePage: View {
 				.padding(.bottom, 28 * u)
 			}
 		}
+	}
+}
+
+/// A price-move alert's live story (owner, 2026-11-15: a notification "directly take them to the news sections
+/// so they could read more about the specific news why change of the prices"; round 2 spec stage 4). The article
+/// template's own parts and tokens, filled from the live story the alert kept (StakNotifications.live,
+/// Live/PriceMoves.swift): the top bar with Back only; the hero from the story's image, cropped like the article
+/// hero, with the "Your stocks" chip (no image, no hero); the story's headline, else the alert's title; its
+/// summary in one or two sentences, else the alert's reason unless that is the generic line; the source and its
+/// age; the price card with the
+/// move in green or red; "The gist"; the story's read and why it matters; and the Source row to the publisher.
+/// No Key stats, no READ NEXT, nothing to save. It lives in this file to reuse the template's private parts.
+/// Mirrors android's NEWS_LIVE page.
+struct LiveStoryView: View {
+	let storyId: String
+	let onBack: () -> Void
+	/// The story, read once as the page appears and kept: a check that prunes old alerts (three days, twenty
+	/// stories) must not blank the page under the reader. Until then the page reads the inbox's copy, so its
+	/// first frame is never empty. Android reads it once the same way (remember(storyId); round 2 follow-up I23).
+	/// Private wrapped state - not a memberwise argument.
+	@State private var kept: LiveStory? = nil
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
+	var body: some View {
+		let u = figmaUnit
+		let story: LiveStory? = kept ?? StakNotifications.shared.liveStory(storyId)
+		VStack(spacing: 0) {
+			// The article's fixed top bar, Back only.
+			HStack {
+				AuthBackCircle(action: onBack)
+				Spacer()
+			}
+			.padding(.leading, 16 * u)
+			.padding(.trailing, 18 * u)
+			.padding(.top, 10 * u)
+			.padding(.bottom, 12 * u)
+			if let story {
+				LiveStoryPage(story: story)
+			} else {
+				Spacer(minLength: 0)
+			}
+		}
+		.background(StakColors.bg.ignoresSafeArea())
+		.onAppear {
+			if kept == nil { kept = StakNotifications.shared.liveStory(storyId) }
+		}
+	}
+}
+
+/// The live story's column - the article page's blocks, in the article's order and spacing.
+private struct LiveStoryPage: View {
+	let story: LiveStory
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
+	var body: some View {
+		let u = figmaUnit
+		// The summary's first one or two sentences, 300 characters at most; without a summary the reason stands
+		// in - but never the generic line, which only repeats the alert that led here; with neither, no subtitle
+		// (android's LiveStoryPage; round 2 follow-up I11).
+		let summaryLine: String = story.summary.map { LiveStoryPage.twoSentences($0) } ?? ""
+		let reasonLine: String = story.reason == PriceMoves.fallbackReason ? "" : story.reason
+		let subtitle: String = summaryLine.isEmpty ? reasonLine : summaryLine
+		// The article's own time when the backend sent one (above 0), else the alert's: a 0 would read as an age
+		// of decades (android's rule; round 2 follow-up I22).
+		let published: Double = story.datetime ?? 0
+		let posted = Date(timeIntervalSince1970: published > 0 ? published : story.createdAt)
+		// The body: the story's read, then why it matters. The backend's read falls back to the summary
+		// (services/geminiService.ts), which the subtitle already shows: never twice.
+		let explanation: String? = story.explanation == story.summary ? nil : story.explanation
+		let paragraphs: [String] = [explanation, story.whyItMatters].compactMap { $0 }
+		ScrollView {
+			VStack(spacing: 0) {
+				if let image = story.image {
+					HeroImage(media: .image(posterAsset: nil, url: image, sourceLink: nil), category: "Your stocks", saved: false, isActive: false, onBookmark: {}, bookmarks: false)
+				}
+				VStack(alignment: .leading, spacing: 15 * u) {
+					Group {
+						Text(story.headline ?? story.title)
+							.font(StakFont.sora(20 * u, .semiBold))
+							.stakLineHeight(32 * u, size: 20 * u, face: .sora)
+							.foregroundStyle(StakColors.textPrimary)
+							.accessibilityAddTraits(.isHeader)
+						if !subtitle.isEmpty {
+							Text(subtitle)
+								.font(StakFont.geist(14.3 * u))
+								.stakLineHeight(22 * u, size: 14.3 * u, face: .geist)
+								.foregroundStyle(News.muted)
+						}
+						if let source = story.source {
+							Byline(source: source, meta: "· " + StakNotifications.age(posted))
+						}
+						// The article's hairline between the byline and the price card (NewsArticlePage).
+						NewsHairline()
+						StockCard(saved: false, ticker: story.symbol, facts: LiveStoryPage.facts(story))
+						if !story.gist.isEmpty { GistCard(bullets: story.gist) }
+					}
+					Group {
+						if let first = paragraphs.first {
+							Paragraph(text: first, size: 15, line: 24)
+						}
+						if paragraphs.count > 1 {
+							Paragraph(text: paragraphs[1])
+						}
+						if let url = story.url { SourceRow(link: url) }
+					}
+				}
+				.frame(maxWidth: .infinity, alignment: .leading)
+				.padding(.horizontal, 20 * u)
+				.padding(.top, 22 * u)
+				.padding(.bottom, 28 * u)
+			}
+		}
+	}
+
+	/// The price card's facts: the alert's company, price and move ("+4.21% today", green up, red down); the card
+	/// reads nothing else, and the page shows no Key stats.
+	private static func facts(_ story: LiveStory) -> NewsArticleFeed.StockFacts {
+		let day: String = story.moveDay ?? "today"
+		let move: String = String(format: "%+.2f%%", story.changePercent) + " " + day
+		return NewsArticleFeed.StockFacts(name: story.company, shortName: story.company, price: PaperPortfolio.money(story.price), change: move, up: story.changePercent >= 0, marketCap: "", peRatio: "", dayRange: "", volume: "", week52: "", divYield: "")
+	}
+
+	/// The summary's first one or two sentences - the subtitle's length - within 300 characters, so a run-on
+	/// summary stays a subtitle (CopyLimits' cut; android's twoSentences, round 2 follow-up I11).
+	private static func twoSentences(_ text: String) -> String {
+		let whole = text.trimmingCharacters(in: .whitespacesAndNewlines)
+		let first = CopyLimits.oneSentence(whole)
+		let rest = String(whole.dropFirst(first.count))
+		let second = CopyLimits.oneSentence(rest)
+		let both: String = second.isEmpty ? first : first + " " + second
+		return CopyLimits.capped(both, maxChars: 300)
 	}
 }
 
@@ -281,11 +439,21 @@ private struct HeroImage: View {
 	@State private var heroPlayer: AVPlayer? = nil
 	@State private var firstFrame = false
 	@Environment(\.openURL) private var openURL
+	/// The bookmark: off on a price-move alert's live story, which saves nothing (round 2 spec stage 4).
+	/// Declared last - memberwise order.
+	var bookmarks: Bool = true
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
 		ZStack {
-			Color(argb: 0xFFC4C4C4)
+			// Graceful offline stories (owner's pick, idea 7, 2026-11-15): with no picture - offline, or a remote
+			// poster still loading - the hero shows the card colour (News.cardBg, #181F30), not the bright grey
+			// #C4C4C4. Bundled posters cover it at rest, so the authored look is unchanged. Mirrors android
+			// NewsDetailScreen.kt's hero Box.
+			News.cardBg
 				.onAppear { if isActive { prebuffer() } }
 				// The page swiped in or out (a page the pager built mid-drag
 				// appears inactive and picks its player up once it snaps current).
@@ -314,7 +482,8 @@ private struct HeroImage: View {
 							.clipped()
 							.offset(x: -0.5 * u, y: 16.59 * u)
 					} else if let posterUrl, let pu = URL(string: posterUrl) {
-						AsyncImage(url: pu) { img in img.resizable().scaledToFill() } placeholder: { Color(argb: 0xFFC4C4C4) }
+						// The card colour while the poster loads or fails (idea 7).
+						AsyncImage(url: pu) { img in img.resizable().scaledToFill() } placeholder: { News.cardBg }
 					}
 				}
 			} else {
@@ -340,10 +509,12 @@ private struct HeroImage: View {
 						.clipped()
 						.offset(x: -0.5 * u, y: 16.59 * u)
 				} else if let remotePoster, let remoteURL = URL(string: remotePoster) {
-					AsyncImage(url: remoteURL) { img in img.resizable().scaledToFill() } placeholder: { Color(argb: 0xFFC4C4C4) }
-						.frame(width: 407 * u, height: 271.18 * u)
+					// The card colour while the picture loads or fails (idea 7).
+					// A served picture fills the authored hero box, cropped, like android HeroImage's AsyncImage
+					// (matchParentSize + Crop); the 407x271 frame is the bundled posters' art only (parity 2026-11-16).
+					AsyncImage(url: remoteURL) { img in img.resizable().scaledToFill() } placeholder: { News.cardBg }
+						.frame(maxWidth: .infinity, maxHeight: .infinity)
 						.clipped()
-						.offset(x: -0.5 * u, y: 16.59 * u)
 				}
 				if case .video = media {
 					Button { playing = true } label: {
@@ -353,6 +524,9 @@ private struct HeroImage: View {
 							.rotationEffect(.degrees(90))
 					}
 					.buttonStyle(.pressDim)
+					// Icon-only buttons are named for screen readers - Android's "Play" (owner, 2026-11-15;
+					// round 2 spec stage 2).
+					.accessibilityLabel("Play")
 					// 1:1522: the polygon sits 8.64%/25% inset in its 81 box, so the rotated
 					// glyph's centre is 6.63 right of the box centre - exact-design audit 2026-09-04.
 					.offset(x: 6.13 * u, y: 12.5 * u)
@@ -400,13 +574,15 @@ private struct HeroImage: View {
 					.padding(.top, 8 * u)
 					.padding(.trailing, 7 * u)
 					.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-				} else {
+				} else if bookmarks {
 					Button(action: onBookmark) {
 						Image("IcHeroBookmark")
 							.resizable()
 							.frame(width: 17.79 * u, height: 18.27 * u)
 					}
 					.buttonStyle(.pressDim)
+					// Android's "Save" (round 2 spec stage 2).
+					.accessibilityLabel("Save")
 					.padding(.top, 8 * u)
 					// 1:1523 sits at x 330.77 in the 360 hero: 11.44 from the right - exact-design audit 2026-09-04.
 					.padding(.trailing, 11.44 * u)
@@ -451,6 +627,9 @@ private struct Byline: View {
 	let source: String
 	let meta: String
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		HStack(spacing: 8 * u) {
@@ -478,6 +657,9 @@ private struct Byline: View {
 private struct AddToStakButton: View {
 	let action: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Button(action: action) {
@@ -502,6 +684,9 @@ private struct AddToStakButton: View {
 
 /// 1-unit #2a3346 hairline (the Android Divider()).
 private struct NewsHairline: View {
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Rectangle()
@@ -518,6 +703,9 @@ private struct StockCard: View {
 	let saved: Bool
 	let ticker: String
 	let facts: NewsArticleFeed.StockFacts
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -604,6 +792,9 @@ private struct StockCard: View {
 private struct GistCard: View {
 	let bullets: [String]
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 12 * u) {
@@ -614,6 +805,7 @@ private struct GistCard: View {
 				Text("The gist")
 					.font(StakFont.sora(14 * u, .semiBold))
 					.foregroundStyle(StakColors.textPrimary)
+					.accessibilityAddTraits(.isHeader)
 			}
 			ForEach(bullets, id: \.self) { GistBullet(text: $0) }
 		}
@@ -625,6 +817,9 @@ private struct GistCard: View {
 
 private struct GistBullet: View {
 	let text: String
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -646,6 +841,9 @@ private struct Paragraph: View {
 	var size: CGFloat = 14
 	var line: CGFloat = 23
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		Text(text)
@@ -658,6 +856,9 @@ private struct Paragraph: View {
 
 private struct PullQuote: View {
 	let text: String
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -682,6 +883,9 @@ private struct PullQuote: View {
 private struct NewToThisCard: View {
 	let body_: String
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 9 * u) {
@@ -692,6 +896,7 @@ private struct NewToThisCard: View {
 				Text("New to this?")
 					.font(StakFont.sora(13 * u, .semiBold))
 					.foregroundStyle(News.teal)
+					.accessibilityAddTraits(.isHeader)
 			}
 			Text(body_)
 				.font(StakFont.geist(13 * u))
@@ -707,6 +912,9 @@ private struct NewToThisCard: View {
 private struct SourceRow: View {
 	var link: String? = nil
 	@Environment(\.openURL) private var openURL
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -736,6 +944,9 @@ private struct SourceRow: View {
 private struct KeyStatsCard: View {
 	let facts: NewsArticleFeed.StockFacts
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 13 * u) {
@@ -746,6 +957,7 @@ private struct KeyStatsCard: View {
 				Text("Key stats")
 					.font(StakFont.sora(14 * u, .semiBold))
 					.foregroundStyle(StakColors.textPrimary)
+					.accessibilityAddTraits(.isHeader)
 			}
 			StatRow(l1: "Market cap", v1: facts.marketCap, l2: "P/E ratio", v2: facts.peRatio)
 			StatRow(l1: "Day range", v1: facts.dayRange, l2: "Volume", v2: facts.volume)
@@ -763,6 +975,9 @@ private struct StatRow: View {
 	let l2: String
 	let v2: String
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		HStack(alignment: .top, spacing: 14 * u) {
@@ -776,6 +991,9 @@ private struct StatRow: View {
 private struct StatCell: View {
 	let label: String
 	let value: String
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -793,6 +1011,9 @@ private struct StatCell: View {
 /// rgba(105,179,202,0.1) r12 tag chip.
 private struct ArticleTag: View {
 	let text: String
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -812,6 +1033,9 @@ private struct ReadNext: View {
 	let currentId: String
 	let onOpen: (String) -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(alignment: .leading, spacing: 10 * u) {
@@ -819,6 +1043,7 @@ private struct ReadNext: View {
 				.font(StakFont.geist(10 * u, .medium))
 				.tracking(0.5 * u)
 				.foregroundStyle(News.muted)
+				.accessibilityAddTraits(.isHeader)
 			ForEach(NewsArticleFeed.readNext(excluding: currentId), id: \.id) { next in
 				Button {
 					onOpen(next.id)
@@ -863,6 +1088,9 @@ private struct SaveSuccessOverlay: View {
 	let onViewInMyStak: () -> Void
 	let onDismiss: () -> Void
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack(alignment: .bottom) {
@@ -882,6 +1110,7 @@ private struct SaveSuccessOverlay: View {
 					Text("Saved to My STAK")
 						.font(StakFont.sora(18 * u, .semiBold))
 						.foregroundStyle(StakColors.textPrimary)
+						.accessibilityAddTraits(.isHeader)
 				}
 				HStack(spacing: 11 * u) {
 					ZStack {
@@ -1036,6 +1265,9 @@ private struct AutoplayVideoPlayer: View {
 			.onReceive(player?.currentItem?.publisher(for: \.status).eraseToAnyPublisher() ?? Just(AVPlayerItem.Status.unknown).eraseToAnyPublisher()) { status in
 				if status == .failed { clipEnded() }
 			}
+			// Swipe back waits while the clip is fullscreen (owner's pick, idea 4, 2026-11-15). AVKit's fullscreen
+			// presentation covers the page as well, so this is the page's own word for it.
+			.edgeSwipeBlocked(inFullScreen)
 	}
 
 	/// exitsFullScreenWhenPlaybackEnds and the receivers above fire off the
@@ -1084,12 +1316,16 @@ private struct NativePlayerView: UIViewControllerRepresentable {
 			// crop-fill is for the 350x208 box - and the scene follows the
 			// phone: upright stays upright, a sideways tilt gives landscape
 			// (user's screenshot: no forced turn).
+			// The app behind keeps its fit while the window may turn (owner pick C, 2026-11-16; StakWindowState): the
+			// system player already covers the whole window.
+			StakWindowState.shared.frozen = true
 			OrientationLock.shared.allowLandscape(true)
 			playerViewController.videoGravity = .resizeAspect
 			coordinator.animate(alongsideTransition: nil) { [weak self] context in
 				if context.isCancelled {
 					self?.onFullScreenChange(false)
 					OrientationLock.shared.allowLandscape(false)
+					StakWindowState.shared.frozen = false
 					playerViewController.videoGravity = .resizeAspectFill
 				}
 			}
@@ -1106,6 +1342,8 @@ private struct NativePlayerView: UIViewControllerRepresentable {
 					OrientationLock.shared.allowLandscape(true)
 				} else {
 					self?.onFullScreenChange(false)
+					// The phone is upright again by now: the app fits the window afresh (owner pick C, 2026-11-16).
+					StakWindowState.shared.frozen = false
 					playerViewController.videoGravity = .resizeAspectFill
 				}
 			}
@@ -1161,6 +1399,15 @@ private struct NativePlayerView: UIViewControllerRepresentable {
 		// controller attaching to the same AVPlayer on the next play tap. The
 		// hero returns to poster + glyph exactly like android's HeroPlayer.stop().
 		vc.player = nil
+		// Android's onDispose twin (finish brief 2, I6): a player dropped while its fullscreen presentation is still
+		// up - the page or the whole shell replaced under it - never hears willEndFullScreenPresentation, so the phone
+		// would stay free to turn and the app's fit frozen. Both are released here, and both are no-ops when already
+		// released: allowLandscape(false) returns at once when the mask is already portrait, and the frozen flag is
+		// written - one main-queue turn later, outside this view update - only when it is still set.
+		OrientationLock.shared.allowLandscape(false)
+		if StakWindowState.shared.frozen {
+			DispatchQueue.main.async { StakWindowState.shared.frozen = false }
+		}
 	}
 }
 

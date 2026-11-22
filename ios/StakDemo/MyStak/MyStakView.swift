@@ -40,10 +40,14 @@ struct MyStakView: View {
 	/// (CHINEDU 06 · My STAK 1:3155): the authored look wins.
 	@ObservedObject private var holdings = MyStakHoldings.shared
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 0) {
-			ScrollView {
+			// The page keeps its scroll place across tab hops (owner, 2026-11-15; round 2 spec stage 2).
+			TabPageScroll(place: "mystak") {
 				VStack(spacing: 20 * u) {
 					// The header scrolls with the content like Home's top nav (user, 2026-09-14:
 					// "I don't want a fixed top bar"); the 20 item gap is the old top inset.
@@ -51,6 +55,8 @@ struct MyStakView: View {
 						Text("My STAK")
 							.font(StakFont.sora(26 * u, .semiBold))
 							.foregroundStyle(StakColors.textPrimary)
+							// Page, section and card titles read as headings (owner, 2026-11-15; round 2 spec stage 2).
+							.accessibilityAddTraits(.isHeader)
 						Text("Your saved stocks, live.")
 							.font(StakFont.geist(13 * u))
 							.foregroundStyle(muted)
@@ -154,6 +160,7 @@ struct MyStakView: View {
 				Text("Your read")
 					.font(StakFont.sora(14 * u, .semiBold))
 					.foregroundStyle(StakColors.textPrimary)
+					.accessibilityAddTraits(.isHeader)
 			}
 			// Product audit (2026-09-05): a new account has no read yet.
 			Text(holdings.count == 0 ? "Your read starts with your first save." : (Session.shared.demoAccount ? "You lean into growth and tech." : StakInsights.readHeadline()))
@@ -212,11 +219,15 @@ struct MyStakView: View {
 private struct SectionHeader: View {
 	let title: String
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		Text(title)
 			.font(StakFont.sora(16 * figmaUnit, .semiBold))
 			.foregroundStyle(headerGray)
 			.frame(maxWidth: .infinity, alignment: .leading)
+			.accessibilityAddTraits(.isHeader)
 	}
 }
 
@@ -226,6 +237,9 @@ private struct CollectionChip: View {
 	let action: () -> Void
 	/// The held count from the store - never the authored `collection.count`.
 	var countLabel: String = ""
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -271,9 +285,14 @@ private struct CollectionChip: View {
 private struct PortfolioSummary: View {
 	/// The range pills select (user, 2026-09-05: "be able to click on the
 	/// timeline"); "3M" is the authored default (1:3155) and keeps the
-	/// authored chart image. Mirrors android.
-	@State private var range = "3M"
+	/// authored chart image. Mirrors android. Keep place (round 2 follow-up I7):
+	/// the pill picked last this session comes back with the page a tab hop
+	/// rebuilds, as android's saved state keeps it (TabScrollPlaces).
+	@State private var range = TabScrollPlaces.shared.myStakRange
 	@ObservedObject private var holdings = MyStakHoldings.shared
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
@@ -282,6 +301,7 @@ private struct PortfolioSummary: View {
 				Text("Performance this week")
 					.font(StakFont.sora(12 * u))
 					.foregroundStyle(muted)
+					.accessibilityAddTraits(.isHeader)
 				Text(holdings.count == 0 ? "—" : (Session.shared.demoAccount ? "+4.9%" : StakInsights.signedPct(StakInsights.weekChangePct())))
 					.font(StakFont.sora(44 * u, .semiBold))
 					.tracking(-0.44 * u)
@@ -306,6 +326,8 @@ private struct PortfolioSummary: View {
 
 			RangePills(selected: $range, tint: teal, muted: muted)
 				.padding(.top, 26 * u)
+				// Written through for the next rebuild (round 2 follow-up I7).
+				.onChange(of: range) { _, picked in TabScrollPlaces.shared.myStakRange = picked }
 
 			Rectangle()
 				.fill(track)
@@ -356,12 +378,16 @@ private struct PortfolioSummary: View {
 /// The baked MsDonut render and the five authored bars, not the store -
 /// user, 2026-09-04 (CHINEDU 06 · My STAK 1:3155): the authored look wins.
 private struct AllocationCard: View {
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		VStack(spacing: 16 * u) {
 			Text("Allocation")
 				.font(StakFont.sora(15 * u, .semiBold))
 				.foregroundStyle(StakColors.textPrimary)
+				.accessibilityAddTraits(.isHeader)
 			Group {
 				if Session.shared.demoAccount {
 					Image("MsDonut")
@@ -416,6 +442,9 @@ struct SectorBar: View {
 	/// The legend dot when it is not the bar colour (1:3306 vs 1:3310) - a new
 	/// stored property LAST with a default, so the memberwise init keeps its order.
 	var dot: Color? = nil
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit

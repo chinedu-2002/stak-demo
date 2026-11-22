@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   The launch screen IS the 00 Splash frame (Figma 1:926): the LaunchArt render
-  pinned to the top, scaled to the screen width (height = width * 844/390),
-  exactly how SplashView lays out its canvas. iOS shows this the instant the
+  pinned to the top and centred at the window's unit (owner pick C,
+  2026-11-16): width = min(width, height x 390/844), height = width * 844/390,
+  exactly how SplashView's canvas sits in the phone column (on every standard
+  iPhone the width binds: the full screen width, as before; a shorter or
+  wider window gets the centred column on the navy ground). iOS shows this the instant the
   app is tapped, so a user never sees a blank launch, and SplashView then
   takes over with the same geometry on every device size (a plain
   UILaunchScreen image sits centred at 390pt, which jumps on wider phones).
@@ -33,10 +36,12 @@
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" red="0.039215686274509803" green="0.062745098039215685" blue="0.12549019607843137" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="Art-00-Spl" firstAttribute="leading" secondItem="Ze5-6b-2t3" secondAttribute="leading" id="Art-c1-lea"/>
-                            <constraint firstItem="Art-00-Spl" firstAttribute="trailing" secondItem="Ze5-6b-2t3" secondAttribute="trailing" id="Art-c2-tra"/>
+                            <constraint firstItem="Art-00-Spl" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="Art-c1-cen"/>
+                            <constraint firstItem="Art-00-Spl" firstAttribute="width" relation="lessThanOrEqual" secondItem="Ze5-6b-2t3" secondAttribute="width" id="Art-c2-max"/>
                             <constraint firstItem="Art-00-Spl" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="Art-c3-top"/>
                             <constraint firstItem="Art-00-Spl" firstAttribute="height" secondItem="Art-00-Spl" secondAttribute="width" multiplier="844:390" id="Art-c4-rat"/>
+                            <constraint firstItem="Art-00-Spl" firstAttribute="width" relation="lessThanOrEqual" secondItem="Ze5-6b-2t3" secondAttribute="height" multiplier="390:844" id="Art-c5-fit"/>
+                            <constraint firstItem="Art-00-Spl" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" priority="750" id="Art-c6-pre"/>
                         </constraints>
                     </view>
                 </viewController>

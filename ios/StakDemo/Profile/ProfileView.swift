@@ -21,9 +21,23 @@ struct ProfileView: View {
 	/// Delete account confirmed: the session is gone (Session.deleteAccount ran).
 	var onAccountDeleted: () -> Void = {}
 	@State private var confirmDelete = false
+	/// A live account's server delete is out (decision O9): "Delete my account" rests at half strength, no taps.
+	@State private var deleting = false
+	/// Why the last server delete did not go through; the account was left as it was (decision O9).
+	@State private var deleteError: String? = nil
+	/// The account this page opened for is a live one: its Delete account sentence says "everywhere" (lead ruling,
+	/// 2026-11-16). Read once, so the sentence does not change under the fade once the delete has signed the account
+	/// out. Private wrapped state - not a memberwise argument.
+	@State private var liveAccount = League.shared.isLive
+
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
+		// Delete account's confirmation (lead ruling, 2026-11-16; decision O9): a live account is deleted on the STAK
+		// server too, so its sentence says everywhere; the persona and a local account keep the phone-only sentence.
+		let deleteWarning: String = liveAccount ? "This deletes your STAK account everywhere: this phone, the website and the leaderboard. It can\u{2019}t be undone." : "This removes your saves, paper portfolio and settings from this phone and signs you out. It can\u{2019}t be undone."
 		ProfilePageScaffold(title: "Profile", onBack: onBack, trailing: {
 			Button(action: onEditProfile) {
 				Text("Edit")
@@ -94,14 +108,11 @@ struct ProfileView: View {
 				.buttonStyle(.pressDim)
 				if confirmDelete {
 					VStack(alignment: .leading, spacing: 10 * u) {
-						Text("This removes your saves, paper portfolio and settings from this phone and signs you out. It can\u{2019}t be undone.")
+						Text(deleteWarning)
 							.font(StakFont.geist(12 * u))
 							.stakLineHeight(17 * u, size: 12 * u, face: .geist)
 							.foregroundStyle(Prof.body)
-						Button {
-							Session.shared.deleteAccount()
-							onAccountDeleted()
-						} label: {
+						Button(action: deleteAccount) {
 							Text("Delete my account")
 								.font(StakFont.geist(13 * u, .medium))
 								.foregroundStyle(Prof.red)
@@ -110,6 +121,16 @@ struct ProfileView: View {
 								.background(Color(argb: 0x33E5484D), in: RoundedRectangle(cornerRadius: 6 * u))
 						}
 						.buttonStyle(.pressDim)
+						// The gated look of the app's other CTAs while the server delete is out (decision O9).
+						.disabled(deleting)
+						.opacity(deleting ? 0.5 : 1)
+						if let deleteError {
+							// The auth kit's inline error caption (AuthInput): Geist 11 in the negative red (#E5484D).
+							Text(deleteError)
+								.font(StakFont.geist(11 * u))
+								.foregroundStyle(Prof.red)
+								.frame(maxWidth: .infinity, alignment: .leading)
+						}
 					}
 					.padding(14 * u)
 					.frame(maxWidth: .infinity, alignment: .leading)
@@ -117,6 +138,55 @@ struct ProfileView: View {
 					.transition(.opacity)
 				}
 			}
+		}
+	}
+
+	/// "Delete my account". A live account is deleted on the STAK server first (owner, 2026-11-16; decision O9:
+	/// DELETE /api/me removes its league data, its website profile and its sign-in), and only then wiped from the
+	/// phone; when that call fails nothing is wiped, the account stays signed in and the line under the button says
+	/// so. The persona and local accounts are wiped at once, as before.
+	/// When an earlier call's answer was lost and the account turns out to be gone (lead ruling L3, 2026-11-16), no
+	/// failure is shown: the shell finishes the wipe (MainTabsView, on AuthSession.ended).
+	/// The answer can also land after a Log out tapped on this page, or after another sign-in (finish brief 2, I1):
+	/// then the session it finds is not the deleted account's, and neither that session nor this page is touched -
+	/// a success only forgets the state Log out kept for the deleted account (Session.forgetDeletedLiveAccount).
+	private func deleteAccount() {
+		guard !deleting else { return }
+		guard League.shared.isLive else {
+			Session.shared.deleteAccount()
+			onAccountDeleted()
+			return
+		}
+		deleting = true
+		deleteError = nil
+		// The account this call deletes: its answer acts on the phone only while the session is still this one's.
+		let owner: String? = AuthSession.uid
+		LeagueApi.deleteAccount { failure in
+			// Still that account's live session (android's StakRoot asks the same before it wipes)?
+			let stillOwner: Bool = owner != nil && AuthSession.uid == owner && Session.shared.signedIn && !Session.shared.demoAccount
+			guard stillOwner else {
+				// I1: a Log out or another sign-in came first. Wiping now would wipe whoever is signed in (the
+				// persona's bucket after a Log out) and navigate from under them. As android
+				// LiveAuth.deleteServerAccount: only the state Log out kept for the deleted account goes. A failure
+				// changes nothing: this page's state belongs to a session that is over.
+				if failure == nil, let owner { Session.shared.forgetDeletedLiveAccount(uid: owner) }
+				return
+			}
+			// This call's token refresh found the account gone already: the earlier call went through and only its
+			// answer was lost (lead ruling L3, 2026-11-16). No failure to report - the shell finishes the wipe, and the
+			// button stays gated until this page leaves.
+			if failure != nil, AuthSession.deletedOnServer { return }
+			guard let failure else {
+				// Deleted: the button stays gated until the wipe takes this page away, as android leaves it (finish
+				// brief 3, I2) - only a failure un-gates it, below.
+				Session.shared.deleteAccount()
+				onAccountDeleted()
+				return
+			}
+			deleting = false
+			// No answer at all reads as the auth pages' network line; any other failure as their generic one.
+			let reason: String = failure.status == 0 ? "Couldn’t reach STAK." : "Something went wrong."
+			deleteError = reason + " Your account wasn’t deleted."
 		}
 	}
 }

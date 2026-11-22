@@ -25,10 +25,26 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>fetch</string>
 	</array>
+	<!-- Price-move alerts (owner, 2026-11-15; round 2 spec stage 4): "fetch" above and this identifier let iOS run
+	     the background app refresh that checks the user's stocks (Live/PriceMoves.swift registers it at launch). -->
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.stak.demo.pricemoves</string>
+	</array>
+	<!-- The STAK backend those checks read is plain http on the Mac (Live/StakApi.swift: the live config file's
+	     apiBaseUrl, else http://localhost:3001, decision O12 2026-11-16): this lets local hosts only through App
+	     Transport Security. With a deployed https apiBaseUrl in StakLive.json the exception is no longer needed. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<!-- The launch screen IS the 00 Splash frame (1:926): LaunchScreen.storyboard pins the
 	     LaunchArt render (exported at 3x, 390x844pt, its fake status bar painted over with the ground) to the
-	     top of the screen at the screen width, exactly how SplashView lays out its canvas, so
+	     top of the window, centred at the window's unit - min(width, height x 390/844) wide (owner pick C,
+	     2026-11-16; the full width on every standard iPhone) - exactly how SplashView lays out its canvas, so
 	     the launch reads as the frame from its first pixel and SplashView follows it seamlessly
 	     on every device size. No launch icon: the user ruled one out (2026-09-05). Mirrors
 	     Android's PreSplashView. -->
@@ -36,12 +52,29 @@
 	<string>STAK locks your account to you.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
+	<!-- iPad (owner, 2026-11-21, "Let it run past"): its launch screen also draws the part of the splash's glass mark
+	     that runs past the phone column, as the SwiftUI splash does there (LaunchScreenPad.storyboard). The most
+	     specific key wins and the one above stays every other device's: an iPhone keeps LaunchScreen, unchanged. -->
+	<key>UILaunchStoryboardName~ipad</key>
+	<string>LaunchScreenPad</string>
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<!-- iPad (owner pick, 2026-11-16: "enable"): every orientation and multitasking - Split View, Slide Over, Stage
+	     Manager windows of any size; StakWindow fits the phone design to whatever window it gets. The iPhone keeps the
+	     portrait list above. UIRequiresFullScreen has been deprecated since iPadOS 26; NO only states the default. -->
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIRequiresFullScreen</key>
+	<false/>
 	<!-- The password-reset mail's link (09 · Auth recovery 1:5892): stak://reset opens Set a new password. -->
 	<key>CFBundleURLTypes</key>
 	<array>

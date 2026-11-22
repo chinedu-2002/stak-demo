@@ -156,6 +156,82 @@ characters. Longer copy is cut at a word end with an ellipsis, never wrapped int
 paragraph (`Components/CopyLimits.swift`; Android mirrors it in `ui/components/CopyLimits.kt`).
 Send copy that fits: a deck that carried more text made the app cluttered and not fun to use.
 
-**Firebase:** not wired on iOS yet (Android carries a Hilt module for
-Auth and Firestore); add the Firebase iOS SDK through Swift Package
-Manager in `project.yml` when the backend lands.
+**Price-move alerts (owner, 2026-11-15):** the alerts are real market events, read from the STAK backend.
+Until the backend pushes them, the app polls it itself (`Live/PriceMoves.swift`, `Live/StakApi.swift`;
+`StakApi.base` is the live config file's `apiBaseUrl` (Live mode, below), else `http://localhost:3001` - the Mac's
+backend as the Simulator sees it, let through by `NSAllowsLocalNetworking`). A check reads `GET /api/daily-brief/market-status` and
+`GET /api/stock/{SYM}` for the stocks the user holds on paper and has saved (at most 25: paper positions first, then saves in
+alphabetical order). Every move of at least
+the user's threshold (`priceThreshold`, 3% by default) that has not been alerted that trading day becomes an
+alert, at most three a check, the largest first: `GET /api/stock/{SYM}/daily-move?pct=&name=&sentences=3` (plus
+`marketClosed=1&closeRef=` after the close) gives the reason (the first bullet, else the explanation's first
+sentence: one sentence of at most 120 characters; a line that only restates the move becomes "One of your picks
+is moving. Tap to see why.") and the gist, and the first article of `GET /api/news/company/{SYM}?name=` that has
+a headline is the story; when either call fails there is no alert, and the next check asks again. In the
+foreground those two calls wait up to 40 s for an answer, as on Android; a background refresh keeps every call
+within 25 s, since iOS gives it about 30 s in all. Each alert is kept per account
+as a live story (id `live-{SYM}-{yyyyMMdd}`, the newest 20 for three days), joins the inbox and opens its own
+story page. Checks run when the app comes to the foreground or a sign-in opens the tabs (inbox only; at most once
+every five minutes) and as a background app refresh
+(`com.stak.demo.pricemoves`; Info.plist `UIBackgroundModes` `fetch` and `BGTaskSchedulerPermittedIdentifiers`),
+which also posts the phone notification; network failures are silent. Later the backend should push instead:
+an APNs alert whose title and body are the alert's title and reason, carrying
+`{type:"price_move", symbol, changePercent, title, reason, storyId, sentAt}` (`storyId` a live story or News
+story id, opened through `stak://news/{storyId}`; `sentAt` ISO-8601), once per stock per trading day and only
+for moves of at least the user's threshold. Push needs the Push Notifications capability (an entitlements file
+with `aps-environment`, through `project.yml`) and `registerForRemoteNotifications`: the owner's call. One
+contract serves both apps: Android polls the same routes and takes the same payload.
+
+**Firebase:** the app carries no Firebase SDK and no Swift package, and needs none for what it does today. In Live
+mode (below) it reaches the website's Firebase project through Firebase Auth's REST API
+(`Live/FirebaseAuthRest.swift`: sign-up, sign-in, the verification and reset emails, token refresh) and everything
+else through the STAK API; without the live config file nothing of Firebase runs. Android does the same (its Hilt
+module for `FirebaseAuth` and `FirebaseFirestore` is still injected nowhere). Adding the Firebase iOS SDK - a Swift
+package in `project.yml`, for push or for Google and Apple sign-in, say - would be a new decision for the owner; it
+is not a pending step.
+
+**Live mode (shared league, owner 2026-11-16):** one account system and one leaderboard for the website and both
+apps. The app reaches the website's Firebase project through Firebase Auth's REST API (no SDK, no package) and the
+STAK API's `/api/league/*` routes. It is off unless the git-ignored file `StakDemo/Resources/StakLive.json` exists:
+
+```json
+{ "firebaseApiKey": "...", "firebaseProjectId": "...", "firebaseAuthDomain": "...", "apiBaseUrl": "http://localhost:3001" }
+```
+
+Write it from `frontend/.env` (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_AUTH_DOMAIN`,
+`VITE_API_BASE_URL`), with the repository's `scripts/gen-live-config.mjs` where it exists or by hand, then run
+`xcodegen generate` so the file is bundled. Never commit it (`ios/.gitignore` lists it). `apiBaseUrl` is the API
+origin with no trailing slash: `http://localhost:3001` reaches the Mac's own backend from the Simulator
+(`NSAllowsLocalNetworking`); a phone needs the deployed https API. Without the file the app behaves exactly as
+before on every path.
+
+With the file: Create account makes a website account and sends Firebase's verification link (the verification page
+asks whether the link was opened instead of taking a code); Sign in signs in to a website account, except the
+reserved demo pair (`nedu@stak.app` / `demo1234`) and the Google and Apple pills, which open the persona offline on
+its authored board; Forgot password sends Firebase's reset email. Tokens live in the Keychain (service
+`com.stak.demo.auth`), the uid and expiry in UserDefaults (`stak.auth.*`), and beside them the account a verification
+page waits on, so an onboarding closed on that page or after it still finishes as the live account. A uid whose
+Keychain item is gone (a phone set up from another phone's backup: UserDefaults move, a this-device-only item does
+not) ends the session at its first call, on the Sign in page. A returning account the website knows by no name reads
+"STAK User", the website's own fallback, never the persona's name, and that name is never sent back as a chosen one.
+A live account's
+practice trades fill on
+the server at the real price (`POST /api/league/orders`); Simulate, the portfolio, the pick pages and Profile read
+the server's ledger (`GET /api/league/me`); the Leaderboard shows the server's This week (trailing 7 days) and All
+time boards with names and photos (`GET /api/league/leaderboard`), and a new account's name and photo go to
+`PUT /api/league/me/profile` and `/photo`. The owner's rulings of 2026-11-16: orders fill only while the US market
+is open (no extended hours), and a closed market's refusal reads "The market is closed. Orders open at 9:30 ET." on
+the failed sheet, which a refused sell shows too; a rank drop reads "▼ N spots" in the down red; the verification
+page checks again whenever the app returns to the foreground; Delete account calls `DELETE /api/me` first and wipes
+the phone only when it succeeds (a failure says so and keeps the account; when the call's answer was lost and a
+later token refresh says `USER_NOT_FOUND`, the account is gone and the phone finishes the wipe), and its confirmation
+for a live account reads "This deletes your STAK account everywhere: this phone, the website and the leaderboard.
+It can’t be undone."; Check your email states no lifetime for a live reset link ("We sent a reset link to
+{email}." - Firebase publishes none), while the persona and a local account keep the authored 15-minute line and
+send nothing; the price-move checks read the same `apiBaseUrl`. `PrivacyInfo.xcprivacy` declares what live mode
+sends about the user (email address, name, photo, user id, and - as gameplay content - the practice trades and
+league standing kept against the account: linked, app functionality, no tracking); the App Store privacy labels in
+App Store Connect must say the same and are the owner's to update.
+Code: `Live/LiveConfig.swift`, `Live/FirebaseAuthRest.swift`,
+`Live/AuthSession.swift`, `Live/LiveAuth.swift`, `Live/LeagueApi.swift`, `Live/League.swift`,
+`Simulate/LiveLeaderboardView.swift`, `Onboarding/LiveEmailVerificationView.swift`.

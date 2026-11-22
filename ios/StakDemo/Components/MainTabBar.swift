@@ -50,6 +50,9 @@ struct MainTabBar: View {
 	/// Fired when the already-selected tab is tapped (1:2330 authors Discover -> fresh deck).
 	var onReselect: ((MainTab) -> Void)? = nil
 
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
 	var body: some View {
 		let u = figmaUnit
 		ZStack(alignment: .top) {
@@ -76,6 +79,11 @@ struct MainTabBar: View {
 						.frame(width: tab == .home ? 34 * u : nil)
 					}
 					.buttonStyle(.pressDim)
+					// Screen readers (owner, 2026-11-15; round 2 spec stage 2): the tab's name, never the icon's
+					// asset name, and which tab is open. Android reads the same name from the tab's text label: its
+					// glyph has no description, and each tab is a selectable with Role.Tab (ui/components/MainTabBar.kt).
+					.accessibilityLabel(tab.rawValue)
+					.accessibilityAddTraits(tab == selected ? [.isSelected] : [])
 				}
 			}
 			.offset(x: 0.5 * u)

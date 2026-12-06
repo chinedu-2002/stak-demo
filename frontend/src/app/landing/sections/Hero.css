@@ -1,0 +1,65 @@
+/*
+ * The hero (Hero.tsx). Its nav bar and the tablet / phone taskbar with its menu moved to the page's header (../Nav.tsx,
+ * ../Nav.css) with their motion (2026-11-29); the menu's old Smart Animate rule (.lp-tb-anim) went with them.
+ *
+ * The entrance itself is the shared motion.css (text rise, beam, coins). Only the bloom differs from the test site: its
+ * picture is the site's own (Figma has no such layer), so it flashes with the beam on the site's nine steps (0.4 s
+ * linear after 0.1 s) but its last step is 0 instead of the site's 0.0198, and it rests invisible: the hero comes to
+ * rest exactly on the Figma frame. In the components layer (landing.css states the order), as motion.css.
+ */
+@layer components {
+	.hero-bloom {
+		opacity: 0;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		[data-hero-scene][data-playing] .lp-hero-bloom.hero-bloom {
+			animation-name: hero-bloom-flash;
+		}
+	}
+
+	/* "Get started" rises in with the other three text blocks, which have no opacity transition: without its button
+	   opacity fade (landing.css, kept for the disabled look, which this button never has) it comes to rest with them in
+	   the same frame when the entrance ends early (failsafe, reduced motion) or a layout switch remounts a hero that has
+	   already played, instead of fading in over 200 ms after them. The colour transitions are kept (the same lists, minus
+	   opacity, so each keeps its 200 ms ease-out). */
+	@media (prefers-reduced-motion: no-preference) {
+		.lp-cta.lp-hero-rise {
+			transition-property: --lp-cta-top, --lp-cta-mid, --lp-cta-stroke, --lp-cta-stroke-w, --lp-cta-shade-a, --lp-cta-shade-b;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.lp-cta.lp-hero-rise {
+			transition-property: --lp-cta-top, --lp-cta-mid, --lp-cta-stroke;
+		}
+	}
+}
+
+@keyframes hero-bloom-flash {
+	0% {
+		opacity: 0;
+	}
+	12.5% {
+		opacity: 0.0089;
+	}
+	25% {
+		opacity: 0.0331;
+	}
+	37.5% {
+		opacity: 0.0623;
+	}
+	50% {
+		opacity: 0.078;
+	}
+	62.5% {
+		opacity: 0.0699;
+	}
+	75% {
+		opacity: 0.0472;
+	}
+	87.5% {
+		opacity: 0.0272;
+	}
+	100% {
+		opacity: 0;
+	}
+}

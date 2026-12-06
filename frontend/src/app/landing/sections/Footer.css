@@ -1,0 +1,72 @@
+/*
+ * Footer (sections/Footer.tsx): Figma desktop 1:1059, tablet 1:1664 + 1:1731, phone 1:2225 + 1:2290.
+ * In Tailwind's components layer (as landing.css), so a utility className on the same element still wins.
+ */
+@layer components {
+	/* "Home", "How it works", "Features" (links to their sections) and the links without a destination yet: Figma draws
+	   them as plain text, so they carry no box of their own - the column sets their type. Their colour, hover (#bee9f5,
+	   200 ms) and focus ring (0.7 px #bee9f5, 4 px out) are the site's, from motion.css .lp-link; the ring's 4 px corners
+	   are the site's too. */
+	.ft-link {
+		display: block;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 4px;
+		background: none;
+		font: inherit;
+		line-height: inherit;
+		text-align: left;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	/* The store badges (Figma's own exports of 1:1123 / 1:1132): the link is the badge's 120 x 40 box */
+	.ft-badge {
+		display: block;
+		flex: none;
+		border-radius: 6px;
+		outline: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.ft-badge > img {
+		display: block;
+		max-width: none;
+	}
+	/* site: the badges' focus-visible ring 0.7 px #bee9f5, 2 px out, on their 6 px corners */
+	.ft-badge:focus-visible {
+		outline: 0.7px solid #bee9f5;
+		outline-offset: 2px;
+	}
+
+	/* The newsletter field: Figma's placeholder style; typed text is white. Focus (site: focus-visible:outline-solid
+	   outline-[0.7px] outline-cta-focus-stroke): a 0.7 px #77d5ef ring on the field itself - in the desktop pill only the
+	   text field, on tablet / phone the field box. */
+	.ft-input {
+		min-width: 0;
+		margin: 0;
+		border: 0;
+		outline: none;
+		color: #fff;
+		caret-color: #fff;
+		appearance: none;
+	}
+	.ft-input::placeholder {
+		opacity: 1;
+	}
+	.ft-input:focus-visible {
+		outline: 0.7px solid #77d5ef;
+		outline-offset: 0;
+	}
+
+	/* The wordmark band clips what runs past it, as the section does (landing.css .lp-section); wider than 1400 only its
+	   top and bottom, so "Vector 14" runs on across the side areas to the window's edges (the owner's pick of
+	   2026-12-06, BRIEF N17, as the test site's footer border). */
+	.ft-band {
+		overflow: clip;
+	}
+	.landing-canvas[data-bleed] .ft-band {
+		overflow-x: visible;
+	}
+}

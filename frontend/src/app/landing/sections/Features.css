@@ -1,0 +1,40 @@
+/*
+ * Features (sections/Features.tsx): Figma desktop 1:667, tablet 1:1438, phone 1:2003.
+ *
+ * The cards' demo loop (the owner's test site, MOTION.md 9.8; site: .feat-fade, .feat-cover, .step-tap). Its pictures
+ * rest invisible, so whenever the loop is not playing (reduced motion, before its first start) every card is exactly
+ * Figma's frame. The loop itself (Features.tsx, runFeatureSteps) moves them with Web Animations of opacity / translate /
+ * transform / rotate / visibility and cancels them again when motion is turned off. The reveals are the landing's shared
+ * ones (motion.css).
+ */
+
+/* Tailwind's layer order (see landing.css): the first stylesheet that names a layer fixes its place. */
+@layer theme, base, components, utilities;
+
+@layer components {
+	/* the Saved chip's three layers, the marker and the needle */
+	.lp-feat-fade {
+		opacity: 0;
+	}
+	/* a group shown and hidden whole (the Today's Brief carousel; a moving element with its patch): by visibility, which
+	   gives it no compositing layer of its own, so its flat patch is drawn with the screenshot under it */
+	.lp-feat-hide {
+		visibility: hidden;
+	}
+	/* a chart's cover waits right of its clip (site: translate 100%); transparent as well, so no anti-aliased sliver of
+	   it can show at the clip's edge while nothing plays */
+	.lp-feat-cover {
+		translate: 100%;
+		opacity: 0;
+	}
+	/* the tap ring: 3.765% of the 1254 px Discover screenshot wide, white at 55%, centred on its point */
+	.lp-feat-tap {
+		position: absolute;
+		width: 47.2131px;
+		aspect-ratio: 1;
+		border-radius: 50%;
+		background-color: rgb(255 255 255 / 0.55);
+		translate: -50% -50%;
+		opacity: 0;
+	}
+}

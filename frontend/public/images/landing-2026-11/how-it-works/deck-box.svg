@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="89.6081" height="81.8235" viewBox="0 0 89.6081 81.8235" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1000002777">
+<path id="Vector 67" d="M8.79607 59.9345L16.0706 49.7502H72.8117L80.8137 58.4796L44.4411 72.3011L8.79607 59.9345Z" fill="#A3D0E3"/>
+<path id="Vector 56" d="M12.4325 58.4792L16.0698 53.3871H72.8109L77.1756 57.7518L44.4403 69.391L12.4325 58.4792Z" fill="#91C8E0"/>
+<g id="Vector 68" filter="url(#filter0_f_0_65)">
+<path d="M12.4325 58.4792L16.0698 53.3871H72.8109L77.1756 57.7518L44.4403 69.391L12.4325 58.4792Z" fill="#91C8E0"/>
+</g>
+<path id="Vector 57" d="M4.24739 9.09696L14.1024 18.1939L44.4256 7.5808L36.0867 0L4.24739 9.09696Z" fill="#66B7DA"/>
+<path id="Vector 58" d="M54.2806 0L82.3296 9.09696L74.7488 18.952L44.4256 7.5808L54.2806 0Z" fill="#66B7DA"/>
+<path id="Vector 60" d="M44.4256 29.5644L74.7488 18.9513V56.0972L44.4256 66.7103V29.5644Z" fill="#65B2D3"/>
+<path id="Vector 61" d="M44.4256 29.5657L14.1024 18.1942V56.0985L44.4256 66.7116V29.5657Z" fill="#5CA1BF"/>
+<path id="Vector 64" d="M44.4256 7.58034L14.1024 18.1935L44.4256 29.5647V7.58034Z" fill="#63A9C8"/>
+<path id="Vector 65" d="M44.4256 7.58034L74.7488 18.9515L44.4256 29.5647V7.58034Z" fill="#63A4C1"/>
+<path id="Vector 66" d="M35.3288 40.1783L44.4257 29.5651L31.5384 37.904L35.3288 40.1783Z" fill="#5395B2"/>
+<path id="Vector 62" d="M3.48933 27.2911L14.1024 18.1942L44.4256 29.5654L31.5383 40.1785L3.48933 27.2911Z" fill="#66B7DA"/>
+<path id="Vector 63" d="M74.7488 18.9513L83.8458 28.0483L55.7968 40.1775L44.4256 29.5644L74.7488 18.9513Z" fill="#66B7DA"/>
+</g>
+<defs>
+<filter id="filter0_f_0_65" x="0" y="40.9546" width="89.6081" height="40.8689" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="6.21625" result="effect1_foregroundBlur_0_65"/>
+</filter>
+</defs>
+</svg>

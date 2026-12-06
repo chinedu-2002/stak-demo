@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="46.9807" height="50.506" viewBox="0 0 46.9807 50.506" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Vector 7" d="M46.5234 0H0.457645C0.148069 0 -0.0740122 0.294828 0.0230169 0.588806C1.02803 3.63378 5.53923 17.7899 5.53923 26.5532C5.53923 35.1837 1.1638 47.053 0.0711237 49.8826C-0.0442229 50.1813 0.175937 50.506 0.496133 50.506H46.5234C46.8353 50.506 47.057 50.204 46.9561 49.9089C45.9572 46.9844 41.6832 33.9625 41.6832 25.253C41.6832 16.5435 45.9572 3.52163 46.9561 0.597146C47.057 0.301975 46.8353 0 46.5234 0Z" fill="url(#paint0_linear_0_64)" fill-opacity="0.1"/>
+<defs>
+<linearGradient id="paint0_linear_0_64" x1="23.4946" y1="0.594188" x2="23.5267" y2="50.506" gradientUnits="userSpaceOnUse">
+<stop stop-color="#070C17" stop-opacity="0.05"/>
+<stop offset="0.315748" stop-color="#83C3E6" stop-opacity="0.568799"/>
+<stop offset="0.56698" stop-color="#ADDEF2" stop-opacity="0.673583"/>
+<stop offset="0.834181" stop-color="#ACE0F5" stop-opacity="0.65"/>
+<stop offset="1" stop-color="#87BAD4" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

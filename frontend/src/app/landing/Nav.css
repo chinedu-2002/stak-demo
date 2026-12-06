@@ -1,0 +1,152 @@
+/*
+ * The landing's header (Nav.tsx): the fixed layer outside the scaled canvas, its scaled frame box, the menu's icon and
+ * logo swaps and the toggle's focus ring. The hide / show slide is motion.css .lp-header (translateY(-100%), 0.3 s
+ * Tailwind ease-out, with motion only). Values are the test site's (stak-website-test.vercel.app: its header, nav and
+ * [data-menu-toggle] > svg rules).
+ */
+
+/* Tailwind's layer order (see landing.css): the first stylesheet that names a layer fixes its place. */
+@layer theme, base, components, utilities;
+
+@layer components {
+	/* A zero-height fixed layer at the top of the window, over the canvas (site: fixed inset-x-0 top-0 z-50). Fixed, as on
+	   the site: focusing a link of the hidden header, or finding its text, never scrolls the page (a sticky layer did,
+	   measured 2026-11-29). It is a DOM child of the scroll container, so a wheel over it reaches the smooth wheel there;
+	   without the smooth wheel the header passes it on (Nav.tsx). */
+	.lp-header-dock {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 50;
+		height: 0;
+	}
+	/* The window-wide header (site: pointer-events-none; the nav takes them back). Its height is the scaled header's, so
+	   translateY(-100%) lifts the nav fully out of view (motion.css adds the button glow's reach below it, Nav.tsx
+	   HEADER_OVERHANG). Nothing clips it: the open menu hangs below it and must take
+	   clicks (an overflow-x: clip here also clipped hit-testing below the box in Chrome, measured 2026-11-29). */
+	.lp-header-box {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: flex-start;
+		pointer-events: none;
+	}
+	/* The frame's width, scaled exactly like the canvas (from its top centre) */
+	.lp-header-frame {
+		position: relative;
+		flex-shrink: 0;
+		transform-origin: top center;
+	}
+	.lp-header-frame > nav {
+		pointer-events: auto;
+	}
+
+	/* The logo is a link to the top (site: rounded-[4px] outline-hidden focus-visible:outline-solid outline-[0.7px]
+	   outline-offset-4 outline-link-hover). The radius only rounds the ring: the logo is drawn by a clipping box inside. */
+	.lp-logo-link {
+		border-radius: 4px;
+		outline: none;
+	}
+	.lp-logo-link:focus-visible {
+		outline: 0.7px solid #bee9f5;
+		outline-offset: 4px;
+	}
+
+	/* The menu toggle: the site's 44 px box (rounded 6) around the icon; keyboard focus draws its ring, 0.7 px #bee9f5 */
+	.lp-tb-toggle {
+		border-radius: 6px;
+		outline: none;
+	}
+	.lp-tb-toggle:focus-visible {
+		outline: 0.7px solid #bee9f5;
+	}
+
+	/* The hamburger and the X turn into each other (site: [data-menu-toggle] > svg, 0.2 s ease-out, rotate +-90deg,
+	   scale 0.8). Reduced motion keeps the fade only, as the site's reduced-motion rule keeps opacity transitions. */
+	.lp-tb-icon {
+		transition:
+			opacity 0.2s ease-out,
+			rotate 0.2s ease-out,
+			scale 0.2s ease-out;
+	}
+	.lp-taskbar[data-expanded] .lp-tb-icon[data-icon="open"] {
+		opacity: 0;
+		rotate: 90deg;
+		scale: 0.8;
+	}
+	.lp-taskbar:not([data-expanded]) .lp-tb-icon[data-icon="close"] {
+		opacity: 0;
+		rotate: -90deg;
+		scale: 0.8;
+	}
+	/* Figma's tablet variants draw the logo 12 px apart (closed bar / open panel): the two cross-fade with the icons */
+	.lp-tb-logo {
+		transition:
+			opacity 0.2s ease-out,
+			visibility 0.2s;
+	}
+	.lp-taskbar[data-expanded] .lp-tb-logo[data-logo="closed"],
+	.lp-taskbar:not([data-expanded]) .lp-tb-logo[data-logo="open"] {
+		opacity: 0;
+		visibility: hidden;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.lp-tb-icon {
+			transition: opacity 0.2s ease-out;
+		}
+	}
+
+	/* ---- The page shell (routes/welcome.tsx) ---- */
+
+	/* The page's scroll container fills the window's dynamic height (BRIEF N12): with plain 100vh, iOS Safari sizes it to
+	   the window without its bottom bar, so the bar covered the page's last lines; 100vh stays for browsers without dvh */
+	.landing-scroll {
+		height: 100vh;
+		height: 100dvh;
+	}
+
+	/* "Skip to content", the page's first focusable element (site: sr-only z-[60] rounded-btn bg-nav text-nav-link
+	   focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:outline-solid focus:outline-[0.7px]
+	   focus:outline-link-hover; its focus:not-sr-only also takes the px-4 py-2 padding away, so the label sits on the nav
+	   colour edge to edge). Visually hidden until focused, then fixed 16 / 16 from the window's top-left corner, Sora 16 /
+	   1.26 white on #1a1d31, radius 5.781, ring 0.7 px #bee9f5 (on :focus, as the site). Its sizes are frame px:
+	   --lp-scale is the canvas's scale (1 at the frame widths, where they are the site's). */
+	.lp-skip:not(:focus) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border-width: 0;
+	}
+	.lp-skip:focus {
+		position: fixed;
+		top: calc(16px * var(--lp-scale, 1));
+		left: calc(16px * var(--lp-scale, 1));
+		z-index: 60;
+		padding: 0;
+		border-radius: 5.781px;
+		background-color: #1a1d31;
+		color: #fff;
+		font-family: "Sora", sans-serif;
+		font-size: 16px;
+		font-weight: 400;
+		line-height: 1.26;
+		white-space: nowrap;
+		outline: 0.7px solid #bee9f5;
+		transform: scale(var(--lp-scale, 1));
+		transform-origin: 0 0;
+	}
+
+	/* While the landing is mounted the page colour is also the document's (site: html background #0a1020), so overscroll
+	   and the phone browsers' bars show it instead of the app's black body; routes/welcome.tsx adds the class and takes
+	   it away on leaving. */
+	html.lp-page,
+	html.lp-page body {
+		background-color: #0a1020;
+	}
+}

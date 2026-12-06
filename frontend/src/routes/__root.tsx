@@ -188,7 +188,10 @@ function Root() {
 	// the app: the whole surface takes the big regime's zoom (and NotFound's fillHeight divides by it). The landing page
 	// (/welcome) keeps its own canvases and is never zoomed. The 404 carries its own <main> (NotFound.tsx), so the
 	// boundary around it is a plain div, as on the shell pages: one main per page (review round 2 measured two, nested).
-	// The landing page has none of its own, so the boundary stays its main.
+	// The landing page carries its own too (routes/welcome.tsx: <main id="main"> holds its sections, the header before
+	// it is the page's banner and the footer comes after it, as on the owner's test site), so the boundary around it is a
+	// plain div as well. The router draws the landing at /welcome/ and /Welcome too (a trailing slash and any case), so
+	// the path is matched the same way: one main at every address that draws the landing.
 	const bigNotFound = notFound && size.regime === "big";
 	return (
 		<div
@@ -199,7 +202,7 @@ function Root() {
 				data-scroll-root
 				className="flex-1 overflow-y-auto overscroll-y-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
 			>
-				<ErrorBoundary tagName={notFound ? "div" : "main"} className="min-h-full">
+				<ErrorBoundary tagName={notFound || /^\/welcome\/*$/i.test(location.pathname) ? "div" : "main"} className="min-h-full">
 					<Outlet />
 				</ErrorBoundary>
 			</div>

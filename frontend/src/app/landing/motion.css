@@ -1,0 +1,348 @@
+/*
+ * The landing's motion (motion.ts), copied from the owner's test site stak-website-test.vercel.app (owner's pick,
+ * 2026-11-28: "Copy the test site's motion"). Every value is the site's; MOTION.md (.claude/tools/landing-2026-11) quotes
+ * where each one comes from. Distances are frame pixels: the canvas scale does the rest.
+ *
+ * Everything that moves is gated on prefers-reduced-motion: no-preference, so with motion off none of these rules apply
+ * and the page is exactly the Figma frames (the checker captures in reduced motion). What stays outside the gate is
+ * layout-neutral (the reveal line wrappers' display) or state, not motion (the deck's rest positions, link colours).
+ */
+
+/* Tailwind's layer order (see landing.css): the first stylesheet that names a layer fixes its place. */
+@layer theme, base, components, utilities;
+
+@layer components {
+	/* ---- Scroll reveals (site: .rv-*; --rv-dur 0.6s, --rv-ease cubic-bezier(0.22, 1, 0.36, 1), --rv-rise 16px,
+	   --rv-rise-far 40px). The classes are added by motion.ts only to elements below the fold at mount. ---- */
+	.lp-rv-line,
+	.lp-rv-in {
+		display: block;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.lp-rv-wait {
+			transition:
+				opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-rv-delay, 0s),
+				transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-rv-delay, 0s);
+		}
+		.lp-rv-up {
+			opacity: 0;
+			transform: translateY(16px);
+		}
+		.lp-rv-far {
+			opacity: 0;
+			transform: translateY(40px);
+		}
+		/* "lines": each line slides up out of its own clipped line box (site: .rv-line / .rv-mask) */
+		.lp-rv-lines .lp-rv-line {
+			overflow: clip;
+			overflow-clip-margin: 0.12em;
+		}
+		.lp-rv-mask {
+			transform: translateY(105%);
+		}
+		.lp-rv-wait.lp-rv-shown {
+			opacity: 1;
+			transform: none;
+		}
+	}
+	/* Reduced motion switched on while something moves (site: its reduce rule limits transition-property to colours and
+	   opacity). Without this the property falls back to "all" and, as the end values do not change, Chrome lets the
+	   running transform transitions finish; naming only opacity cancels them (the element snaps to rest) and lets an
+	   opacity fade end, as on the site. Nothing here moves anything. */
+	@media (prefers-reduced-motion: reduce) {
+		.lp-rv-wait,
+		.lp-deck-card,
+		.lp-deck-tint,
+		.lp-deck-save,
+		.lp-deck-toast,
+		.lp-deck-hint-chevrons {
+			transition-property: opacity;
+		}
+	}
+
+	/* ---- Hero entrance (site: html.hero-anim / .fonts-ready / [data-hero-scene].is-playing) ---- */
+	@media (prefers-reduced-motion: no-preference) {
+		.lp-hero-anim [data-hero-scene]:not([data-playing]) :is(.lp-hero-light, .lp-hero-bloom, .lp-hero-coin) {
+			opacity: 0;
+		}
+		[data-hero-scene][data-playing] .lp-hero-light {
+			animation: lp-hero-beam 0.4s cubic-bezier(0.37, 0, 0.63, 1) 0.1s both;
+		}
+		[data-hero-scene][data-playing] .lp-hero-bloom {
+			animation: lp-hero-bloom 0.4s linear 0.1s both;
+		}
+		[data-hero-scene][data-playing] .lp-hero-coin {
+			animation:
+				lp-hero-coin-rise var(--lp-hero-dur) cubic-bezier(0, 0, 0, 1) var(--lp-hero-delay) both,
+				lp-hero-coin-fade var(--lp-hero-fade) linear var(--lp-hero-delay) both;
+		}
+		.lp-hero-anim .lp-hero-rise {
+			opacity: 0;
+		}
+		.lp-hero-anim.lp-fonts-ready .lp-hero-rise {
+			animation: lp-hero-text-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--lp-hero-text-delay, 0s) both;
+		}
+	}
+
+	/* ---- Marquees (site: [data-mq-box] / [data-mq] / [data-mq-clone="before"], html.mq-on) ---- */
+	/* Tiles added only for the loop (not drawn in Figma) stay hidden while nothing moves, so the rest is the frame */
+	.lp-mq-clone {
+		visibility: hidden;
+	}
+	.lp-mq-box {
+		outline: none;
+	}
+	/* site: focus-visible:outline-solid outline-[0.7px] outline-offset-4 outline-link-hover (#bee9f5), rounded-[4px].
+	   Shown while the box holds a keyboard user's focus: [data-mq-hold], which MarqueeBox sets when focus arrives by
+	   keyboard and clears when it leaves. Not :focus-visible itself, which Chrome also turns on for a box a mouse click
+	   focused as soon as a key is pressed (the arrow keys or Space scrolling the page on): that drew the ring and
+	   stopped the rows for a mouse user (review 2026-12-06). */
+	.lp-mq-ring[data-mq-hold] {
+		outline: 0.7px solid #bee9f5;
+		outline-offset: 4px;
+		border-radius: 4px;
+	}
+	/* the photo rows' box: the same ring drawn 4 px inside (-outline-offset-4) */
+	.lp-mq-ring-inset[data-mq-hold] {
+		outline: 0.7px solid #bee9f5;
+		outline-offset: -4px;
+	}
+	/* The rows wait (at Figma's places) until the box first comes within a window of the view, then drift for good, on
+	   or off screen, whatever the mouse does (owner 2026-12-06: "it should be active always and running", BRIEF N15;
+	   the site paused them on hover, which stopped them whenever a scroll carried them under the mouse). Only a keyboard
+	   user who tabs into the box stops them, for as long as the focus stays in it and the ring shows (WCAG 2.2.2 pause
+	   control); a mouse click that focuses the box, and any key pressed after it, draw no ring and stop nothing. */
+	@media (prefers-reduced-motion: no-preference) {
+		.lp-mq-on .lp-mq-clone {
+			visibility: visible;
+		}
+		.lp-mq-on .lp-mq-row {
+			animation: lp-mq-move var(--lp-mq-dur) linear infinite;
+			will-change: translate;
+			animation-play-state: paused;
+		}
+		.lp-mq-on[data-mq-run] .lp-mq-row {
+			animation-play-state: running;
+		}
+		.lp-mq-on[data-mq-hold] .lp-mq-row {
+			animation-play-state: paused;
+		}
+	}
+
+	/* ---- How It Works deck (site: .deck / .deck-card[data-pos]). The positions are the rest state, so they apply with
+	   motion on or off; only the transitions need motion. The section sets the geometry variables per frame
+	   (deckStyle in motion.ts): --lp-dk-{back,mid}-{x,y,r,s}, --lp-dk-exit, --lp-dk-hint, --lp-dk-toast. ---- */
+	.lp-deck-card {
+		isolation: isolate;
+	}
+	.lp-deck-card[data-pos="front"] {
+		z-index: 3;
+	}
+	.lp-deck-card[data-pos="mid"] {
+		z-index: 2;
+		translate: calc(var(--lp-dk-mid-x) - 50%) calc(var(--lp-dk-mid-y) - 50%);
+		rotate: var(--lp-dk-mid-r);
+		scale: var(--lp-dk-mid-s);
+	}
+	.lp-deck-card:is([data-pos="back"], [data-pos="in"]) {
+		z-index: 1;
+		translate: calc(var(--lp-dk-back-x) - 50%) calc(var(--lp-dk-back-y) - 50%);
+		rotate: var(--lp-dk-back-r);
+		scale: var(--lp-dk-back-s);
+	}
+	.lp-deck-card[data-pos="out"] {
+		z-index: 4;
+		translate: 0 var(--lp-dk-exit);
+		opacity: 0;
+	}
+	.lp-deck-card[data-pos="in"] {
+		opacity: 0;
+	}
+	/* The card's colours per place (site: .deck-card:before/:after, .deck-pic:before/:after): the base is the front
+	   card's; a "mid" / "back" tint layer covers it at that place */
+	.lp-deck-tint {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		opacity: 0;
+		pointer-events: none;
+	}
+	.lp-deck-card[data-pos="mid"] .lp-deck-tint[data-tint="mid"],
+	.lp-deck-card:is([data-pos="back"], [data-pos="in"]) .lp-deck-tint[data-tint="back"] {
+		opacity: 1;
+	}
+	/* The Save chip's two states (site: .deck-save[data-state]) */
+	.lp-deck-save[data-state="saved"],
+	.lp-deck-card[data-saved] .lp-deck-save[data-state="save"] {
+		opacity: 0;
+	}
+	.lp-deck-card[data-saved] .lp-deck-save[data-state="saved"] {
+		opacity: 1;
+	}
+	.lp-deck-card[data-tap] .lp-deck-save {
+		scale: 0.86;
+	}
+	/* "Saved to My STAK" (site: .deck-saved) */
+	.lp-deck-toast {
+		opacity: 0;
+		translate: -50% var(--lp-dk-toast);
+		pointer-events: none;
+	}
+	.lp-deck[data-saved-on] .lp-deck-toast {
+		opacity: 1;
+		translate: -50% 0;
+	}
+	.lp-deck[data-swiping] .lp-deck-hint-chevrons {
+		translate: 0 var(--lp-dk-hint);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.lp-deck[data-loop] .lp-deck-card {
+			transition:
+				translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+				rotate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+				scale 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+				opacity 0.5s linear;
+		}
+		.lp-deck[data-loop] .lp-deck-tint {
+			transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		.lp-deck[data-loop] .lp-deck-card[data-pos="out"] {
+			transition:
+				translate 0.6s cubic-bezier(0.55, 0, 0.75, 0.6),
+				opacity 0.3s linear 0.3s;
+		}
+		.lp-deck[data-loop] .lp-deck-card[data-pos="in"],
+		.lp-deck[data-loop] .lp-deck-card[data-pos="in"] .lp-deck-tint {
+			transition: none;
+		}
+		.lp-deck[data-loop] .lp-deck-save {
+			transition:
+				scale 0.11s ease-out,
+				opacity 0.11s ease-out;
+		}
+		.lp-deck-toast {
+			transition:
+				opacity 0.25s ease-out,
+				translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+		.lp-deck-hint-chevrons {
+			transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+		}
+	}
+
+	/* ---- Links (site: transition-colors duration-200 ease-out hover:text-link-hover aria-[current=true]:text-link-hover,
+	   focus-visible:outline-[0.7px] outline-link-hover outline-offset-4, nav links also rounded-[4px]). Colour, not motion:
+	   it eases with motion off too, as the site's reduced-motion rule keeps colour transitions. Give the link no
+	   text-* utility of its own (a utility would win over these states). ---- */
+	.lp-nav-link,
+	.lp-link {
+		color: #fff;
+		transition: color 0.2s cubic-bezier(0, 0, 0.2, 1);
+	}
+	@media (hover: hover) {
+		.lp-nav-link:hover,
+		.lp-link:hover {
+			color: #bee9f5;
+		}
+	}
+	.lp-nav-link[aria-current="true"] {
+		color: #bee9f5;
+	}
+	.lp-nav-link:focus-visible,
+	.lp-link:focus-visible {
+		outline: 0.7px solid #bee9f5;
+		outline-offset: 4px;
+	}
+	.lp-nav-link:focus-visible {
+		border-radius: 4px;
+	}
+
+	/* ---- The site's fixed header hides on scroll down and returns on scroll up (Nav.tsx sets data-hidden on its
+	   header). Hiding is behaviour, so it applies with motion off too; only the slide needs motion. It lifts by its own
+	   height plus what its drawing reaches below it (--lp-header-overhang, Nav.tsx: the desktop "Get started" glow), so
+	   nothing of it peeks into the top of the window while it is hidden. ---- */
+	.lp-header[data-hidden] {
+		transform: translateY(calc(-100% - var(--lp-header-overhang, 0px)));
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.lp-header {
+			transition: transform 0.3s cubic-bezier(0, 0, 0.2, 1);
+			will-change: transform;
+		}
+	}
+}
+
+@keyframes lp-hero-beam {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+/* The site's bloom steps (--hero-b0 ... --hero-b8), linear between them; --lp-hero-bloom-scale (default 1) rescales the
+   curve to a layer whose rest opacity is not the site's 0.0198 (set it to rest / 0.0198) */
+@keyframes lp-hero-bloom {
+	0% {
+		opacity: 0;
+	}
+	12.5% {
+		opacity: calc(0.0089 * var(--lp-hero-bloom-scale, 1));
+	}
+	25% {
+		opacity: calc(0.0331 * var(--lp-hero-bloom-scale, 1));
+	}
+	37.5% {
+		opacity: calc(0.0623 * var(--lp-hero-bloom-scale, 1));
+	}
+	50% {
+		opacity: calc(0.078 * var(--lp-hero-bloom-scale, 1));
+	}
+	62.5% {
+		opacity: calc(0.0699 * var(--lp-hero-bloom-scale, 1));
+	}
+	75% {
+		opacity: calc(0.0472 * var(--lp-hero-bloom-scale, 1));
+	}
+	87.5% {
+		opacity: calc(0.0272 * var(--lp-hero-bloom-scale, 1));
+	}
+	100% {
+		opacity: calc(0.0198 * var(--lp-hero-bloom-scale, 1));
+	}
+}
+@keyframes lp-hero-coin-rise {
+	from {
+		transform: translateY(var(--lp-hero-rise));
+	}
+	to {
+		transform: none;
+	}
+}
+@keyframes lp-hero-coin-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes lp-hero-text-rise {
+	from {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+@keyframes lp-mq-move {
+	from {
+		translate: 0;
+	}
+	to {
+		translate: var(--lp-mq-to) 0;
+	}
+}

@@ -1,0 +1,42 @@
+/*
+ * The FAQ (Faq.tsx). The answer's open / close motion is the site's and runs in script (Web Animations, Faq.tsx
+ * useAccordion): a closed answer is `hidden="until-found"` (out of view, the keyboard and screen readers, but searched by
+ * the browser's find-in-page, which opens it, as on the site's <details>). Here: the plus / minus icons
+ * and the questions' focus ring, as on the owner's test site (.faq-icon, summary).
+ */
+@layer components {
+	/* site: summary rounded-[4px] outline-hidden focus-visible:outline-solid outline-[0.7px] outline-offset-4
+	   outline-link-hover (#bee9f5) */
+	.lp-faq-q {
+		border-radius: 4px;
+		outline: none;
+	}
+	.lp-faq-q:focus-visible {
+		outline: 0.7px solid #bee9f5;
+		outline-offset: 4px;
+	}
+
+	/* The plus and the minus share one 18 px spot: opening fades the plus out as it turns 90deg and fades the minus in
+	   (site: .faq-icon > * transition opacity / rotate var(--faq-icon, 0.2s) ease-out). With motion off the site's
+	   reduced-motion rule keeps only the opacity transition (no turn), and so does this. */
+	.lp-faq-minus {
+		opacity: 0;
+	}
+	.lp-faq-icon[data-open] .lp-faq-plus {
+		opacity: 0;
+		rotate: 90deg;
+	}
+	.lp-faq-icon[data-open] .lp-faq-minus {
+		opacity: 1;
+	}
+	.lp-faq-icon > * {
+		transition: opacity 0.2s ease-out;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.lp-faq-icon > * {
+			transition:
+				opacity 0.2s ease-out,
+				rotate 0.2s ease-out;
+		}
+	}
+}

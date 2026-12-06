@@ -1,0 +1,58 @@
+/*
+ * How It Works (sections/HowItWorks.tsx): the deck cards' colours and the demo layers over the phone screens of cards 01
+ * and 03. The demo layers are the test site's (.step-patch / .step-page / .step-wipe / .step-tap, its values); at rest
+ * they are hidden - unpicked brand tiles transparent, pushed pages off the screen's right edge, tap rings transparent - so
+ * the cards are Figma's frames until a demo runs (HowItWorks.tsx runSteps moves them inline). The step cards are plain
+ * list items, as on the site: no keyboard stop, no pause.
+ * In the components layer (landing.css states the order), so a className utility wins.
+ */
+@layer components {
+	/* The deck's cards (card 02). Each card's own colours are the front place's (Figma's front card 1:608: #152a47 to
+	   #0c1526, picture #142844); at the mid and back places a tint layer covers them (motion.css .lp-deck-tint, the
+	   site's :before / :after). Two layers' edges would be anti-aliased twice, a faint rim Figma does not draw, so:
+	   the tints are plain rectangles a pixel larger than their box, edged by the card's (and picture's) own rounded
+	   clip, and a mid or back card drops its own colours while no swipe is running (it is then fully covered by its
+	   tint). During a swipe every card keeps them, as on the site, so a cross-fading card is never see-through. */
+	.hiw-deck-card {
+		background-image: linear-gradient(to bottom, #152a47, #0c1526);
+	}
+	.hiw-deck-pic {
+		background-color: #142844;
+	}
+	.lp-deck:not([data-swiping]) .hiw-deck-card:is([data-pos="mid"], [data-pos="back"], [data-pos="in"]) {
+		background-image: none;
+	}
+	.lp-deck:not([data-swiping]) .hiw-deck-card:is([data-pos="mid"], [data-pos="back"], [data-pos="in"]) .hiw-deck-pic {
+		background-color: transparent;
+	}
+	.lp-deck-card .hiw-deck-tint {
+		inset: -1px;
+		border-radius: 0;
+	}
+
+	/* card 01: an unpicked brand tile over Figma's picked one */
+	.hiw-step-patch {
+		opacity: 0;
+	}
+
+	/* card 03: the collection and the stock page wait off the screen's right edge */
+	.hiw-step-page {
+		translate: calc(100% + 2px);
+	}
+
+	/* card 03: the chart line's clip, its leading edge softened over 1.7% of its width */
+	.hiw-step-wipe {
+		mask-image: linear-gradient(to right, #fff calc(100% - 1.7%), transparent);
+	}
+
+	/* a tap: a 55% white ring 3.765% of the screen wide, centred on its point */
+	.hiw-step-tap {
+		position: absolute;
+		aspect-ratio: 1;
+		width: 3.765%;
+		border-radius: 50%;
+		background-color: rgba(255, 255, 255, 0.55);
+		translate: -50% -50%;
+		opacity: 0;
+	}
+}

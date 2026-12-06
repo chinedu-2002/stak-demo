@@ -1,0 +1,244 @@
+/*
+ * The landing page (routes/welcome.tsx + app/landing/): the owner's NEDU-WEBSITE design (Figma YYfzsWLXL9Kd7ZRbTnyJXr),
+ * picked 2026-11-28. Sora comes from the site's own @font-face rules (styles.css); Squarish Sans CT is the landing's.
+ */
+
+/* Tailwind's layer order, stated here too: this file can load before styles.css, and the first stylesheet that names a
+   layer fixes its place - without this line "components" became the lowest layer and the reset (base) undid the buttons. */
+@layer theme, base, components, utilities;
+
+@font-face {
+	font-family: "Squarish Sans CT";
+	src: url("/fonts/squarish-sans-ct.ttf") format("truetype");
+	font-weight: 400 800;
+	font-display: swap;
+}
+/* The headings' small-caps cut. squarish-sans-ct-sc-kern.ttf is squarish-sans-ct-sc.ttf with its Apple (AAT) class kerning
+   rebuilt as an OpenType GPOS "kern" feature, which Chrome applies (it ignores the AAT table, so "WAY." set ~5 px wider
+   than Figma draws it and every centred heading line shifted). Same glyphs, same metrics, same 15 class pairs. */
+@font-face {
+	font-family: "Squarish Sans CT SC";
+	src: url("/fonts/squarish-sans-ct-sc-kern.ttf") format("truetype");
+	font-weight: 400 800;
+	font-display: swap;
+}
+
+/*
+ * Buttons board 1:2556 ("States follow Nedu's Get started set: same fills, stroke, shadows and opacity per state, applied to
+ * every button type. 200ms ease-out; reduced motion changes color only"). Default 1:2557, Hover 1:2566, Pressed 1:2569,
+ * Keyboard focus 1:2563, Disabled / sending 1:2560. The state values are registered properties so they can ease.
+ */
+@property --lp-cta-top {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: rgba(169, 219, 234, 0.82);
+}
+@property --lp-cta-mid {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: rgb(60, 152, 180);
+}
+@property --lp-cta-shade-a {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: rgba(82, 170, 199, 0.05);
+}
+@property --lp-cta-shade-b {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: rgba(82, 170, 199, 0.1);
+}
+@property --lp-cta-stroke {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: rgba(101, 158, 173, 0.63);
+}
+@property --lp-cta-stroke-w {
+	syntax: "<length>";
+	inherits: false;
+	initial-value: 0.361px;
+}
+/* Pill (Get early access): 1:2686 default, 1:2678 hover, 1:2674 pressed, 1:2682 keyboard focus */
+@property --lp-pill-bg {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: rgba(36, 43, 61, 0.79);
+}
+@property --lp-pill-stroke {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: rgba(57, 64, 81, 0);
+}
+
+/* The class rules sit in Tailwind's components layer, below its utilities, so a className such as "absolute" wins. */
+@layer components {
+	.landing-scroll {
+		scrollbar-width: none;
+	}
+	.landing-scroll::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* A section (ui.tsx SectionFrame) clips what bleeds past its frame, as Figma's frames do. Wider than 1400 the canvas has
+	   side areas (routes/welcome.tsx data-bleed) and the sections clip only their top and bottom, so glows fade out and
+	   the photo rows run on into the side areas instead of ending in a straight edge at the frame's (the owner's pick of
+	   2026-12-06, BRIEF N17). Up to 1400 they keep the full clip: with it Chrome draws the text of the scaled-down laptop
+	   canvas exactly as before (one-axis clipping switched it to colour-fringed LCD text at 1280 / 1366, measured
+	   2026-12-06), and the frame's sides are the window's edges anyway. */
+	.lp-section {
+		overflow: clip;
+	}
+	.landing-canvas[data-bleed] .lp-section {
+		overflow-x: visible;
+	}
+
+	/* Figma's two families: Squarish Sans CT "RegularSC" (the headings' small-caps cut) and Sora (everything else) */
+	.lp-squarish {
+		font-family: "Squarish Sans CT SC", "Squarish Sans CT", sans-serif;
+		font-weight: 400;
+		font-style: normal;
+	}
+	.lp-sora {
+		font-family: "Sora", sans-serif;
+	}
+	/* Figma's text-box trim (cap height to baseline), as the pills' labels draw it */
+	.lp-trim {
+		text-box-trim: trim-both;
+		text-box-edge: cap alphabetic;
+	}
+
+	.lp-cta {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		gap: 7.226px;
+		padding: 7.226px 14.453px;
+		border-radius: 5.781px;
+		background-image:
+			linear-gradient(180deg, var(--lp-cta-top) 8.8889%, var(--lp-cta-mid) 44.444%),
+			linear-gradient(90deg, rgb(44, 157, 188) 0%, rgb(44, 157, 188) 100%);
+		/* Figma's inside stroke: an inset ring, so it never adds to the button's height (37.45 large / 32.45 small) */
+		box-shadow: inset 0 0 0 var(--lp-cta-stroke-w) var(--lp-cta-stroke);
+		filter: drop-shadow(0px 77.322px 10.839px rgba(82, 170, 199, 0)) drop-shadow(0px 49.862px 9.756px rgba(82, 170, 199, 0.01))
+			drop-shadow(0px 28.183px 8.31px var(--lp-cta-shade-a)) drop-shadow(0px 12.285px 6.142px rgba(82, 170, 199, 0.09))
+			drop-shadow(0px 2.891px 3.252px var(--lp-cta-shade-b));
+		color: #fff;
+		font-family: "Sora", sans-serif;
+		font-weight: 400;
+		white-space: nowrap;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			--lp-cta-top 200ms ease-out,
+			--lp-cta-mid 200ms ease-out,
+			--lp-cta-stroke 200ms ease-out,
+			--lp-cta-stroke-w 200ms ease-out,
+			--lp-cta-shade-a 200ms ease-out,
+			--lp-cta-shade-b 200ms ease-out,
+			opacity 200ms ease-out;
+	}
+	/* Figma's Sora "auto" leading: the label boxes are 23 px (18 px text), 17 px (13.714 px) and 18 px (14.453 px) tall */
+	.lp-cta-lg {
+		font-size: 18px;
+		line-height: 23px;
+	}
+	/* In a 23 px line Figma sets Sora 18's baseline 24.846 px below the label top, Chrome 24.226 (it floors the half
+	   leading): the label moves down the difference (measured by the hero and How It Works checks, 2026-11-28) */
+	.lp-cta-lg > span {
+		position: relative;
+		top: 0.62px;
+	}
+	/* md: the lg button scaled by 13.714 / 18 = 0.76189 (Figma 1:1491, 1:1435, 1:1582: padding, gap, radius, stroke, the
+	   five shadows and the arrow are all the lg values times that factor) */
+	.lp-cta-md {
+		gap: 5.505px;
+		padding: 5.505px 11.011px;
+		border-radius: 4.404px;
+		font-size: 13.714px;
+		line-height: 17px;
+		--lp-cta-stroke-w: 0.275px;
+		filter: drop-shadow(0px 58.909px 8.258px rgba(82, 170, 199, 0)) drop-shadow(0px 37.988px 7.432px rgba(82, 170, 199, 0.01))
+			drop-shadow(0px 21.471px 6.331px var(--lp-cta-shade-a)) drop-shadow(0px 9.359px 4.68px rgba(82, 170, 199, 0.09))
+			drop-shadow(0px 2.202px 2.477px var(--lp-cta-shade-b));
+	}
+	.lp-cta-sm {
+		font-size: 14.453px;
+		line-height: 18px;
+	}
+	.lp-cta > img {
+		display: block;
+		flex: none;
+		max-width: none;
+	}
+	/* hover only where a pointer can hover: on a touch screen a tap would leave the hover look stuck (owner 2026-12-06,
+	   "sleek ... the repnsivness"); pressed (:active) still shows on touch */
+	@media (hover: hover) {
+		.lp-cta:hover:not(:disabled) {
+			--lp-cta-top: rgba(187, 224, 235, 0.82);
+			--lp-cta-mid: rgb(61, 167, 200);
+		}
+	}
+	.lp-cta:focus-visible {
+		outline: none;
+		--lp-cta-stroke: #77d5ef;
+		--lp-cta-stroke-w: 0.7px;
+	}
+	.lp-cta-md:focus-visible {
+		--lp-cta-stroke-w: 0.533px;
+	}
+	.lp-cta:active:not(:disabled) {
+		--lp-cta-top: rgba(150, 203, 219, 0.82);
+		--lp-cta-mid: rgb(61, 167, 200);
+		--lp-cta-shade-a: rgba(82, 170, 199, 0);
+		--lp-cta-shade-b: rgba(82, 170, 199, 0);
+	}
+	.lp-cta:disabled {
+		opacity: 0.54;
+		cursor: default;
+	}
+
+	.lp-pill {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		background-color: var(--lp-pill-bg);
+		box-shadow: inset 0 0 0 0.7px var(--lp-pill-stroke);
+		color: #fff;
+		white-space: nowrap;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		transition:
+			--lp-pill-bg 200ms ease-out,
+			--lp-pill-stroke 200ms ease-out;
+	}
+	.lp-pill > img {
+		display: block;
+		flex: none;
+		max-width: none;
+	}
+	@media (hover: hover) {
+		.lp-pill:hover {
+			--lp-pill-stroke: #394051;
+		}
+	}
+	.lp-pill:focus-visible {
+		outline: none;
+		--lp-pill-stroke: #4d5468;
+	}
+	.lp-pill:active {
+		--lp-pill-bg: rgba(41, 50, 72, 0.79);
+		--lp-pill-stroke: rgba(57, 64, 81, 0);
+	}
+
+	/* "reduced motion changes color only": the colours still ease; the shadow and stroke-width changes are instant */
+	@media (prefers-reduced-motion: reduce) {
+		.lp-cta {
+			transition:
+				--lp-cta-top 200ms ease-out,
+				--lp-cta-mid 200ms ease-out,
+				--lp-cta-stroke 200ms ease-out,
+				opacity 200ms ease-out;
+		}
+	}
+}

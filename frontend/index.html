@@ -5,6 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
 
+    <!-- The landing's first screen draws its text with three font files (Sora 300 and 400, and the headline's Squarish
+         Sans CT SC; measured at 390, 810, 1440 and 2560 px). The CSS that names them belongs to the landing's route
+         chunk, so the browser only learned of them once that chunk had rendered: the text was laid out in a fallback
+         font, swapped, and the whole page laid out again as the hero's entrance started. Asked for here, they are in
+         memory before the first render (cold phone load at CPU x4, four runs each: the 0.1 s hitch at the start of the
+         entrance is gone, first paint about 0.1 s earlier). Only where the landing is the first page, "/" and
+         "/welcome", and not for a signed-in visitor, whom both send on to the app: every other route loads as before.
+         It stays ahead of the stylesheets below (a pending stylesheet holds a script back). Keep the list to the first
+         screen's fonts: each one is fetched beside the app's own bundle.
+         Tested by src/app/landing/__tests__/fontPreload.unit.test.ts. -->
+    <script data-landing-fonts>
+      (function () {
+        var path = location.pathname.replace(/\/+$/, "");
+        if (path !== "" && path !== "/welcome") return;
+        try {
+          for (var i = 0; i < localStorage.length; i++) {
+            if (String(localStorage.key(i)).indexOf("firebase:authUser:") === 0) return;
+          }
+        } catch (e) {
+          /* storage that cannot be read: nobody is signed in */
+        }
+        ["squarish-sans-ct-sc-kern", "sora_light", "sora_regular"].forEach(function (name) {
+          var link = document.createElement("link");
+          link.setAttribute("rel", "preload");
+          link.setAttribute("as", "font");
+          link.setAttribute("type", "font/ttf");
+          link.setAttribute("crossorigin", "anonymous");
+          link.setAttribute("href", "/fonts/" + name + ".ttf");
+          document.head.appendChild(link);
+        });
+      })();
+    </script>
+
     <!-- Canonical & SEO -->
     <link rel="canonical" href="https://thestak.org/" />
     <title>STAK: Practice Investing With Zero Real Money</title>

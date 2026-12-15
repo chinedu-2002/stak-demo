@@ -1,51 +1,13 @@
 /*
  * Our Growing Community (sections/Community.tsx): Figma desktop 1:962, tablet 1:1608, phone 1:2168.
- * In the components layer (landing.css states the order), so a className utility such as the phone field's fill wins.
+ * In the components layer (landing.css states the order), so a className utility wins. The newsletter form Figma draws
+ * under the rows is not built (the owner, 2026-12-15: "remove this. we already have down right"), so it has no rules.
  */
 @layer components {
-	/* The newsletter field: Figma's placeholder text ("Your email address", Sora Light 12 px, 25 px leading) is the
-	   field. Figma draws only the empty state; typed text and the caret are white, the page's text colour. */
-	.cm-input {
-		appearance: none;
-		margin: 0;
-		border: 0;
-		outline: none;
-		background: transparent;
-		font-family: "Sora", sans-serif;
-		font-weight: 300;
-		font-size: 12px;
-		line-height: 25px;
-		color: #fff;
-		caret-color: #fff;
-	}
-	/* desktop / tablet 1:1006 / 1:1661: 30% white; phone 1:2222: 53% white */
-	.cm-input::placeholder {
-		color: rgba(255, 255, 255, 0.3);
-		opacity: 1;
-	}
-	.cm-input-phone::placeholder {
-		color: rgba(255, 255, 255, 0.53);
-	}
-	/* A browser's autofill must not paint its own field colours over the design */
-	.cm-input:autofill {
-		-webkit-text-fill-color: #fff;
-		transition:
-			background-color 0s 600000s,
-			color 0s 600000s;
-	}
-
 	/* Wider than 1400 (the canvas has side areas: data-bleed, routes/welcome.tsx) the photo rows run unbroken to the
 	   window's edges, as on the owner's test site, also at rest and under reduced motion (the owner's pick of 2026-12-06,
 	   BRIEF N17): the loop copies show whether or not the rows move. Up to 1400 the rest is still exactly the frame. */
 	.landing-canvas[data-bleed] .cm-rows .lp-mq-clone {
 		visibility: visible;
-	}
-
-	/* Figma draws no focus state for the field; the owner's test site rings the field itself (PARITY email-field-focus):
-	   a 0.7 px #77d5ef outline, no offset, on the input's own box - inside the desktop / tablet pill only the 171.45 x 25
-	   text box, 11 px in from the pill's edge (square, as the site's); on the phone the 5.78 px field box. */
-	.cm-input:focus-visible {
-		outline: 0.7px solid #77d5ef;
-		outline-offset: 0;
 	}
 }

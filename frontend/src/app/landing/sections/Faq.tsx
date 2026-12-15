@@ -15,7 +15,7 @@ import "./Faq.css";
  * "Frame 198" variant), word for word; the + / - icons swap as there.
  *
  * The section's height follows its content: with the first answer open, as Figma draws it, it is the frame's own height
- * (1219.453 / 1236 / 1197) and the sections below sit where Figma draws them; at load, every answer closed, it is shorter
+ * (1219.453 / 1236 / 1197) and Community below sits where Figma draws it; at load, every answer closed, it is shorter
  * by that answer, and opening or closing an answer moves the sections below. Not drawn, as in Figma:
  * the hidden "Gradient 3" background and "phone_transparent 1" (desktop) and the hidden glow ellipses (tablet / phone).
  *

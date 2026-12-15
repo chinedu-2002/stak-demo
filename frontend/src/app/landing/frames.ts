@@ -11,22 +11,35 @@ export type SectionKey = "hero" | "problem" | "howItWorks" | "features" | "early
 
 export const SECTION_ORDER: readonly SectionKey[] = ["hero", "problem", "howItWorks", "features", "earlyMomentum", "faq", "community", "footer"];
 
-/** The Figma frame each layout draws: its width, full height and node. */
+/**
+ * What the Community section's newsletter form took of each Figma frame's height: the form and the gap above it, in
+ * whole pixels. The owner, 2026-12-15, on that form: "remove this. we already have down right" (the footer's form is the
+ * page's one, in every frame). Without it the section ends as far under its photo rows as Figma ends it under the form
+ * (168 px on desktop and tablet, 39 px on the phone). Whole pixels, so that at the frame's own width (scale 1) the
+ * footer keeps the sub-pixel place it was drawn at: measured 2026-12-15, it moves up by exactly this much in every FAQ
+ * state at 1400 / 810 / 390 and differs only by gradient dither. At scaled widths (laptops below 1400, other phone and
+ * tablet widths) the move is a fraction of a pixel off whole, as the footer's place already was there.
+ * Figma: rows end at 1104 / 956.88 / 871.65, the form at 1262.07 / 1067.66 / 1027.66.
+ */
+const COMMUNITY_FORM: Record<Layout, number> = { desktop: 158, tablet: 111, phone: 156 };
+
+/** The Figma frame each layout draws: its width, the page's full height (Figma's, less COMMUNITY_FORM) and its node. */
 export const FRAME: Record<Layout, { width: number; height: number; node: string }> = {
-	desktop: { width: 1400, height: 9487.453125, node: "1:277" },
-	tablet: { width: 810, height: 8553.478515625, node: "1:1209" },
-	phone: { width: 390, height: 9664.9306640625, node: "1:1775" },
+	desktop: { width: 1400, height: 9487.453125 - COMMUNITY_FORM.desktop, node: "1:277" },
+	tablet: { width: 810, height: 8553.478515625 - COMMUNITY_FORM.tablet, node: "1:1209" },
+	phone: { width: 390, height: 9664.9306640625 - COMMUNITY_FORM.phone, node: "1:1775" },
 };
 
 /**
  * Each section's height in its Figma frame. The tablet and phone frames draw the big STAK wordmark as a separate band
  * ("Footer Wordmark" 1:1731 / 1:2290) under the footer; here it belongs to the footer section, so those footers are
- * the footer band plus the wordmark band.
+ * the footer band plus the wordmark band. Community is Figma's 1430 / 1236 / 1067 less COMMUNITY_FORM (1272 / 1125 /
+ * 911): the one section drawn shorter than its frame.
  */
 export const SECTION_HEIGHT: Record<Layout, Record<SectionKey, number>> = {
-	desktop: { hero: 1052, problem: 1263, howItWorks: 1062, features: 1788, earlyMomentum: 990, faq: 1219.45263671875, community: 1430, footer: 683 },
-	tablet: { hero: 924, problem: 1041, howItWorks: 1218, features: 1185, earlyMomentum: 873, faq: 1236, community: 1236, footer: 589.4783935546875 + 251 },
-	phone: { hero: 925, problem: 924, howItWorks: 1390, features: 1934, earlyMomentum: 883, faq: 1197, community: 1067, footer: 1229.9310302734375 + 115 },
+	desktop: { hero: 1052, problem: 1263, howItWorks: 1062, features: 1788, earlyMomentum: 990, faq: 1219.45263671875, community: 1430 - COMMUNITY_FORM.desktop, footer: 683 },
+	tablet: { hero: 924, problem: 1041, howItWorks: 1218, features: 1185, earlyMomentum: 873, faq: 1236, community: 1236 - COMMUNITY_FORM.tablet, footer: 589.4783935546875 + 251 },
+	phone: { hero: 925, problem: 924, howItWorks: 1390, features: 1934, earlyMomentum: 883, faq: 1197, community: 1067 - COMMUNITY_FORM.phone, footer: 1229.9310302734375 + 115 },
 };
 
 /** The Figma node of every section in every frame (for the people and tools that compare the page with the design). */
@@ -36,7 +49,10 @@ export const SECTION_NODE: Record<Layout, Record<SectionKey, string>> = {
 	phone: { hero: "1:1776", problem: "1:1823", howItWorks: "1:1839", features: "1:2003", earlyMomentum: "1:2055", faq: "1:2146", community: "1:2168", footer: "1:2225" },
 };
 
-/** Where each section starts in its frame, from the heights above (the default page: the FAQ's first answer open). */
+/**
+ * Where each section starts in the page, from the heights above (the default page: the FAQ's first answer open). Figma's
+ * own place for every section but the footer, which starts COMMUNITY_FORM higher than in its frame.
+ */
 export const SECTION_TOP: Record<Layout, Record<SectionKey, number>> = (() => {
 	const tops = {} as Record<Layout, Record<SectionKey, number>>;
 	for (const layout of Object.keys(SECTION_HEIGHT) as Layout[]) {

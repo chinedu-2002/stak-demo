@@ -1,18 +1,22 @@
-import { type ChangeEvent, type CSSProperties, useLayoutEffect, useRef } from "react";
+import type { CSSProperties } from "react";
 import { FRAME, type Layout } from "../frames";
 import { MARQUEE, MarqueeBox, MarqueeRow, marqueeCopies, mqClone, Reveal, RevealLine } from "../motion";
-import { EMAIL_FIELD, NEWSLETTER_FORM, TRAP_FIELD, useNewsletter } from "../newsletter";
 import type { SectionProps } from "../types";
-import { HEADING_ID, LANDING_ASSET, LandingButton, PAGE_BG, SectionFrame, SectionPill, useSide } from "../ui";
+import { HEADING_ID, LANDING_ASSET, PAGE_BG, SectionFrame, SectionPill, useSide } from "../ui";
 import "./Community.css";
 
 /**
- * "Our Growing Community": desktop 1:962, tablet 1:1608, phone 1:2168. The heading, three rows of photo tiles with the
- * words STAK / IT / UP set as tiles, and the newsletter form (its Subscribe sends the typed address). Each row is one
- * absolutely placed strip ("Frame 142" / "Frame 143" / "Frame 144") holding its tiles at Figma's place, running on to the
- * window's edges (up to 1400 wide those are the frame's). The rows drift and the copy rises in as on the owner's test
- * site (PhotoRows, Reveal). Not drawn, as in Figma: the hidden "Gradient 3", "phone_transparent 1"
- * and ellipse glows, and the empty "Mask group" layers inside the mockup tiles.
+ * "Our Growing Community": desktop 1:962, tablet 1:1608, phone 1:2168. The heading and three rows of photo tiles with
+ * the words STAK / IT / UP set as tiles. Each row is one absolutely placed strip ("Frame 142" / "Frame 143" /
+ * "Frame 144") holding its tiles at Figma's place, running on to the window's edges (up to 1400 wide those are the
+ * frame's). The rows drift and the copy rises in as on the owner's test site (PhotoRows, Reveal). Not drawn, as in
+ * Figma: the hidden "Gradient 3", "phone_transparent 1" and ellipse glows, and the empty "Mask group" layers inside the
+ * mockup tiles.
+ *
+ * Not drawn by the owner's ruling of 2026-12-15 ("remove this. we already have down right"): Figma's newsletter form
+ * under the rows (desktop 1:1004, tablet 1:1659 "Frame 152", phone 1:2219). The footer's form is the page's one, in
+ * every frame. The section ends as far under its rows as Figma ends it under that form, so it is shorter than Figma's
+ * frame (frames.ts SECTION_HEIGHT).
  */
 const C = `${LANDING_ASSET}/community`;
 
@@ -87,7 +91,7 @@ interface Row {
 	tiles: readonly Tile[];
 }
 
-/* ---- Desktop 1:962 (1400 x 1430) ---- */
+/* ---- Desktop 1:962 (1400 x 1430 in Figma; drawn 1272 tall, without the form) ---- */
 
 const DESKTOP_LOOK: Look = { w: 347, h: 186, radius: 12, gap: 20, font: 80, leading: 45, wordDy: -1 };
 const DESKTOP_ROWS: readonly Row[] = [
@@ -128,7 +132,7 @@ const DESKTOP_ROWS: readonly Row[] = [
 	},
 ];
 
-/* ---- Tablet 1:1608 (810 x 1236) ---- */
+/* ---- Tablet 1:1608 (810 x 1236 in Figma; drawn 1125 tall, without the form) ---- */
 
 const TABLET_LOOK: Look = { w: 273.4616394042969, h: 146.58175659179688, radius: 9.457, gap: 15.761, font: 63.046, leading: 35.463, wordDy: -1 };
 const TABLET_ROWS: readonly Row[] = [
@@ -174,7 +178,7 @@ const TABLET_ROWS: readonly Row[] = [
 	},
 ];
 
-/* ---- Phone 1:2168 (390 x 1067) ---- */
+/* ---- Phone 1:2168 (390 x 1067 in Figma; drawn 911 tall, without the form) ---- */
 
 const PHONE_LOOK: Look = { w: 207.54969787597656, h: 111.25143432617188, radius: 7.178, gap: 11.963, font: 47.85, leading: 26.916, wordDy: 0 };
 const PHONE_ROWS: readonly Row[] = [
@@ -220,16 +224,10 @@ const PHONE_ROWS: readonly Row[] = [
 	},
 ];
 
-export function Community({ layout, actions }: SectionProps) {
+export function Community({ layout }: SectionProps) {
 	return (
 		<SectionFrame layout={layout} section="community" labelledBy={HEADING_ID.community}>
-			{layout === "desktop" ? (
-				<Desktop onSubscribe={actions.subscribe} />
-			) : layout === "tablet" ? (
-				<Tablet onSubscribe={actions.subscribe} />
-			) : (
-				<Phone onSubscribe={actions.subscribe} />
-			)}
+			{layout === "desktop" ? <Desktop /> : layout === "tablet" ? <Tablet /> : <Phone />}
 		</SectionFrame>
 	);
 }
@@ -240,12 +238,9 @@ export function Community({ layout, actions }: SectionProps) {
  */
 const PILL_14_HEIGHT: CSSProperties = { height: 19.398780822753906 };
 
-/*
- * The DOM is in reading order in every frame, as on the owner's test site: pill, heading, paragraph, the photo rows,
- * then the form. (Figma's desktop layers draw the form first; nothing overlaps it, so the paint is unchanged.)
- */
+/* The DOM is in reading order in every frame, as on the owner's test site: pill, heading, paragraph, the photo rows. */
 
-function Desktop({ onSubscribe }: { onSubscribe: (email: string) => void }) {
+function Desktop() {
 	return (
 		<>
 			<div className="absolute top-[70px] left-1/2 flex w-[926px] -translate-x-1/2 flex-col items-center gap-[77px]">
@@ -265,14 +260,11 @@ function Desktop({ onSubscribe }: { onSubscribe: (email: string) => void }) {
 				</div>
 			</div>
 			<PhotoRows layout="desktop" look={DESKTOP_LOOK} rows={DESKTOP_ROWS} />
-			<Reveal kind="up" className="absolute flex" style={{ left: 515, top: 1213.61767578125 }}>
-				<SubscribeForm variant="row" onSubscribe={onSubscribe} />
-			</Reveal>
 		</>
 	);
 }
 
-function Tablet({ onSubscribe }: { onSubscribe: (email: string) => void }) {
+function Tablet() {
 	return (
 		<>
 			<div className="absolute top-[110px] left-[102.65625px] flex w-[605.6827392578125px] flex-col items-center gap-[60px]">
@@ -291,14 +283,11 @@ function Tablet({ onSubscribe }: { onSubscribe: (email: string) => void }) {
 				</div>
 			</div>
 			<PhotoRows layout="tablet" look={TABLET_LOOK} rows={TABLET_ROWS} />
-			<Reveal kind="up" className="absolute flex" style={{ left: 249.45263671875, top: 1019.203125 }}>
-				<SubscribeForm variant="row" onSubscribe={onSubscribe} />
-			</Reveal>
 		</>
 	);
 }
 
-function Phone({ onSubscribe }: { onSubscribe: (email: string) => void }) {
+function Phone() {
 	return (
 		<>
 			<div className="absolute top-[70px] left-[41.5px] flex w-[308px] flex-col items-center gap-[60px]">
@@ -324,9 +313,6 @@ function Phone({ onSubscribe }: { onSubscribe: (email: string) => void }) {
 				</div>
 			</div>
 			<PhotoRows layout="phone" look={PHONE_LOOK} rows={PHONE_ROWS} />
-			<Reveal kind="up" className="absolute flex" style={{ left: 82.45263671875, top: 948.203125 }}>
-				<SubscribeForm variant="stack" onSubscribe={onSubscribe} />
-			</Reveal>
 		</>
 	);
 }
@@ -462,79 +448,3 @@ function PhotoLayer({ photo, img }: { photo: Photo; img: Box }) {
 		</div>
 	);
 }
-
-/**
- * The newsletter form. "row" (desktop 1:1004 / tablet 1:1659 "Frame 152"): a 311 x 48.45 pill, 7% white, 13 px corners,
- * the placeholder where Figma sets it (11.6 px in, vertically centred on its 25 px line) and Subscribe 197.55 px in, 8 px
- * down. The field itself is the test site's text box, 171.45 x 25 at (11, 11.73) inside the pill (measured on the site at
- * 1400 and 810, 2026-12-06), so its focus ring sits 11 px inside the pill, as there; Figma draws no field box. "stack" (phone 1:2219): the 225 x 32 field box
- * (5.78 px corners, placeholder centred between its 11 / 9 px sides) over a full-width Subscribe, 15 px apart.
- * Subscribe is Figma's "Form submit (Subscribe)" button. As on the owner's test site (owner pick 2026-11-29, "Enabled,
- * check on press"; newsletter.ts): Subscribe is always enabled, the browser checks the required email field on press
- * (an empty or malformed address gets its own message and nothing is sent), the hidden "company" trap drops bot
- * submits, and a valid press sends the address to the page's subscribe action. The field is named by a visually hidden
- * label (id community-email) and rings itself on keyboard focus.
- */
-function SubscribeForm({ variant, onSubscribe }: { variant: "row" | "stack"; onSubscribe: (email: string) => void }) {
-	const form = useNewsletter(onSubscribe);
-	const inputRef = useRef<HTMLInputElement>(null);
-	const { setEmail } = form;
-	useLayoutEffect(() => {
-		const input = inputRef.current;
-		if (performance.now() - draft.at < DRAFT_WINDOW_MS) {
-			if (draft.email) setEmail(draft.email);
-			if (draft.focused) input?.focus({ preventScroll: true });
-		}
-		// a layout effect's cleanup runs while the old form is still in the document, so its focus can be read
-		return () => {
-			draft.email = input?.value ?? "";
-			draft.focused = input !== null && document.activeElement === input;
-			draft.at = performance.now();
-		};
-	}, [setEmail]);
-	const field = {
-		...EMAIL_FIELD,
-		ref: inputRef,
-		id: FIELD_ID,
-		value: form.email,
-		onChange: (event: ChangeEvent<HTMLInputElement>) => form.setEmail(event.target.value),
-	};
-	const extras = (
-		<>
-			<label htmlFor={FIELD_ID} className="sr-only">
-				Email address
-			</label>
-			<input {...TRAP_FIELD} value={form.trap} onChange={(event) => form.setTrap(event.target.value)} />
-		</>
-	);
-	/* Figma's label box is 75 px wide (Chrome sets "Subscribe" ~74.7 px): the box keeps the label where Figma draws it */
-	const button = "[&>span]:min-w-[75px] [&>span]:text-left";
-	if (variant === "row") {
-		return (
-			<form {...NEWSLETTER_FORM} onSubmit={form.onSubmit} className="relative h-[48.4526252746582px] w-[311px] rounded-[13px] bg-[rgba(255,255,255,0.07)]">
-				{extras}
-				<input {...field} className="cm-input absolute top-[11.7263126373291px] left-[11px] h-[25px] w-[171.45px] p-0 pl-[0.6px] text-left" />
-				<LandingButton label="Subscribe" size="sm" arrow={false} type="submit" className={`absolute top-[8px] left-[197.54737854003906px] ${button}`} />
-			</form>
-		);
-	}
-	return (
-		<form {...NEWSLETTER_FORM} onSubmit={form.onSubmit} className="relative flex w-[225px] flex-col items-start gap-[15px]">
-			{extras}
-			<input {...field} className="cm-input cm-input-phone h-[32px] w-full rounded-[5.78px] bg-[rgba(255,255,255,0.07)] py-0 pr-[9px] pl-[11px] text-center" />
-			<LandingButton label="Subscribe" size="sm" arrow={false} type="submit" className={`w-full ${button}`} />
-		</form>
-	);
-}
-
-/** The field's id, as on the site (one community form per page: only the active layout renders) */
-const FIELD_ID = "community-email";
-
-/**
- * The typed address and the field's focus survive a layout switch, as on the site (one fluid form there). The page keys
- * each section by its layout (routes/welcome.tsx), so crossing 600 / 1024 px remounts this form in the same commit: the
- * old form leaves its draft here and the new one takes it back. Only a remount within DRAFT_WINDOW_MS takes it, so
- * leaving the page and coming back later starts empty, as before.
- */
-const draft = { email: "", focused: false, at: Number.NEGATIVE_INFINITY };
-const DRAFT_WINDOW_MS = 1000;

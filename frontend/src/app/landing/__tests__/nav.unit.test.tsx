@@ -897,7 +897,8 @@ describe("LandingPage: the shell", () => {
 		expect(page.style.scrollPaddingTop).toBe("66px");
 		/* the wrapper takes the canvas's scaled height and clips without being a scroll box (nothing can scroll it sideways) */
 		const wrapper = canvas().parentElement as HTMLElement;
-		expect(wrapper.style.height).toBe(`${9487.453125}px`);
+		/* Figma's 9487.453125 less the Community newsletter form's 158 px (the owner, 2026-12-15; frames.ts COMMUNITY_FORM) */
+		expect(wrapper.style.height).toBe(`${9329.453125}px`);
 		expect(wrapper.style.overflow).toBe("clip");
 	});
 

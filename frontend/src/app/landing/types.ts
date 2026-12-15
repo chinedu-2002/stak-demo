@@ -8,7 +8,7 @@ export interface LandingActions {
 	scrollTo: (key: SectionKey) => void;
 	/** The FAQ's "Email Us": the contact address in the visitor's mail app. */
 	email: () => void;
-	/** The community and footer newsletter forms: the typed address to the newsletter inbox. */
+	/** The footer's newsletter form: the typed address to the newsletter inbox. */
 	subscribe: (email: string) => void;
 }
 

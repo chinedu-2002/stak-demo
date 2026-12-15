@@ -10,7 +10,9 @@
  * - every FAQ answer closed when the page loads (the owner, 2026-12-06: "when a user load or reload it should be always
  *   closed");
  * - the actions: Get started opens sign-up, Email Us opens a mail to STAK, the newsletter sends a typed address and drops
- *   an empty one or a bot's.
+ *   an empty one or a bot's;
+ * - one newsletter form on the page, the footer's (the owner, 2026-12-15, on the Community section's form: "remove this.
+ *   we already have down right"), and the page's height without it.
  */
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -25,6 +27,7 @@ vi.mock("@/context/AuthContext", () => ({
 }));
 
 import type { ComponentType } from "react";
+import { FRAME, SECTION_HEIGHT } from "../../app/landing/frames";
 import { Route } from "../welcome";
 
 /* createFileRoute is mocked to return its options, so the route object is `{ component }`. */
@@ -211,10 +214,11 @@ describe("actions", () => {
 	});
 
 	describe.each(ALL)("%s newsletter (the footer's form)", (_name, width) => {
+		/** the page's one newsletter form (the footer's) */
 		function footerForm(): HTMLFormElement {
-			const fields = screen.getAllByPlaceholderText("Your email address") as HTMLInputElement[];
-			const form = fields[fields.length - 1]?.form;
+			const form = (screen.getByPlaceholderText("Your email address") as HTMLInputElement).form;
 			expect(form).toBeTruthy();
+			expect(form?.closest('[data-section="footer"]')).not.toBeNull();
 			return form as HTMLFormElement;
 		}
 
@@ -245,5 +249,51 @@ describe("actions", () => {
 			fireEvent.click(within(form).getByRole("button", { name: "Subscribe" }));
 			expect(loc.href).toBe("");
 		});
+	});
+});
+
+/* ─── one newsletter form: the footer's ─────────────────────────────── */
+/**
+ * The owner, 2026-12-15, on the form under the Community photo rows: "remove this. we already have down right". The
+ * page keeps one newsletter form, the footer's, in every frame. The Community section ends as far under its photo rows
+ * as Figma ended it under that form (168 px on desktop and tablet, 39 px on the phone), so it is shorter than Figma's
+ * by the form and the gap above it, in whole pixels (everything after it stays on the pixel rows it was drawn on).
+ */
+describe.each([
+	["phone", PHONE, 911],
+	["tablet", TABLET, 1125],
+	["desktop", DESKTOP, 1272],
+] as const)("%s: one newsletter form", (_name, width, communityHeight) => {
+	it("the page's only form is the footer's", () => {
+		renderAt(width);
+		const forms = Array.from(document.querySelectorAll("form"));
+		expect(forms).toHaveLength(1);
+		expect(forms[0]?.closest('[data-section="footer"]')).not.toBeNull();
+		expect(screen.getAllByPlaceholderText("Your email address")).toHaveLength(1);
+		expect(screen.getAllByRole("button", { name: "Subscribe" })).toHaveLength(1);
+	});
+
+	it("Community draws its heading and its three photo rows, and nothing to fill in or press", () => {
+		renderAt(width);
+		const community = document.querySelector<HTMLElement>('[data-section="community"]');
+		expect(community).not.toBeNull();
+		const section = community as HTMLElement;
+		expect(within(section).getByRole("heading", { level: 2 })).toBeTruthy();
+		expect(section.querySelectorAll(".cm-strip")).toHaveLength(3);
+		expect(section.querySelectorAll("form, input, button, label")).toHaveLength(0);
+		expect(section.style.height).toBe(`${communityHeight}px`);
+	});
+});
+
+describe("the page's height without the Community form", () => {
+	/* Figma's frame heights (1:277, 1:1209, 1:1775) less the form's band; each frame's sections add up to it */
+	it.each([
+		["desktop", 9487.453125 - 158],
+		["tablet", 8553.478515625 - 111],
+		["phone", 9664.9306640625 - 156],
+	] as const)("%s: the frame's height is Figma's less the form, and its sections add up to it", (layout, height) => {
+		expect(FRAME[layout].height).toBe(height);
+		const sections = Object.values(SECTION_HEIGHT[layout]).reduce((sum, h) => sum + h, 0);
+		expect(Math.abs(sections - FRAME[layout].height)).toBeLessThan(0.01);
 	});
 });

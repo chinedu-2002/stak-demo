@@ -35,10 +35,34 @@ const ALT = {
 	myStak: "STAK My STAK screen showing your saved stocks grouped into collections such as AI and Tech, Finance and Healthcare.",
 	deck: "STAK Discover deck: a stack of stock cards with NVIDIA on top, showing a short explanation, the price, a tip, a Save button and a Swipe down hint.",
 };
-/** One drawing each: Figma exports the deck's box, light beam and chevron at every card's size; these are the same vectors */
+/**
+ * One drawing each: Figma exports the deck's box, light beam and chevron at every card's size; these are the same vectors.
+ *
+ * The worst frame of every first visit is the one that first draws card 02: the GPU process compiles a program for
+ * every new kind of draw in it, 18-19 of them in one raster flush (a 180-250 ms frame at 2560 x 1440, 222-444 ms on a
+ * phone; perf-1212/baseline.md C1, BRIEF N21 R2). Measured by swapping pictures into the same build
+ * (perf-1212/howItWorks-progress.md, second pass): the box's 13 vector polygons under the deck's clips are about 5 of
+ * those programs, the beam's 5-stop gradient path about 2; the box's live feGaussianBlur is none of them (the box with
+ * only its blur baked compiles as many as the live file).
+ *
+ * The BOX stays Figma's live vector (deck-box.svg). As a bitmap it compiled nothing of its own (it shares the coin
+ * pictures' programs: 11-12 programs in that frame), but it changed what a visitor sees: Chrome antialiases each
+ * polygon at the device pixel, which draws a dark hairline along every fold between two faces, and a bitmap of any size
+ * (2 to 8 times the frame was tried) drawn in the card loses 21-87 % of that line's contrast, at every viewport (the
+ * review, 2026-12-15: perf-1212/review-howItWorks/seam.txt). Only the polygons as vectors keep the lines, and vectors
+ * keep their programs. The rejected bitmaps are kept outside the site, in
+ * .claude/tools/landing-2026-11/perf-1212/hiw/rejected (Figma itself draws no fold line there, so they are nearer the
+ * design and further from this build: the owner's call, not a silent swap).
+ *
+ * The BEAM is a bitmap: deck-beam.svg (a curved path filled with a 5-stop gradient at 10 % opacity, no hard edge) as
+ * Chrome itself rasterises it (GPU raster, on a transparent page; perf-1212/hiw/bake.mjs) at 4 times Figma's desktop
+ * frame (188 x 202), drawn in the same frame with the same bleed (Vec), one file for every screen. Against the live
+ * SVG, at 13 viewports from 390 to 2560 px and 1x to 3x, at rest and mid-swipe: no pixel is more than 3 levels off (the
+ * beam itself is about 10 levels of light), none outside the beam's own box.
+ */
 const ART = {
 	box: `${A}/deck-box.svg`,
-	beam: `${A}/deck-beam.svg`,
+	beam: `${A}/deck-beam-4x.png`,
 	chevron: `${A}/deck-chevron.svg`,
 	/** the test site's outlined bookmark of its "Save" chip (stroke #aeaeae, its span.deck-save[data-state=save] svg) */
 	save: `${A}/deck-save-bookmark.svg`,
@@ -378,7 +402,11 @@ function Fade({ className }: { className: string }) {
 	return <div aria-hidden="true" className={`absolute z-[1] overflow-clip ${className}`} style={{ backgroundImage: FADE }} />;
 }
 
-/** A vector layer Figma exports with a bleed: the layer's frame [left, top, width, height], then the export's inset. */
+/**
+ * A vector layer Figma exports with a bleed: the layer's frame [left, top, width, height], then the export's inset. The
+ * picture (the SVG, or a bitmap of it: see ART) is stretched to that box whatever its own pixel size
+ * (preserveAspectRatio="none" in the SVGs; an <img>'s default fill for the bitmap).
+ */
 function Vec({ src, box, inset }: { src: string; box: readonly [number, number, number, number]; inset: string }) {
 	const [left, top, width, height] = box;
 	return (
@@ -840,6 +868,19 @@ const STEP = {
 	 * running"; N15). The site ran them within rootMargin 10% 0px only, so they paused and resumed while scrolling.
 	 */
 	margin: "100% 0px",
+	/**
+	 * Its pictures are fetched and decoded earlier than that: when the demo is within three windows of the view (as
+	 * Features loads its demo pictures), or once the page has loaded and the browser is idle, whichever comes first. On
+	 * most screens the demos already sit 1.9-3.3 windows below the top of the page (390 x 844, 1440 x 900, 2560 x 1440), so
+	 * the three-windows watcher reports in the first frames after the section mounts, while the hero's entrance is starting;
+	 * the idle request is what fetches them in a short window (1366 x 600), where they sit further down. Measured on cold
+	 * phone loads at CPU x4, three runs each way: the frames the hero's entrance draws and drops do not differ beyond the
+	 * run-to-run spread with this early loading on or off (349-359 drawn / 20-28 dropped on, 350-362 / 17-29 off; the
+	 * review's A/B, perf-1212/review-howItWorks/load). On a slow network a first visit then finds the pictures
+	 * ready when the loop starts. Only the pictures: the loop still starts within one window (`margin`), and under reduced
+	 * motion none is fetched.
+	 */
+	preload: "300% 0px",
 } as const;
 
 /**
@@ -955,8 +996,11 @@ interface StepRun {
 }
 
 /**
- * Runs one demo on its overlay (the site's F() for one [data-steps] element): its pictures load the first time it comes
- * within one window of the view, then its moves play as Web Animations from second 0 of the loop and the loop starts over
+ * Runs one demo on its overlay (the site's F() for one [data-steps] element): its pictures load when it is within three
+ * windows of the view (on most screens that is at once), or once the page is loaded and idle, whichever comes first
+ * (STEP.preload; at the latest when the loop is due);
+ * the loop starts the first time it comes within one window of the view (with the pictures decoded): its moves play as
+ * Web Animations from second 0 of the loop and the loop starts over
  * at its end (brands with a new order). Once started it ALWAYS runs (N15): scrolling it out of view never pauses or
  * restarts it; only a hidden tab holds it where it is (animations paused, its timers re-armed on resuming, so the phase is
  * kept); it never pauses on hover or focus; reduced motion stops it and puts every layer back at rest (switched off again,
@@ -968,6 +1012,8 @@ function runSteps(root: HTMLElement, kind: StepKind): { dispose: () => void } {
 	let allowed = motionAllowed();
 	/** true once the demo has come within one window of the view: from then on it runs whatever the scroll */
 	let reached = false;
+	/** true once its pictures have been asked for (the page idle after its load, or three windows ahead): pictures only */
+	let wanted = false;
 	let images: "idle" | "loading" | "ready" = "idle";
 	let run: StepRun | null = null;
 	let lastOrder = "";
@@ -1179,7 +1225,11 @@ function runSteps(root: HTMLElement, kind: StepKind): { dispose: () => void } {
 			reset();
 			return;
 		}
-		if (!reached) return;
+		if (!reached) {
+			/* not within a window yet: the pictures only, once asked for; no loop, and every layer stays at rest */
+			if (wanted) load();
+			return;
+		}
 		if (images !== "ready") {
 			load();
 			return;
@@ -1194,12 +1244,46 @@ function runSteps(root: HTMLElement, kind: StepKind): { dispose: () => void } {
 	};
 
 	const scroller = root.closest<HTMLElement>(".landing-scroll");
+	/* The pictures, early (STEP.preload): three windows ahead (usually true from the start: the watcher's first report),
+	   or at the page's first idle moment after its load. Each watcher lets go once the pictures have been asked for,
+	   whichever way. */
+	let idleId: number | undefined;
+	let idleTimer: number | undefined;
+	const onLoad = () => {
+		if (typeof window.requestIdleCallback === "function") idleId = window.requestIdleCallback(() => preload(), { timeout: 3000 });
+		else idleTimer = window.setTimeout(() => preload(), 1500);
+	};
+	const preloadIo = new IntersectionObserver(
+		(entries) => {
+			if (entries.some((e) => e.isIntersecting)) preload();
+		},
+		{ root: scroller, rootMargin: STEP.preload },
+	);
+	const stopPreload = () => {
+		preloadIo.disconnect();
+		window.removeEventListener("load", onLoad);
+		if (idleId !== undefined && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idleId);
+		if (idleTimer !== undefined) window.clearTimeout(idleTimer);
+		idleId = idleTimer = undefined;
+	};
+	const preload = () => {
+		stopPreload();
+		if (disposed || wanted) return;
+		wanted = true;
+		update();
+	};
+	preloadIo.observe(root);
+	if (document.readyState === "complete") onLoad();
+	else window.addEventListener("load", onLoad, { once: true });
 	const io = new IntersectionObserver(
 		(entries) => {
 			if (!entries.some((e) => e.isIntersecting)) return;
 			/* reached once: the demo never waits on the observer again (a late callback on a busy frame was a visible stall) */
 			reached = true;
 			io.disconnect();
+			/* the loop is due: it loads the pictures itself if nothing has yet */
+			wanted = true;
+			stopPreload();
 			/* the phone screenshot under the demo is decoded now, a window ahead: after a jump to the section (a nav link) its
 			   first frames at 2560 x 1440 were drawn without it (decoding="async") and it popped in */
 			const shot = root.parentElement?.querySelector<HTMLImageElement>(":scope > img");
@@ -1218,6 +1302,7 @@ function runSteps(root: HTMLElement, kind: StepKind): { dispose: () => void } {
 		dispose: () => {
 			disposed = true;
 			io.disconnect();
+			stopPreload();
 			document.removeEventListener("visibilitychange", update);
 			stopReduce();
 			if (run) stop(run);

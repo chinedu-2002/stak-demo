@@ -271,6 +271,8 @@ function StepCover({ src, w, h, clip }: { src: string; w: number; h: number; cli
  * (`until` s into the loop, and again from the fade-out at 5.6 s): at its place the screenshot's own pixels show, so the
  * moving copy never sits over them. The patch is a plain picture (no animation of its own), drawn with the screenshot.
  * The element moves inside a clip (`clip`) that holds its whole path, which keeps the browser's layers for it small.
+ * The group is shown and hidden by the loop itself (runFeatureSteps, Group), in the frame the element arrives in and in
+ * the frame its fade-out starts in.
  */
 function Mover({ until, patch, clip, children }: { until: number; patch: ReactNode; clip: readonly [x: number, y: number, w: number, h: number]; children: ReactNode }) {
 	return (
@@ -314,8 +316,8 @@ const DOTS_CLIP = [344, 888, 160, 36] as const;
 /**
  * The brief's moving parts over news.png's own card: the screen-coloured patch (it hides the screenshot's card and dots
  * while the copies move), the four cards in the screen's clip, the dots and the active pill. The whole group rests hidden
- * (visibility, so it adds no layer of its own) and is shown during the first story's hold, a second before the first
- * swipe (story 1 and the dots then sit exactly on the screenshot's own).
+ * (visibility, so it adds no layer of its own) and is shown once, by the loop (Group), during the first story's hold,
+ * 1.6 s before the first swipe (story 1 and the dots then sit exactly on the screenshot's own).
  */
 function NewsBrief() {
 	return (
@@ -421,6 +423,16 @@ const STEP = {
 	swingFor: 1.3,
 	out: 5.6,
 	outFor: 0.35,
+	/**
+	 * How long before a group's flip (Group) its timer wakes the page; from then on the page asks for every frame until
+	 * the one the flip falls in, so a timer may run late by as much as its lead and the flip still comes with its frame.
+	 * A mover's show has 0.3 s: it must come with the start of the fade-out, since the resting copy over its patch is not
+	 * the screenshot's own element pixel for pixel (measured on GPU raster: up to 48 levels on some 60-140 px), which the
+	 * fade's first frame hides and a still card would not. The other flips (a mover's hide as it arrives, the brief's one
+	 * show) lose nothing by coming late, so 0.05 s (a few frames) is enough for them.
+	 */
+	showLead: 0.3,
+	restLead: 0.05,
 	/** the tap ring's pulse (w.tap), starting this much before the Saved chip */
 	ring: 0.5,
 	ringLead: 0.08,
@@ -471,7 +483,7 @@ const BRIEF = {
 type Stop = readonly [t: number, value: string | number, easing?: string];
 interface Track {
 	el: HTMLElement;
-	prop: "opacity" | "translate" | "rotate" | "transform" | "visibility";
+	prop: "opacity" | "translate" | "rotate" | "transform";
 	stops: readonly Stop[];
 }
 interface Loop {
@@ -479,6 +491,37 @@ interface Loop {
 	/** where this loop's time 0 lies after the shared clock's origin (ms) */
 	offset: number;
 	tracks: Track[];
+}
+/**
+ * A group shown and hidden whole (`visibility`) on the loops' shared clock, by the loop's own code and never by an
+ * animation: an animation of visibility cannot run on the compositor, and as long as one runs the browser makes a
+ * main-thread frame on every screen refresh, wherever the page is scrolled (measured 2026-12-15: 136 frames a second
+ * with the loop's two infinite ones, about 20 without; BRIEF N21 R1). The flips still fall in the frames such an
+ * animation flipped in (runFeatureSteps). Times in ms of the group's own loop.
+ */
+interface Group {
+	el: HTMLElement;
+	/** where the group's time 0 lies after the shared clock's origin (ms) */
+	offset: number;
+	/** its loop; null: shown once at `showAt` and for good (the brief) */
+	period: number | null;
+	showAt: number;
+	/** hidden from here to `showAt` in every loop (before `showAt`; at or past it: never hidden) */
+	hideAt: number;
+	/** how long before a show / a hide the page is woken to ask for frames (ms; STEP.showLead, STEP.restLead) */
+	lead: { show: number; hide: number };
+}
+
+/** Whether a group is shown at `t` (ms after the shared clock's origin), and when its next flip is due (null: never) */
+function groupAt(g: Group, t: number): { shown: boolean; next: number | null } {
+	const local = t - g.offset;
+	if (g.period === null) return local >= g.showAt ? { shown: true, next: null } : { shown: false, next: g.offset + g.showAt };
+	if (g.hideAt >= g.showAt) return { shown: true, next: null };
+	const phase = ((local % g.period) + g.period) % g.period;
+	const loopStart = t - phase;
+	if (phase < g.hideAt) return { shown: true, next: loopStart + g.hideAt };
+	if (phase < g.showAt) return { shown: false, next: loopStart + g.showAt };
+	return { shown: true, next: loopStart + g.period + g.hideAt };
 }
 
 /** Holds 0, fades to 1, holds, fades back to 0 (the Saved chip, the marker, the needle) */
@@ -491,15 +534,16 @@ const fadeInOut = (inAt: number, inFor: number, inEase: string, outAt: number, o
 ];
 
 /**
- * The plan (site: h() for "features", plus the brief): every picture's paths through its loop, and the brief's group,
- * shown during the first story's hold. The site's moves and times: the Saved chip in at 1.2 s (0.22 s) and out at 4.9 s
- * (0.3 s) with the tap ring 0.08 s before it; the covers wipe off at 0.6 s for 1.5 s and fade back at 5.6 s; the marker /
- * needle fade in at 0.35 s, slide / swing from 0.6 s, fade out at 5.6 s. Ours on top of them (the 2026-12-06 review): the
- * Saved chip changes its label without a see-through pill (the "Save" label out, the pill longer, the "Saved" label in);
- * a cover is transparent while it waits outside its clip; a patch and its element show only while the element is away
- * from its place (from 5.6 s until it arrives), so at its place the screenshot's own pixels show.
+ * The plan (site: h() for "features", plus the brief): every picture's paths through its loop, and the groups shown and
+ * hidden whole (a mover with its patch, every loop; the brief, once, during the first story's hold). The site's moves
+ * and times: the Saved chip in at 1.2 s (0.22 s) and out at 4.9 s (0.3 s) with the tap ring 0.08 s before it; the covers
+ * wipe off at 0.6 s for 1.5 s and fade back at 5.6 s; the marker / needle fade in at 0.35 s, slide / swing from 0.6 s,
+ * fade out at 5.6 s. Ours on top of them (the 2026-12-06 review): the Saved chip changes its label without a see-through
+ * pill (the "Save" label out, the pill longer, the "Saved" label in); a cover is transparent while it waits outside its
+ * clip; a patch and its element show only while the element is away from its place (from the fade-out at 5.6 s until it
+ * arrives), so at its place the screenshot's own pixels show.
  */
-function featurePlan(root: HTMLElement): { loops: Loop[]; reveals: Array<{ el: HTMLElement; at: number; offset: number }> } {
+function featurePlan(root: HTMLElement): { loops: Loop[]; groups: Group[] } {
 	const find = (feat: Feat) => Array.from(root.querySelectorAll<HTMLElement>(`[data-lp-feat="${feat}"]`));
 	const steps: Track[] = [];
 	const swapIn = STEP.tap + STEP.saveOut;
@@ -527,9 +571,11 @@ function featurePlan(root: HTMLElement): { loops: Loop[]; reveals: Array<{ el: H
 			{ el, prop: "opacity", stops: [[0, 1], [drawn, 1], [drawn, 0], [STEP.out, 0, "ease-in-out"], [STEP.out + STEP.outFor, 1]] },
 		);
 	}
+	const ms = (seconds: number) => Math.round(seconds * 1000);
+	const groups: Group[] = [];
 	for (const el of find("show")) {
 		const until = Number(el.dataset.lpFeatUntil ?? STEP.out);
-		steps.push({ el, prop: "visibility", stops: [[0, "visible"], [until, "visible"], [until, "hidden"], [STEP.out, "hidden"], [STEP.out, "visible"]] });
+		groups.push({ el, offset: 0, period: ms(STEP.loop), showAt: ms(STEP.out), hideAt: ms(until), lead: { show: ms(STEP.showLead), hide: ms(STEP.restLead) } });
 	}
 	const arrive = (el: HTMLElement, prop: "translate" | "rotate", rest: string, easing: string, dur: number) => {
 		const from = el.dataset.lpFeatFrom ?? rest;
@@ -570,13 +616,15 @@ function featurePlan(root: HTMLElement): { loops: Loop[]; reveals: Array<{ el: H
 	for (const el of find("brief-pill")) brief.push({ el, prop: "translate", stops: byState(Array.from({ length: n }, (_, s) => `${s * BRIEF.pill}% 0`)) });
 	/* the brief's first story starts where the demo loop starts (STEP.startAt), so the first frame changes nothing there
 	   either; it keeps that place against the demo loop for good */
-	const briefOffset = Math.round(STEP.startAt * 1000);
+	const briefOffset = ms(STEP.startAt);
+	const rest = ms(STEP.restLead);
+	for (const el of find("brief")) groups.push({ el, offset: briefOffset, period: null, showAt: ms(BRIEF.show), hideAt: 0, lead: { show: rest, hide: rest } });
 	return {
 		loops: [
 			{ period: STEP.loop, offset: 0, tracks: steps },
 			{ period: n * (BRIEF.hold + BRIEF.swipe), offset: briefOffset, tracks: brief },
 		],
-		reveals: find("brief").map((el) => ({ el, at: BRIEF.show, offset: briefOffset })),
+		groups,
 	};
 }
 
@@ -604,6 +652,12 @@ const timelineNow = () => {
 	const t = document.timeline?.currentTime;
 	return typeof t === "number" ? t : performance.now();
 };
+/**
+ * Now on that clock outside a frame (a timer, the loop's start): there the document timeline stands at its last tick
+ * (measured in Chrome: 0 to 16.7 ms behind performance.now(), which counts from the same zero), so the later of the two.
+ * Inside a frame the timeline alone is the frame's time, the one the animations are drawn at.
+ */
+const clockNow = () => Math.max(timelineNow(), performance.now());
 
 /**
  * Runs the demo loop on the cards' column (site: F() on its [data-steps] list) and returns the stop. Its pictures load
@@ -613,12 +667,23 @@ const timelineNow = () => {
  * starting never changes a card in view. From then on it ALWAYS runs (the owner, 2026-12-06: "it should be active always
  * and running"; BRIEF N15): scrolling it out of view, the pointer and focus never pause it. Only a hidden tab pauses it
  * (it resumes where it was), and reduced motion returns every picture to rest (and loads none of them). Each picture's
- * whole loop is one infinite Web Animation, all on one shared clock, so the compositor plays the moving ones in step even
- * while the page's main thread is busy (the shows and hides of whole groups, by visibility, have a second of slack).
+ * whole loop is one infinite Web Animation of opacity / translate / rotate / transform, all on one shared clock, so the
+ * compositor plays them in step even while the page's main thread is busy, and none of them needs a main-thread frame.
+ * The shows and hides of whole groups (Group) are plain style flips, each made in the first frame whose own time has
+ * reached the flip's moment on the shared clock: the frame the committed loop's animation of visibility flipped in (a
+ * mover's show with the first frame of its fade-out, its hide with its arrival). So that the page need not make a frame
+ * on every screen refresh for it, a timer set from the clock wakes it a lead before the moment (STEP.showLead /
+ * restLead), and only from then until the flip does it ask for frames. Every step reads the clock anew, so a late timer
+ * never shifts the next flip; one later than its lead flips at once, as late as a blocked main thread made the animation.
+ * Timers and frames stop with the animations (hidden tab, reduced motion, unmount) and start with them.
  */
 function runFeatureSteps(root: HTMLElement): () => void {
 	if (typeof IntersectionObserver === "undefined" || typeof root.animate !== "function") return () => {};
 	let anims: Array<{ anim: Animation; offset: number }> = [];
+	let groups: Group[] = [];
+	/* per group, what it waits for: its wake-up timer, or the next frame */
+	const timers = new Map<Group, number>();
+	const frames = new Map<Group, number>();
 	let near = false;
 	let wanted = false;
 	let loaded = false;
@@ -629,6 +694,44 @@ function runFeatureSteps(root: HTMLElement): () => void {
 	const align = (origin: number) => {
 		for (const { anim, offset } of anims) anim.startTime = origin + offset;
 	};
+	/* gives a group what the loop shows at `now` on the clock (shown: inline `visibility: visible`; hidden: none,
+	   Features.css's rest), then waits for its next flip: by a timer until the flip's lead, by frames from there. `now`
+	   is the frame's own time in a frame (the timeline) and the clock's latest reading anywhere else. */
+	const flip = (g: Group, now: number) => {
+		if (stepClock.origin === null) return;
+		const t = now - stepClock.origin;
+		const { shown, next } = groupAt(g, t);
+		if (shown !== (g.el.style.visibility === "visible")) {
+			if (shown) g.el.style.visibility = "visible";
+			else g.el.style.removeProperty("visibility");
+		}
+		if (next === null) return;
+		const wait = next - (shown ? g.lead.hide : g.lead.show) - t;
+		if (wait >= 1) {
+			const id = window.setTimeout(() => {
+				timers.delete(g);
+				flip(g, clockNow());
+			}, Math.ceil(wait));
+			timers.set(g, id);
+		} else {
+			const id = window.requestAnimationFrame(() => {
+				frames.delete(g);
+				flip(g, timelineNow());
+			});
+			frames.set(g, id);
+		}
+	};
+	const stopFlips = () => {
+		for (const id of timers.values()) window.clearTimeout(id);
+		timers.clear();
+		for (const id of frames.values()) window.cancelAnimationFrame(id);
+		frames.clear();
+	};
+	const startFlips = () => {
+		stopFlips();
+		const now = clockNow();
+		for (const g of groups) flip(g, now);
+	};
 	const begin = () => {
 		if (!alive || !allowed || !near || !loaded || anims.length || document.hidden) return;
 		stepClock.origin ??= timelineNow() - STEP.startAt * 1000;
@@ -636,12 +739,15 @@ function runFeatureSteps(root: HTMLElement): () => void {
 		for (const loop of plan.loops)
 			for (const track of loop.tracks)
 				anims.push({ anim: track.el.animate(keyframesOf(track, loop.period), { duration: loop.period * 1000, iterations: Infinity }), offset: loop.offset });
-		for (const r of plan.reveals)
-			anims.push({ anim: r.el.animate([{ visibility: "visible" }, { visibility: "visible" }], { duration: 1, delay: r.at * 1000, fill: "forwards" }), offset: r.offset });
+		groups = plan.groups;
 		align(stepClock.origin);
+		startFlips();
 		root.dataset.lpStepsRun = "";
 	};
 	const halt = () => {
+		stopFlips();
+		for (const g of groups) g.el.style.removeProperty("visibility");
+		groups = [];
 		for (const { anim } of anims) anim.cancel();
 		anims = [];
 		delete root.dataset.lpStepsRun;
@@ -697,12 +803,14 @@ function runFeatureSteps(root: HTMLElement): () => void {
 			if (!anims.length) return;
 			stepClock.hiddenAt = performance.now();
 			for (const { anim } of anims) anim.pause();
+			stopFlips();
 			return;
 		}
 		if (stepClock.hiddenAt !== null && stepClock.origin !== null) stepClock.origin += performance.now() - stepClock.hiddenAt;
 		stepClock.hiddenAt = null;
 		if (!anims.length || stepClock.origin === null) return begin();
 		align(stepClock.origin);
+		startFlips();
 	};
 	document.addEventListener("visibilitychange", onVisibility);
 	const stopReduce = onReducedMotionChange((reduced) => {

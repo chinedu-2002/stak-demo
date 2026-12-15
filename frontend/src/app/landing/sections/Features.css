@@ -4,8 +4,10 @@
  * The cards' demo loop (the owner's test site, MOTION.md 9.8; site: .feat-fade, .feat-cover, .step-tap). Its pictures
  * rest invisible, so whenever the loop is not playing (reduced motion, before its first start) every card is exactly
  * Figma's frame. The loop itself (Features.tsx, runFeatureSteps) moves them with Web Animations of opacity / translate /
- * transform / rotate / visibility and cancels them again when motion is turned off. The reveals are the landing's shared
- * ones (motion.css).
+ * transform / rotate and cancels them again when motion is turned off; whole groups (.lp-feat-hide) it shows with an
+ * inline `visibility: visible`, set in the frame the flip falls in, and returns to rest by removing it (never an
+ * animation of visibility: one forces a main-thread frame on every screen refresh; BRIEF N21 R1). The reveals are the
+ * landing's shared ones (motion.css).
  */
 
 /* Tailwind's layer order (see landing.css): the first stylesheet that names a layer fixes its place. */

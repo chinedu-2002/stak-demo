@@ -474,12 +474,19 @@ function usePreviewParam(name: string, value: string): boolean {
  * "White Logo 1" (90.2585 x 21.8993, clips): the mark and the wordmark at Figma's insets, as the link to the top.
  * `variant` marks one of the tablet's two logos (closed bar / open panel), which cross-fade (Nav.css .lp-tb-logo; the
  * hidden one is not focusable).
+ *
+ * The box's classes are one plain string on purpose. Written with a template expression glued to the width class (no
+ * space between the class's closing bracket and the dollar sign), Tailwind does not see that class, makes no rule for
+ * it, and the logo is 0 px wide: the committed build drew no logo in the taskbar (found 2026-12-15; how the class came
+ * to be glued after the 12-06 check is not known; __tests__/hero.unit.test.tsx keeps one from being glued again).
  */
+const TB_LOGO_BOX = "absolute h-[21.8993px] w-[90.2585px]";
+const TB_LOGO_BOX_FADING = "lp-tb-logo absolute h-[21.8993px] w-[90.2585px]";
 function TaskbarLogo({ variant, style, onClick }: { variant?: "closed" | "open"; style?: CSSProperties; onClick: (e: MouseEvent<HTMLAnchorElement>) => void }) {
 	return (
 		<LogoLink
 			variant={variant}
-			className={`absolute h-[21.8993px] w-[90.2585px]${variant ? " lp-tb-logo" : ""}`}
+			className={variant ? TB_LOGO_BOX_FADING : TB_LOGO_BOX}
 			style={style}
 			onClick={onClick}
 			logo={

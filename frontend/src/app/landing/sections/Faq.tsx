@@ -254,6 +254,15 @@ function useAccordion(
 }
 
 /**
+ * An answer's classes, as plain strings on purpose: with a template expression glued to the colour class (no space
+ * between its closing bracket and the dollar sign) Tailwind does not see that class and makes no rule for it. This
+ * one only had its rule because routes/splash.tsx names the same colour (found 2026-12-15, after the same mistake
+ * left the taskbar logo 0 px wide: Nav.tsx TaskbarLogo; __tests__/hero.unit.test.tsx scans for it).
+ */
+const ANSWER = "lp-sora m-0 pt-[10px] font-light text-[rgba(255,255,255,0.7)]";
+const ANSWER_BROKEN = "lp-sora m-0 pt-[10px] font-light text-[rgba(255,255,255,0.7)] whitespace-nowrap";
+
+/**
  * One row as Figma builds it ("FAQ 1" / "FAQ 2"...): the question with its icon, the answer 10 px under it when open, and
  * the rule 17 px under that. The question row is the button (Figma's button also wraps the answer; here the answer is the
  * region it controls, so it reads and selects as text). The plus and the minus share one 18 px spot, as on the site.
@@ -320,7 +329,7 @@ function FaqRow({
 				<div ref={panel} id={panelId} role="region" aria-labelledby={buttonId} className="w-full">
 					<p
 						ref={text}
-						className={`lp-sora m-0 pt-[10px] font-light text-[rgba(255,255,255,0.7)]${answerLines ? " whitespace-nowrap" : ""}`}
+						className={answerLines ? ANSWER_BROKEN : ANSWER}
 						style={{ fontSize: look.answer, lineHeight: "25px" }}
 					>
 						{answerLines ? <Broken lines={answerLines} /> : item.aPhone.join(" ")}

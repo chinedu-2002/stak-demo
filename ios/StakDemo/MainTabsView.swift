@@ -166,6 +166,32 @@ private struct BackDragShift: ViewModifier {
 	}
 }
 
+/// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe, in both apps";
+/// finish brief 5k): how many of the shell's moves are playing - a push, a pop, View portfolio's swap, the interactive
+/// back's release or its return after a short pull. Each adds one where it starts and takes it back in its own
+/// withAnimation completion, which SwiftUI fires exactly once ("The completion callback will always be fired exactly
+/// one time", Apple's withAnimation page, read 2026-12-16), so the count is 0 at rest. Only MoveShield observes it, so
+/// a move's start and end do not run the shell's body again (as BackDrag); MainTabsView holds it in @State - not
+/// @StateObject - for that reason. Android's twin is the NavHost's own signal: more than one page visible.
+private final class MovesPlaying: ObservableObject {
+	@Published var count = 0
+}
+
+/// K1: the clear layer over the shell's pages, tab page and Undo pill that takes every touch while one of the shell's
+/// moves plays (MovesPlaying) - such a touch does nothing - and none at rest, so touches work again the moment the last
+/// move has played out. Nothing drawn: rest poses never change. Hidden from VoiceOver, whose actions are not touches.
+private struct MoveShield: View {
+	@ObservedObject var moves: MovesPlaying
+
+	var body: some View {
+		Color.clear
+			.contentShape(Rectangle())
+			.ignoresSafeArea()
+			.allowsHitTesting(moves.count > 0)
+			.accessibilityHidden(true)
+	}
+}
+
 /// The bottom-tab shell — mirrors android/ MainShell (StakNavHost.kt).
 /// The bar hides while Home is in its first-run state (the scrim + pill
 /// own the bottom). Tab switches are the prototype's "Swap overlay ·
@@ -247,8 +273,17 @@ struct MainTabsView: View {
 	/// as a native navigation bar does"): from where its removal lands until it has played out (pop's completion), the
 	/// page it uncovered ignores its on-screen Back and every other on-screen control that pops (goBack, pageView). A
 	/// push ends it at once (push), and an instant pop never sets it; the edge swipe and VoiceOver's escape keep their
-	/// own rules. Private wrapped state - not a memberwise argument.
-	@State private var popPlaying = false
+	/// own rules. 5J-R3 (lead, 2026-12-16; finish brief 5k, K1): the wait is the TOKEN of the pop that set it, not one
+	/// flag - each landing that takes a page makes its own, and its completion clears the wait only while the wait
+	/// still holds that token. With one Bool, pop A's completion cleared the wait a later pop B had set (A lands, a push
+	/// ends A's wait, B lands, then A's completion), and the page B uncovered answered for the rest of B. nil = no wait;
+	/// popPlaying reads it. Private wrapped state - not a memberwise argument.
+	@State private var popWait: UUID? = nil
+	/// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe, in both apps";
+	/// finish brief 5k): the shell's moves now playing (MovesPlaying), which the layer over the pages reads (MoveShield).
+	/// Held, not observed, as backDrag is, so a move's start and end do not run the shell's body again. Private wrapped
+	/// state - not a memberwise argument.
+	@State private var movesPlaying = MovesPlaying()
 	/// Reduce Motion: the pushes become the 200 ms crossfade and the page beneath waits in place (M1; I-09). Private
 	/// wrapped state - not a memberwise argument.
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -285,6 +320,10 @@ struct MainTabsView: View {
 		guard let top = pushed.last, !pageModalUp, !locked, !backLeaving, discoverBuy == nil, simulateBuy == nil else { return false }
 		return backAction(top.page) != nil
 	}
+
+	/// A pop's wait is on (R1; popWait, with 5J-R3's token): what goBack, mayPop and every on-screen control that pops
+	/// ask, and what the Profile hub reads through the environment (J1). Computed - not a memberwise argument.
+	private var popPlaying: Bool { popWait != nil }
 
 	var body: some View {
 		ZStack {
@@ -362,6 +401,18 @@ struct MainTabsView: View {
 					// Over the tab page, which stacks at 0 (shellZ), and over every page beneath it in the stack (stackZ).
 					.zIndex(stackZ)
 			}
+
+			// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe, in both
+			// apps"; finish brief 5k): while one of the shell's moves plays - a push, a pop, View portfolio's swap, the
+			// interactive back's release or its return after a short pull (movesPlaying) - no page takes a touch: this
+			// clear layer over the pages and the tab page takes it, and it does nothing (refused, not queued). A layer, not
+			// each page's allowsHitTesting, so a page that is leaving is covered too. Off at rest: the moment the last move
+			// has played out, touches work again. A touch already down when a move starts keeps the target it began on.
+			// The edge swipe is UIKit's, on the window's root view, and this layer is the app's own content inside it, so
+			// the pan still gets every pull: it is the system Back's twin and never waits. Above everything here - the pages
+			// (1 and up), a forward pop's shell (2), the edge's view (3) and the Undo pill (4), as on Android (5K-R1).
+			MoveShield(moves: movesPlaying)
+				.zIndex(4.5)
 
 			// Back follows the finger (owner ruling 2026-11-21, "All of them": item 12; M2 of finish brief 5): a pull
 			// from the top pushed page's leading edge drags that page to the right with the page beneath coming back in
@@ -816,6 +867,8 @@ struct MainTabsView: View {
 			)
 			// J1: the shell's R1 flag for the hub's controls that act at once inside the page (ProfileView): set where a
 			// pop's removal lands, cleared in that pop's completion, which always runs once, and by any push (pop, push).
+			// Since 5J-R3 (finish brief 5k) a completion clears only its own pop's wait (popWait's token), so the hub a
+			// later pop uncovers keeps its wait until that pop has played out.
 			.environment(\.popPlaying, popPlaying)
 		case .editProfile:
 			// Profile · Edit (1:5782): house push in, house back out; Save pops back to the hub, which observes
@@ -984,6 +1037,11 @@ struct MainTabsView: View {
 	/// NavHost to settle, its system Back untouched (android's pass, before walk 7).
 	/// G1 (lead, 2026-12-15; finish brief 5g): the two tests are mayPop now, the one rule a page also asks before any
 	/// work it does ahead of its pop; what goBack refuses is unchanged.
+	/// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe, in both apps";
+	/// finish brief 5k): a touch now waits for every move of the shell (MoveShield), so "a page that a Back is already
+	/// carrying off may still take a tap" and "a page answers Back while it is still arriving" above hold only for what
+	/// is not a touch (VoiceOver's activations): a tap on a page's Back counts once its push, or the pop that uncovered
+	/// it, has played out. The tests here are unchanged.
 	private func goBack(_ entry: PushedEntry) {
 		guard mayPop(entry) else { return }
 		if let back = backAction(entry.page) { back(false) }
@@ -1076,8 +1134,10 @@ struct MainTabsView: View {
 		// Double-tap during the slide would stack the same page
 		// twice (audit 2026-08-25).
 		guard allowRepeat || pushed.last?.page.id != page.id else { return }
-		// A push ends a playing pop's wait (R1, lead 2026-12-12; finish brief 5f): the page it brings answers Back at once.
-		popPlaying = false
+		// A push ends a playing pop's wait (R1, lead 2026-12-12; finish brief 5f): no earlier pop holds the page it brings.
+		popWait = nil
+		// K1 (finish brief 5k): the push is a move - no page takes a touch until it has played out (its completion).
+		movesPlaying.count += 1
 		navStyle = .forwardPush
 		parkedShift = NavStyle.houseBack.parkedShift(pageWidth, reduce: reduceMotion)
 		shellZ = 0
@@ -1087,6 +1147,7 @@ struct MainTabsView: View {
 			pushed.append(entry)
 			also()
 		} completion: {
+			movesPlaying.count -= 1
 			// The push has played out (Z7 / Z11): a story page builds its hero's player from here on.
 			markArrived(entry)
 			settled()
@@ -1130,6 +1191,10 @@ struct MainTabsView: View {
 	/// completion), popPlaying holds the on-screen pops of the page it uncovered (goBack, pageView). A refused landing
 	/// never sets it, and the completion always runs once, so the wait cannot outlive the pop; an instant pop - the
 	/// swipe's, a link's, the stock page's tab bar - has nothing to play out and leaves it alone.
+	/// 5J-R3 and K1 (lead, 2026-12-16; finish brief 5k): the landing that takes a page sets the wait to a token of its
+	/// own, and its completion clears the wait only if it still holds that token - a push since then has ended it, or a
+	/// later pop's landing holds its own. And the landing counts as a move until that completion (movesPlaying): no
+	/// page takes a touch meanwhile (MoveShield).
 	private func pop(_ style: NavStyle = .houseBack, all: Bool = false, landing: MainTab? = nil) {
 		// The page this pop is for (F-I2): the top entry now, kept by its id for the landing below. No page, no pop.
 		guard let leaving = pushed.last?.id else { return }
@@ -1158,12 +1223,21 @@ struct MainTabsView: View {
 			// or something else is on top: nothing more goes. The story this pop would have uncovered gets its mark back
 			// below either way.
 			let takes: Bool = pushed.last?.id == leaving
-			// R1: the page this removal uncovers waits until the pop has played out.
-			if takes { popPlaying = true }
+			// R1: the page this removal uncovers waits until the pop has played out - under this pop's own token (5J-R3).
+			// K1: and no page takes a touch while it plays.
+			let token: UUID = UUID()
+			if takes {
+				popWait = token
+				movesPlaying.count += 1
+			}
 			withAnimation(style.timing(reduce: reduceMotion), completionCriteria: .logicallyComplete) {
 				if takes { pushed.removeLast() }
 			} completion: {
-				if takes { popPlaying = false }
+				if takes {
+					// Its own wait only (5J-R3): a push since the landing has ended it, or a later pop's landing holds another.
+					if popWait == token { popWait = nil }
+					movesPlaying.count -= 1
+				}
 				if let revealed { markArrived(revealed) }
 			}
 		}
@@ -1216,7 +1290,14 @@ struct MainTabsView: View {
 		let width: CGFloat = max(1, pageWidth)
 		let pulled: CGFloat = min(max(0, x), width)
 		guard pulled / width > 0.5 || speed > 500, let top = pushed.last, let back = backAction(top.page) else {
-			withAnimation(FlowAnim.spring()) { backDrag.x = 0 }
+			// K1 (owner, 2026-12-16: "including a cancelled back swipe"; finish brief 5k): the return is a move - no page
+			// takes a touch until the page is back in place (the completion; at once when it had not moved).
+			movesPlaying.count += 1
+			withAnimation(FlowAnim.spring(), completionCriteria: .logicallyComplete) {
+				backDrag.x = 0
+			} completion: {
+				movesPlaying.count -= 1
+			}
 			return
 		}
 		let leaving: UUID = top.id
@@ -1225,6 +1306,9 @@ struct MainTabsView: View {
 		let share: Double = Double(max(0, speed) / max(1, width - pulled))
 		let carry: Double = min(share, StakSpring.omega)
 		backLeaving = true
+		// K1 (finish brief 5k): the release is a move too - no page takes a touch until the page has gone and its Back
+		// has run (below, in the same change).
+		movesPlaying.count += 1
 		withAnimation(FlowAnim.spring(initialVelocity: carry), completionCriteria: .removed) {
 			backDrag.x = width
 		} completion: {
@@ -1232,6 +1316,7 @@ struct MainTabsView: View {
 			still.disablesAnimations = true
 			withTransaction(still) {
 				backLeaving = false
+				movesPlaying.count -= 1
 				// The page the pull carried off is still on top: its Back, instant now. Anything else (a link that
 				// pushed a page meanwhile) keeps the stack and puts the pull back.
 				guard pushed.last?.id == leaving else {
@@ -1264,12 +1349,18 @@ struct MainTabsView: View {
 			navStyle = .dissolve
 			parkedShift = 0
 			DispatchQueue.main.async {
-				withAnimation(NavStyle.dissolve.timing(reduce: reduceMotion)) {
-					// Still a pick page on top: two taps handed over in one turn both pass the guard above, and the
-					// second swap would put a second Portfolio in place of the first. No page on top fails it too.
-					if case .simPick? = pushed.last?.page {
+				// Still a pick page on top: two taps handed over in one turn both pass the guard above, and the
+				// second swap would put a second Portfolio in place of the first. No page on top fails it too.
+				let swaps: Bool
+				if case .simPick? = pushed.last?.page { swaps = true } else { swaps = false }
+				// K1 (finish brief 5k): the swap is a move - no page takes a touch until its cross-fade has played out.
+				if swaps { movesPlaying.count += 1 }
+				withAnimation(NavStyle.dissolve.timing(reduce: reduceMotion), completionCriteria: .logicallyComplete) {
+					if swaps {
 						pushed[pushed.count - 1] = PushedEntry(page: .simPortfolio)
 					}
+				} completion: {
+					if swaps { movesPlaying.count -= 1 }
 				}
 			}
 		}

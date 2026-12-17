@@ -26,8 +26,18 @@ struct QuizRetakeFlow: View {
 	@State private var depthZ: Double = 0
 	/// A pop of the retake is playing (R1, lead 2026-12-12; finish brief 5f, amending F-I2 for this stack too): from
 	/// where its removal lands until it has played out (pop's completion), the step it uncovered ignores its on-screen
-	/// Back. A step a push brings in answers at once (move). Private wrapped state - not an init argument.
-	@State private var popPlaying = false
+	/// Back. A step a push brings in answers at once (move). 5J-R3 (lead, 2026-12-16; finish brief 5k, K1): the TOKEN of
+	/// the pop that set the wait, not one flag - pop's completion clears it only while it still holds that pop's own
+	/// token, so an earlier pop's completion never ends a later pop's wait. nil = no wait; popPlaying reads it. "Answers
+	/// at once" above is this wait's only: since K1 a touch waits for any move of the retake to play out (movesPlaying).
+	/// Private wrapped state - not an init argument.
+	@State private var popWait: UUID? = nil
+	/// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe, in both apps";
+	/// finish brief 5k): how many of the retake's moves are playing - a push (move) or a pop. Each adds one where it
+	/// starts and takes it back in its own withAnimation completion, which SwiftUI fires exactly once (Apple's
+	/// withAnimation page, read 2026-12-16), so it is 0 at rest; while it is above 0 no step takes a touch (the layer
+	/// over body). Private wrapped state - not an init argument.
+	@State private var movesPlaying = 0
 	/// The window's fit (StakWindow): a step is one phone column wide, the width a push travels. Private wrapped
 	/// state - not an init argument.
 	@Environment(\.stakFit) private var fit
@@ -48,6 +58,10 @@ struct QuizRetakeFlow: View {
 		self._stack = State(initialValue: [first])
 	}
 
+	/// A pop of the retake is playing (R1; popWait, with 5J-R3's token): what pop and mayEnd ask. Computed - not an init
+	/// argument.
+	private var popPlaying: Bool { popWait != nil }
+
 	var body: some View {
 		ZStack {
 			screen(for: stack.last ?? .brandPicks)
@@ -55,6 +69,18 @@ struct QuizRetakeFlow: View {
 				// over the step beneath going back.
 				.transition(anim.transition(width: fit.columnWidth, reduce: reduceMotion))
 				.zIndex(depthZ)
+		}
+		// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe, in both apps";
+		// finish brief 5k): while one of the retake's moves plays (movesPlaying) no step takes a touch - this clear layer
+		// over the steps takes it, a leaving step included, and it does nothing (refused, not queued). Off at rest:
+		// touches work again the moment the last move has played out. The shell's moves have their own layer
+		// (MainTabsView). Nothing drawn: rest poses never change.
+		.overlay {
+			Color.clear
+				.contentShape(Rectangle())
+				.ignoresSafeArea()
+				.allowsHitTesting(movesPlaying > 0)
+				.accessibilityHidden(true)
 		}
 		.background(StakColors.bg.ignoresSafeArea())
 	}
@@ -90,12 +116,17 @@ struct QuizRetakeFlow: View {
 			anim = a
 			DispatchQueue.main.async {
 				guard stack.count > 1, stack.last == leaving else { return }
-				popPlaying = true
+				// 5J-R3 and K1 (finish brief 5k): the wait under this pop's own token, and a move until its completion.
+				let token: UUID = UUID()
+				popWait = token
+				movesPlaying += 1
 				withAnimation(a.timing(reduce: reduceMotion), completionCriteria: .logicallyComplete) {
 					depthZ += a.zStep
 					stack.removeLast()
 				} completion: {
-					popPlaying = false
+					// Its own wait only (5J-R3): a push since the landing has ended it, or a later pop's landing holds another.
+					if popWait == token { popWait = nil }
+					movesPlaying -= 1
 				}
 			}
 		} else {
@@ -110,10 +141,15 @@ struct QuizRetakeFlow: View {
 	private func move(_ a: FlowAnim, _ change: @escaping () -> Void) {
 		anim = a
 		DispatchQueue.main.async {
-			popPlaying = false
-			withAnimation(a.timing(reduce: reduceMotion)) {
+			popWait = nil
+			// K1 (finish brief 5k): no step takes a touch until this move has played out - its completion, which comes at
+			// once when the change moves nothing.
+			movesPlaying += 1
+			withAnimation(a.timing(reduce: reduceMotion), completionCriteria: .logicallyComplete) {
 				depthZ += a.zStep
 				change()
+			} completion: {
+				movesPlaying -= 1
 			}
 		}
 	}

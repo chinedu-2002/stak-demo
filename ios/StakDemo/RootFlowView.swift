@@ -136,9 +136,18 @@ struct RootFlowView: View {
 	/// A pop of the flow is playing (R1, lead 2026-12-12; finish brief 5f, amending F-I2 for this stack too: "a double
 	/// tap on Back goes back ONE page, as a native navigation bar does"): from where its removal lands until it has
 	/// played out (popPage's completion), the page it uncovered ignores its on-screen Back and every other on-screen
-	/// control that pops (pop; Create account's Back). A page a move brings in answers at once (move). Private wrapped
-	/// state - not a memberwise argument.
-	@State private var popPlaying = false
+	/// control that pops (pop; Create account's Back). A page a move brings in answers at once (move). 5J-R3 (lead,
+	/// 2026-12-16; finish brief 5k, K1): the TOKEN of the pop that set the wait, not one flag - popPage's completion
+	/// clears it only while it still holds that pop's own token, so an earlier pop's completion never ends a later pop's
+	/// wait. nil = no wait; popPlaying reads it. "Answers at once" above is this wait's only: since K1 a touch waits for
+	/// any move of this stack to play out (movesPlaying). Private wrapped state - not a memberwise argument.
+	@State private var popWait: UUID? = nil
+	/// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe, in both apps";
+	/// finish brief 5k): how many of this stack's moves are playing - a push or any other move (move), a pop (popPage),
+	/// the shell's arrival (enterShell). Each adds one where it starts and takes it back in its own withAnimation
+	/// completion, which SwiftUI fires exactly once (Apple's withAnimation page, read 2026-12-16), so it is 0 at rest;
+	/// while it is above 0 no page takes a touch (the layer over body). Private wrapped state - not a memberwise argument.
+	@State private var movesPlaying = 0
 	/// The window's fit (StakWindow): the widths the moves travel - a phone column for the flow's pages, the frame for
 	/// the phases. Private wrapped state - not a memberwise argument.
 	@Environment(\.stakFit) private var fit
@@ -175,6 +184,10 @@ struct RootFlowView: View {
 	private var switcherCover: Bool {
 		scenePhase != .active && phase == .main && !relocked && Session.shared.signedIn && UserProfile.shared.accountLock && !LockGateView.canAsk
 	}
+
+	/// A pop of the flow is playing (R1; popWait, with 5J-R3's token): what pop and Create account's Back ask. Computed -
+	/// not a memberwise argument.
+	private var popPlaying: Bool { popWait != nil }
 
 	var body: some View {
 		ZStack {
@@ -394,6 +407,22 @@ struct RootFlowView: View {
 				.zIndex(depthZ)
 			}
 		}
+		// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe, in both apps";
+		// finish brief 5k): while one of this stack's moves plays (movesPlaying) - a push, a pop, a sign-in bringing the
+		// shell in, Log out or Delete account taking it out - no page takes a touch: this clear layer over every phase
+		// takes it, and it does nothing (refused, not queued). Over the phases, not inside them, so a page that is leaving
+		// is covered too and the phases' zIndex (depthZ) never matters. Off at rest: touches work again the moment the
+		// last move has played out. Never while the re-lock gate is up (`relocked`): the gate sits inside the shell's
+		// phase, and its "Tap to unlock STAK" answers whatever plays beneath it. The cold start's gate has no move of
+		// this stack (the splash's dissolve and unlockToShell are not counted), nor the switcher cover; the shell's own
+		// moves have their own layer (MainTabsView). Nothing drawn: rest poses never change.
+		.overlay {
+			Color.clear
+				.contentShape(Rectangle())
+				.ignoresSafeArea()
+				.allowsHitTesting(movesPlaying > 0 && !relocked)
+				.accessibilityHidden(true)
+		}
 		.onChange(of: scenePhase) { _, next in
 			// Leaving the active state locks a protected account at once - .inactive too
 			// (Control Center, the app switcher, a system interruption), so the promise
@@ -510,18 +539,25 @@ struct RootFlowView: View {
 	/// popPlaying is set; a refused landing sets nothing and changes nothing, and the completion always runs once, so the
 	/// wait cannot outlive the move. Called by pop, and directly by the verification page's answer that the account is
 	/// gone (onAccountGone): a server's answer, not a control, so no wait holds it.
+	/// 5J-R3 and K1 (lead, 2026-12-16; finish brief 5k): the landing sets the wait to a token of its own and the completion
+	/// clears it only while it still holds that token; and the landing counts as a move until that completion
+	/// (movesPlaying), so no page takes a touch meanwhile.
 	private func popPage(_ a: FlowAnim) {
 		let leaving: FlowScreen? = stack.last
 		anim = a
 		DispatchQueue.main.async {
 			guard stack.count > 1, stack.last == leaving else { return }
-			popPlaying = true
+			let token: UUID = UUID()
+			popWait = token
+			movesPlaying += 1
 			withAnimation(a.timing(reduce: reduceMotion), completionCriteria: .logicallyComplete) {
 				depthZ += a.zStep
 				arrival = a
 				stack.removeLast()
 			} completion: {
-				popPlaying = false
+				// Its own wait only (5J-R3): a move since the landing has ended it, or a later pop's landing holds another.
+				if popWait == token { popWait = nil }
+				movesPlaying -= 1
 			}
 		}
 	}
@@ -537,11 +573,16 @@ struct RootFlowView: View {
 	private func move(_ a: FlowAnim, _ change: @escaping () -> Void) {
 		anim = a
 		DispatchQueue.main.async {
-			popPlaying = false
-			withAnimation(a.timing(reduce: reduceMotion)) {
+			popWait = nil
+			// K1 (finish brief 5k): no page takes a touch until this move has played out - its completion, which comes at
+			// once when the change moves nothing.
+			movesPlaying += 1
+			withAnimation(a.timing(reduce: reduceMotion), completionCriteria: .logicallyComplete) {
 				depthZ += a.zStep
 				arrival = a
 				change()
+			} completion: {
+				movesPlaying -= 1
 			}
 		}
 	}
@@ -555,11 +596,14 @@ struct RootFlowView: View {
 		anim = a
 		DispatchQueue.main.async {
 			let brings: Bool = phase != .main
+			// K1 (finish brief 5k): the shell's arrival is a move of this stack - no page takes a touch until it has played out.
+			movesPlaying += 1
 			withAnimation(a.timing(reduce: reduceMotion), completionCriteria: .logicallyComplete) {
 				depthZ += a.zStep
 				arrival = a
 				phase = .main
 			} completion: {
+				movesPlaying -= 1
 				if brings { shellArrived() }
 			}
 		}

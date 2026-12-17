@@ -76,7 +76,7 @@ function LoginPage() {
 
 	return (
 		// prototype (phone 1:836): Back -> Sign up, PUSH RIGHT 0.3 s
-		<AuthLayout formTop={242} backTo="/signup" glowFadesBelow>
+		<AuthLayout formTop={242} backTo="/signup">
 			<form onSubmit={handleEmailSignIn} noValidate className="flex w-full flex-col items-start gap-[30px]">
 				<div className="flex w-full flex-col items-start gap-[14px]">
 					<div className="flex w-full flex-col items-start gap-[51px]">
@@ -140,10 +140,9 @@ function LoginPage() {
 				</PrimaryButton>
 			</form>
 			<AuthRedirectError error={redirect.error} onRetry={redirect.retry} />
-			{/* 8 px higher than the frame's 26 under the Sign in button, and the button's glow fades out under it
-			    (AuthLayout's glowFadesBelow) instead of stopping in a straight line at the row's bottom. The owner,
-			    2026-12-16, on this row: "it looks cut" / "raise it up a bit". While the redirect error stands between
-			    the button and the row the frame's 26 stays: the glow has faded long before the row there. */}
+			{/* 8 px higher than the frame's 26 under the Sign in button. The owner, 2026-12-16, on this row: "it looks
+			    cut" / "raise it up a bit" (the button's glow under it is no longer cut either: AuthLayout's form column
+			    does not clip). While the redirect error stands between the button and the row the frame's 26 stays. */}
 			<div className={cn("flex flex-col items-center justify-center gap-[14px]", !redirect.error && "-mt-[8px]")}>
 				{/* prototype: "Create account" -> Sign up, DISSOLVE 0.35 s */}
 				<FootRow text="New to STAK?" textWidth={78} linkLabel="Create account" linkWidth={87} to="/signup" />

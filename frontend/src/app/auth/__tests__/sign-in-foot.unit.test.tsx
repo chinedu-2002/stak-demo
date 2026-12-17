@@ -24,7 +24,6 @@ import { Route as ForgotRoute } from "../../../routes/forgot-password";
 
 const LoginPage = (LoginRoute as unknown as { component: ComponentType }).component;
 const ForgotPage = (ForgotRoute as unknown as { component: ComponentType }).component;
-const ROUTES = import.meta.glob("../../../routes/*.tsx", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 /** The 440 form column every auth frame draws its form and foot rows in. */
 const column = (container: HTMLElement) => {
@@ -56,34 +55,10 @@ describe("Sign in's \"New to STAK? Create account\" row (the owner, 2026-12-16: 
 		expect(classes(foot).some((c) => c.startsWith("-mt-"))).toBe(false);
 	});
 
-	it("gives the button's glow 32 px of clip room under the row, taken back by the margin, so it fades out instead of stopping", () => {
-		const { container } = render(<LoginPage />);
-		expect(classes(column(container))).toEqual(expect.arrayContaining(["pb-[32px]", "-mb-[32px]"]));
-	});
-
-	it("keeps the column clipped on both axes, so the keyboard rings keep their 4 px of clip room (Chrome ignores overflow-clip-margin otherwise)", () => {
-		const { container } = render(<LoginPage />);
-		const col = classes(column(container));
-		expect(col).toContain("overflow-clip");
-		expect(col).toContain("has-[:focus-visible]:[overflow-clip-margin:4px]");
-		expect(col.some((c) => /^overflow-[xy]-/.test(c))).toBe(false);
-	});
-
-	it("leaves the other auth frames as Figma draws them: Forgot password keeps its clip, no extra room and its 26", () => {
+	it("is Sign in's alone: Forgot password's row keeps the frame's 26 under its button", () => {
 		const { container } = render(<ForgotPage />);
 		const col = column(container);
-		expect(classes(col)).toContain("overflow-clip");
-		expect(classes(col)).not.toContain("pb-[32px]");
-		expect(classes(col)).not.toContain("-mb-[32px]");
 		expect(col.lastElementChild?.textContent).toContain("Remembered it?");
 		expect(classes(col.lastElementChild).some((c) => c.startsWith("-mt-"))).toBe(false);
-	});
-
-	it("is Sign in's alone: no other route mentions glowFadesBelow", () => {
-		// a plain text search: a JSX scan would stop at the ">" of an arrow function passed before the prop
-		const users = Object.entries(ROUTES)
-			.filter(([, source]) => source.includes("glowFadesBelow"))
-			.map(([path]) => path.split("/").pop());
-		expect(users).toEqual(["login.tsx"]);
 	});
 });

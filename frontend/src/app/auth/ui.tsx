@@ -50,10 +50,9 @@ export const AUTH_INK = {
 } as const;
 
 /**
- * The auth frames clip their form (Figma's "Form" frame: the button glow stops at its 440 edges) and their foot rows.
- * A control's keyboard ring (the app's 2px #69b3ca, 2px out) would be cut there, so while one shows it the clip
- * reaches the ring's 4px further; the unfocused page keeps Figma's clip (Sign in's bottom edge aside: AuthLayout's
- * glowFadesBelow).
+ * The auth frames' foot rows clip like their Figma frames. The keyboard ring of a row's link (the app's 2px #69b3ca,
+ * 2px out) would be cut there, so while one shows it the clip reaches the ring's 4px further (Chrome applies a clip
+ * margin only to a box that clips on both axes). The form column itself does not clip (AuthLayout).
  */
 const RING_ROOM = "has-[:focus-visible]:[overflow-clip-margin:4px]";
 
@@ -171,8 +170,8 @@ const INPUT_BASELINE = cn("relative [--stak-dpx:calc(1px/var(--stak-zoom,1))]", 
 
 /**
  * "Input · …": 48h r12 #181f30, Geist 13 placeholder #819abb, optional trailing control; a red hairline when invalid.
- * Focus draws the app's focus ring (2px #69b3ca) on the field's own rounded box, inside it (the 440 form clips its
- * edges), instead of around the bare text line. A browser-autofilled address keeps the field's #181f30 and the typed
+ * Focus draws the app's focus ring (2px #69b3ca) on the field's own rounded box, inside it, instead of around the
+ * bare text line. A browser-autofilled address keeps the field's #181f30 and the typed
  * text's #f2f6fc (Chrome otherwise paints its own autofill fill over the field's inner box).
  * The trailing control ("Show") sits beside the label, not inside it: a button is a labelable element of its own, so
  * inside the label it was invalid HTML and lent the field its name ("Show password"). The field is named by its
@@ -453,6 +452,12 @@ function subscribePanel(onChange: () => void) {
  * The root is its own compositing layer (`will-change: transform`): Chrome on Windows draws text in the page's opaque
  * root layer with coloured sub-pixel (LCD) edges, heavier than Figma's grayscale text; in this layer all of it is
  * grayscale, as Figma draws it.
+ * The form column does not clip, unlike Figma's "Form" frame: that clip cut the button's glow in straight lines at the
+ * column's 440 edges and under its last row. The owner, 2026-12-16, on Sign in: "it looks cut"; then "fix this" for
+ * the same cut under the recovery screens' foot rows and at every screen's sides. The glow now fades out on its own
+ * (visible to about 12 px beside the button, 56 under it) and the button's 1 px outside stroke shows on its sides too;
+ * nothing else in the column reaches past its edges (every screen and state, eight sizes from 375 x 667 to 2560 x
+ * 1440), and a keyboard ring is never cut.
  */
 export function AuthLayout({
 	formTop,
@@ -460,7 +465,6 @@ export function AuthLayout({
 	backSearch,
 	backTransition,
 	onBack,
-	glowFadesBelow = false,
 	children,
 }: {
 	formTop: number;
@@ -468,16 +472,6 @@ export function AuthLayout({
 	backSearch?: Record<string, unknown>;
 	backTransition?: ViewTransition | false;
 	onBack?: () => void;
-	/**
-	 * The form column clips like Figma's "Form" frame: the button's glow stops at its 440 edges and at the column's
-	 * bottom, so where a foot row ends the column just under the button the glow stops in a straight line under that
-	 * row. `glowFadesBelow` gives the clip 32 px of room under the last row, taken back by an equal negative margin
-	 * (nothing moves; below 1024 it is the page's own 32 px end), and the glow fades out inside it, about 22 px under
-	 * the row. The column stays `overflow: clip` on both axes: Chrome applies RING_ROOM's clip margin only then (with
-	 * the bottom left open instead, the keyboard rings of the controls on the column's edges lost their sides).
-	 * Sign in only: the owner, 2026-12-16, on its "New to STAK? Create account" row: "it looks cut".
-	 */
-	glowFadesBelow?: boolean;
 	children: ReactNode;
 }) {
 	// the app's catalog chunk starts downloading while the person signs in, so /home is ready when they land
@@ -536,7 +530,7 @@ export function AuthLayout({
 				{/* `--auth-form-top` is read below 1024 only (responsive.css: the form's place in the reflowed page) */}
 				<div data-auth-band="" className="absolute left-0 h-[1024px] w-full" style={{ top: BAND, "--auth-form-top": `${formTop}px` } as CSSProperties}>
 					<div data-auth-form="" className="absolute left-1/2 flex -translate-x-1/2 items-center p-[10px]" style={{ top: formTop }}>
-						<div className={cn("flex w-[440px] flex-col items-center justify-center gap-[26px] overflow-clip", glowFadesBelow && "-mb-[32px] pb-[32px]", RING_ROOM)}>{children}</div>
+						<div className="flex w-[440px] flex-col items-center justify-center gap-[26px]">{children}</div>
 					</div>
 				</div>
 			</div>
@@ -546,6 +540,8 @@ export function AuthLayout({
 
 /**
  * The heading block: Sora SemiBold 28/35 #f2f6fc over Geist 13/17 #819abb, 6 apart, on one line like the frames.
+ * It is never wider than the column and clips its own lines at the column's edge, as Figma's "Form" frame clips them
+ * (the form column itself does not: AuthLayout); the reset subtitle's 442 text box loses its last pixel there.
  * `wrap` is for a subtitle that carries the person's own text (Check your email names their address): it stays on
  * one line while it fits the 440 column, as in the frame, and wraps instead of being cut off when the address is long.
  * Below 1024 the column can be narrower than a line (phones; the 442-wide reset subtitle at 440): both wrap at Figma's
@@ -553,7 +549,7 @@ export function AuthLayout({
  */
 export function AuthHeading({ title, subtitle, wrap = false }: { title: string; subtitle: string; wrap?: boolean }) {
 	return (
-		<div className={cn("flex flex-col items-start gap-[6px] overflow-clip whitespace-nowrap max-lg:w-full max-lg:whitespace-normal max-lg:[overflow-wrap:anywhere]", wrap && "max-w-full")}>
+		<div className="flex max-w-full flex-col items-start gap-[6px] overflow-clip whitespace-nowrap max-lg:w-full max-lg:whitespace-normal max-lg:[overflow-wrap:anywhere]">
 			<h1 className={cn("font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc] max-lg:text-balance", AUTH_INK.heading)}>{title}</h1>
 			<p className={cn("font-geist text-[13px] leading-[17px] text-[#819abb] max-lg:text-pretty", AUTH_INK.muted, wrap && "whitespace-normal [overflow-wrap:anywhere]")}>
 				{subtitle}

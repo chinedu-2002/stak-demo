@@ -73,7 +73,7 @@
 		width: 100%;
 		max-width: 440px;
 		margin-inline: auto;
-		/* the 460 wrapper's 10 px padding only ever held the clipped column's ring room: the 440 form is the block */
+		/* the 460 wrapper's 10 px padding draws nothing (the column inside does not clip): the 440 form is the block */
 		padding: 0;
 	}
 	[data-auth-form] > div {

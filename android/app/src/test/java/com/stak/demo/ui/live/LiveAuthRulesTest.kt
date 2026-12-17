@@ -55,7 +55,7 @@ class LiveAuthRulesTest {
 
 	@Test
 	fun emailExistsForThisPhonesOwnPendingSignUpIsPickedUpAgain() {
-		// Back from the verification page or from 08 Permissions, or a resumed flow: the same address, typed again.
+		// Back from the verification page or from 01 Welcome, or a resumed flow: the same address, typed again.
 		assertTrue(LiveAuthRules.resumesPendingSignUp(AuthFailure.EMAIL_EXISTS, pendingCreated = true, pendingEmail = "emeka@example.com", typedEmail = "emeka@example.com"))
 		assertTrue(LiveAuthRules.resumesPendingSignUp(AuthFailure.EMAIL_EXISTS, pendingCreated = true, pendingEmail = "emeka@example.com", typedEmail = "Emeka@Example.com "))
 	}

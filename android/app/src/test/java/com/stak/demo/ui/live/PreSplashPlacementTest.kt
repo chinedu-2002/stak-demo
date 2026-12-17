@@ -137,6 +137,85 @@ class PreSplashPlacementTest {
 	}
 
 	@Test
+	fun theShellGroundsTheFramesSideAreasOnlyWhileTheSplashRunsPastIntoThem() {
+		// Lead ruling D18 (finish brief 4b, 2026-11-21; walk 4's D1 at S7): while the splash is up, the shell - MAIN, no
+		// phonePage - paints navy across a two-column frame, so the ball beside Home's column fades at the column's rate.
+		val s7 = StakFit.of(2560, 1600, 2f, blockPx = 120)
+		val s5 = StakFit.of(2208, 1840, 2.625f, blockPx = 158)
+		for (fit in listOf(s7, s5)) {
+			assertEquals(true, fit.splashSideGround(large = true, splashUp = true))
+			// At rest - the splash's page gone - nothing is painted: the side areas are StakWindow's navy, as before.
+			assertEquals(false, fit.splashSideGround(large = true, splashUp = false))
+		}
+		// A one-column frame (S6, held upright): its side areas lie outside the frame, beyond the arriving page's box.
+		val s6 = StakFit.of(1600, 2560, 2f, blockPx = 120)
+		assertEquals(true, s6.splashRunsPast(large = true))
+		assertEquals(false, s6.splashSideGround(large = true, splashUp = true))
+		// A large screen's window that the column fills (shaped like a 360x800 dp phone): no side area at all.
+		val narrow = StakFit.of(1080, 2400, 3f)
+		assertEquals(false, narrow.splashSideGround(large = true, splashUp = true))
+		// Phones never, whatever the flag (StakWindow gives a phone no LocalSplashBleed): standard sizes, one under
+		// "shrink", and one held sideways - a wide fit, as under the fullscreen video's turn.
+		val sideways = StakFit.of(2400, 1080, 2.625f)
+		assertEquals(true, sideways.wide)
+		for (fit in listOf(StakFit.of(1080, 2400, 2.625f), narrow, StakFit.of(720, 1280, 2f), sideways)) {
+			assertEquals(false, fit.splashSideGround(large = false, splashUp = true))
+			assertEquals(false, fit.splashSideGround(large = false, splashUp = false))
+		}
+	}
+
+	@Test
+	fun onAOneColumnTabletTheSplashFadesItselfAndOnlyThere() {
+		// X2 (lead, finish brief 5, 2026-11-22): a large screen's one-column frame narrower than the window (S6, a tablet
+		// held upright) - where the ball runs past the frame itself - gets the splash's own fade and StakWindow's veil.
+		val s6 = StakFit.of(1600, 2560, 2f, blockPx = 120)
+		assertEquals(false, s6.wide)
+		assertEquals(true, s6.splashFadesItself(large = true))
+		// Two-column frames keep the NavHost's fade and D18's ground: the ball stays inside the frame there.
+		val s7 = StakFit.of(2560, 1600, 2f, blockPx = 120)
+		val s5 = StakFit.of(2208, 1840, 2.625f, blockPx = 158)
+		for (fit in listOf(s7, s5)) {
+			assertEquals(false, fit.splashFadesItself(large = true))
+			assertEquals(true, fit.splashSideGround(large = true, splashUp = true))
+		}
+		// A large screen's window the column fills: nothing runs past, nothing changes.
+		assertEquals(false, StakFit.of(1080, 2400, 3f).splashFadesItself(large = true))
+		// Phones never, whatever their shape ("phones unchanged"): standard sizes, one under "shrink", one sideways.
+		for (fit in listOf(StakFit.of(1080, 2400, 2.625f), StakFit.of(1080, 2400, 3f), StakFit.of(720, 1280, 2f), StakFit.of(2400, 1080, 2.625f))) {
+			assertEquals(false, fit.splashFadesItself(large = false))
+		}
+	}
+
+	@Test
+	fun theCanvasPivotsAndScalesExactlyAsComposeDoes() {
+		// X3 (lead, finish brief 5, 2026-11-22): Compose scales the splash canvas by figmaUnit() - StakWindow's fit.u - about
+		// TransformOrigin(0.5f, 0f), half the canvas node's ROUNDED width. The first frame now takes both from the same
+		// numbers. At 411x914 dp (1080x2400 at 2.625) the canvas is 1024 px: the pivot is 512, where px(390)/2 gave 511.875.
+		val pixel = StakFit.of(1080, 2400, 2.625f)
+		assertEquals(512f, PreSplashPlacement.canvasPivotX(canvas(2.625f)), 0f)
+		assertEquals(0.5f * canvas(2.625f), PreSplashPlacement.canvasPivotX(canvas(2.625f)), 0f)
+		// The pivot of before, half of 390 dp in unrounded px, is off by 0.125 px there - the hand-over's last step.
+		val before = (390.0 * 2.625).toFloat() / 2f
+		assertEquals(511.875f, before, 0f)
+		assertEquals(0.125f, PreSplashPlacement.canvasPivotX(canvas(2.625f)) - before, 0f)
+		// The scale is the fit's own float - bit for bit what figmaUnit() returns there.
+		assertEquals(pixel.u.toRawBits(), PreSplashPlacement.canvasScale(pixel).toRawBits())
+		// Every size of the walks: the pivot is half the rounded canvas and the scale the fit's unit.
+		val sizes = listOf(
+			Triple(StakFit.of(1080, 2400, 3f), 3f, 1170),
+			Triple(StakFit.of(720, 1280, 2f), 2f, 780),
+			Triple(StakFit.of(2208, 1840, 2.625f, blockPx = 158), 2.625f, 1024),
+			Triple(StakFit.of(2560, 1600, 2f, blockPx = 120), 2f, 780),
+			Triple(StakFit.of(1600, 2560, 2f, blockPx = 120), 2f, 780),
+		)
+		for ((fit, density, canvasPx) in sizes) {
+			assertEquals(canvasPx, canvas(density))
+			assertEquals(canvasPx / 2f, PreSplashPlacement.canvasPivotX(canvas(density)), 0f)
+			assertEquals(fit.u.toRawBits(), PreSplashPlacement.canvasScale(fit).toRawBits())
+		}
+	}
+
+	@Test
 	fun theMarkAndTheLinesAreCentredLevelByLevel() {
 		// The title is the widest, so the pair and the column are its width: it starts at 0, the others in the middle.
 		val lefts = PreSplashPlacement.columnLefts(markPx = 130, titlePx = 709, subtitlePx = 596)

@@ -57,8 +57,8 @@ import kotlinx.coroutines.delay
 
 /**
  * The daily goals (P9, owner pick 2026-11-16): cards a day, the row's title and detail, and the guide voice's line.
- * Taste & risk's Daily goal row reads it too; 0 (the persona, older accounts) reads as the full deck. Mirrors ios
- * PlanGoals (Onboarding/PlanView.swift).
+ * Taste & risk's Daily goal row reads it too; 0 (the persona, older accounts, and a new account since Your plan left
+ * the onboarding, lead ruling C2, 2026-11-21) reads as the full deck. Mirrors ios PlanGoals (Onboarding/PlanView.swift).
  */
 internal object PlanGoals {
 	class Goal(val cards: Int, val title: String, val detail: String, val reaction: String)
@@ -89,16 +89,20 @@ private object Plan {
  * post-quiz rhythm of 08 Permissions (back circle, "STEP · YOUR PLAN") over MatrixQuizScreen's scroll body, so the
  * screen-size build's treatment of those skeletons applies. "Here’s your plan.", the DAILY GOAL radio rows (4 / 8 /
  * 12 cards; nothing preselected, the guide voice answers the choice), YOUR STREAK (this week's dots, today's ring
- * drawing closed 300 ms in) and PRACTICE MONEY. Continue waits for a goal. From Taste & risk's Daily goal "Change"
- * (QuizRetake.active) it opens with the current goal chosen and writes no draft. Mirrors ios Onboarding/PlanView.swift.
+ * drawing closed 300 ms in) and PRACTICE MONEY. Continue waits for a goal. Out of the onboarding since 2026-11-21 (the
+ * owner: "remove this page i dont want it in the onboarding process"; lead ruling C2, finish brief 4c): only Taste &
+ * risk's Daily goal "Change" (QuizRetake.active) opens it, with the current goal chosen (none for an unset goal), and
+ * it writes no draft. Mirrors ios Onboarding/PlanView.swift.
+ * `mayPop` (A-H3, lead ruling U5, finish brief 5h, 2026-12-15; the mirror of ios G1): may a control that pops act now -
+ * is this page the top entry, not resting after a pop? Continue asks it before it writes the goal, since it then pops.
  */
 @Composable
-fun PlanScreen(onBack: () -> Unit, onContinue: () -> Unit) {
+fun PlanScreen(onBack: () -> Unit, onContinue: () -> Unit, mayPop: () -> Boolean = { true }) {
 	val u = figmaUnit()
 	val view = LocalView.current
 	val reduceMotion = rememberReduceMotion()
 	val profile = com.stak.demo.ui.UserProfile
-	// Onboarding: nothing chosen yet (the draft's goal when returning, P14); change mode: the current goal.
+	// The current goal; nothing chosen while it is unset (0, read elsewhere as the full deck).
 	var chosen by rememberSaveable { mutableIntStateOf(profile.dailyGoal.takeIf { goal -> PlanGoals.ALL.any { it.cards == goal } } ?: 0) }
 	val scroll = rememberScrollState()
 	val reveal = remember(scroll) { RevealScroll(scroll) }
@@ -192,9 +196,12 @@ fun PlanScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 			modifier = Modifier.fillMaxWidth().padding(top = (8 * u).dp, bottom = (26 * u).dp),
 		) {
 			AuthCta(text = "Continue", enabled = chosen > 0, onClick = {
-				if (chosen > 0) {
+				// A-H3 (lead ruling U5, finish brief 5h, 2026-12-15; the mirror of ios G1): the stack is asked before the goal is
+				// written (mayPop). onContinue pops through the host's popFrom, which makes the same test: a tap it would
+				// refuse - a second tap as the page leaves, a tap while the page rests after a pop - used to have written the
+				// goal already (in memory; the next save of the profile then kept it). Now such a tap changes nothing.
+				if (chosen > 0 && mayPop()) {
 					profile.dailyGoal = chosen
-					OnboardingDraft.saveDailyGoal(chosen)
 					onContinue()
 				}
 			})

@@ -82,9 +82,9 @@ fun String.capitalizeWords(): String =
 /**
  * Profile · Taste & risk (1:5732): "Retake the taste quiz" / "Change" re-enter the onboarding quiz from the
  * profile; while this is set, 07 Taste reveal's Lets go returns to the profile page instead of going on to 08.
- * Owner picks 2026-11-16: it also sends 03 Practice straight to 04 Goal (no Quick check), keeps the practice's Save
- * inert, opens Your plan alone from the Daily goal row's "Change" (Continue returns to the page), and keeps the
- * onboarding draft (P14) unread and unwritten.
+ * Owner picks 2026-11-16: it also keeps the practice's Save chip inert, opens Your plan alone from the Daily goal
+ * row's "Change" (Continue returns to the page; the only way to it since it left the onboarding, lead ruling C2,
+ * 2026-11-21), and keeps the onboarding draft (P14) unread and unwritten.
  */
 object QuizRetake {
 	var active by mutableStateOf(false)

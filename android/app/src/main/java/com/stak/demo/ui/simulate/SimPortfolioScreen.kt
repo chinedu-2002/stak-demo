@@ -64,6 +64,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.stak.demo.R
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import com.stak.demo.ui.components.sheetScrim
+import com.stak.demo.ui.components.sheetSurface
 import com.stak.demo.ui.onboarding.AuthBackCircle
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
@@ -269,18 +273,27 @@ private fun RealizedRow(badge: String, ticker: String, sub: String, amount: Stri
 
 /** Shared sheet scaffold for the sell flow. */
 @Composable
-private fun SimSheet(onDismiss: () -> Unit, content: @Composable () -> Unit) {
+private fun SimSheet(onDismiss: () -> Unit, onDragClose: () -> Unit = onDismiss, content: @Composable () -> Unit) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	// The sheet's imePadding is the only lift while it is up: no window pan on top (StakTest walk, 2026-11-16).
 	com.stak.demo.ui.components.SheetKeyboardLift()
+	// M3 + M4 (owner, 2026-11-21; finish brief 5): the host's rise and slide (SheetHost in Pick detail), and a drag that
+	// closes the sheet with this dismiss - the confirm's close, the receipt's View portfolio, as its Back does.
+	// T5 (lead, finish brief 5f, 2026-12-15): the drag's own close, [onDragClose] - the scrim's dismiss unless the host gives
+	// the gesture its own way out (the receipt's onReceiptGestureClose, SellFlowHost).
+	val sheet = com.stak.demo.ui.components.rememberSheetDrag(onDragClose)
 	Box(modifier = Modifier.fillMaxSize()) {
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
+				.sheetScrim(sheet)
 				.background(Color(0x9E02050E))
 				.clickable(
 					interactionSource = remember { MutableInteractionSource() },
-					indication = com.stak.demo.ui.theme.PressDim,
+					// R7 (lead, finish brief 5, option 8 "Sheets behave. A tap inside never closes one, and the dark
+					// backdrop never flickers"): a scrim takes no press look - PressDim dimmed the whole backdrop on every
+					// tap. The house rule for scrims (indication = null), as Discover's ticket scrim.
+					indication = null,
 					onClick = onDismiss,
 				),
 		)
@@ -288,6 +301,10 @@ private fun SimSheet(onDismiss: () -> Unit, content: @Composable () -> Unit) {
 			modifier = Modifier
 				.align(Alignment.BottomCenter)
 				.fillMaxWidth()
+				.sheetSurface(sheet, Sim.CardBg)
+				// R7 (option 8): a tap on the sheet's own surface no longer falls through to the scrim's dismiss; the sheet
+				// swallows it and its controls still win the hit, as Discover's SheetScaffold (reconfirmation walk, 2026-10-07).
+				.pointerInput(Unit) { detectTapGestures { } }
 				.clip(RoundedCornerShape(topStart = (24 * u).dp, topEnd = (24 * u).dp))
 				.background(Sim.CardBg)
 				// The keyboard lifts the sheet's content (owner, 2026-11-15): the Custom amount and
@@ -642,6 +659,14 @@ internal fun SellFlowHost(
 	// alone they fall back to a plain close.
 	onBackToSimulate: () -> Unit = onClose,
 	onViewPortfolio: () -> Unit = onClose,
+	// T5 (lead, finish brief 5f, 2026-12-15; review:android-5f's 5F-R2): the receipt's gesture closes - its system Back or
+	// predictive back, a drag or flick down - take View portfolio's edge through this. A gesture starts the sheet's slide
+	// before the edge is asked, so its host may let it through where it refuses a tap (Pick detail: the entry test alone,
+	// R1); a tap - View portfolio, the scrim - starts nothing until the edge acts. Left alone, it is onViewPortfolio.
+	onReceiptGestureClose: () -> Unit = onViewPortfolio,
+	// The host's raise flag (M3, 2026-11-21): false while the sheet slides out (SheetHost keeps it composed for its exit),
+	// so a system Back then reaches the page behind it - as DiscoverBuyFlow's `open`.
+	open: Boolean = true,
 ) {
 	var closed by rememberSaveable { mutableStateOf(false) }
 	// The slice that was sold - the receipt shows it (PR #167).
@@ -669,9 +694,13 @@ internal fun SellFlowHost(
 	// 2026-11-15): it no longer pops the pick page from under the sheet. The host composes this
 	// only while the sheet is up, and a page leaving with it stops receiving Back. Mirrors
 	// DiscoverBuyFlow.
-	androidx.activity.compose.BackHandler { if (closed) onViewPortfolio() else onClose() }
+	// M2 for the sheets (owner, 2026-11-21: "Back follows your finger"; finish brief 5): with predictive back on, the
+	// gesture draws the sheet down under the thumb (SheetBackHandler); `open` turns it off while the sheet slides out.
+	// T5 (2026-12-15): on the receipt it is a gesture close (onReceiptGestureClose).
+	com.stak.demo.ui.components.SheetBackHandler(enabled = open) { if (closed) onReceiptGestureClose() else onClose() }
 	// The scrim tap is unauthored - it keeps the per-state plain dismiss.
-	SimSheet(onDismiss = { if (closed) onViewPortfolio() else onClose() }) {
+	// T5 (2026-12-15): a drag that closes the receipt is a gesture close too (SimSheet's onDragClose).
+	SimSheet(onDismiss = { if (closed) onViewPortfolio() else onClose() }, onDragClose = { if (closed) onReceiptGestureClose() else onClose() }) {
 		AnimatedContent(
 			// The sell's three faces: the confirm, the receipt, and a live refusal's failed sheet (O5).
 			targetState = if (closed) SELL_CLOSED else if (failed) SELL_FAILED else SELL_CONFIRM,

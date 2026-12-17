@@ -37,7 +37,7 @@ internal object LiveAuthRules {
 	/**
 	 * Create account answered `failure`: is the account that already exists this phone's own sign-up, still waiting
 	 * (lead ruling A5)? Yes when the answer is EMAIL_EXISTS and the phone holds a pending sign-up marked "created" for
-	 * the typed address - after Back from the verification page or from 08 Permissions, or in a resumed flow. Then the
+	 * the typed address - after Back from the verification page or from 01 Welcome, or in a resumed flow. Then the
 	 * page signs in to it and goes on, instead of ending on "An account with this email already exists" with Sign in as
 	 * the only way out - which finished it as a returning account, the quiz answers dropped.
 	 */

@@ -29,7 +29,7 @@ object AuthSession {
 	private const val KEY_ID_TOKEN = "auth_id_token"
 	private const val KEY_REFRESH_TOKEN = "auth_refresh_token"
 	/**
-	 * The account the verification page waits on: "created" (Create account - onboarding goes on to 08 Permissions
+	 * The account the verification page waits on: "created" (Create account - onboarding goes on from 01 Welcome
 	 * and Profile setup's Proceed signs it in) or "returning" (Sign in - verified, it is signed in at once). Kept with
 	 * the session, so a verification page reopened after the app was closed (OnboardingDraft, P14) still knows it.
 	 * Lead ruling L2 (2026-11-16): it is never held in memory - with [KEY_UID] and [KEY_VERIFIED] beside it, a

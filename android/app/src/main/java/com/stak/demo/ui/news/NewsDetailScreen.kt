@@ -2,12 +2,8 @@ package com.stak.demo.ui.news
 
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
 import com.stak.demo.ui.theme.fractionalSpacedBy
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.core.EaseOut
-import androidx.compose.animation.core.tween
+import com.stak.demo.ui.components.sheetScrim
+import com.stak.demo.ui.components.sheetSurface
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -121,6 +117,7 @@ import com.stak.demo.ui.theme.Sora
 import com.stak.demo.ui.theme.StakColors
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** The CHINEDU CTA gradient (Add to STAK / View in My STAK). */
@@ -162,9 +159,15 @@ private const val REVERSE_SWIPE = false
  * itself renders at the screen root because its authored scrim
  * (101:1168) covers the top bar too - inside a page it could only dim
  * the area below the bar.
+ * `pushSettled` (Z7, lead ruling, finish brief 5d, 2026-11-22): has this page's own enter - the push that brings it in,
+ * or the Back that reveals it - finished? The story's player is built only then ([rememberHeroPlayer]). The NavHost's
+ * page passes its transition; the wide window's story pane, which does not slide in, keeps the default.
+ * `mayPop` (A-H4, lead ruling U5, finish brief 5h, 2026-12-15; the mirror of ios G1): may a control that pops act now -
+ * is this page the top entry, not resting after a pop? The save sheet's View in My STAK asks it before it saves once
+ * more and leaves. The NavHost's page passes the stack's answer; the story pane, where no page pops, keeps the default.
  */
 @Composable
-fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Unit, onViewInMyStak: () -> Unit = {}, onOpenArticle: (String) -> Unit = {}) {
+fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Unit, onViewInMyStak: () -> Unit = {}, onOpenArticle: (String) -> Unit = {}, pushSettled: () -> Boolean = { true }, mayPop: () -> Boolean = { true }) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	val pages = NewsArticleFeed.PAGE_ORDER
 	val pagerState = androidx.compose.foundation.pager.rememberPagerState(
@@ -258,6 +261,7 @@ fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Un
 						// The save is committed on the tap (Codex review, PR #166); the sheet's paths only navigate.
 						onAddToStak = { save(article); successId = article.id; showSuccess = true; com.stak.demo.ui.components.StakHaptics.confirm(view) },
 						onOpenArticle = onOpenArticle,
+						pushSettled = pushSettled,
 					)
 				}
 			}
@@ -266,20 +270,25 @@ fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Un
 		// DISSOLVE 300 EaseOut; View in My STAK -> My STAK Overview,
 		// Push Right 300 (hoisted to the nav). Entry is authored Smart
 		// Animate 350 (Codex parity audit 2026-09-04).
-		AnimatedVisibility(
-			visible = showSuccess,
-			// Designer's call (2026-08-22): the sheet appears with a
-			// SCALE-IN animation; it still dissolves out per 101:1005.
-			enter = scaleIn(initialScale = 0.92f, animationSpec = tween(350, easing = EaseOut)) +
-				fadeIn(tween(350, easing = EaseOut)),
-			exit = fadeOut(tween(300, easing = EaseOut)),
-		) {
+		// Designer's call (2026-08-22): the sheet appears with a
+		// SCALE-IN animation; it still dissolves out per 101:1005.
+		// M3 + M4 (owner, 2026-11-21: "All of them" to option 14, "Sheets rise from the bottom and slide down when closed,
+		// instead of appearing all at once.", and 9, "Drag a sheet down to close it."; finish brief 5): the newer word wins -
+		// it rises from below with its scrim fading in (the scrim no longer scales with it, I-12's split), slides down as
+		// Back closes it, and drags down to close exactly as Back does (SheetHost). The scrim still takes no dismiss.
+		com.stak.demo.ui.components.SheetHost(visible = showSuccess) {
 			// System Back dismisses the sheet like the scrim does (Codex review, PR #166).
-			androidx.activity.compose.BackHandler(enabled = showSuccess) { showSuccess = false }
+			// M2 (2026-11-21): with predictive back on, the gesture draws the sheet down (SheetBackHandler).
+			com.stak.demo.ui.components.SheetBackHandler(enabled = showSuccess) { showSuccess = false }
 			SaveSuccessOverlay(
 				// The story's own day move when it carries one (owner, 2026-11-15), like its price card.
 				facts = NewsArticleFeed.storyFacts(successArticle),
-				onViewInMyStak = { save(successArticle); onViewInMyStak() },
+				// A-H4 (lead ruling U5, finish brief 5h, 2026-12-15; the mirror of ios G1): View in My STAK asks the stack before
+				// it saves (mayPop). It leaves through the host's popFrom, which makes the same test, so a tap it would refuse -
+				// a second tap as the page leaves, a tap while the page rests after a pop - used to save once more and then do
+				// nothing. Now such a tap saves nothing and moves nothing. The sheet's Back and its drag (onDismiss) and system
+				// Back pop nothing and do not ask.
+				onViewInMyStak = { if (mayPop()) { save(successArticle); onViewInMyStak() } },
 				onDismiss = { showSuccess = false; save(successArticle) },
 			)
 		}
@@ -312,6 +321,9 @@ fun NewsDetailScreen(articleId: String = NewsArticleFeed.APPLE, onBack: () -> Un
  * autoplays: it composes at rest (poster + glyph, buffering silently)
  * until its own play tap. The page content is exactly the article
  * content it always was; only the container changed.
+ * R11 and Z7 (lead rulings, finish briefs 5 and 5d, 2026-11-22): the player is no longer built as the page is composed
+ * but once the page's enter has settled, or at once on a Play tap before that ([rememberHeroPlayer]); until then the
+ * page shows the same rest look with no player behind it, so the silent buffering starts then.
  */
 @Composable
 private fun NewsArticlePage(
@@ -321,6 +333,8 @@ private fun NewsArticlePage(
 	onSave: () -> Unit,
 	onAddToStak: () -> Unit,
 	onOpenArticle: (String) -> Unit,
+	/** Z7: the screen's own enter has finished (NewsDetailScreen's `pushSettled`). */
+	pushSettled: () -> Boolean = { true },
 ) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	// The hero clip's player lives at page level: the in-app PiP window
@@ -328,7 +342,7 @@ private fun NewsArticlePage(
 	// Only the SETTLED page owns a player (user, 2026-09-01 "sluggish"):
 	// a neighbour composed mid-drag must not prepare/buffer a second
 	// ExoPlayer and fight the playing clip for network and decoder.
-	val hero = rememberHeroPlayer(article.media, enabled = active)
+	val hero = rememberHeroPlayer(article.media, enabled = active, pushSettled = pushSettled)
 
 	Box(modifier = Modifier.fillMaxSize()) {
 		Column(
@@ -590,7 +604,8 @@ private fun HeroImage(media: NewsMedia, category: String, saved: Boolean, player
 					val posterRes2 = video.posterRes
 					if (posterRes2 != null) {
 						Image(
-							painter = painterResource(posterRes2),
+							// Z8: the rest poster's picture below, from the same cache.
+							painter = com.stak.demo.ui.components.StakBitmaps.painterOrResource(posterRes2),
 							contentDescription = null,
 							contentScale = ContentScale.Crop,
 							modifier = Modifier
@@ -652,7 +667,11 @@ private fun HeroImage(media: NewsMedia, category: String, saved: Boolean, player
 			}
 			if (posterRes != null) {
 				Image(
-					painter = painterResource(posterRes),
+					// Z8 (lead ruling, finish brief 5d, 2026-11-22): the bundled poster (the authored story's, 2.2 MB decoded)
+					// comes from the decoded-bitmap cache, which prepares it off the main thread when the News tab first
+					// opens - the story's push no longer starts with its decode. Any other poster drawable goes through
+					// painterResource as before. The same BitmapPainter either way.
+					painter = com.stak.demo.ui.components.StakBitmaps.painterOrResource(posterRes),
 					contentDescription = null,
 					contentScale = ContentScale.Crop,
 					modifier = Modifier
@@ -1232,13 +1251,20 @@ private fun ReadNext(currentId: String, onOpen: (String) -> Unit) {
 @Composable
 private fun SaveSuccessOverlay(facts: NewsArticleFeed.StockFacts, onViewInMyStak: () -> Unit, onDismiss: () -> Unit) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// M3 + M4 (2026-11-21; finish brief 5): the host's rise and slide, and a drag that closes the sheet as its Back does.
+	val sheet = com.stak.demo.ui.components.rememberSheetDrag(onDismiss)
 	Box(modifier = Modifier.fillMaxSize()) {
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
+				.sheetScrim(sheet)
 				// Authored scrim rgba(12,19,32,0.55) (101:1168); it has NO
 				// prototype connection - tapping it does not dismiss.
-				.background(Color(0x8C0C1320)),
+				.background(Color(0x8C0C1320))
+				// R7 (lead, finish brief 5, option 8 "Sheets behave"): the scrim takes its taps and does nothing with them
+				// - no dismiss, by ruling - so a tap on the dimmed top bar or the story can no longer reach the Back
+				// circle, Share or the page beneath the sheet.
+				.pointerInput(Unit) { detectTapGestures { } },
 		)
 		Column(
 			horizontalAlignment = Alignment.CenterHorizontally,
@@ -1246,6 +1272,7 @@ private fun SaveSuccessOverlay(facts: NewsArticleFeed.StockFacts, onViewInMyStak
 			modifier = Modifier
 				.align(Alignment.BottomCenter)
 				.fillMaxWidth()
+				.sheetSurface(sheet, News.CardBg)
 				.clip(RoundedCornerShape(topStart = (24 * u).dp, topEnd = (24 * u).dp))
 				.background(News.CardBg)
 				.padding(horizontal = (20 * u).dp)
@@ -1542,8 +1569,12 @@ private val SheetGray = Color(0xFF9AA3B5)
  * drive. Hoisted to the article PAGE (one per swiped story) because the
  * mini player floats over the whole article (reference image 3), not
  * just the hero.
+ * `askForPlayer` (Z7, lead ruling, finish brief 5d, 2026-11-22) is set only on the holder whose player is still waiting
+ * for its page's push to settle: a Play tap on it asks [rememberHeroPlayer] for the player now.
  */
-private class HeroPlayer(val exo: ExoPlayer?) {
+private class HeroPlayer(val exo: ExoPlayer?, private val askForPlayer: (() -> Unit)? = null) {
+	/** Z7: empty only because the player still waits for the page's push - not a story without a direct clip, not a player that could not be built. */
+	val waiting: Boolean get() = exo == null && askForPlayer != null
 	/** Video mode (from the play-glyph tap until the clip ends / errors / is closed) vs the rest poster. */
 	var active by mutableStateOf(false)
 	/** The poster holds until the first real frame renders - never a gray box. */
@@ -1567,6 +1598,13 @@ private class HeroPlayer(val exo: ExoPlayer?) {
 	var cue by mutableStateOf<String?>(null)
 
 	fun start() {
+		// Z7: a Play tap before the push has settled - the hero keeps its poster and glyph for the frame or two the
+		// normal player takes to be built, and that player then starts (rememberHeroPlayer). Going into video mode on
+		// this empty holder would start the uncached fallback instead.
+		if (waiting) {
+			askForPlayer?.invoke()
+			return
+		}
 		active = true; pip = false; fullscreen = false; leavingFullscreen = false
 		exo?.playWhenReady = true
 	}
@@ -1623,30 +1661,64 @@ private class HeroPlayer(val exo: ExoPlayer?) {
 
 /**
  * Creates the article's hero player (cinema-fast: buffering from the
- * moment the article opens, disk-cached, audible, exactly 1x) and mirrors
+ * moment the article opens - since R11, 2026-11-21, from the frame after
+ * its first, and since Z7, 2026-11-22, from the moment its page's push
+ * has settled - disk-cached, audible, exactly 1x) and mirrors
  * the ExoPlayer's events into the shared state. Released when the
  * article PAGE leaves composition - Back, or the story swiped off-screen
  * (the pager disposes it) - so an off-screen page can never keep playing.
  */
 @Composable
-private fun rememberHeroPlayer(media: NewsMedia, enabled: Boolean = true): HeroPlayer {
+private fun rememberHeroPlayer(media: NewsMedia, enabled: Boolean = true, pushSettled: () -> Boolean = { true }): HeroPlayer {
 	val video = media as? NewsMedia.Video
 	val directUrl = if (video != null && video.youTubeEmbedUrl == null) video.url else null
 	val ctx = LocalContext.current
+	// R11 (owner, 2026-11-21: "All of them" to the lead's option 4, "Stories open cleanly. The video player is set up just
+	// after the page appears, not before."; finish brief 5 M11, "the news player is built after the article's first
+	// frame"): the article's first frame goes up with the empty holder - poster and glyph, as at rest - and the player
+	// (with the disk cache, on a first open) is built later, where it was built inside that first frame's
+	// composition. It still pre-buffers from then on, long before any play tap, and `remember` still builds it, so the
+	// DisposableEffect below still owns its release: a page gone before then never builds one.
+	// Z7 (lead ruling, finish brief 5d, 2026-11-22: "build it when the story page's enter push has SETTLED (M1's 300 ms),
+	// or at once when the user taps Play earlier - the normal player in both cases, never the uncached fallback because
+	// of the wait"): since M1 the story slides in for 300 ms, and one frame after its first was that slide's second
+	// frame. The player is due when the page's own enter has finished (`pushSettled`; a story that Back reveals waits
+	// for that Back the same way, and one a predictive back only peeks at never builds one), never before the page's
+	// first frame. A Play tap that comes sooner makes it due at once (HeroPlayer.start on the waiting holder).
+	var due by remember { mutableStateOf(false) }
+	// Z7: Play was tapped while the player was still waiting; it plays as soon as it stands (the effect below).
+	var playAsked by remember { mutableStateOf(false) }
+	val settled by androidx.compose.runtime.rememberUpdatedState(pushSettled)
+	LaunchedEffect(Unit) {
+		androidx.compose.runtime.withFrameNanos { }
+		androidx.compose.runtime.snapshotFlow { settled() }.first { it }
+		due = true
+	}
 	// Keyed on `enabled` too: the page settling creates (and pre-buffers)
 	// the player; swiping away recreates an empty holder, and the old
 	// player is released by this DisposableEffect's key change.
-	val player = remember(directUrl, enabled) {
+	val player = remember(directUrl, enabled, due) {
 		// Belt and braces over the cache fallback: a player stack that cannot
 		// be built leaves the hero on its poster + glyph instead of crashing
 		// the article (audit 2026-09-04).
 		HeroPlayer(
-			if (enabled && directUrl != null) {
+			if (due && enabled && directUrl != null) {
 				runCatching { NewsVideoCache.preparedPlayer(ctx, directUrl) }
 					.onFailure { android.util.Log.w("NewsVideoCache", "hero player unavailable", it) }
 					.getOrNull()
 			} else null,
+			// Z7: only the holder whose player is still to come - the settled page of a story with a direct clip, before
+			// it is due - takes the early tap.
+			askForPlayer = if (!due && enabled && directUrl != null) { { playAsked = true; due = true } } else null,
 		)
+	}
+	// Z7: the early tap's player starts once it stands. A player that could not be built leaves a holder that no longer
+	// waits, and the tap then goes where a tap on such a holder always went (the fallback).
+	LaunchedEffect(player) {
+		if (playAsked && !player.waiting) {
+			playAsked = false
+			if (enabled) player.start()
+		}
 	}
 	val exo = player.exo
 	DisposableEffect(player) {

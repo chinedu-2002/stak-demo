@@ -27,7 +27,7 @@ internal object LiveAuth {
 	sealed class SignUp {
 		/** A new account - or this phone's own pending sign-up, picked up again with its address not verified yet (A5): the verification page. */
 		object Verify : SignUp()
-		/** This phone's own pending sign-up, picked up again with its address verified (A5): on as the verification page continues one - 08 Permissions. */
+		/** This phone's own pending sign-up, picked up again with its address verified (A5): on as the verification page continues one - 01 Welcome (C5, 2026-11-21). */
 		object Verified : SignUp()
 		class Failed(val failure: AuthFailure) : SignUp()
 	}
@@ -74,7 +74,7 @@ internal object LiveAuth {
 
 	/**
 	 * Create account answered EMAIL_EXISTS and the account that exists is this phone's own pending sign-up (finish
-	 * brief 2, lead ruling A5, 2026-11-16) - after Back from the verification page or from 08 Permissions, or in a
+	 * brief 2, lead ruling A5, 2026-11-16) - after Back from the verification page or from 01 Welcome, or in a
 	 * resumed flow. It used to end on "An account with this email already exists", and Sign in, the only way on,
 	 * finished it as a RETURNING account with the quiz answers dropped. Now the typed address and password sign in:
 	 * when that is the pending account (the same uid), its session is kept with the fresh tokens and its mark stays

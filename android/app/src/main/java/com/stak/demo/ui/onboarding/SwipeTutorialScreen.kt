@@ -17,11 +17,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.input.pointer.PointerEventPass
+import com.stak.demo.ui.components.detectVerticalDragsWithLift
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -95,12 +95,12 @@ private const val MID_SCALE = 273.5f / 305.75f
 fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 	// Owner picks 2026-11-16 ("all"): the step bar at 3/6 (P2); until the first touch the chevrons breathe and the
 	// front card shows the swipe twice (P1); after a swipe or a Save the STAK mark speaks in the hint's place (P3 + P4);
-	// Save answers - "Saved", a firm tap, the line - and writes nothing to My STAK (P5); the third swipe makes Continue
-	// glow once (P1). The practice comes back as it was left (P14 draft); a Profile retake starts fresh, keeps nothing
-	// and leaves Save inert.
+	// Save answers - "Saved", a firm tap, the line - and writes nothing to My STAK (P5), and a tap on Saved takes it
+	// back (C3, 2026-11-21); the third swipe makes Continue glow once (P1). The practice comes back as it was left (P14
+	// draft); a Profile retake starts fresh, keeps nothing and leaves the chip inert.
 	val retake = remember { com.stak.demo.ui.QuizRetake.active }
 	var swiped by rememberSaveable { mutableIntStateOf(if (retake) 0 else OnboardingDraft.practiceSwiped) }
-	// P5: the practice cards saved here, one way: never written to My STAK or the deck run.
+	// P5: the practice cards saved here (C3: a tap on Saved takes one out again): never written to My STAK or the deck run.
 	var saved by rememberSaveable { mutableStateOf(if (retake) emptySet() else OnboardingDraft.practiceSaved) }
 	// P1: any touch on the deck ends the coaching for good.
 	var touched by rememberSaveable { mutableStateOf(if (retake) false else OnboardingDraft.practiceTouched) }
@@ -167,6 +167,19 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 			saved = saved + card.symbol
 			com.stak.demo.ui.components.StakHaptics.confirm(view)
 			line = "That’s a save. On your real deck it goes to My STAK."
+			keep()
+		}
+	}
+	// C3 (owner, 2026-11-21: "also is not letting me click unsaved. just only saved"; lead ruling, finish brief 4c): a tap
+	// on the Saved chip unsaves - every card of that stock reads Save again, the real deck's Unsave haptic (its tick), the
+	// lead's line, and the draft keeps the new set. Nothing reaches My STAK either way. Supersedes the 2026-11-15
+	// one-way ruling for this practice deck only; a Profile retake's chip stays inert.
+	val practiceUnsave: (DeckCard) -> Unit = { card ->
+		touch()
+		if (card.symbol in saved) {
+			saved = saved - card.symbol
+			com.stak.demo.ui.components.StakHaptics.tick(view)
+			line = "Unsaved. On your real deck it leaves My STAK."
 			keep()
 		}
 	}
@@ -250,11 +263,20 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 							// queued snapTo can lag the finger on starved frames.
 							var dragTotal = 0f
 							var maxVel = 0f
-							detectVerticalDragGestures(
+							// M6 (owner, 2026-11-21: "All of them" to option 7, "Flicks keep your finger's speed on the Discover
+							// deck"; finish brief 5): the practice swipe is Discover's swipe (user, 2026-09-07), so it carries
+							// the finger's release speed the same way - DeckFling for the fly-off, StakSpring for the way back.
+							// The commit rule below is unchanged.
+							// A2 (lead ruling, finish brief 5e, 2026-11-22; review G5): as Discover's deck, the release comes from the
+							// shared DragLift, which sees the lift (detectVerticalDragsWithLift): a practice swipe that stopped and
+							// rested before the finger lifted lets go with no speed and is no fling (DeckFling.flung).
+							detectVerticalDragsWithLift(
 								onDragStart = { dragTotal = 0f; maxVel = 0f },
-								onDragEnd = {
+								onDragEnd = { lift ->
 									val committed = dragTotal
-									val flung = maxVel > 1.2f
+									val flung = com.stak.demo.ui.discover.DeckFling.flung(maxVel, lift.rested)
+									// Down positive, px/s; none after a rest (A2).
+									val release = lift.velocity(viewConfiguration.maximumFlingVelocity).y
 									scope.launch {
 										val commitPx = with(density) { (110 * u2).dp.toPx() }
 										// Commit on distance OR on a fling - a fast short
@@ -279,12 +301,17 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 											// finished - pick the alpha up from the reveal.
 											frontFade.snapTo((committed / commitPx).coerceIn(0f, 1f))
 											launch { frontFade.animateTo(1f, tween(120, easing = EaseOut)) }
-											launch { flyOffset.animateTo(with(density) { (500 * u2).dp.toPx() }, tween(280, easing = EaseOut)) }
+											// M6: on at the finger's speed, never slower than the authored 280 / 300 (DeckFling); I-09's
+											// deck part: under Reduce Motion the ghost fades where it is, as Discover's.
+											val flyTo = with(density) { (500 * u2).dp.toPx() }
+											val flyMillis = com.stak.demo.ui.discover.DeckFling.flyMillis(remainingPx = flyTo - committed, releasePxPerMs = release / 1000f)
+											if (!reduceMotionNow) launch { flyOffset.animateTo(flyTo, tween(flyMillis, easing = EaseOut)) }
 											launch { enter.animateTo(1f, tween(200, easing = EaseOut)) }
-											flyFade.animateTo(0f, tween(300, easing = EaseOut))
+											flyFade.animateTo(0f, tween(com.stak.demo.ui.discover.DeckFling.fadeMillis(flyMillis), easing = EaseOut))
 											flyingCard = null
 										} else {
-											topOffset.animateTo(0f, tween(180))
+											// M6: the critically damped M1 spring with the speed toward rest - was tween(180).
+											topOffset.animateTo(0f, com.stak.demo.ui.components.StakSpring.spec(), com.stak.demo.ui.components.StakSpring.returnVelocity(topOffset.value, release))
 										}
 									}
 								},
@@ -310,8 +337,11 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 						},
 				) {
 					val commitPx = with(density) { (110 * u2).dp.toPx() }
+					// Z8 (lead ruling, finish brief 5d, 2026-11-22): the two slabs come from the decoded-bitmap cache - a start
+					// that is signed out prepares them once the splash has gone and holds them until the onboarding ends. The
+					// same BitmapPainter painterResource gave.
 					Image(
-						painter = painterResource(R.drawable.tutorial_card_googl),
+						painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.tutorial_card_googl),
 						contentDescription = null,
 						modifier = Modifier.offset(x = (33.5 * u).dp, y = 0.dp).size((238.75 * u).dp, (290.75 * u).dp),
 					)
@@ -319,7 +349,7 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 					// next card at the SAME authored geometry (Discover's rule), so
 					// the queue always tells the truth.
 					Image(
-						painter = painterResource(R.drawable.tutorial_card_aapl),
+						painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.tutorial_card_aapl),
 						contentDescription = null,
 						modifier = Modifier
 							.offset(x = (15.5 * u).dp, y = (21 * u).dp)
@@ -333,6 +363,8 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 						saved = DECK[(swiped + 1) % 3].symbol in saved,
 						u = u2,
 						rows = rows,
+						// X6 (lead, finish brief 5, 2026-11-22): the practice deck's chips never speak of My STAK.
+						chipWords = com.stak.demo.ui.discover.SaveChipWords.PRACTICE,
 						modifier = Modifier
 							.align(Alignment.TopCenter)
 							.offset(y = (21 * u).dp)
@@ -345,13 +377,18 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 					)
 					FrontDeckCard(
 						card = DECK[swiped % 3],
-						// P5 (owner pick, 2026-11-16): Save answers, one way (no onUnsave: a Saved chip has no tap
-						// target - the 2026-11-15 ruling keeps the tutorial's chip one-way). Nothing reaches My STAK.
-						// In a Profile retake the chip stays inert, as before.
+						// P5 (owner pick, 2026-11-16): Save answers; C3 (2026-11-21): Saved answers too, unsaving. Nothing
+						// reaches My STAK. In a Profile retake the chip stays inert, as before (no onUnsave: a Saved chip
+						// would have no tap target there).
 						onSave = if (retake) ({}) else ({ practiceSave(DECK[swiped % 3]) }),
+						onUnsave = if (retake) null else ({ practiceUnsave(DECK[swiped % 3]) }),
 						saved = DECK[swiped % 3].symbol in saved,
 						u = u2,
 						rows = rows,
+						// X6 (lead, finish brief 5, 2026-11-22: "the practice deck's Save/Saved chip tells screen readers only
+						// "Save" / "Saved" (and the unsave action as "Unsave"), never "My STAK""): its own words, not
+						// Discover's "Save to My STAK" / "Remove from My STAK".
+						chipWords = com.stak.demo.ui.discover.SaveChipWords.PRACTICE,
 						modifier = Modifier
 							.align(Alignment.TopCenter)
 							.offset(y = (47.5 * u).dp)
@@ -378,6 +415,7 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 							saved = ghost.symbol in saved,
 							u = u2,
 							rows = rows,
+							chipWords = com.stak.demo.ui.discover.SaveChipWords.PRACTICE,
 							modifier = Modifier
 								.align(Alignment.TopCenter)
 								.offset(y = (47.5 * u).dp)
@@ -389,7 +427,8 @@ fun SwipeTutorialScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 				Spacer(modifier = Modifier.size((9 * u).dp))
 				// The hint and the guide voice share one slot (P3 + P4): after the first swipe or Save the hint fades
 				// (150 ms) and the STAK mark speaks in its place, centred; two lines grow into the free space under it.
-				val hintGone = swiped > 0 || saved.isNotEmpty()
+				// Gone for good once the mark has spoken: an unsave (C3) can empty `saved` again under its line.
+				val hintGone = swiped > 0 || saved.isNotEmpty() || line.isNotEmpty()
 				val hintAlpha = remember { Animatable(if (hintGone) 0f else 1f) }
 				LaunchedEffect(hintGone) {
 					if (hintGone) {

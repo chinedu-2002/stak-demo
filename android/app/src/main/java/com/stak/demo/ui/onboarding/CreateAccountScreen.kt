@@ -110,9 +110,9 @@ fun CreateAccountScreen(onBack: () -> Unit, onCreateAccount: () -> Unit, onSignI
 						color = StakColors.TextPrimary,
 					)
 					Text(
-						// P13 (owner pick, 2026-11-16): the account now comes after the quiz and the plan (was "Enter your
-						// details below to continue").
-						text = "Save your taste and plan to your account.",
+						// The authored subtitle again (owner, 2026-11-21; lead ruling C5, finish brief 4c): the account step is
+						// back before the onboarding, so P13's "Save your taste and plan to your account." left with P13.
+						text = "Enter your details below to continue",
 						style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 						color = Auth.SubtitleGray,
 					)

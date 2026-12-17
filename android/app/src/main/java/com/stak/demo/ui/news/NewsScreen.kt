@@ -71,10 +71,26 @@ internal object News {
  * Mood row, the teal TODAY'S BRIEF carousel card with pager dots, the
  * two-tile story grid, and the For You / Markets card lists. The tab
  * bar comes from the MainShell.
+ * `scrollToTop`: MainShell's re-tap count (M8, owner 2026-11-21; finish brief 5) - a re-tap of the News tab scrolls the
+ * listing back to its top.
  */
 @Composable
-fun NewsScreen(onOpenArticle: (String) -> Unit) {
+fun NewsScreen(onOpenArticle: (String) -> Unit, scrollToTop: Int = 0) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// M8: the listing's scroll, named so a re-tap of the tab can bring it back to the top.
+	val scroll = rememberScrollState()
+	com.stak.demo.ui.components.ScrollToTopOnRetap(scrollToTop, scroll)
+	// Z8 (lead ruling, finish brief 5d, 2026-11-22: "Prepare the article poster off the main thread when the News tab first
+	// opens"): the article page's bundled poster is decoded on the picture cache's background thread from here, so a
+	// story opened from this tab does not start its push with that decode (StakBitmapPlan.NEWS). Once the cache has it,
+	// later openings of the tab find nothing to do.
+	val resources = androidx.compose.ui.platform.LocalContext.current.resources
+	LaunchedEffect(Unit) {
+		com.stak.demo.ui.components.StakBitmaps.prefill(
+			resources,
+			com.stak.demo.ui.components.StakBitmapPlan.Launch(first = emptyList(), later = com.stak.demo.ui.components.StakBitmapPlan.NEWS),
+		)
+	}
 	// Designer's call (2026-08-22): the search icon opens a search bar that
 	// word-matches the news content; the list is empty when nothing matches.
 	var searching by rememberSaveable { mutableStateOf(false) }
@@ -91,7 +107,7 @@ fun NewsScreen(onOpenArticle: (String) -> Unit) {
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxWidth()
-				.verticalScroll(rememberScrollState())
+				.verticalScroll(scroll)
 				.padding(horizontal = (20 * u).dp),
 		) {
 			// The header scrolls with the content like Home's top nav (user, 2026-09-14:

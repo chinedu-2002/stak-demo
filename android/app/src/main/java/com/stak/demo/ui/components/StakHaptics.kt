@@ -21,14 +21,14 @@ import android.view.View
  * practice buy that filled, a sell that went through; iOS .success.
  *
  * The onboarding feel pass (P1, owner pick 2026-11-16, "all"; at most one per action, none on Continue, Back or a
- * navigation tap): [select] - choosing a brand, a Goal or Risk card, a Quick check answer, a plan goal or a risk
- * style, and flipping a permission toggle; iOS .selection. [tick] also marks the last taste bar landing and a wrong
- * Quick check answer. [confirm] also marks the practice deck's Save and a verified email. [success] also marks a
- * right Quick check answer, the You're all set ring closing and "Daily goal done" (that swipe's success replaces
- * its tick).
+ * navigation tap): [select] - choosing a brand, a Goal or Risk card, a plan goal or a risk style, and flipping a
+ * permission toggle; iOS .selection. [tick] also marks the last taste bar landing and the practice deck's Unsave (the
+ * deck's own Unsave tick; lead ruling C3, 2026-11-21). [confirm] also marks the practice deck's Save and a verified
+ * email. [success] also marks "Daily goal done" (that swipe's success replaces its tick); the You're all set ring it
+ * marked too went with that page (Y1, owner 2026-11-22; finish brief 5d).
  */
 internal object StakHaptics {
-	/** A light selection tick (the platform's clock tick): choosing a brand, an answer card, a Quick check answer, a plan goal or a risk style; flipping a permission toggle (P1, owner, 2026-11-16). iOS .sensoryFeedback(.selection). */
+	/** A light selection tick (the platform's clock tick): choosing a brand, an answer card, a plan goal or a risk style; flipping a permission toggle (P1, owner, 2026-11-16). iOS .sensoryFeedback(.selection). */
 	fun select(view: View) {
 		view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
 	}

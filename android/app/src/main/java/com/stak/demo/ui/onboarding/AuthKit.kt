@@ -4,7 +4,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -116,7 +118,9 @@ internal fun BoxScope.AuthWatermark() {
 	// baked into the asset. Fitted pose: 364u square, center 185.6/582.2,
 	// no rotation. Top-anchored so taller devices don't sink it.
 	Image(
-		painter = painterResource(R.drawable.auth_watermark),
+		// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): a signed-out launch's splash decodes it ahead,
+		// off the main thread, for the Create account page it dissolves into (StakBitmaps).
+		painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.auth_watermark),
 		contentDescription = null,
 		modifier = Modifier
 			.size((364 * u).dp)
@@ -125,27 +129,49 @@ internal fun BoxScope.AuthWatermark() {
 	)
 }
 
-/** 40dp #192238 circle with the #AEAEAE back chevron. */
+/**
+ * The smallest tap area of the back circle, each way (M10: owner, 2026-11-21, "All of them" to the lead's option 10,
+ * "A bigger tap area for the back button, without changing how it looks"; finish brief 5): 48 dp.
+ */
+internal const val BACK_TARGET_MIN_DP = 48
+
+/**
+ * 40dp #192238 circle with the #AEAEAE back chevron.
+ * M10 (owner, 2026-11-21; finish brief 5): the circle is drawn as before, 40u, and an invisible box centred on it - at
+ * least [BACK_TARGET_MIN_DP] square, the circle's own 40u where that is larger - takes the tap. requiredSizeIn lets the
+ * box overhang the circle's box, so nothing moves (the Undo pill's pattern, SaveUndo.kt). The press still fades the
+ * chevron alone, through the shared interaction source, as when the circle itself was the clickable; screen readers
+ * hear the box as "Back, button". Mirrors ios AuthBackCircle (Onboarding/AuthKit.swift).
+ */
 @Composable
 internal fun AuthBackCircle(onClick: () -> Unit, modifier: Modifier = Modifier) {
 	val u = figmaUnit()
+	val press = remember { MutableInteractionSource() }
 	Box(
 		modifier = modifier
 			.size((40 * u).dp)
-			.background(Auth.NavCircle, CircleShape)
-			.clickable(
-				interactionSource = remember { MutableInteractionSource() },
-				indication = com.stak.demo.ui.theme.PressDim,
-				// "Back, button" for screen readers on every pushed page (owner, 2026-11-15, round 2).
-				role = androidx.compose.ui.semantics.Role.Button,
-				onClick = onClick,
-			),
+			.background(Auth.NavCircle, CircleShape),
 		contentAlignment = Alignment.Center,
 	) {
 		Image(
 			painter = painterResource(R.drawable.ic_back_chevron),
-			contentDescription = "Back",
-			modifier = Modifier.size((22 * u).dp),
+			// The tap box below speaks for the circle.
+			contentDescription = null,
+			modifier = Modifier.size((22 * u).dp).indication(press, com.stak.demo.ui.theme.PressDim),
+		)
+		Box(
+			modifier = Modifier
+				.matchParentSize()
+				.requiredSizeIn(minWidth = BACK_TARGET_MIN_DP.dp, minHeight = BACK_TARGET_MIN_DP.dp)
+				.fillMaxSize()
+				.semantics { contentDescription = "Back" }
+				.clickable(
+					interactionSource = press,
+					indication = null,
+					// "Back, button" for screen readers on every pushed page (owner, 2026-11-15, round 2).
+					role = androidx.compose.ui.semantics.Role.Button,
+					onClick = onClick,
+				),
 		)
 	}
 }

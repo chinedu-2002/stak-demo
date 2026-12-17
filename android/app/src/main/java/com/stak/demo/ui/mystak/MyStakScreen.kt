@@ -78,10 +78,15 @@ private val CtaGradient = Brush.verticalGradient(
  * the performance summary (chart, range pills, best/worst), the
  * Breakdown allocation donut with sector bars, and the teal
  * "More like your STAK" Discover banner. Tab bar via MainShell.
+ * `scrollToTop`: MainShell's re-tap count (M8, owner 2026-11-21; finish brief 5) - a re-tap of the My STAK tab scrolls
+ * the page back to its top.
  */
 @Composable
-fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit) {
+fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit, scrollToTop: Int = 0) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// M8: the page's scroll, named so a re-tap of the tab can bring it back to the top.
+	val scroll = rememberScrollState()
+	com.stak.demo.ui.components.ScrollToTopOnRetap(scrollToTop, scroll)
 	Column(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		Column(
 			horizontalAlignment = Alignment.CenterHorizontally,
@@ -89,7 +94,7 @@ fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit)
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxWidth()
-				.verticalScroll(rememberScrollState())
+				.verticalScroll(scroll)
 				.padding(horizontal = (20 * u).dp),
 		) {
 			// The header scrolls with the content like Home's top nav (user, 2026-09-14:
@@ -398,7 +403,9 @@ private fun PortfolioSummary() {
 		val series = RANGE_SERIES[range]
 		if (series == null && demo) {
 			Image(
-				painter = painterResource(R.drawable.ms_chart_line),
+				// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): the chart line and the donut below come
+				// from the decoded-bitmap cache (StakBitmaps), not decoded again on every entry to the tab.
+				painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.ms_chart_line),
 				contentDescription = null,
 				contentScale = ContentScale.Fit,
 				modifier = chartModifier,
@@ -481,7 +488,7 @@ private fun AllocationCard() {
 			modifier = Modifier.semantics { heading() },
 		)
 		if (com.stak.demo.ui.Session.demoAccount) {
-			Image(painterResource(R.drawable.ms_donut), null, modifier = Modifier.size((150 * u).dp))
+			Image(com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.ms_donut), null, modifier = Modifier.size((150 * u).dp))
 			Column(verticalArrangement = Arrangement.spacedBy((12 * u).dp), modifier = Modifier.fillMaxWidth()) {
 				SectorBar("Tech & AI", "42% · 6 stocks", Teal, (132 * u).dp)
 				SectorBar("Finance", "21% · 3 stocks", Color(0xFF7AB3F0), (66 * u).dp)

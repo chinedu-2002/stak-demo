@@ -68,6 +68,18 @@ fun ProfileScreen(
 	 * live account's wipe is StakRoot's, once the server has deleted it (AuthSession.ended).
 	 */
 	onAccountDeleted: () -> Unit = {},
+	/**
+	 * J1 (= W13; owner, 2026-12-16: "Fix first, then commit" - "Fix the log-out bug in both apps"; lead, finish brief 5j;
+	 * walk 7c's G/w3: two quick taps at the top edge of Edit profile's Save changes signed the account out - the second
+	 * landed on this page's Log out, which the pop had just uncovered): may a control on this page that acts at once - it
+	 * does its work here instead of pushing a page - act now? The nav host's mayPop (BackRest.answers, R1): on the hub a
+	 * pop has just uncovered, such a control waits for the same rest as Back, until that pop has played out; a tap after
+	 * that, or on a hub reached by a push, acts as before. Asked by Delete account's line (it unfolds its confirmation in
+	 * place), Delete my account (it deletes the account), Terms of service and Privacy policy (each opens the browser);
+	 * Log out asks it in the nav host. The YOUR STAK and ACCOUNT rows that open a page and the Edit link push a page,
+	 * single-top, and do not ask (brief 5j).
+	 */
+	mayAct: () -> Boolean = { true },
 ) {
 	val u = figmaUnit()
 	val context = LocalContext.current
@@ -128,7 +140,8 @@ fun ProfileScreen(
 			}
 			SectionLabel("YOUR STAK")
 			ProfileCard {
-				ProfileRow(label = "Taste & risk profile", value = ProfileTaste.summary(), onClick = onOpenTasteRisk)
+				// "Taste & risk", the page it opens (owner, 2026-11-21: "is best to shorten the words"; was "Taste & risk profile").
+				ProfileRow(label = "Taste & risk", value = ProfileTaste.summary(), onClick = onOpenTasteRisk)
 				// Live from the shared paper portfolio (product audit, 2026-09-05).
 				ProfileRow(label = "Paper portfolio", value = PaperPortfolio.wholeUsd(PaperPortfolio.portfolioValue), onClick = onOpenPortfolio)
 				ProfileRow(label = "Leaderboard rank", value = PaperPortfolio.weekRank?.let { "#$it this week" } ?: "Unranked", onClick = onOpenLeaderboard)
@@ -137,8 +150,9 @@ fun ProfileScreen(
 			ProfileCard {
 				ProfileRow(label = "Notifications", icon = R.drawable.ic_prof_bell) { onOpenSetting(SettingsKind.NOTIFICATIONS) }
 				ProfileRow(label = "Contact support", icon = R.drawable.ic_prof_support) { onOpenSetting(SettingsKind.HELP) }
-				ProfileRow(label = "Terms of service", icon = R.drawable.ic_prof_terms) { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(TERMS_URL))) } }
-				ProfileRow(label = "Privacy policy", icon = R.drawable.ic_prof_privacy) { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) } }
+				// J1 (finish brief 5j): the two rows that open the browser act at once - each waits for the rest (mayAct).
+				ProfileRow(label = "Terms of service", icon = R.drawable.ic_prof_terms) { if (mayAct()) runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(TERMS_URL))) } }
+				ProfileRow(label = "Privacy policy", icon = R.drawable.ic_prof_privacy) { if (mayAct()) runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) } }
 			}
 			// Log out (1:5708): the hairline button. Its authored teal drop-shadow stack casts from a
 			// fill-less shape, so Figma renders nothing under it - no glow (verified 2026-09-05).
@@ -158,6 +172,7 @@ fun ProfileScreen(
 			}
 			// Delete account (1:5710): Geist Medium 13 red at 85%; a tap unfolds the confirmation the
 			// FigJam App settings page carried (2026-09-14) - the wipe itself is unchanged.
+			// J1 (finish brief 5j): that unfolding is in place, so the tap waits for the rest (mayAct); so does the wipe below.
 			Text(
 				text = "Delete account",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (13 * u).sp, lineHeight = (17 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
@@ -166,7 +181,7 @@ fun ProfileScreen(
 				modifier = Modifier
 					.fillMaxWidth()
 					.alpha(0.85f)
-					.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim) { confirmDelete = !confirmDelete },
+					.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim) { if (mayAct()) confirmDelete = !confirmDelete },
 			)
 			AnimatedVisibility(visible = confirmDelete) {
 				Column(
@@ -190,6 +205,8 @@ fun ProfileScreen(
 							.alpha(if (deleting) 0.5f else 1f)
 							.background(Color(0x33E5484D))
 							.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim, enabled = !deleting) {
+								// J1 (finish brief 5j): a tap the rest refuses deletes nothing and starts nothing.
+								if (!mayAct()) return@clickable
 								if (com.stak.demo.ui.live.League.isLive) {
 									// Decision O9 (owner, 2026-11-16; design 10.3): a live account's Delete also deletes the server
 									// account (DELETE /api/me) first; if that fails nothing is wiped, the account stays signed in and
@@ -199,7 +216,7 @@ fun ProfileScreen(
 									scope.launch {
 										val failed = com.stak.demo.ui.live.LiveAuth.deleteServerAccount()
 										// Gone on the server - by this call, or by an earlier one whose answer was lost (lead ruling L3,
-										// 2026-11-16): no failure to report. StakRoot wipes the phone and opens 01 Welcome
+										// 2026-11-16): no failure to report. StakRoot wipes the phone and opens Create account
 										// (AuthSession.ended), and the button stays gated until this page leaves.
 										if (failed != null) {
 											deleting = false

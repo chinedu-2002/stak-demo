@@ -307,7 +307,7 @@ internal fun GuideVoice(text: String, modifier: Modifier = Modifier, centered: B
 	}
 }
 
-/** The voice's circle: #181F30, a 1u teal-40% rim inside it, the STAK mark at its centre (32u/18u; the Quick check's 24u/14u). */
+/** The voice's circle: #181F30, a 1u teal-40% rim inside it, the STAK mark at its centre (32u/18u). */
 @Composable
 internal fun VoiceMark(size: Float, mark: Float, modifier: Modifier = Modifier) {
 	val u = figmaUnit()
@@ -389,7 +389,8 @@ internal fun Modifier.rise(state: RiseState, u: Float): Modifier = graphicsLayer
 }
 
 /**
- * The ring (P8 today's dot, P11 You're all set, P12 and P9 the Discover pills): a [track] circle and an [arc] from
+ * The ring (P8 today's dot, P12 and P9 the Discover pills; P11's You're all set drew one until that page was removed -
+ * Y1, owner 2026-11-22): a [track] circle and an [arc] from
  * 12 o'clock with round caps, the stroke's outer edge on the box edge - Discover's deck-ring colours. Nothing of the
  * arc is drawn at 0, so a ring about to draw shows no cap dot.
  */

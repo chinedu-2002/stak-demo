@@ -33,7 +33,11 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
+import kotlin.math.roundToInt
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -101,6 +105,43 @@ internal data class StakFit(
 	 */
 	fun splashRunsPast(large: Boolean): Boolean = large && frameNarrowerThanWindow
 
+	/**
+	 * Does the page the 00 Splash dissolves into paint a navy ground across the frame beside its column while the splash
+	 * is up ([splashUp]: LocalSplashBleed's value)? Only on a large screen's two-column frame ([wide], [splashRunsPast]),
+	 * where the ball runs past its column into navy that is still inside the frame. There the arriving page's opaque
+	 * column covered the ball inside the column at the page's own fade-in rate, but nothing covered it beside the column,
+	 * so there it showed at the splash's fade alone - inside the column its square: walk 4's D1 measured 0.57 against
+	 * 0.33 of its strength at about 100 ms, a seam at the column's edge for about 100-270 ms of every Splash -> Home on a
+	 * tablet. With the ground both are covered at one rate (lead ruling D18, finish brief 4b, 2026-11-21). The flow and
+	 * lock pages already paint it (a wide phonePage's PhoneColumn), so the shell (MAIN, no phonePage) asks this; at rest
+	 * it paints nothing. Never on a phone ([large] false): not a pixel changes there. Not on a one-column frame (a tablet
+	 * held upright, S6): its side areas lie outside the frame, beyond the arriving page's own box, where a page cannot
+	 * draw while it fades - from Android 6 a translucent alpha clips a view to its bounds unless it renders without
+	 * overlap (View.setAlpha), and Compose's fade layers keep overlap on (CompositingStrategy.Auto). The same clip takes
+	 * the leaving splash's own overflow away at the column's edge from the fade's first translucent frame, so there the
+	 * dissolve shows no brighter band but the old cut through the ball for its 350 ms (read in the API 35 and Compose
+	 * 1.7.2 sources, 2026-11-21, not yet seen on a device).
+	 * Mirrors ios SplashSideGround (StakWindow.swift): there the shell, the lock gate and the flow arriving from the iPad
+	 * splash fade as one layer, and a one-column iPad also gets navy beside its frame. Platform difference (open,
+	 * 2026-11-21): on a tablet held upright iOS fades the ball evenly across the column's edge, android cuts it there for
+	 * the dissolve's 350 ms - a question for the lead (review of round 4b).
+	 * Settled by X2 (lead, finish brief 5, 2026-11-22: "iOS now fades it evenly. Make Android match"): on that frame the
+	 * splash fades itself and StakWindow paints the veil beside it ([splashFadesItself], LocalSplashVeil).
+	 */
+	fun splashSideGround(large: Boolean, splashUp: Boolean): Boolean = splashUp && wide && splashRunsPast(large)
+
+	/**
+	 * Does the 00 Splash fade ITSELF in its 350 ms dissolve, with StakWindow's navy veil beside the frame meanwhile (X2,
+	 * lead, finish brief 5, 2026-11-22; round 4b's finding)? On a large screen's ONE-column frame narrower than the window
+	 * (a tablet held upright, S6), where the glass ball runs past the frame itself ([splashRunsPast], not [wide]). The
+	 * NavHost's fade puts the page on a translucent layer as wide as the page, which clipped that run-past part away at
+	 * the dissolve's first frame (the old cut for 350 ms); the splash's own alpha on each thing it draws keeps it whole,
+	 * and the veil - navy at the arriving page's rate - fades it as the arriving page fades the rest: beside the frame and
+	 * inside it alike, (1 - e) squared, as ios SplashSideGround does. A two-column frame keeps the NavHost's fade and
+	 * [splashSideGround]; a phone never asks (no LocalSplashBleed), so not a pixel changes there.
+	 */
+	fun splashFadesItself(large: Boolean): Boolean = splashRunsPast(large) && !wide
+
 	companion object {
 		/** Outside StakWindow (nothing composes there today): a phone, never wide. */
 		val Phone = StakFit(u = Float.NaN, wide = false, frameWidth = 0.dp, columnWidth = 0.dp, windowWidth = 0.dp, windowHeight = 0.dp, frameHeight = 0.dp)
@@ -146,8 +187,20 @@ internal val LocalWindowLayer = staticCompositionLocalOf<MutableState<(@Composab
  * would have (PhoneColumn). Provided on a large screen only: on a phone it is null, so the splash's column and the
  * frame clip as they always did - a phone under "shrink", whose frame is narrower than the window, keeps the cut at
  * its column's edge ("phones unchanged"; parity check, 2026-11-21). Null outside StakWindow too.
+ * The shell (MainShell) reads it as well: while it is true the shell paints a navy ground across a two-column frame's
+ * side areas, so the Splash -> Home dissolve fades the ball there at the column's rate (StakFit.splashSideGround; lead
+ * ruling D18, 2026-11-21).
  */
 internal val LocalSplashBleed = staticCompositionLocalOf<MutableState<Boolean>?> { null }
+
+/**
+ * X2 (lead, finish brief 5, 2026-11-22): while the 00 Splash fades itself (StakFit.splashFadesItself: a large screen's
+ * one-column frame narrower than the window), its page puts its own fade's alpha here - the State, read only where it
+ * is drawn - and StakWindow paints navy over the window beside the frame at 1 minus that alpha: the arriving page's own
+ * fade-in, on the same clock, so the glass ball's run-past part leaves as the arriving page covers the rest of it. Navy
+ * on the navy beside the frame: it never shows at rest. Provided on a large screen only; null on a phone.
+ */
+internal val LocalSplashVeil = staticCompositionLocalOf<MutableState<androidx.compose.runtime.State<Float>?>?> { null }
 
 /**
  * The app's root (MainActivity.setContent): measures the window, provides u, and draws the app in its centred
@@ -188,8 +241,13 @@ internal fun StakWindow(content: @Composable () -> Unit) {
 		}
 		val layer = remember { mutableStateOf<(@Composable () -> Unit)?>(null) }
 		val splashBleed = remember { mutableStateOf(false) }
+		val splashVeil = remember { mutableStateOf<androidx.compose.runtime.State<Float>?>(null) }
 		// The splash bleeds on a large screen only (StakFit.splashRunsPast): a phone gets none and clips as before.
-		CompositionLocalProvider(LocalFigmaUnit provides fit.u, LocalStakFit provides fit, LocalWindowLayer provides layer, LocalSplashBleed provides (if (large) splashBleed else null)) {
+		CompositionLocalProvider(
+			LocalFigmaUnit provides fit.u, LocalStakFit provides fit, LocalWindowLayer provides layer,
+			LocalSplashBleed provides (if (large) splashBleed else null),
+			LocalSplashVeil provides (if (large) splashVeil else null),
+		) {
 			Box(
 				modifier = Modifier
 					.align(Alignment.TopCenter)
@@ -219,6 +277,24 @@ internal fun StakWindow(content: @Composable () -> Unit) {
 					// is left - nothing, under a taskbar. Without a band (every phone) no modifier is added.
 					.then(if (fit.bottomBlock > 0.dp) Modifier.consumeWindowInsets(PaddingValues(bottom = fit.bottomBlock)) else Modifier),
 			) { content() }
+			// X2 (lead, finish brief 5, 2026-11-22): the veil beside a one-column frame while the splash fades itself
+			// (LocalSplashVeil). Composed with the splash's page, it paints from the dissolve's first frame on; the alpha is
+			// read in the draw block alone, so each frame redraws this box and recomposes nothing. The frame's edges are its
+			// own pixels: Alignment.TopCenter rounds the free width's half as PreSplashPlacement.centred does.
+			splashVeil.value?.let { fade ->
+				Box(
+					modifier = Modifier.fillMaxSize().drawBehind {
+						val alpha = 1f - fade.value
+						if (alpha > 0f) {
+							val frame = fit.frameWidth.roundToPx()
+							val left = com.stak.demo.ui.onboarding.PreSplashPlacement.centred(size.width.roundToInt(), frame)
+							val right = left + frame
+							drawRect(StakColors.Bg, topLeft = Offset.Zero, size = Size(left.toFloat(), size.height), alpha = alpha)
+							drawRect(StakColors.Bg, topLeft = Offset(right.toFloat(), 0f), size = Size(size.width - right, size.height), alpha = alpha)
+						}
+					},
+				)
+			}
 			layer.value?.invoke()
 		}
 	}

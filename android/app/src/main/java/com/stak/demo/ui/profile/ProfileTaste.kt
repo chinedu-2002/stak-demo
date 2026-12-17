@@ -10,8 +10,27 @@ import com.stak.demo.ui.onboarding.TasteModel
  * onboarding answers through TasteModel. Mirrors ios Profile/ProfileTaste.swift.
  */
 internal object ProfileTaste {
-	/** The hub's YOUR STAK line: the strongest taste chip in sentence case · the risk style's lead word ("Tech curious · Growth"). */
-	fun summary(): String = sentence(chips().first()) + " · " + riskLabel().substringBefore('-').substringBefore(' ')
+	/**
+	 * The hub's YOUR STAK line, kept short (owner, 2026-11-21, on "Taste & risk profileConsumer brands · Conservative"
+	 * running together: "this is rubbish. is best to shorten the words"): the strongest taste in a word or two · the risk
+	 * style's lead word ("Tech · Growth", "Consumer · Conservative"); a word both halves share shows once ("Growth").
+	 */
+	fun summary(): String {
+		val taste = shortTaste(chips().first())
+		val risk = riskLabel().substringBefore('-').substringBefore(' ')
+		return if (taste.equals(risk, ignoreCase = true)) taste else "$taste · $risk"
+	}
+
+	/** A taste chip's short form for the hub line (owner, 2026-11-21); the Taste & risk page keeps the chips whole. */
+	internal fun shortTaste(chip: String): String = when (chip) {
+		"Tech Curious" -> "Tech"
+		"High Growth" -> "Growth"
+		"Consumer Brands" -> "Consumer"
+		"Income Focused" -> "Income"
+		"Risk Aware" -> "Risk aware"
+		"Just Exploring" -> "Exploring"
+		else -> sentence(chip)
+	}
 
 	/** The YOUR TASTE chips - the persona's authored three, else the account's strongest tastes. */
 	fun chips(): List<String> =

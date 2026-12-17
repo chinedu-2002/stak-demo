@@ -63,9 +63,12 @@ private const val REVEAL_FILL_MS = 700
  * and come to rest at their exact Figma widths (owner, 2026-11-16: "this
  * should be animated"; supersedes the 2026-09-04 no-entry-animation note),
  * the Risk style chip ("Growth-Oriented" ›) and the "Let's go!" / Back CTAs.
+ * `isTop` (A-H2, lead ruling W8, finish brief 5h, 2026-12-15; the twin of ios U1 a): is this page the entry on top?
+ * The Risk style picker is shown only then (below). The NavHost's page passes the stack's own answer; the default
+ * keeps the picker as it was for any other caller.
  */
 @Composable
-fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
+fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit, isTop: Boolean = true) {
 	val u = figmaUnit()
 	// Product audit (2026-09-05): the Risk style row opens a picker sheet.
 	var showRisk by rememberSaveable { mutableStateOf(false) }
@@ -75,8 +78,8 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 	// Owner, 2026-11-16 ("this should be animated. i dont like how it is static"): the bars fill in one after
 	// another, each strength word fades in as its bar lands, and a light tick marks the end; at rest the card is
 	// the frame exactly. Reduce Motion (or animations off) shows the filled card at once. Saveable, so it plays
-	// once per visit: Back from Your plan (P8, owner pick 2026-11-16; was "Back from 08 Permissions") or a
-	// rotation does not replay it. Mirrors ios TasteRevealView.
+	// once per visit: Back from 08 Permissions (again since Your plan left the onboarding, lead ruling C2,
+	// 2026-11-21) or a rotation does not replay it. Mirrors ios TasteRevealView.
 	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
 	var revealed by rememberSaveable { mutableStateOf(reduceMotion) }
 	var settled by rememberSaveable { mutableStateOf(reduceMotion) }
@@ -259,7 +262,13 @@ fun TasteRevealScreen(onBack: () -> Unit, onLetsGo: () -> Unit) {
 			// Copy fix: 1:746 authors "Lets go!" -> "Let's go!" (exact-design audit 2026-09-04).
 			AuthCta(text = "Let's go!", onClick = onLetsGo)
 			AuthSecondaryButton(text = "Back", onClick = onBack)
-			if (showRisk) RiskStyleSheet(onDismiss = { showRisk = false })
+			// A-H2 (lead ruling W8, finish brief 5h, 2026-12-15): only while this page is the entry on top. The picker is a
+			// window of its own above the activity, so under the account lock's gate - which the re-lock pushes over this
+			// page in a retake, and which holds the page composed for its 350 ms - it stood above the gate, live: a row's tap
+			// below writes the risk style and saves it. Now it leaves the composition as the gate is pushed (no window above
+			// the gate, nothing to tap, the window's focus free for the gate's ask - A-H1) and, showRisk being kept, comes
+			// back when the unlock has put this page on top again, as it came back before.
+			if (showRisk && isTop) RiskStyleSheet(onDismiss = { showRisk = false })
 		}
 	}
 }

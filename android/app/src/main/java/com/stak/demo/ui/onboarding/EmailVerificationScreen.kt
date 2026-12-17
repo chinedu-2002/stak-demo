@@ -50,8 +50,8 @@ import kotlinx.coroutines.delay
  * error, and Resend re-arms a 30 s countdown. Google / Apple sign-ups skip
  * this step (the board's second Sign up edge). Mirrors ios
  * EmailVerificationView.swift.
- * P13 (owner pick, 2026-11-16): the quiz comes first now, so a verified code goes on to 08 Permissions (the route
- * wiring in StakNavHost decides it).
+ * A verified code goes on to 01 Welcome, the quiz's start, again (owner, 2026-11-21; lead ruling C5: P13 had sent it
+ * to 08 Permissions; the route wiring in StakNavHost decides it).
  * `onAccountGone` (finish brief 2, A6, 2026-11-16) is the live link page's alone: the account it waited on no longer
  * exists. The demo's code page below never calls it.
  */

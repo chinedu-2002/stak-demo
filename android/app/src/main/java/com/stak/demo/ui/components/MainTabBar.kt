@@ -41,6 +41,35 @@ enum class MainTab(val label: String, val activeIcon: Int, val inactiveIcon: Int
 }
 
 /**
+ * What a tap on the tab bar does (M8: owner, 2026-11-21, "All of them" to the lead's option 16, "Tap the tab you're
+ * already on to jump back to the top"; finish brief 5). Another tab: the switch, Instant (owner, 2026-08-23). The tab on
+ * show: its page scrolls back to the top - except Discover, which keeps its authored re-tap (1:2330 / 1:1796: a finished
+ * deck starts again). Mirrors ios MainTabsView (the tab bar's onSelect).
+ */
+internal enum class TabTap {
+	SWITCH, SCROLL_TO_TOP, RESET_DECK;
+
+	companion object {
+		fun of(selected: MainTab, tapped: MainTab): TabTap = when {
+			tapped != selected -> SWITCH
+			tapped == MainTab.Discover -> RESET_DECK
+			else -> SCROLL_TO_TOP
+		}
+	}
+}
+
+/**
+ * M8: a tab page's scroll back to its top, animated (ScrollState.animateScrollTo(0)), on each re-tap of its tab - each
+ * new [key] from MainShell. A page that appears with the count already raised does nothing: the effect acts only on a
+ * count it saw change (the deck reset key's idiom, stak-codebase.md 11).
+ */
+@Composable
+internal fun ScrollToTopOnRetap(key: Int, scroll: androidx.compose.foundation.ScrollState) {
+	val start = remember { key }
+	androidx.compose.runtime.LaunchedEffect(key) { if (key != start) scroll.animateScrollTo(0) }
+}
+
+/**
  * CHINEDU tab bar (Home Main 1:1220 / News listing 1:1352) — 86px
  * #060c1d, five 24px icons with Inter 12 white labels, gap 28. Active
  * tabs use their filled/bright glyph; switching is the prototype's

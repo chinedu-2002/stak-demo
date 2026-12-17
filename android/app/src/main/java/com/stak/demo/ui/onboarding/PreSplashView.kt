@@ -39,6 +39,9 @@ import kotlin.math.roundToInt
  * subtitle +2 at 411x914 dp; mark +1.5, title +2 at 360x640 dp). The views keep their gravity for the first pass;
  * [onLayout] then puts each one at the x [PreSplashPlacement] works out, level by level as StakWindow, its phone
  * column and SplashScreen place theirs. No size, offset, scale or pivot changed.
+ * X3 (lead, finish brief 5, 2026-11-22) then took the canvas' pivot and scale from Compose's own arithmetic as well -
+ * half the rounded canvas and the fit's unit (PreSplashPlacement.canvasPivotX, canvasScale) - so the two frames match
+ * to the bit, not to a few hundredths of a pixel.
  *
  * On a large screen's window wider than the phone column - a tablet, an open foldable - the glass ball runs past
  * the column's edge into the navy beside it, whole, until the window's edge clips it (owner, 2026-11-21: "Let it run
@@ -79,7 +82,10 @@ class PreSplashView(context: Context) : FrameLayout(context) {
 
 	private val canvas = FrameLayout(context).apply {
 		layoutParams = LayoutParams(ipx(390.0), ipx(844.0), Gravity.TOP or Gravity.CENTER_HORIZONTAL)
-		pivotX = px(390.0) / 2f
+		// Half the canvas as laid out, in whole pixels - the pivot Compose's TransformOrigin(0.5f, 0f) takes from the
+		// canvas node's rounded width (X3, lead, finish brief 5, 2026-11-22). px(390)/2 stood here: at density 2.625 the
+		// canvas is 1024 px and that pivot 511.875, so this frame sat 0.007-0.030 px left of the Compose frame.
+		pivotX = PreSplashPlacement.canvasPivotX(ipx(390.0))
 		pivotY = 0f
 
 		// Glass ball — 394 square rotated 48.43°, top-left (183.8, 23).
@@ -114,13 +120,16 @@ class PreSplashView(context: Context) : FrameLayout(context) {
 		val activity = context as? Activity
 		val large = activity != null && StakOrientation.largeScreen(activity)
 		val block = if (large) StakOrientation.bottomBlockPx(this) ?: 0 else 0
-		val scale = minOf(w / px(390.0), StakOrientation.fittedHeightPx(h, block) / px(844.0))
-		canvas.scaleX = scale
-		canvas.scaleY = scale
 		// The frame and the phone column StakWindow will lay out in this window, from the same size and the same
-		// band: onLayout centres the canvas in them as Compose does (A2). Not read for the scale above.
+		// band: onLayout centres the canvas in them as Compose does (A2).
 		val measured = StakFit.of(w, h, density, block)
 		fit = measured
+		// The scale is that fit's own unit - the very float figmaUnit() hands SplashScreen (X3, lead, finish brief 5,
+		// 2026-11-22). min(w / px(390), fitted h / px(844)) stood here: the same number by arithmetic, but divided in
+		// another order, so it could land one ulp off Compose's - with the pivot, the last sub-pixel step of the hand-over.
+		val scale = PreSplashPlacement.canvasScale(measured)
+		canvas.scaleX = scale
+		canvas.scaleY = scale
 		// "Let it run past" (owner, 2026-11-21): on a large screen whose column is narrower than the window the
 		// canvas is not held to its box, so the glass ball runs on past the column to the window's edge, as
 		// SplashScreen draws it. A phone keeps the clip it always had, one under "shrink" too
@@ -186,6 +195,15 @@ internal object PreSplashPlacement {
 
 	/** A dp size in the px Compose lays it out at (Density.roundToPx: Math.round of dp x density). */
 	fun roundToPx(dp: Float, density: Float): Int = Math.round(dp * density)
+
+	/**
+	 * The canvas' pivot x: half its laid-out width in px, as Compose's TransformOrigin(0.5f, 0f) is half the canvas node's
+	 * rounded width (X3, lead, finish brief 5, 2026-11-22) - not half of 390 dp in unrounded px.
+	 */
+	fun canvasPivotX(canvasPx: Int): Float = canvasPx / 2f
+
+	/** The canvas' scale: the window fit's own unit, the float figmaUnit() hands SplashScreen (X3). */
+	fun canvasScale(fit: StakFit): Float = fit.u
 
 	/**
 	 * The splash canvas' left edge in the window, level by level as Compose reaches it:

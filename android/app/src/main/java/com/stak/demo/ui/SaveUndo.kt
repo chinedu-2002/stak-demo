@@ -2,6 +2,12 @@ package com.stak.demo.ui
 
 import android.os.Build
 import android.view.accessibility.AccessibilityManager
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -128,31 +134,45 @@ private val UndoTeal = Color(0xFF69B3CA)
  * outline bookmark 17u, gap 9u, "Removed from My STAK" (Geist Medium 12u, white), gap 16u, "Undo" (Geist
  * SemiBold 12u, #69B3CA). Undo is its own button with a 48dp hit area around the word that moves no glyph.
  * Screen readers hear the pill as a polite live region and reach Undo as a button. `visible` = false (the
- * account lock is up) hides it while its time keeps running. Mirrors ios StakDemo/SaveUndo.swift.
+ * account lock is up) hides it while its time keeps running. M7 (owner, 2026-11-21: "All of them" to option 15, "Soft
+ * fades instead of hard cuts inside pages: loading screens, the toast and the Undo pill"; lead, finish brief 5): it
+ * fades in over 150 ms and out over 200 ms ([UndoPillFade]); its 4 s and its place are unchanged. Mirrors ios
+ * StakDemo/SaveUndo.swift.
  */
 @Composable
 internal fun SaveUndoPill(visible: Boolean = true) {
-	val snapshot = SaveUndo.pending ?: return
+	val pending = SaveUndo.pending
 	val context = LocalContext.current
-	// 4 s, or the longer time the phone's accessibility settings ask for (owner pick, 2026-11-15); then the
-	// removal stands. Keyed by the snapshot: a new unsave starts its own 4 s.
-	LaunchedEffect(snapshot) {
-		val manager = context.getSystemService(AccessibilityManager::class.java)
-		val ms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && manager != null) {
-			manager.getRecommendedTimeoutMillis(4000, AccessibilityManager.FLAG_CONTENT_TEXT or AccessibilityManager.FLAG_CONTENT_CONTROLS)
-		} else {
-			4000
+	if (pending != null) {
+		// 4 s, or the longer time the phone's accessibility settings ask for (owner pick, 2026-11-15); then the
+		// removal stands. Keyed by the snapshot: a new unsave starts its own 4 s.
+		LaunchedEffect(pending) {
+			val manager = context.getSystemService(AccessibilityManager::class.java)
+			val ms = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && manager != null) {
+				manager.getRecommendedTimeoutMillis(4000, AccessibilityManager.FLAG_CONTENT_TEXT or AccessibilityManager.FLAG_CONTENT_CONTROLS)
+			} else {
+				4000
+			}
+			delay(ms.toLong())
+			SaveUndo.expire(pending)
 		}
-		delay(ms.toLong())
-		SaveUndo.expire(snapshot)
 	}
+	// The account lock hides it at once, as before, so Undo never acts from behind the gate - not even mid-fade.
 	if (!visible) return
+	// M7: the pill on show. A new unsave over a shown pill keeps it up (its own 4 s above); the pill fades only as it
+	// comes and as it goes.
+	val shown = updateTransition(targetState = pending, label = "undoPill")
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	Box(modifier = Modifier.fillMaxSize()) {
+		shown.AnimatedVisibility(
+			visible = { it != null },
+			modifier = Modifier.align(Alignment.TopCenter),
+			enter = fadeIn(tween(UndoPillFade.IN_MILLIS, easing = EaseOut)),
+			exit = fadeOut(tween(UndoPillFade.OUT_MILLIS, easing = EaseOut)),
+		) {
 		Row(
 			verticalAlignment = Alignment.CenterVertically,
 			modifier = Modifier
-				.align(Alignment.TopCenter)
 				.statusBarsPadding()
 				.padding(top = (78 * u).dp)
 				// The pill swallows its own taps: a touch beside Undo never reaches the page beneath.
@@ -197,5 +217,12 @@ internal fun SaveUndoPill(visible: Boolean = true) {
 				)
 			}
 		}
+		}
 	}
+}
+
+/** M7's fades for the Undo pill and the deck toast (lead, finish brief 5): in over 150 ms, out over 200 ms. */
+internal object UndoPillFade {
+	const val IN_MILLIS = 150
+	const val OUT_MILLIS = 200
 }

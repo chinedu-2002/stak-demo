@@ -69,15 +69,25 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
 			statusBarStyle = androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
 			navigationBarStyle = androidx.activity.SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
 		)
+		// J2 (= A1 g; owner, 2026-12-16: "Hide it (Recommended)" - "On Android 13 and newer, STAK's card in recent apps shows
+		// a blank screen. Screenshots still work."; finish brief 5j): while an account is signed in with Account security on,
+		// the recent-apps card shows the system's placeholder instead of the last page (RecentsPrivacy: setRecentsScreenshotEnabled,
+		// never FLAG_SECURE; nothing below Android 13). Asked here in every onCreate - a fresh start, a recreated activity, a
+		// restored process alike - and again at each change of either value, for as long as this activity lives.
+		com.stak.demo.ui.onboarding.RecentsPrivacy.follow(this)
 		ContextCompat.registerReceiver(
 			this, pipControls, IntentFilter(NewsPip.ACTION), ContextCompat.RECEIVER_NOT_EXPORTED,
 		)
-		// The password-reset link (09 · Auth recovery): StakRoot opens Set a new password once the splash is done.
-		if (com.stak.demo.navigation.DeepLinks.isReset(intent?.data)) com.stak.demo.navigation.DeepLinks.pending = com.stak.demo.navigation.DeepLinks.RESET
 		// A notification tap or a stak://news, discover or stock link (owner, 2026-11-15, round 2): StakRoot
 		// opens it after the splash and the lock. Only a fresh start records it - a restored activity, or a
 		// relaunch from Recents, hands back the same intent and must not open the place again.
 		if (savedInstanceState == null && ((intent?.flags ?: 0) and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) {
+			// The password-reset link (09 · Auth recovery): StakRoot opens Set a new password once the splash is done.
+			// A5 a (lead ruling, finish brief 5e, 2026-11-22): recorded on a fresh start only, like the links below - it was
+			// recorded on every onCreate, so a restored activity or a relaunch from Recents, which hand back the same intent,
+			// would open Set a new password again (the review's note, read in source). A link that reaches a running app
+			// still comes through onNewIntent.
+			if (com.stak.demo.navigation.DeepLinks.isReset(intent?.data)) com.stak.demo.navigation.DeepLinks.pending = com.stak.demo.navigation.DeepLinks.RESET
 			com.stak.demo.navigation.DeepLinks.parse(intent?.data)?.let { com.stak.demo.navigation.DeepLinks.link = it }
 		}
 		if (savedInstanceState == null) {

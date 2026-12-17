@@ -18,4 +18,16 @@ class StakApp : Application() {
 		// Real price moves (round 2, Stage 4): the 30-minute background check follows the restored account.
 		com.stak.demo.ui.live.PriceMoves.sync(this)
 	}
+
+	/**
+	 * Z9 (lead ruling, finish brief 5d, 2026-11-22: "release it on onTrimMemory(level >= TRIM_MEMORY_BACKGROUND) and
+	 * refill it off the main thread when the app next comes to the foreground; keep it on a plain move to the background
+	 * (UI_HIDDEN)"): the decoded-picture cache (StakBitmaps, about 23 MB when full) is the app's to give back when the
+	 * system asks a backgrounded app for memory. Which levels let it go is StakBitmapPlan.releasesOn; StakRoot's ON_START
+	 * fills it again.
+	 */
+	override fun onTrimMemory(level: Int) {
+		super.onTrimMemory(level)
+		com.stak.demo.ui.components.StakBitmaps.trim(level)
+	}
 }

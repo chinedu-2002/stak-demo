@@ -10,7 +10,6 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -41,7 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import com.stak.demo.ui.components.detectVerticalDragsWithLift
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -52,6 +51,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
@@ -64,8 +64,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.constrain
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.stak.demo.R
@@ -94,14 +96,25 @@ private object Home {
  * (prototype: Swap overlay · Instant). The tab bar itself lives in the
  * MainShell so the other tabs share it.
  */
-/** `onOpenStock`: the board-only Trending strip and Saved peek (FigJam Home board, 2026-09-14). */
+/**
+ * `onOpenStock`: the board-only Trending strip and Saved peek (FigJam Home board, 2026-09-14). `scrollToTop`: MainShell's
+ * re-tap count (M8, owner 2026-11-21; finish brief 5) - a re-tap of Home's tab scrolls this page back to its top.
+ */
 @Composable
-fun HomeScreen(firstRun: Boolean, onSeeTodaysPick: () -> Unit, onProfile: () -> Unit = {}, onBell: () -> Unit = {}, onOpenNews: () -> Unit = {}, onOpenMyStak: () -> Unit = {}, onOpenDeck: () -> Unit = {}, onOpenStock: (String) -> Unit = {}, onOpenSavedStock: (String) -> Unit = onOpenStock) {
+fun HomeScreen(firstRun: Boolean, onSeeTodaysPick: () -> Unit, onProfile: () -> Unit = {}, onBell: () -> Unit = {}, onOpenNews: () -> Unit = {}, onOpenMyStak: () -> Unit = {}, onOpenDeck: () -> Unit = {}, onOpenStock: (String) -> Unit = {}, onOpenSavedStock: (String) -> Unit = onOpenStock, scrollToTop: Int = 0) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	// The deck renews each morning (owner, 2026-11-15): Home turns a finished run over when it
 	// appears and on every resume, so Go to Deck never opens yesterday's deck.
 	androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { com.stak.demo.ui.discover.DeckSession.refreshDay() }
-	BoxWithConstraints(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
+	// M8: the page's scroll, named so a re-tap of the tab can bring it back to the top.
+	val scroll = rememberScrollState()
+	com.stak.demo.ui.components.ScrollToTopOnRetap(scrollToTop, scroll)
+	// R18 (owner, 2026-11-21: "All of them" to option 2, "No stutter when a screen first opens"; lead, finish brief 5
+	// M11: Home "composes in the normal phase (R18) where that keeps every pixel"): a plain Box, where BoxWithConstraints
+	// stood. Its only use was the first-run scrim's height, and BoxWithConstraints composes its whole content inside the
+	// measure pass - all of Home, in the first frame of the Splash -> Home dissolve. The scrim now takes its height in the
+	// layout phase (firstRunScrimHeight), from the same constraint by the same arithmetic, so it measures to the same pixel.
+	Box(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		val statusPad = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 		Column(modifier = Modifier.fillMaxSize()) {
 			// Dev-ready Home Main (118:1633): the top nav SCROLLS with the
@@ -111,7 +124,7 @@ fun HomeScreen(firstRun: Boolean, onSeeTodaysPick: () -> Unit, onProfile: () -> 
 				modifier = Modifier
 					.weight(1f)
 					.fillMaxWidth()
-					.verticalScroll(rememberScrollState()),
+					.verticalScroll(scroll),
 			) {
 				TopNav(onProfile = onProfile, onBell = onBell, modifier = Modifier.fillMaxWidth().padding(horizontal = (17 * u).dp))
 				Spacer(modifier = Modifier.height((21 * u).dp))
@@ -146,10 +159,28 @@ fun HomeScreen(firstRun: Boolean, onSeeTodaysPick: () -> Unit, onProfile: () -> 
 				onSeeTodaysPick = onSeeTodaysPick,
 				modifier = Modifier
 					.align(Alignment.BottomCenter)
-					.height(this@BoxWithConstraints.maxHeight - statusPad - (585 * u).dp),
+					.firstRunScrimHeight(statusPad = statusPad, u = u),
 			)
 		}
 	}
+}
+
+/**
+ * R18 (2026-11-21): the first-run scrim's height - the page's height less the status inset and 585u - taken in the layout
+ * phase from the page's own constraint. It is exactly what `Modifier.height(maxHeight - statusPad - (585 * u).dp)` made of
+ * BoxWithConstraints' maxHeight (`constraints.maxHeight.toDp()`): the same Dp arithmetic, rounded and clamped as
+ * Modifier.height's size node rounds and clamps it (roundToPx, at least 0, held to the incoming constraints), placed
+ * the same way.
+ */
+private fun Modifier.firstRunScrimHeight(statusPad: Dp, u: Float): Modifier = layout { measurable, constraints ->
+	// Modifier.height of an unbounded height measured with the incoming constraints; Home's always has a bound.
+	val placeable = if (!constraints.hasBoundedHeight) {
+		measurable.measure(constraints)
+	} else {
+		val height = (constraints.maxHeight.toDp() - statusPad - (585 * u).dp).roundToPx().coerceAtLeast(0)
+		measurable.measure(constraints.constrain(Constraints(minHeight = height, maxHeight = height)))
+	}
+	layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
 }
 
 /** Fixed top nav — logo row with bell/profile circles + greeting (Figma 131px block). */
@@ -370,15 +401,18 @@ private fun BoxScope.NewsDeck(
 ) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	val stories = NewsDeckFeed.stories()
-	// Per-slot authored styling; card bottoms sit at 397.4/527.2/602.7 in
-	// the 397 card, so the up-drag clamps at bottom-397.
-	val slots = listOf(
-		DeckSlot(Home.PaperWhite, FontWeight.Light, 12f, 12f, 6.2f, 59.73f, 0f, 0.4f),
-		DeckSlot(Home.Teal, FontWeight.Normal, 11.89f, 17f, 8.33f, 189.44f, -3.72f, 130.2f),
-		DeckSlot(Home.PaperWhite, FontWeight.Light, 12f, 12f, -0.02f, 264.57f, -7.68f, 205.7f),
-	)
+	val slots = NEWS_DECK_SLOTS
 	slots.forEachIndexed { i, slot ->
 		val drag = drags[i]
+		// R12 (owner, 2026-11-21: "All of them" to option 2; lead, finish brief 5 M11, "Home stops recomposing both deck
+		// copies per drag frame"): the lift reads a flag derived from the drag, which changes twice a gesture (off rest,
+		// back at rest), where reading drag.value here recomposed this deck - and its blurred copy - on every drag frame.
+		// The same z-order at every frame; the offset below is still read in the layout phase alone.
+		// The lift ends with the card's DRAWN place (review, 2026-11-22): the offset below draws whole pixels, and since M6
+		// the card comes home on a spring whose last hundredths of a pixel ran on for about a quarter of a second after it
+		// had visibly landed - only then did the authored stacking snap back over it, with nothing else moving. Under the
+		// tween M6 replaced, that was the frame the card landed; it is again. Still two changes a gesture.
+		val lifted by remember(drag) { androidx.compose.runtime.derivedStateOf { drag.value.roundToInt() != 0 } }
 		NewsDeckCard(
 			bg = slot.bg,
 			title = stories[i].title,
@@ -392,7 +426,7 @@ private fun BoxScope.NewsDeck(
 			// A dragged card lifts above its siblings so the revealed info
 			// isn't occluded; rest z-order is the authored stacking.
 			modifier = Modifier
-				.zIndex(if (drag.value != 0f) 1f else 0f)
+				.zIndex(if (lifted) 1f else 0f)
 				.offset { androidx.compose.ui.unit.IntOffset(0, drag.value.roundToInt()) },
 		)
 	}
@@ -408,7 +442,13 @@ private fun BoxScope.NewsDeck(
 			modifier = Modifier
 				.matchParentSize()
 				.pointerInput(uPx) {
-					detectVerticalDragGestures(
+					// M6 (owner, 2026-11-21: "All of them" to option 7, "Flicks keep your finger's speed on the Discover deck
+					// and Home's news cards."; finish brief 5): the finger's release speed, from Compose's own tracker, for the
+					// card's way home.
+					// A2 (lead ruling, finish brief 5e, 2026-11-22; review G5): that tracker is the shared DragLift now, fed each
+					// drag change and the up that ends the drag (detectVerticalDragsWithLift), so a card held still before the
+					// finger lifts comes home from still, not at the speed of its last movement.
+					detectVerticalDragsWithLift(
 						onDragStart = { pos ->
 							active[0] = -1
 							for (i in slots.indices.reversed()) {
@@ -426,17 +466,22 @@ private fun BoxScope.NewsDeck(
 								}
 							}
 						},
-						onDragEnd = {
+						onDragEnd = { lift ->
 							val i = active[0]
+							// Down positive, px/s (the card's offset is negative, up); none after a rest (A2).
+							val release = lift.velocity(viewConfiguration.maximumFlingVelocity).y
+							// M6: home with the release speed into the critically damped M1 spring - the speed toward rest
+							// carries on, none past it, so the card never bounces past its authored pose; was tween(300, EaseOut).
 							if (i >= 0) dragScope.launch {
-								drags[i].animateTo(0f, androidx.compose.animation.core.tween(300, easing = androidx.compose.animation.core.EaseOut))
+								drags[i].animateTo(0f, com.stak.demo.ui.components.StakSpring.spec(), com.stak.demo.ui.components.StakSpring.returnVelocity(drags[i].value, release))
 							}
 							active[0] = -1
 						},
 						onDragCancel = {
 							val i = active[0]
+							// M6: a cancelled drag has no release speed: the same spring from still.
 							if (i >= 0) dragScope.launch {
-								drags[i].animateTo(0f, androidx.compose.animation.core.tween(300, easing = androidx.compose.animation.core.EaseOut))
+								drags[i].animateTo(0f, com.stak.demo.ui.components.StakSpring.spec())
 							}
 							active[0] = -1
 						},
@@ -463,6 +508,15 @@ private data class DeckSlot(
 	val dy: Float,
 	val rot: Float,
 	val maxUpU: Float,
+)
+
+// Per-slot authored styling; card bottoms sit at 397.4/527.2/602.7 in
+// the 397 card, so the up-drag clamps at bottom-397.
+// R12 (2026-11-21; motion audit): one list for the file, where each composition of either deck copy built its own.
+private val NEWS_DECK_SLOTS = listOf(
+	DeckSlot(Home.PaperWhite, FontWeight.Light, 12f, 12f, 6.2f, 59.73f, 0f, 0.4f),
+	DeckSlot(Home.Teal, FontWeight.Normal, 11.89f, 17f, 8.33f, 189.44f, -3.72f, 130.2f),
+	DeckSlot(Home.PaperWhite, FontWeight.Light, 12f, 12f, -0.02f, 264.57f, -7.68f, 205.7f),
 )
 
 /** One 236.86x278.45 news card of the deck, placed by its rotated-bounds center. */
@@ -528,7 +582,8 @@ private fun WhyThisMattersCard(onOpenMyStak: () -> Unit) {
 		// card; only the box's transparent padding overhangs. unbounded, or the
 		// card's 91 height clamps the box and Fit shrinks the ball to 87%.
 		Image(
-			painter = painterResource(R.drawable.home_caution_glass),
+			// M11 (2026-11-21): from the decoded-bitmap cache the splash filled (StakBitmaps), as the deck banner's art below.
+			painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.home_caution_glass),
 			contentDescription = null,
 			modifier = Modifier
 				.offset(x = (3 * u).dp, y = (-7 * u).dp)
@@ -583,7 +638,9 @@ private fun DeckBanner(firstRun: Boolean, onOpenDeck: () -> Unit) {
 		// from the banner render so its pose is exact; the teal it carries is
 		// the same banner fill it sits on.
 		Image(
-			painter = painterResource(R.drawable.home_banner_illustration),
+			// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): decoded during the splash's hold, off the
+			// main thread (StakBitmaps), not in the first frame of the Splash -> Home dissolve or of a hop back to Home.
+			painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.home_banner_illustration),
 			contentDescription = null,
 			contentScale = ContentScale.Fit,
 			// The 1:1191 node's in-banner slice (121.5x116 at x13), baked

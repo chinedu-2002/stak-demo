@@ -2,14 +2,10 @@ package com.stak.demo.ui.discover
 
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
 import com.stak.demo.ui.theme.fractionalSpacedBy
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.EaseOut
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import com.stak.demo.ui.components.sheetScrim
+import com.stak.demo.ui.components.sheetSurface
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -114,6 +110,11 @@ fun StockDetailScreen(
 	onTab: ((MainTab) -> Unit)? = null,
 	// Owner (2026-11-15): a News signal tile that is a story opens its article; null keeps every tile inert.
 	onOpenArticle: ((String) -> Unit)? = null,
+	// F-A1 with R1 (lead, finish brief 5f, 2026-12-12): may a control that pops act now - is this page the top entry, not
+	// resting after a pop? My STAK's Unsave asks it before it unsaves, since it then goes back.
+	// A-H4 (lead ruling U5, finish brief 5h, 2026-12-15): the save sheet's View in My STAK and Keep exploring ask it too,
+	// before they save once more and leave.
+	mayPop: () -> Boolean = { true },
 ) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	val f = detailFactsFor(symbol)
@@ -183,7 +184,9 @@ fun StockDetailScreen(
 				val series = RANGE_SERIES[range]
 				if (series == null) {
 					Image(
-						painter = painterResource(R.drawable.sd_chart_line),
+						// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): from the decoded-bitmap cache the
+						// splash filled (StakBitmaps), not decoded in the first frame of each stock page's push.
+						painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.sd_chart_line),
 						contentDescription = null,
 						contentScale = ContentScale.Fit,
 						modifier = chartModifier,
@@ -272,7 +275,10 @@ fun StockDetailScreen(
 						// Unsave clears this run's deck save too (Codex review, PR #167 mirror).
 						// The same three removals now run through SaveUndo, and the pill offers Undo on the page this
 						// pop lands on (owner pick, 2026-11-15: mock-up idea 5).
-						DetailSecondary("Unsave") { com.stak.demo.ui.SaveUndo.unsave(f.symbol); onBack() }
+						// F-A1 with R1 (2026-12-12): only when the page may pop, asked first. A second tap that still reached this
+						// page as it left unsaved again: an empty snapshot replaced the pill's, and Undo brought nothing back (read in
+						// source, SaveUndo.unsave; not seen on a device).
+						DetailSecondary("Unsave") { if (mayPop()) { com.stak.demo.ui.SaveUndo.unsave(f.symbol); onBack() } }
 					} else if (saved) {
 						// A saved stock reads the same from every entry: the authored
 						// saved block (16:1012) - Practice buy + Unsave. The "Saved to
@@ -308,44 +314,50 @@ fun StockDetailScreen(
 				MainTabBar(selected = MainTab.Discover, onSelect = onTab)
 			}
 		}
-		// System Back dismisses the overlay like the scrim does (Codex review, PR #166).
-		androidx.activity.compose.BackHandler(enabled = showSuccess) { showSuccess = false }
 		// B6: the save-success sheet enters like the News one - scale
 		// 0.92 -> 1 + fade - at the authored 350 ease-out (92:969).
-		AnimatedVisibility(
-			visible = showSuccess,
-			enter = scaleIn(initialScale = 0.92f, animationSpec = tween(350, easing = EaseOut)) +
-				fadeIn(tween(350, easing = EaseOut)),
-			// The scrim dismiss is unauthored - it stays instant.
-			exit = ExitTransition.None,
-		) {
+		// M3 + M4 (owner, 2026-11-21: "All of them" to option 14, "Sheets rise from the bottom and slide down when closed",
+		// and 9, "Drag a sheet down to close it."; finish brief 5): it rises from below with its scrim fading in - the scrim
+		// no longer scales with it (I-12's split) - slides down as it closes (the scrim dismiss was instant) and drags down
+		// to close as its scrim does (SheetHost).
+		com.stak.demo.ui.components.SheetHost(visible = showSuccess) {
+			// System Back dismisses the overlay like the scrim does (Codex review, PR #166).
+			// M2 (2026-11-21): inside the host now, so the gesture draws the sheet down (SheetBackHandler).
+			com.stak.demo.ui.components.SheetBackHandler(enabled = showSuccess) { showSuccess = false }
 			DetailSavedSheet(
 				f = f,
 				// The scrim dismiss saves like the two CTAs do (Codex review, PR #166).
 				onDone = { showSuccess = false; saved = true; DeckSession.saved = DeckSession.saved + f.symbol; com.stak.demo.ui.MyStakHoldings.add(f.symbol) },
 				// B7/B8: both CTAs mark the stock saved, then leave the page
 				// (forward push to My STAK / dissolve back to the deck).
+				// A-H4 (lead ruling U5, finish brief 5h, 2026-12-15; the mirror of ios G1): each asks the stack before it saves
+				// (mayPop). They leave through the host's popFrom, which makes the same test, so a tap it would refuse - a second
+				// tap as the page leaves, a tap while the page rests after a pop - used to save once more and then do nothing.
+				// Now such a tap saves nothing and the sheet stays as it is. Where no page pops - the wide window's pane -
+				// mayPop is always true. The scrim's dismiss above (onDone), the drag and system Back pop nothing and do not ask.
 				onViewInMyStak = {
-					saved = true
-					DeckSession.saved = DeckSession.saved + f.symbol
-					com.stak.demo.ui.MyStakHoldings.add(f.symbol)
-					if (onViewInMyStak != null) onViewInMyStak() else { showSuccess = false }
+					if (mayPop()) {
+						saved = true
+						DeckSession.saved = DeckSession.saved + f.symbol
+						com.stak.demo.ui.MyStakHoldings.add(f.symbol)
+						if (onViewInMyStak != null) onViewInMyStak() else { showSuccess = false }
+					}
 				},
 				onKeepExploring = {
-					saved = true
-					DeckSession.saved = DeckSession.saved + f.symbol
-					com.stak.demo.ui.MyStakHoldings.add(f.symbol)
-					if (onKeepExploring != null) onKeepExploring() else { showSuccess = false }
+					if (mayPop()) {
+						saved = true
+						DeckSession.saved = DeckSession.saved + f.symbol
+						com.stak.demo.ui.MyStakHoldings.add(f.symbol)
+						if (onKeepExploring != null) onKeepExploring() else { showSuccess = false }
+					}
 				},
 			)
 		}
 		// B13 (1:3423 Motion): the buy sheet's Back and the success "Done"
 		// both dismiss with a 300 dissolve over the detail.
-		AnimatedVisibility(
-			visible = showBuy,
-			enter = EnterTransition.None,
-			exit = fadeOut(tween(300, easing = EaseOut)),
-		) {
+		// M3 + M4 (2026-11-21; finish brief 5): the ticket rises as it opens (it appeared at once) and every close slides it
+		// down - Back and Done included - and it drags down to close (SheetHost), as the shell's tickets.
+		com.stak.demo.ui.components.SheetHost(visible = showBuy) {
 			DetailBuyHost(
 				spec = f.buySpec,
 				// System Back closes the ticket while it is up, never the page under it (owner, 2026-11-15).
@@ -618,15 +630,21 @@ private fun DetailSecondary(text: String, size: Float = 13f, onClick: () -> Unit
 @Composable
 private fun DetailSavedSheet(f: DetailFacts, onDone: () -> Unit, onViewInMyStak: () -> Unit = onDone, onKeepExploring: () -> Unit = onDone) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// M3 + M4 (2026-11-21; finish brief 5): the host's rise and slide, and a drag that closes it as the scrim does (onDone).
+	val sheet = com.stak.demo.ui.components.rememberSheetDrag(onDone)
 	Box(modifier = Modifier.fillMaxSize()) {
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
+				.sheetScrim(sheet)
 				// Authored scrim rgba(12,19,32,0.55) (106:1037).
 				.background(Color(0x8C0C1320))
 				.clickable(
 					interactionSource = remember { MutableInteractionSource() },
-					indication = com.stak.demo.ui.theme.PressDim,
+					// R7 (lead, finish brief 5, option 8 "Sheets behave. A tap inside never closes one, and the dark
+					// backdrop never flickers"): a scrim takes no press look - PressDim dimmed the whole backdrop on every
+					// tap. The house rule for scrims (indication = null), as Discover's ticket scrim.
+					indication = null,
 					onClick = onDone,
 				),
 		)
@@ -636,6 +654,11 @@ private fun DetailSavedSheet(f: DetailFacts, onDone: () -> Unit, onViewInMyStak:
 			modifier = Modifier
 				.align(Alignment.BottomCenter)
 				.fillMaxWidth()
+				.sheetSurface(sheet, Card)
+				// R7 (option 8): a tap on the sheet's own surface - its text, the check, the stock row - no longer falls
+				// through to the scrim's dismiss; the sheet swallows it and its two CTAs still win the hit, as Discover's
+				// SheetScaffold (reconfirmation walk, 2026-10-07).
+				.pointerInput(Unit) { detectTapGestures { } }
 				.clip(RoundedCornerShape(topStart = (24 * u).dp, topEnd = (24 * u).dp))
 				.background(Card)
 				.padding(horizontal = (20 * u).dp)

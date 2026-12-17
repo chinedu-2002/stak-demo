@@ -347,6 +347,28 @@ internal object LeagueText {
 	fun picks(count: Int): String = if (count == 1) "1 pick" else "$count picks"
 
 	private fun spots(n: Int): String = if (n == 1) "1 spot" else "$n spots"
+
+	/**
+	 * X5 (lead, finish brief 5, 2026-11-22, from walk 6; owner: "it should same on website and on app"): a return on the
+	 * leaderboard as the website prints it (its N23h rule, stak-demo-web live/format.ts signedPctOrZero): "+4.2%" and
+	 * "-3.0%" as before, and a return that prints as zero at one decimal reads "0.0%" with no sign - it was "+0.0%".
+	 */
+	fun boardPct(pct: Double): String = if (printsZero(pct)) "0.0%" else String.format(java.util.Locale.US, "%+.1f%%", pct)
+
+	/** The website's printsZero at one decimal (N23h): such a return is neutral and takes the label grey, #819ABB. */
+	fun printsZero(pct: Double): Boolean = !pct.isFinite() || String.format(java.util.Locale.US, "%.1f", kotlin.math.abs(pct)).toDouble() == 0.0
+
+	/**
+	 * X4 (lead, finish brief 5, 2026-11-22): the You card's second line - "12 picks this week" on This week; on All time
+	 * the count alone, as the demo board's All time reads (lead ruling C4).
+	 */
+	fun youPicks(count: Int, allTime: Boolean): String = if (allTime) picks(count) else picks(count) + " this week"
+
+	/** The board's explainer: All time keeps the first sentence and drops the one that names This week (C4, X4). */
+	fun explainer(allTime: Boolean): String =
+		if (allTime) EXPLAINER_LEAD else "$EXPLAINER_LEAD This week ranks the trailing 7 days."
+
+	private const val EXPLAINER_LEAD = "Percentage return, not dollar size, so everyone competes on the same scale."
 }
 
 /** An order's refusal: the HTTP status (0 = no answer) and the code the sheets read. */

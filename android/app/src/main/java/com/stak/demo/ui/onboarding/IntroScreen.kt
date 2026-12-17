@@ -30,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -50,16 +49,16 @@ import kotlinx.coroutines.launch
  * bundled render, glows included), and the sharp gradient "Get started"
  * CTA with the "Takes about a minute" caption.
  *
- * Owner picks 2026-11-16 ("all"): the caption reads "Takes a couple of minutes" (P15); 14u under it the existing
- * switch row "Already have an account? Sign in" (P13: the account now comes after the quiz, so Sign in starts here);
- * the hero lands on the first arrival - 200 ms in it fades up over 260 ms EaseOut while it rises 14u and grows from
- * 97% with spring(0.7, 220) - then floats 3u (y = 3u sin(2 pi t / 3200 ms)) while the page is on screen (P1). Back
- * and a resumed flow only float; Reduce Motion keeps the authored pose. The row's ~30u comes out of the hero's
- * weighted box: its size clamps and ContentScale.Fit keeps the art's shape (about 469u tall on the 844 frame, as the
- * prototype draws it). Welcome counts as step 1 of 6 for the step bar (P2).
+ * Owner picks 2026-11-16 ("all"): the caption reads "Takes a couple of minutes" (P15); the hero lands on the first
+ * arrival - 200 ms in it fades up over 260 ms EaseOut while it rises 14u and grows from 97% with spring(0.7, 220) -
+ * then floats 3u (y = 3u sin(2 pi t / 3200 ms)) while the page is on screen (P1). Back and a resumed flow only float;
+ * Reduce Motion keeps the authored pose. Welcome counts as step 1 of 6 for the step bar (P2).
+ * P13's "Already have an account? Sign in" row under the caption left with P13 (owner, 2026-11-21; lead ruling C5,
+ * finish brief 4c): Create account comes before this page again and carries the Sign in link, and the hero's weighted
+ * box has the ~30u the row took back, so the art is drawn in its authored 342x488 box as before the picks.
  */
 @Composable
-fun IntroScreen(onGetStarted: () -> Unit, onSignIn: () -> Unit = {}) {
+fun IntroScreen(onGetStarted: () -> Unit) {
 	val u = figmaUnit()
 	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
 	// The land plays once (P14 keeps it across a closed app); Back and Reduce Motion show the authored pose.
@@ -130,7 +129,10 @@ fun IntroScreen(onGetStarted: () -> Unit, onSignIn: () -> Unit = {}) {
 				contentAlignment = Alignment.TopCenter,
 			) {
 				Image(
-					painter = painterResource(R.drawable.intro_hero_box),
+					// Z8 (lead ruling, finish brief 5d, 2026-11-22): from the decoded-bitmap cache - a start that is signed out
+					// prepares this picture once the splash has gone and holds it until the onboarding ends (06 Preparing
+					// deck draws it once more). The same BitmapPainter painterResource gave.
+					painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.intro_hero_box),
 					contentDescription = null,
 					contentScale = ContentScale.Fit,
 					modifier = Modifier
@@ -161,10 +163,6 @@ fun IntroScreen(onGetStarted: () -> Unit, onSignIn: () -> Unit = {}) {
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp),
 				color = Auth.FaintText,
 			)
-			// P13 (owner pick, 2026-11-16): Sign in starts here now; 14u under the caption (10u spacing + 4u).
-			Box(modifier = Modifier.padding(top = (4 * u).dp)) {
-				AuthSwitchRow(prefix = "Already have an account?", link = "Sign in", onClick = onSignIn)
-			}
 		}
 	}
 }

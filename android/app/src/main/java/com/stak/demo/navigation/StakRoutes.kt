@@ -4,26 +4,23 @@ package com.stak.demo.navigation
 object StakRoutes {
 	const val SPLASH = "splash"
 
-	/** 01 Welcome — `via` picks the prototype push direction (forward/back); "dissolve" when the splash, Sign in's "Create account" link or Delete account opens it (P13, owner pick 2026-11-16: the signed-out start). */
+	/** 01 Welcome — `via` picks the prototype push direction (forward/back). */
 	const val INTRO = "onboarding/intro?via={via}"
 	fun intro(via: String) = "onboarding/intro?via=$via"
 	const val BRAND_PICKS = "onboarding/brand-picks"
 	const val SWIPE_TUTORIAL = "onboarding/swipe-tutorial"
-	/** Quick check (P6, owner pick 2026-11-16): one question on the practice's NVDA card, between 03 Practice and 04 Goal. No frame: the clickable prototype. */
-	const val QUICK_CHECK = "onboarding/quick-check"
 	const val GOAL = "onboarding/goal"
 	const val RISK = "onboarding/risk"
+	/** 06 Preparing deck (CHINEDU 1:634; 1554:8998 in the earlier onboarding file): the loader between 09 Profile setup's Proceed and Home since 2026-11-22 (owner: "both should be next to each other then loading state to the home section"; Y1, finish brief 5d) - 05 Risk opens 07 Taste reveal directly. It took the place of You're all set (P11), the page with no frame, which is gone. */
 	const val PREPARING_DECK = "onboarding/preparing-deck"
 	const val TASTE_REVEAL = "onboarding/taste-reveal"
-	/** Your plan (P8 + P9, owner pick 2026-11-16): the daily goal, the streak week and the practice money, after 07 Taste reveal; also Taste & risk's Daily goal "Change". No frame: the clickable prototype. */
+	/** Your plan (P8 + P9, owner pick 2026-11-16): the daily goal, the streak week and the practice money; opened only by Taste & risk's Daily goal "Change" since it left the onboarding (owner, 2026-11-21; lead ruling C2). No frame: the clickable prototype. */
 	const val PLAN = "onboarding/plan"
-	/** You're all set (P11, owner pick 2026-11-16): the finish between 09 Profile setup and Home. No frame: the clickable prototype. */
-	const val ALL_SET = "onboarding/all-set"
 	const val SIGN_IN = "auth/sign-in"
-	/** Sign up — `via` = "back" when sign-in's post-logout back circle re-opens it (B21). P13 (owner pick 2026-11-16): it follows Your plan (`via` = "forward"); Sign in's back circle now opens 01 Welcome, and its "Create account" link returns here (`via` = "dissolve") only when Create account is below. */
+	/** Sign up — `via` = "back" when sign-in's post-logout back circle re-opens it (B21). Before the onboarding again since 2026-11-21 (owner; lead ruling C5 undid P13's place after Your plan). */
 	const val CREATE_ACCOUNT = "onboarding/create-account?via={via}"
 	fun createAccount(via: String) = "onboarding/create-account?via=$via"
-	/** Email verification between an email sign-up and 01 Welcome (FigJam entry flow, 2026-09-14) - `email` is the address the code went to. P13 (owner pick 2026-11-16): a verified address goes on to 08 Permissions now. */
+	/** Email verification between an email sign-up and 01 Welcome (FigJam entry flow, 2026-09-14) - `email` is the address the code went to. */
 	const val VERIFY_EMAIL = "auth/verify-email?email={email}"
 	fun verifyEmail(email: String) = "auth/verify-email?email=" + android.net.Uri.encode(email)
 	const val PERMISSIONS = "onboarding/permissions"

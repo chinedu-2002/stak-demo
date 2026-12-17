@@ -158,7 +158,9 @@ internal fun LiveLeaderboardScreen(onBack: () -> Unit) {
 				board.around.forEach { LiveLeaderRow(it) }
 			}
 			Text(
-				text = "Percentage return, not dollar size, so everyone competes on the same scale. This week ranks the trailing 7 days.",
+				// X4 (lead, finish brief 5, 2026-11-22): All time drops the sentence that names This week, as the demo
+				// board's All time does (lead ruling C4).
+				text = LeagueText.explainer(allTime = period == League.ALL_TIME),
 				// 1:4124 centres the explainer.
 				style = TextStyle(fontFamily = Geist, fontSize = (11 * u).sp, lineHeight = (16 * u).sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Sim.Faint,
@@ -228,16 +230,22 @@ private fun LiveYouCard(board: LeagueBoard?, period: String) {
 		LeagueAvatar(initial = initial, photoURL = photo, size = 36f, fontSize = 14f, lineHeight = 18f) // 1:4158 is 14
 		Column(verticalArrangement = Arrangement.spacedBy((2 * u).dp), modifier = Modifier.weight(1f)) {
 			Text("You", style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Color.White) // 1:4160 Sora Medium
-			Text(LeagueText.picks(picks) + " this week", style = TextStyle(fontFamily = Geist, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Sim.Muted)
+			// X4 (lead, finish brief 5, 2026-11-22): All time drops "this week", as the demo board's All time (C4).
+			Text(LeagueText.youPicks(picks, allTime = period == League.ALL_TIME), style = TextStyle(fontFamily = Geist, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Sim.Muted)
 		}
 		Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy((2 * u).dp)) {
-			Text(PaperPortfolio.signedPct(pct), style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (13 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Sim.Teal)
+			// X5 (lead, finish brief 5, 2026-11-22; owner: "it should same on website and on app"): a zero return reads
+			// "0.0%" in the website's label grey (#819ABB, its N23h rule), not "+0.0%" in teal.
+			Text(LeagueText.boardPct(pct), style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (13 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = if (LeagueText.printsZero(pct)) Sim.Muted else Sim.Teal)
 			// "▲ 12 spots" in the authored green, "new this week", or a drop's "▼ 3 spots" in the down red (decision O4).
-			Text(
-				LeagueText.rankChange(change),
-				style = TextStyle(fontFamily = Geist, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
-				color = if (LeagueText.isDrop(change)) Sim.Red else Sim.Green,
-			)
+			// X4: All time has no move line at all - never "new this week" - as the demo board's All time (C4).
+			if (period != League.ALL_TIME) {
+				Text(
+					LeagueText.rankChange(change),
+					style = TextStyle(fontFamily = Geist, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+					color = if (LeagueText.isDrop(change)) Sim.Red else Sim.Green,
+				)
+			}
 		}
 	}
 }
@@ -272,7 +280,8 @@ private fun LiveLeaderRow(row: LeaguePlayerRow) {
 			)
 			Text(LeagueText.picks(row.picks), style = TextStyle(fontFamily = Geist, fontSize = (10 * u).sp, lineHeight = (13 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Sim.Faint) // 1:4171 #5c6b85
 		}
-		Text(PaperPortfolio.signedPct(row.returnPct), style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Sim.HeaderGray)
+		// X5 (2026-11-22): a zero return reads "0.0%" in the website's label grey (N23h), every other one as before.
+		Text(LeagueText.boardPct(row.returnPct), style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = if (LeagueText.printsZero(row.returnPct)) Sim.Muted else Sim.HeaderGray)
 	}
 }
 

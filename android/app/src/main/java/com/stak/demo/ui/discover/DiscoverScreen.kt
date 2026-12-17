@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -43,11 +42,19 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.runtime.rememberUpdatedState
+import com.stak.demo.ui.components.StakSpring
+import com.stak.demo.ui.components.detectVerticalDragsWithLift
+import com.stak.demo.ui.components.rememberSheetDrag
+import com.stak.demo.ui.components.sheetScrim
+import com.stak.demo.ui.components.sheetSurface
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.ui.Alignment
@@ -216,8 +223,11 @@ internal object DeckSession {
 	// was no change, so after a day with no swipe and no other deck change Home kept "{n}-day streak, keep it
 	// going today" for a streak already broken.
 	private val streakDayState = mutableStateOf<String?>(null, androidx.compose.runtime.neverEqualPolicy())
-	/** P12 / P9 (owner picks 2026-11-16): a pill the deck owes after this swipe - "Day 1 of your streak", "Daily goal done". */
-	private var dayOnePending = false
+	/**
+	 * P9 (owner pick 2026-11-16): the pill the deck owes after this swipe - "Daily goal done". P12's "Day 1 of your
+	 * streak" pill is REMOVED (owner, 2026-11-21: "I dont like how i will be swiping down on stock card and it is showing
+	 * streak days remove that"); the streak itself still counts for Home's Go to Deck line.
+	 */
 	private var goalPending = false
 
 	var seen: Int
@@ -291,8 +301,7 @@ internal object DeckSession {
 		// The day streak sits beside the run, per account (owner pick, 2026-11-15: mock-up idea 3).
 		streakState.intValue = store.getInt("deck.streak", 0)
 		streakDayState.value = store.getString("deck.streak_day")
-		// A pill owed to the last account or the last day is never shown to this one (P12 / P9).
-		dayOnePending = false
+		// A pill owed to the last account or the last day is never shown to this one (P9).
 		goalPending = false
 	}
 
@@ -322,13 +331,7 @@ internal object DeckSession {
 		val store = com.stak.demo.ui.StakStore
 		store.putInt("deck.streak", streakState.intValue)
 		store.putString("deck.streak_day", runDay)
-		// P12 (owner pick, 2026-11-16): the first counted day of a created account says "Day 1 of your streak",
-		// once per account ("deck.day1_shown"); never the persona. An older account whose streak starts over at 1
-		// sees it once too (plan flag F-A).
-		if (!com.stak.demo.ui.Session.demoAccount && streakState.intValue == 1 && !store.getBoolean("deck.day1_shown", false)) {
-			store.putBoolean("deck.day1_shown", true)
-			dayOnePending = true
-		}
+		// P12's "Day 1 of your streak" pill used to be armed here; removed by the owner, 2026-11-21 (see goalPending).
 	}
 
 	/**
@@ -341,12 +344,8 @@ internal object DeckSession {
 		return (goal == 4 || goal == 8) && next == goal && com.stak.demo.ui.StakStore.getString("deck.goal_day") != runDay
 	}
 
-	/** The pill a swipe has earned, Day 1 first, then Daily goal done; cleared as it is taken. */
+	/** The pill a swipe has earned (Daily goal done); cleared as it is taken. */
 	fun takeToast(): DeckToast? = when {
-		dayOnePending -> {
-			dayOnePending = false
-			DeckToast.DAY_ONE
-		}
 		goalPending -> {
 			goalPending = false
 			DeckToast.GOAL_DONE
@@ -385,10 +384,56 @@ internal object DeckSession {
 }
 
 /**
- * Which message the deck's toast pill shows (owner, 2026-11-15); DAY_ONE (P12) and GOAL_DONE (P9) by the owner's
- * picks of 2026-11-16 - the same pill, spot and 2.2 s.
+ * Which message the deck's toast pill shows (owner, 2026-11-15); GOAL_DONE (P9) by the owner's pick of 2026-11-16 -
+ * the same pill, spot and 2.2 s. P12's DAY_ONE ("Day 1 of your streak") was removed by the owner on 2026-11-21.
  */
-internal enum class DeckToast { SAVED, REMOVED, DAY_ONE, GOAL_DONE }
+internal enum class DeckToast { SAVED, REMOVED, GOAL_DONE }
+
+/**
+ * M6 (owner, 2026-11-21: "All of them" to option 7, "Flicks keep your finger's speed on the Discover deck and Home's news
+ * cards."; lead, finish brief 5): the swiped card's fly-off leaves at the finger's release speed, never slower than the
+ * authored fly-off - tween(280, EaseOut) to 500u, the ghost fading over 300. The commit rule is unchanged (110u, or a
+ * 1.2 px/ms flick past 20u), as is the rest pose; the snap-back is the critically damped StakSpring. Pure, for the JVM
+ * test (SheetMotionTest). The onboarding practice deck runs the same numbers (user, 2026-09-07: "the practice swipe
+ * must be Discover's swipe down, nothing else").
+ * A2 (lead ruling, finish brief 5e, 2026-11-22; review G5): the fling half of that commit rule now sees the lift
+ * ([flung]) - a swipe that stopped and rested before the finger lifted is no fling. Its threshold is unchanged.
+ */
+internal object DeckFling {
+	/** The fling commit's threshold: a swipe whose fastest event ran faster than this, in px/ms, commits past 20u (2026-09-02). */
+	const val FLING_PX_PER_MS = 1.2f
+
+	/**
+	 * A2: is this release a fling? As before, when the swipe's fastest event ([maxPxPerMs], each event's own distance
+	 * over its own time, so a gesture a starved main thread delivered as one move still counts) beat the threshold - and
+	 * now only when the finger had not stopped before it lifted ([rested], DragLift): a card flicked, then held still,
+	 * then let go short of the 110u commit distance comes back instead of leaving at the flick it had long finished.
+	 */
+	fun flung(maxPxPerMs: Float, rested: Boolean): Boolean = maxPxPerMs > FLING_PX_PER_MS && !rested
+
+	/** The authored fly-off: 280 ms on EaseOut. */
+	const val FLY_MILLIS = 280
+
+	/** The authored ghost fade beside it: 300 ms. */
+	const val FADE_MILLIS = 300
+
+	/** EaseOut, CubicBezierEasing(0, 0, 0.58, 1), leaves at 1 / 0.58 of its average speed. */
+	private const val EASE_OUT_START = 1f / 0.58f
+
+	/**
+	 * How long the card flies its [remainingPx] when the finger let go at [releasePxPerMs] (down positive): the length at
+	 * which EaseOut leaves at the finger's speed, capped at the authored 280 ms, so a slow release flies as before and a
+	 * fast one keeps its pace. A release the tracker read as still or upward flies the authored 280 ms.
+	 */
+	fun flyMillis(remainingPx: Float, releasePxPerMs: Float): Int {
+		if (remainingPx <= 0f || releasePxPerMs <= 0f) return FLY_MILLIS
+		val atFingerSpeed = EASE_OUT_START * remainingPx / releasePxPerMs
+		return atFingerSpeed.roundToInt().coerceIn(1, FLY_MILLIS)
+	}
+
+	/** The ghost's fade keeps the authored 300 : 280 to its flight, so it is gone as it lands rather than hanging there. */
+	fun fadeMillis(flyMillis: Int): Int = (flyMillis * FADE_MILLIS / FLY_MILLIS.toFloat()).roundToInt()
+}
 
 /** One deck card's designed content (art + copy at the front-card scale). */
 internal data class DeckCard(
@@ -533,23 +578,32 @@ internal fun DiscoverScreen(
 	// Haptics at the owner's named deck moments (2026-11-15, round 2): a swipe that commits,
 	// Save and Unsave (StakHaptics).
 	val view = androidx.compose.ui.platform.LocalView.current
+	// I-09's deck part (Android's twin, finish brief 5): under Reduce Motion the swiped card fades where it is instead of
+	// flying (Compose plays the fade at once there). Read through rememberUpdatedState: the drag's detector keeps the
+	// lambdas it started with.
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	val reduceMotionNow by rememberUpdatedState(reduceMotion)
 
 	/**
 	 * The deck advances: the front card leaves and the next promotes on a
 	 * swipe commit (from `committed` px of travel). Since the 2026-10-07
 	 * prototype read the Save chip no longer calls this (1:1910 keeps the
 	 * saved card on the deck); `saving` stays for parity with iOS.
+	 * M6 (2026-11-21): `speed` is the finger's release speed in px/ms (down positive); the card flies on at it (DeckFling).
 	 */
-	val advance: suspend (Float, DeckCard?) -> Unit = { committed, saving ->
+	val advance: suspend (Float, DeckCard?, Float) -> Unit = { committed, saving, speed ->
+		val flyTo = with(density) { (500 * u).dp.toPx() }
+		val flyMillis = DeckFling.flyMillis(remainingPx = flyTo - committed, releasePxPerMs = speed)
 		if (seen >= DECK_SIZE - 1) {
 			// The final card: the authored fly-off finishes
 			// before the end-of-deck receipt lands (1:2330).
-			scope.launch { topOffset.animateTo(with(density) { (500 * u).dp.toPx() }, tween(280, easing = EaseOut)) }
-			frontFade.animateTo(0f, tween(300, easing = EaseOut))
+			// M6: at the finger's speed, never slower than the authored 280 / 300.
+			if (!reduceMotionNow) scope.launch { topOffset.animateTo(flyTo, tween(flyMillis, easing = EaseOut)) }
+			frontFade.animateTo(0f, tween(DeckFling.fadeMillis(flyMillis), easing = EaseOut))
 			// The save lands once the card has left, so the card flying off is the one saved.
 			saving?.let { com.stak.demo.ui.MyStakHoldings.add(it.symbol) }
 			seen += 1
-			// P12 / P9 (owner picks 2026-11-16): a Day 1 or Daily goal done pill this swipe earned.
+			// P9 (owner pick 2026-11-16): a Daily goal done pill this swipe earned (P12's Day 1 pill: removed, 2026-11-21).
 			DeckSession.takeToast()?.let { deckToast = it }
 			topOffset.snapTo(0f)
 			frontFade.snapTo(1f)
@@ -565,7 +619,7 @@ internal fun DiscoverScreen(
 			// so only a swipe moves the cursor (Codex review, PR #166: AAPL was skipped).
 			saving?.let { com.stak.demo.ui.MyStakHoldings.add(it.symbol) }
 			seen += 1
-			// P12 / P9 (owner picks 2026-11-16): a Day 1 or Daily goal done pill this swipe earned.
+			// P9 (owner pick 2026-11-16): a Daily goal done pill this swipe earned (P12's Day 1 pill: removed, 2026-11-21).
 			DeckSession.takeToast()?.let { deckToast = it }
 			if (saving == null) cursor += 1
 			topOffset.snapTo(0f)
@@ -576,9 +630,10 @@ internal fun DiscoverScreen(
 			// finished - pick the alpha up from the reveal.
 			frontFade.snapTo((committed / with(density) { (110 * u).dp.toPx() }).coerceIn(0f, 1f))
 			scope.launch { frontFade.animateTo(1f, tween(120, easing = EaseOut)) }
-			scope.launch { flyOffset.animateTo(with(density) { (500 * u).dp.toPx() }, tween(280, easing = EaseOut)) }
+			// M6: the ghost flies on at the finger's speed, never slower than the authored 280, and fades in step (DeckFling).
+			if (!reduceMotionNow) scope.launch { flyOffset.animateTo(flyTo, tween(flyMillis, easing = EaseOut)) }
 			scope.launch { enter.animateTo(1f, tween(200, easing = EaseOut)) }
-			flyFade.animateTo(0f, tween(300, easing = EaseOut))
+			flyFade.animateTo(0f, tween(DeckFling.fadeMillis(flyMillis), easing = EaseOut))
 			flyingCard = null
 		}
 	}
@@ -676,11 +731,21 @@ internal fun DiscoverScreen(
 							// queued snapTo can lag the finger on starved frames.
 							var dragTotal = 0f
 							var maxVel = 0f
-							detectVerticalDragGestures(
+							// M6 (2026-11-21): the finger's release speed, from Compose's own tracker - it only decides how the
+							// card moves on; the commit decision stays the per-event rule below.
+							// A2 (lead ruling, finish brief 5e, 2026-11-22; review G5): that tracker is the shared DragLift now, fed
+							// each drag change and the up that ends the swipe (detectVerticalDragsWithLift). A swipe that stopped
+							// and rested before the finger lifted lets go with no speed - it flies the authored 280 ms when it has
+							// committed on distance, and comes home from still when it has not - and it is no fling
+							// (DeckFling.flung): the per-event rule and its 1.2 px/ms are as they were for a swipe that did not
+							// rest.
+							detectVerticalDragsWithLift(
 								onDragStart = { dragTotal = 0f; maxVel = 0f },
-								onDragEnd = {
+								onDragEnd = { lift ->
 									val committed = dragTotal
-									val flung = maxVel > 1.2f
+									val flung = DeckFling.flung(maxVel, lift.rested)
+									// Down positive, px/s; none after a rest (A2).
+									val release = lift.velocity(viewConfiguration.maximumFlingVelocity).y
 									scope.launch {
 										// Commit on distance OR on a fling - a fast short
 										// flick advances too (the Instagram rule), and a
@@ -692,9 +757,11 @@ internal fun DiscoverScreen(
 											// A light tick as the swipe commits - once per card, never during the drag.
 											// The swipe that reaches the daily goal plays success instead (P9, owner pick 2026-11-16).
 											if (DeckSession.goalReachedBy(seen + 1)) com.stak.demo.ui.components.StakHaptics.success(view) else com.stak.demo.ui.components.StakHaptics.tick(view)
-											advance(committed, null)
+											advance(committed, null, release / 1000f)
 										} else {
-											topOffset.animateTo(0f, tween(180))
+											// M6: back to rest on the critically damped M1 spring, keeping the finger's speed toward
+											// rest (none past it) - was tween(180).
+											topOffset.animateTo(0f, StakSpring.spec(), StakSpring.returnVelocity(topOffset.value, release))
 										}
 									}
 								},
@@ -722,8 +789,11 @@ internal fun DiscoverScreen(
 					// next card at the SAME authored geometry, so the queue
 					// always tells the truth.
 					val commitPx = with(density) { (110 * u).dp.toPx() }
+					// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): the two slabs and the card arts come from
+					// the decoded-bitmap cache the splash filled (StakBitmaps) - the same pictures, no longer decoded on the main
+					// thread in the first frame of each Discover entry and again at each swipe.
 					Image(
-						painter = painterResource(R.drawable.disc_peek_top),
+						painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.disc_peek_top),
 						contentDescription = null,
 						modifier = Modifier
 							.align(Alignment.TopStart)
@@ -731,7 +801,7 @@ internal fun DiscoverScreen(
 							.size((273.66 * u).dp, (336.66 * u).dp),
 					)
 					Image(
-						painter = painterResource(R.drawable.disc_peek_mid),
+						painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.disc_peek_mid),
 						contentDescription = null,
 						modifier = Modifier
 							.align(Alignment.TopStart)
@@ -890,7 +960,18 @@ internal fun DiscoverScreen(
 		// Saved toast (frame 1:1796) - the pill sits at the authored x 111
 		// (1:1965: x111 y122 w160), 4 left of the screen centre, not centred
 		// (StakTest band-diff vs the 2x export, 2026-09-04: +10px right).
-		deckToast?.let { toast ->
+		// M7 (owner, 2026-11-21: "All of them" to option 15, "Soft fades instead of hard cuts inside pages: loading screens,
+		// the toast and the Undo pill"; lead, finish brief 5): the pill fades in over 150 ms and out over 200 ms (the Undo
+		// pill's UndoPillFade); its 2.2 s and its place are unchanged, and a new message over a shown pill swaps at once, as
+		// before. Leaving, it keeps the message it showed.
+		val toastShown = updateTransition(targetState = deckToast, label = "deckToast")
+		toastShown.AnimatedVisibility(
+			visible = { it != null },
+			modifier = Modifier.align(Alignment.TopStart),
+			enter = fadeIn(tween(com.stak.demo.ui.UndoPillFade.IN_MILLIS, easing = EaseOut)),
+			exit = fadeOut(tween(com.stak.demo.ui.UndoPillFade.OUT_MILLIS, easing = EaseOut)),
+		) {
+		val toast = toastShown.targetState ?: toastShown.currentState ?: return@AnimatedVisibility
 			// Toast 1:1965 authors rgba(36,43,61,0.48), r18, px16 py11, gap 9 and
 			// a 17 bookmark (1:1966) - exact-design audit 2026-09-04. The removed pill
 			// (owner, 2026-11-15; no frame) is the same pill with the chip's outline bookmark.
@@ -898,7 +979,6 @@ internal fun DiscoverScreen(
 				verticalAlignment = Alignment.CenterVertically,
 				horizontalArrangement = Arrangement.spacedBy((9 * u).dp),
 				modifier = Modifier
-					.align(Alignment.TopStart)
 					.statusBarsPadding()
 					.padding(start = (111 * u).dp, top = (78 * u).dp)
 					.clip(RoundedCornerShape((18 * u).dp))
@@ -910,14 +990,13 @@ internal fun DiscoverScreen(
 				when (toast) {
 					DeckToast.SAVED -> Image(painterResource(R.drawable.ic_saved_bookmark), null, modifier = Modifier.size((17 * u).dp))
 					DeckToast.REMOVED -> Image(painterResource(R.drawable.ic_save_bookmark), null, modifier = Modifier.size((17 * u).dp))
-					// P12 / P9 (owner picks 2026-11-16): the same pill with a small ring - filling as Day 1 shows, full for the goal.
-					DeckToast.DAY_ONE, DeckToast.GOAL_DONE -> DeckToastRing(fill = toast == DeckToast.DAY_ONE, u = u)
+					// P9 (owner pick 2026-11-16): the same pill with a small full ring for the goal.
+					DeckToast.GOAL_DONE -> DeckToastRing(u = u)
 				}
 				Text(
 					text = when (toast) {
 						DeckToast.SAVED -> "Saved to My STAK"
 						DeckToast.REMOVED -> "Removed from My STAK"
-						DeckToast.DAY_ONE -> "Day 1 of your streak"
 						DeckToast.GOAL_DONE -> "Daily goal done: ${com.stak.demo.ui.UserProfile.dailyGoal} cards"
 					},
 					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp),
@@ -929,19 +1008,13 @@ internal fun DiscoverScreen(
 }
 
 /**
- * The deck pill's ring (P12 Day 1, P9 Daily goal done; owner picks 2026-11-16): 17u, a 2u #2A3346 track and a
- * #69B3CA arc from 12 o'clock with a round cap. Day 1 fills it over 400 ms FastOutSlowIn as the pill appears
- * (Reduce Motion: full at once); the goal's is full.
+ * The deck pill's ring (P9 Daily goal done; owner pick 2026-11-16): 17u, a 2u #2A3346 track and a full #69B3CA ring.
+ * (P12's Day 1 pill, which filled it over 400 ms, was removed by the owner on 2026-11-21.)
  */
 @Composable
-private fun DeckToastRing(fill: Boolean, u: Float) {
-	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
-	val progress = remember { Animatable(if (fill && !reduceMotion) 0f else 1f) }
-	LaunchedEffect(Unit) {
-		if (progress.value < 1f) progress.animateTo(1f, tween(400, easing = androidx.compose.animation.core.FastOutSlowInEasing))
-	}
+private fun DeckToastRing(u: Float) {
 	Canvas(modifier = Modifier.size((17 * u).dp)) {
-		drawFeelRing(progress = progress.value, strokeWidth = (2 * u).dp.toPx(), arc = Disc.Teal)
+		drawFeelRing(progress = 1f, strokeWidth = (2 * u).dp.toPx(), arc = Disc.Teal)
 	}
 }
 
@@ -960,6 +1033,8 @@ internal fun FrontDeckCard(
 	showSave: Boolean = true,
 	/** A tap on the Saved chip (owner, 2026-11-15); null keeps a saved chip inert (the tutorial, the rear cards). */
 	onUnsave: (() -> Unit)? = null,
+	/** What the chip's two actions are called for a screen reader: Discover's name My STAK; the practice deck's do not (X6). */
+	chipWords: SaveChipWords = SaveChipWords.MY_STAK,
 ) {
 	Box(
 		modifier = modifier
@@ -987,7 +1062,19 @@ internal fun FrontDeckCard(
 				}
 			},
 	) {
-		DeckCardBody(card = card, onSave = onSave, u = u, rows = rows, saved = saved, showSave = showSave, onUnsave = onUnsave)
+		DeckCardBody(card = card, onSave = onSave, u = u, rows = rows, saved = saved, showSave = showSave, onUnsave = onUnsave, chipWords = chipWords)
+	}
+}
+
+/**
+ * The Save chip's spoken actions (TalkBack's "double tap to ..."). Discover's land in My STAK, so they say so; the
+ * onboarding practice deck's never reach it (X6, lead, finish brief 5, 2026-11-22: "Save" / "Saved", and the unsave
+ * action "Unsave", never "My STAK" - nothing in the practice reaches My STAK).
+ */
+internal class SaveChipWords(val save: String, val unsave: String) {
+	companion object {
+		val MY_STAK = SaveChipWords(save = "Save to My STAK", unsave = "Remove from My STAK")
+		val PRACTICE = SaveChipWords(save = "Save", unsave = "Unsave")
 	}
 }
 
@@ -1014,7 +1101,7 @@ internal class DeckRowTweaks(
 )
 
 @Composable
-private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: DeckRowTweaks = DeckRowTweaks(), saved: Boolean = false, showSave: Boolean = true, onUnsave: (() -> Unit)? = null) {
+private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: DeckRowTweaks = DeckRowTweaks(), saved: Boolean = false, showSave: Boolean = true, onUnsave: (() -> Unit)? = null, chipWords: SaveChipWords = SaveChipWords.MY_STAK) {
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		// The authored card template (1:1740, shared by all three designs):
@@ -1033,7 +1120,9 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 				.background(card.artBg),
 		) {
 			Image(
-				painter = painterResource(card.artRes),
+				// M11 (2026-11-21): from the decoded-bitmap cache (StakBitmaps), for the deck and the practice deck alike - a
+				// swipe's new front card, next card and ghost no longer decode their art in the commit's frame.
+				painter = com.stak.demo.ui.components.StakBitmaps.painter(card.artRes),
 				contentDescription = null,
 				contentScale = ContentScale.Crop,
 				modifier = Modifier.size((340 * u).dp, (229 * u).dp),
@@ -1058,7 +1147,7 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 						.clickable(
 							interactionSource = remember { MutableInteractionSource() },
 							indication = com.stak.demo.ui.theme.PressDim,
-							onClickLabel = if (saved) "Remove from My STAK" else "Save to My STAK",
+							onClickLabel = if (saved) chipWords.unsave else chipWords.save,
 							role = Role.Button,
 							onClick = chipTap,
 						),
@@ -1186,10 +1275,15 @@ private fun SheetScaffold(onDismiss: () -> Unit, content: @Composable () -> Unit
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	// The sheet's imePadding is the only lift while it is up: no window pan on top (StakTest walk, 2026-11-16).
 	com.stak.demo.ui.components.SheetKeyboardLift()
+	// M3 + M4 (owner, 2026-11-21; finish brief 5): its host (SheetHost) raises it from below and takes it down, the scrim
+	// following; a drag on the handle or the body follows the finger and, let go far or fast enough, closes it with this
+	// sheet's own dismiss - the ticket's close, the receipt's Keep exploring / Done (SheetMotion.kt).
+	val sheet = rememberSheetDrag(onDismiss)
 	Box(modifier = Modifier.fillMaxSize()) {
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
+				.sheetScrim(sheet)
 				// Authored ticket scrim rgba(0,0,0,0.6) (1:2158).
 				.background(Color(0x99000000))
 				.clickable(
@@ -1202,6 +1296,7 @@ private fun SheetScaffold(onDismiss: () -> Unit, content: @Composable () -> Unit
 			modifier = Modifier
 				.align(Alignment.BottomCenter)
 				.fillMaxWidth()
+				.sheetSurface(sheet, Disc.SheetBg)
 				// Reconfirmation walk (2026-10-07): a tap on the sheet's own surface must not fall
 				// through to the scrim's dismiss - the sheet swallows it (its CTAs still win the hit).
 				.pointerInput(Unit) { detectTapGestures { } }
@@ -1782,6 +1877,7 @@ internal fun DiscoverBuyFlow(
 	onFilled: () -> Unit = {},
 	// The host's raise flag: false while the sheet only rides or fades out, so a system Back then
 	// reaches the page behind it (owner, 2026-11-15).
+	// M3 (owner, 2026-11-21): no close fades any more - false while the sheet rides out with its page or slides down.
 	open: Boolean = true,
 ) {
 	var filled by rememberSaveable { mutableStateOf(false) }
@@ -1819,7 +1915,9 @@ internal fun DiscoverBuyFlow(
 	// 2026-11-15): on Discover it no longer jumps to Home with the ticket still raised, and on Stock
 	// detail it no longer pops the page from under the sheet. Composed after the shell's handler, so
 	// it wins while the sheet is up. Mirrors SellFlowHost.
-	androidx.activity.compose.BackHandler(enabled = open) { if (filled) onFilledSecondary() else onClose() }
+	// M2 for the sheets (owner, 2026-11-21: "Back follows your finger"; finish brief 5): with predictive back on, the
+	// gesture draws the sheet down under the thumb and a release short of the commit puts it back (SheetBackHandler).
+	com.stak.demo.ui.components.SheetBackHandler(enabled = open) { if (filled) onFilledSecondary() else onClose() }
 	// The scrim tap is unauthored - it keeps the per-state plain dismiss.
 	SheetScaffold(onDismiss = { if (filled) onFilledSecondary() else onClose() }) {
 		AnimatedContent(

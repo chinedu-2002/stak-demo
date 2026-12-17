@@ -12,9 +12,9 @@ import androidx.compose.runtime.setValue
  * a first-time user is taken to create an account. Backed by
  * SharedPreferences until the real auth backend lands (then this is
  * the seam that holds the token + the profile it returns).
- * P13 (owner pick, 2026-11-16): a first-time user now starts at 01 Welcome and creates the account after the quiz,
- * the practice and Your plan; P14 keeps that half-done flow on the phone (OnboardingDraft, cleared by every
- * sign-in and by sign-out).
+ * P14 (owner pick, 2026-11-16) keeps a half-done onboarding on the phone (OnboardingDraft, cleared by every sign-in
+ * and by sign-out). P13's account after the quiz was undone by the owner on 2026-11-21 (lead ruling C5): a
+ * first-time user creates the account first again, then goes through the onboarding.
  */
 object Session {
 	private const val PREFS = "stak_session"

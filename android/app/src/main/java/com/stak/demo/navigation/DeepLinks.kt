@@ -9,12 +9,16 @@ import androidx.core.net.toUri
  * Links the app is opened with (09 · Auth recovery, 2026-10-07): the password-reset mail's
  * stak://reset / https://stak.app/reset lands on Auth · Set a new password (1:5892). MainActivity
  * records the pending link; StakRoot consumes it once the splash is out of the way.
+ * Since X1 (lead, finish brief 5, 2026-11-22) this is its only path, a cold start's too: Set a new password lost its
+ * navDeepLink pair, through which Navigation had opened a cold start's link itself - restarting the task and opening
+ * the page before the splash and past the account lock (walk 5, W5-4). The manifest's two filters stay.
  *
  * Notification taps and app links (owner, 2026-11-15, round 2): stak://news/{storyId},
  * stak://discover and stak://stock/{symbol}. MainActivity records them in [link] (a fresh start or
  * a running app, never a restored activity); StakRoot opens them once the splash and the lock are
  * out of the way, for a signed-in account only. Unlike the reset link they have no navDeepLink:
  * Navigation would open them straight from the launch intent, past the splash and the lock.
+ * (Neither has the reset link since X1, for that same reason.)
  * Both kinds are opened only by a resumed activity, the one on screen (StakTest walk, 2026-11-16):
  * these fields are process-wide, and a paused copy once opened a link out of sight.
  * Mirrors ios DeepLinks.swift.

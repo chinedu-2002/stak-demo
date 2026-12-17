@@ -44,15 +44,17 @@ import com.stak.demo.ui.Session
 import com.stak.demo.ui.UserProfile
 import com.stak.demo.ui.capitalizeWords
 import com.stak.demo.ui.onboarding.AuthCta
+import com.stak.demo.ui.onboarding.AvatarCopies
 import com.stak.demo.ui.onboarding.copyAvatar
 import com.stak.demo.ui.onboarding.deleteAvatarFile
 import com.stak.demo.ui.onboarding.figmaUnit
 import com.stak.demo.ui.onboarding.pruneAvatars
+import com.stak.demo.ui.onboarding.prunesOnDispose
+import com.stak.demo.ui.onboarding.unsavedPhoto
 import com.stak.demo.ui.theme.FIGMA_LINE_BOX
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
 import com.stak.demo.ui.theme.StakColors
-import kotlinx.coroutines.launch
 
 private const val NAME_MAX = 20
 
@@ -64,43 +66,75 @@ private const val NAME_MAX = 20
  * (ProfileSetupScreen); Save persists in place. Mirrors ios Profile/EditProfileView.swift.
  */
 @Composable
-fun EditProfileScreen(onBack: () -> Unit, onSaved: () -> Unit, onResetPassword: () -> Unit = {}) {
+fun EditProfileScreen(
+	onBack: () -> Unit,
+	onSaved: () -> Unit,
+	onResetPassword: () -> Unit = {},
+	// F-A1 with R1 (lead, finish brief 5f, 2026-12-12): may the back circle and Save changes act now - is this page the top
+	// entry, not resting after a pop? Asked before they discard or save anything; the system Back (the BackHandler below)
+	// does not ask.
+	mayPop: () -> Boolean = { true },
+	// F-A3 (lead, finish brief 5f): where a picked photo is copied - a scope that outlives the page (the NavHost passes
+	// StakRoot's), so the page leaving the composition under the lock gate does not cancel the copy (AvatarCopies).
+	copyScope: kotlinx.coroutines.CoroutineScope = rememberCoroutineScope(),
+) {
 	val u = figmaUnit()
 	val context = LocalContext.current
-	val scope = rememberCoroutineScope()
 	var name by rememberSaveable { mutableStateOf(UserProfile.displayName.ifBlank { UserProfile.greetingName }) }
 	var handle by rememberSaveable { mutableStateOf(UserProfile.handleText) }
 	var email by rememberSaveable { mutableStateOf(UserProfile.emailText) }
 	var photoUri by rememberSaveable { mutableStateOf(UserProfile.photoUri) }
 	// Save waits for the avatar copy (Codex review, PR #166); a later pick supersedes an unfinished one.
-	var copying by remember { mutableStateOf(false) }
-	var copyGen by remember { mutableStateOf(0) }
+	// F-A3 (lead, finish brief 5f; step 5e's review): with a screen lock the picker stops the app, the return raises the
+	// lock gate, and once it is up this page leaves the composition - which cancelled a copy still running in the page's
+	// own scope, so the pick was lost without a word. The copy runs in [copyScope] now and its result waits in AvatarCopies
+	// under this page's own key, kept with the page's saved state, until the page takes it into its photo - at once while
+	// it is composed, or when the unlock composes it again. `copying` reads that book: a pick is out - its copy still being
+	// made, or landed and not yet taken. Save's meaning is unchanged: it waits for the pick, then keeps what is shown.
+	val pickKey = rememberSaveable { java.util.UUID.randomUUID().toString() }
+	val copying = AvatarCopies.pending(pickKey)
+	val landed = AvatarCopies.pick(pickKey)
+	androidx.compose.runtime.LaunchedEffect(landed) {
+		val ready = landed ?: return@LaunchedEffect
+		val shown = ready.landed ?: return@LaunchedEffect
+		val previous = photoUri
+		photoUri = shown
+		if (previous != null && previous != UserProfile.photoUri) deleteAvatarFile(previous)
+		AvatarCopies.take(pickKey, ready.gen)
+	}
 	val pickPhoto = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
 		if (uri == null) return@rememberLauncherForActivityResult
-		copying = true
-		copyGen += 1
-		val gen = copyGen
-		scope.launch {
-			val copy = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { copyAvatar(context, uri) }
-			if (gen != copyGen) {
-				if (copy != null) deleteAvatarFile(copy)
-				return@launch
-			}
-			val previous = photoUri
-			photoUri = copy ?: uri.toString()
-			if (previous != null && previous != UserProfile.photoUri) deleteAvatarFile(previous)
-			copying = false
-		}
+		AvatarCopies.start(pickKey, copyScope, fallback = uri.toString()) { copyAvatar(context, uri) }
 	}
 	// Leaving without saving discards the unsaved copies; the account's own photo stays (review 2026-09-07).
+	// F-A3: a pick still out goes with them - a copy still being made deletes itself as it lands.
 	val leave: () -> Unit = {
+		AvatarCopies.drop(pickKey)
 		pruneAvatars(context, keep = UserProfile.photoUri)
 		onBack()
 	}
-	androidx.activity.compose.BackHandler(onBack = leave)
+	// M2 (owner, 2026-11-21: "All of them", option 12 "Back follows your finger"; finish brief 5): system Back is taken
+	// here only while a picked photo is unsaved, or still being copied - then it discards it as before. Otherwise the
+	// NavHost takes Back, and the page follows the thumb (predictive back). The back circle discards on every tap.
+	androidx.activity.compose.BackHandler(enabled = unsavedPhoto(photoUri, UserProfile.photoUri, copying), onBack = leave)
+	// Z15 (lead ruling, finish brief 5d, 2026-11-22): every way out prunes again. Since M2 a system Back from a page with
+	// no unsaved photo is the NavHost's and never reaches `leave`, so the avatar copies an earlier, killed session had
+	// left were no longer pruned on that way out. The page prunes them as it leaves the composition instead - while it
+	// has no unsaved photo (prunesOnDispose): the other ways out have pruned by then (`leave`, Save changes), and a page
+	// that only leaves the composition for a while with a pick still unsaved - Check your email or the account lock
+	// pushed over it, the activity recreated - keeps the copy its saved state names. The values are read as it goes,
+	// not as last composed.
+	// F-A3 (finish brief 5f): "copying" is read from AvatarCopies as the page goes, so a copy still being made under the lock
+	// gate, or a result waiting for the page, keeps its files.
+	androidx.compose.runtime.DisposableEffect(Unit) {
+		onDispose {
+			if (prunesOnDispose(photoUri, UserProfile.photoUri, AvatarCopies.pending(pickKey))) pruneAvatars(context, keep = UserProfile.photoUri)
+		}
+	}
 	val pick = { pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
 
-	ProfilePageScaffold(title = "Edit profile", onBack = leave) {
+	// F-A1 with R1 (2026-12-12): the circle acts only when it may - asked before it discards the picked photo.
+	ProfilePageScaffold(title = "Edit profile", onBack = { if (mayPop()) leave() }) {
 		// The CTA block tops at the authored 732 (1:5826): 632 of content under the 100 nav. A shorter screen
 		// gives the content what is left instead; the surplus of a taller one stays under the CTA like the auth frames.
 		androidx.compose.foundation.layout.BoxWithConstraints(modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -153,6 +187,8 @@ fun EditProfileScreen(onBack: () -> Unit, onSaved: () -> Unit, onResetPassword: 
 			// CTA (1:5826): 8 above, 26 below the gradient button, right under the 632 content area.
 			Column(modifier = Modifier.fillMaxWidth().padding(top = (8 * u).dp, bottom = (26 * u).dp)) {
 			AuthCta(text = "Save changes", enabled = name.isNotBlank() && !copying, onClick = {
+				// F-A1 with R1 (2026-12-12): Save pops back to the hub, so it acts only when it may - asked before it saves.
+				if (!mayPop()) return@AuthCta
 				UserProfile.displayName = name.trim().capitalizeWords()
 				UserProfile.photoUri = photoUri
 				// The authored defaults stay derived: a handle / email typed back to them is stored blank.

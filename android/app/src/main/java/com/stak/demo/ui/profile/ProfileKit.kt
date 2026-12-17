@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -151,14 +152,23 @@ internal fun ProfileRow(label: String, value: String? = null, icon: Int? = null,
 			text = label,
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (13 * u).sp, lineHeight = (17 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
+			maxLines = 1,
+			softWrap = false,
 		)
-		Spacer(modifier = Modifier.weight(1f))
+		// The value never runs into the label (owner, 2026-11-21: "Taste & risk profileConsumer brands · Conservative"):
+		// it takes the room left after the label and a 12 gap, sits at the right edge as before, and ends in "…" if it
+		// still cannot fit. A value that fits draws where it always did: its own box, end-aligned in that room, as the
+		// weighted Spacer left it. Not TextAlign.End: the platform starts an end-aligned line at a whole pixel
+		// (Layout.drawText, API 35 sources), which drew every value 1 px further right (review, 2026-11-21).
+		Spacer(modifier = Modifier.size(width = (12 * u).dp, height = 0.dp))
 		Text(
 			text = if (value != null) "$value  ›" else "›",
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (14 * u).sp, lineHeight = (18 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = if (value != null) valueColor else Prof.Muted,
 			maxLines = 1,
 			softWrap = false,
+			overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+			modifier = Modifier.weight(1f).wrapContentWidth(Alignment.End),
 		)
 	}
 }

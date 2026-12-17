@@ -132,8 +132,13 @@ internal fun SimulateScreen(
 	onOpenMyStak: () -> Unit = {},
 	/** The empty state's "Go to Discover" (a new account has nothing saved yet). */
 	onOpenDiscover: () -> Unit = {},
+	/** MainShell's re-tap count (M8, owner 2026-11-21; finish brief 5): a re-tap of the Simulate tab scrolls this page to its top. */
+	scrollToTop: Int = 0,
 ) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// M8: the page's scroll, named so a re-tap of the tab can bring it back to the top.
+	val scroll = rememberScrollState()
+	com.stak.demo.ui.components.ScrollToTopOnRetap(scrollToTop, scroll)
 	// Shared league (2026-11-16; design 9.13): a live account's standing and this week's board on every open. Nothing
 	// runs for the persona or a local account.
 	androidx.compose.runtime.LaunchedEffect(Unit) {
@@ -151,7 +156,7 @@ internal fun SimulateScreen(
 				modifier = Modifier
 					.weight(1f)
 					.fillMaxWidth()
-					.verticalScroll(rememberScrollState())
+					.verticalScroll(scroll)
 					.padding(horizontal = (20 * u).dp)
 					.padding(bottom = (26 * u).dp),
 			) {
@@ -506,7 +511,9 @@ private fun ScoreHero(onOpenLeaderboard: () -> Unit, empty: Boolean = false) {
 			// authored flat baseline sits 53 under the tabs, inside the card's clip - never visible).
 		} else if (series == null && PaperPortfolio.demo) {
 			Image(
-				painter = painterResource(R.drawable.sim_chart_line),
+				// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): the chart line and the allocation donut
+				// come from the decoded-bitmap cache (StakBitmaps), not decoded again on every entry to the tab.
+				painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.sim_chart_line),
 				contentDescription = null,
 				contentScale = ContentScale.Fit,
 				modifier = chartModifier,
@@ -798,7 +805,7 @@ private fun SimAllocationCard() {
 		// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
 		Text("Allocation", style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp), color = Color.White, modifier = Modifier.semantics { heading() })
 		if (PaperPortfolio.demo) {
-			Image(painterResource(R.drawable.sim_donut), null, modifier = Modifier.size((150 * u).dp))
+			Image(com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.sim_donut), null, modifier = Modifier.size((150 * u).dp))
 			Column(verticalArrangement = Arrangement.spacedBy((12 * u).dp), modifier = Modifier.fillMaxWidth()) {
 				SimSector("Tech & AI", "42% · 5 stocks", Sim.Teal, (132 * u).dp)
 				SimSector("Finance", "25% · 3 stocks", Color(0xFF7AB3F0), (66 * u).dp)

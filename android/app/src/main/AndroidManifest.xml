@@ -11,12 +11,19 @@
     <!-- Today's Back, kept at targetSdk 36 (owner pick "now", 2026-11-16): Android 16 turns predictive back on, and
          navigation-compose 2.8.9's NavHost would then scrub the authored push transitions with the thumb - motion
          no frame authors. The app has no onBackPressed or KEYCODE_BACK; every Back is a Compose BackHandler or the
-         NavHost, which work the same either way. Turning predictive back on is the owner's call. -->
+         NavHost, which work the same either way. Turning predictive back on is the owner's call.
+         M2 - the owner's call, made (2026-11-21: "when i was using claude app on my phone i love how everything is
+         smooth and easy navigation thats what i want on stak mobile", then "All of them" to the lead's option 12, "Back
+         follows your finger. The page slides away under your thumb and you can change your mind halfway"; finish brief
+         5): predictive back is ON. The NavHost seeks its Back transition (M1: the page leaves to the right, the page
+         beneath returns from -30%) with the gesture, a release short of the system's commit puts it back, and on Home
+         the system's back-to-home preview shows. A layer up - a ticket, a sheet, the fullscreen video, a pane - still
+         takes Back first through its enabled BackHandler. -->
     <application
         android:allowBackup="true"
         android:name=".StakApp"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:enableOnBackInvokedCallback="false"
+        android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"

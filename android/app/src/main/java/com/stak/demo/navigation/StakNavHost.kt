@@ -35,6 +35,7 @@ import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDeepLink
@@ -183,13 +184,57 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 	// 5F-R2) - the sell receipt's system Back and its drag down (View portfolio's edge, at SIM_PICK below), which used to
 	// wait for a rest. The rest the last such pop left; plain remembered state, so a recreated activity or a restored
 	// process starts with none.
+	// K1 (owner, 2026-12-16: "Fix the freeze next (Recommended)" - "Taps wait until any slide has finished, including a
+	// cancelled back swipe, in both apps."; lead, finish brief 5k): "A page being pushed answers at once" above no longer
+	// holds - while the NavHost shows more than one page no page takes a touch, its arrival included (pagesShown below).
 	val backRest = remember { mutableStateOf<BackRest.Rest?>(null) }
-	/** May the on-screen controls on [entry]'s page that pop act now (BackRest.answers, on the NavController's own word)? */
+	// K1 (the same ruling): the pages the NavHost shows right now, by entry id. Every destination counts itself here for as
+	// long as it is composed (CountsAsShown, in phonePage and the shell's composable), so two or more are listed exactly
+	// while a push, a pop, a back gesture's preview, its release or its return after a swipe let go short, the account
+	// lock's 350 ms hold or the splash's own fade plays, and one at rest (compose animation 1.7.2, AnimatedContent.kt 729-753
+	// and 787-799). The NavController's visible entries are no measure of that, read in the navigation 2.8.9 sources: they
+	// list ONE page while a back gesture's preview and its return show two (the gesture's start prepares both entries and
+	// emits nothing: NavHost.kt 514-522 and 693-695, NavController.kt 377-384), and TWO at rest after a swipe let go short
+	// (T4: the page beneath, prepared and never completed; NavHost.kt 710-725). While a slide plays (BackRest.slidePlays) no
+	// page takes a touch (SlideTouchGuard, over the NavHost below), mayPop refuses, and a navigation the app makes on its
+	// own that can leave one entry waits until it has finished (whenOnePageShows).
+	val pagesShown = remember { mutableStateListOf<String>() }
+	val slideWaits = androidx.compose.runtime.rememberCoroutineScope()
+	/**
+	 * K1: [go] - a navigation the app makes on its own, no touch starting it, that can leave ONE entry on the back stack -
+	 * runs at once while the NavHost shows one page, and otherwise as soon as it does: never dropped (this root's scope
+	 * outlives the page that asked), and [go] makes its own test of the stack then, as it did before. Why it waits
+	 * (review-fix:android-5j's F-X1, read in navigation-compose 2.8.9): the NavHost turns its back-gesture state off only
+	 * while more than one entry is on the stack (NavHost.kt 530-537), so a navigation that left one entry while a back
+	 * swipe's preview or its return played left the page part-slid, the new top never arriving and later pushes unseen.
+	 * Review-fix:android-5k (read in source, not seen on a device): "never dropped" holds while this activity lives. A
+	 * recreated one (a change outside the manifest's configChanges, as a night-mode or font-size switch) is a new root,
+	 * and a wait still out goes with the old scope: a forced sign-out comes again at the next failed refresh
+	 * (AuthSession), the gate asks again, and the others - a live sign-in's or a verification's answer, a link to a tab -
+	 * do not happen. Two residuals, for the lead: an answer landing in the frame or two between a back swipe's first
+	 * progress and the page beneath composing still meets F-X1 (the count is one then); and should a stuck swipe ever
+	 * hold two pages, every touch stays refused (SlideTouchGuard) until STAK is restarted.
+	 */
+	fun whenOnePageShows(go: () -> Unit) {
+		if (!BackRest.slidePlays(pagesShown.size)) {
+			go()
+		} else {
+			slideWaits.launch {
+				snapshotFlow { BackRest.slidePlays(pagesShown.size) }.first { !it }
+				go()
+			}
+		}
+	}
+	/**
+	 * May the on-screen controls on [entry]'s page that pop act now (BackRest.answers, on the NavController's own word)?
+	 * K1 (finish brief 5k): never while a slide plays - the pages the NavHost shows ([pagesShown]) are asked too.
+	 */
 	fun mayPop(entry: NavBackStackEntry): Boolean = BackRest.answers(
 		page = entry.id,
 		top = navController.currentBackStackEntry?.id,
 		rest = backRest.value,
 		visible = navController.visibleEntries.value.map { it.id },
+		shown = pagesShown.size,
 	)
 	/**
 	 * [pop] runs only while [entry]'s page is the top entry, and the page it leaves on top rests (BackRest.after). Asked
@@ -200,6 +245,8 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 	 * T4 (same ruling; review:android-5f's 5F-R1): a control that pushed a page over its own took nothing away - its page
 	 * is still on the back stack, just beneath the new top - so it leaves no rest (BackRest.after's `beneath`), and the
 	 * page it pushed answers at once.
+	 * K1 (finish brief 5k; review-fix:android-5k): "at once" now means once that push has played out - no control answers
+	 * while the NavHost shows more than one page (mayPop, BackRest.slidePlays). Still no rest.
 	 */
 	fun popped(entry: NavBackStackEntry, pop: () -> Unit) {
 		if (navController.currentBackStackEntry?.id != entry.id) return
@@ -246,8 +293,21 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 			// Landing on a tab ends Home's first run, as every tab hop does (prototype walk, 2026-09-05) and as
 			// iOS landOnTab does - the morning reminder's Discover, an unknown story's News tab (round 2 parity,
 			// 2026-11-16). Without it a new account's Home showed the first-run scrim again.
-			pendingTabEndsFirstRun.value = true
-			if (route == StakRoutes.MAIN) pendingShellTab.value = tab else popToShell(PopStyle.INSTANT, tab)
+			// K1 (lead, finish brief 5k): from a pushed page this pops every page above the shell - a navigation the app makes
+			// on its own that leaves one entry - so it waits until the NavHost shows one page (whenOnePageShows) and then
+			// reads the stack again: the shell's tab if the shell is on top by then; nothing if the shell has left the stack
+			// meanwhile, as a sign-out drops a waiting link (SystemNotifier.signedOut). With one page shown it goes at once.
+			if (route == StakRoutes.MAIN) {
+				pendingTabEndsFirstRun.value = true
+				pendingShellTab.value = tab
+			} else {
+				whenOnePageShows {
+					if (runCatching { navController.getBackStackEntry(StakRoutes.MAIN) }.isSuccess) {
+						pendingTabEndsFirstRun.value = true
+						if (navController.currentBackStackEntry?.destination?.route == StakRoutes.MAIN) pendingShellTab.value = tab else popToShell(PopStyle.INSTANT, tab)
+					}
+				}
+			}
 		}
 		when (link) {
 			DeepLinks.Link.Discover -> openTab(MainTab.Discover)
@@ -355,6 +415,10 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 	val authEnded = com.stak.demo.ui.live.AuthSession.ended
 	val authEndedAtStart = remember { authEnded }
 	LaunchedEffect(authEnded) {
+		// K1 (lead, finish brief 5k): the forced sign-out and the forced delete each leave one entry (Sign in, Create account),
+		// so they wait until the NavHost shows one page - a back swipe or a slide may be playing when the session ends - and
+		// the test below is made after that, on the session as it is then. With one page shown nothing waits.
+		if (authEnded != authEndedAtStart) snapshotFlow { BackRest.slidePlays(pagesShown.size) }.first { !it }
 		if (authEnded != authEndedAtStart && com.stak.demo.ui.Session.signedIn && !com.stak.demo.ui.Session.demoAccount) {
 			if (com.stak.demo.ui.live.AuthSession.deletedOnServer) {
 				com.stak.demo.ui.Session.deleteAccount()
@@ -429,6 +493,9 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 	// The persisted session (sign-in state + profile) is restored in
 	// StakApp.onCreate, before any composition - composition must not
 	// mutate app state (RememberReturnType lint, audit 2026-09-04).
+	// K1 (finish brief 5k): every page counts itself into pagesShown (CountsAsShown) through LocalPagesShown, provided here.
+	// The NavHost's own lines keep their indentation inside the provider, as MainShell's two boxes below do.
+	androidx.compose.runtime.CompositionLocalProvider(LocalPagesShown provides pagesShown) {
 	NavHost(
 		navController = navController,
 		startDestination = StakRoutes.SPLASH,
@@ -588,9 +655,15 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 				// A1 e (lead ruling, finish brief 5e, 2026-11-22): only while the gate is the page on top, as Edit profile's Save
 				// pops only then. The gate stays composed through its 350 ms fade-out and its prompt answers through the main
 				// executor, so a late or repeated answer could otherwise find the page beneath on top and pop that as well.
-				if (com.stak.demo.ui.onboarding.AccountLock.unlocks(navController.currentBackStackEntry?.destination?.route)) {
-					if (navController.previousBackStackEntry != null) navController.popBackStack()
-					else navController.navigate(StakRoutes.MAIN) { popUpTo(StakRoutes.LOCK) { inclusive = true } }
+				// K1 (lead, finish brief 5k): the unlock is a navigation the app makes on its own that can leave one entry (a gate
+				// over the shell alone; the cold start's gate replaced by Home), so it waits until the NavHost shows one page -
+				// an answer that comes during the gate's own 350 ms arrival or the splash's dissolve into it - and A1 e's test is
+				// made then (whenOnePageShows). An unlock with one page shown goes at once, as before.
+				whenOnePageShows {
+					if (com.stak.demo.ui.onboarding.AccountLock.unlocks(navController.currentBackStackEntry?.destination?.route)) {
+						if (navController.previousBackStackEntry != null) navController.popBackStack()
+						else navController.navigate(StakRoutes.MAIN) { popUpTo(StakRoutes.LOCK) { inclusive = true } }
+					}
 				}
 			})
 		}
@@ -825,14 +898,19 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 				// leaves the stack so Back from 01 lands on Create account as before.
 				// C5 (owner, 2026-11-21; lead ruling, finish brief 4c): 01 Welcome again - P13 had sent a verified new
 				// account on to 08 Permissions, the quiz being done by then.
+				// K1 (lead, finish brief 5k): both pages call this 300 ms after the tap (P1's firm tap), the live one after its
+				// network check, so no touch is under it then; Home Main leaves one entry. It waits until the NavHost shows one
+				// page, then goes (whenOnePageShows) - at once with one page shown, as before.
 				onVerified = {
-					if (com.stak.demo.ui.Session.signedIn) {
-						// Shared league (2026-11-16; design 10.3): a returning website account verified from Sign in is signed
-						// in by now (LiveAuth) - Home Main, as Sign in goes; a new account carries on with onboarding below.
-						navController.navigate(StakRoutes.MAIN) { popUpTo(0) { inclusive = true } }
-					} else {
-						navController.navigate(StakRoutes.intro(via = "forward")) {
-							popUpTo(StakRoutes.VERIFY_EMAIL) { inclusive = true }
+					whenOnePageShows {
+						if (com.stak.demo.ui.Session.signedIn) {
+							// Shared league (2026-11-16; design 10.3): a returning website account verified from Sign in is signed
+							// in by now (LiveAuth) - Home Main, as Sign in goes; a new account carries on with onboarding below.
+							navController.navigate(StakRoutes.MAIN) { popUpTo(0) { inclusive = true } }
+						} else {
+							navController.navigate(StakRoutes.intro(via = "forward")) {
+								popUpTo(StakRoutes.VERIFY_EMAIL) { inclusive = true }
+							}
 						}
 					}
 				},
@@ -845,8 +923,13 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 				// Create account - or Sign in, for a returning account - with the typed fields still in it (the page was
 				// kept beneath on the back stack), while iOS returns to an empty form, because its hand-written stack
 				// rebuilds the page beneath (RootFlowView onAccountGone).
+				// K1 (lead, finish brief 5k): a network answer, so no touch is under it; with Sign in or Create account alone
+				// beneath it leaves one entry. It waits until the NavHost shows one page (whenOnePageShows); the on-top test is
+				// made then.
 				onAccountGone = {
-					if (navController.currentBackStackEntry?.destination?.route == StakRoutes.VERIFY_EMAIL) navController.popBackStack()
+					whenOnePageShows {
+						if (navController.currentBackStackEntry?.destination?.route == StakRoutes.VERIFY_EMAIL) navController.popBackStack()
+					}
 				},
 			)
 		}
@@ -931,10 +1014,17 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 			var ranOut by remember { mutableStateOf(false) }
 			LaunchedEffect(ranOut) {
 				if (ranOut) {
-					navController.currentBackStackEntryFlow.first {
-						it.destination.route == StakRoutes.PREPARING_DECK &&
+					// K1 (lead, finish brief 5k): ... and until the NavHost shows the loader alone. The hand-over leaves one entry, so
+					// it also waits for any slide to finish - the gate's 350 ms fade-out after an unlock, say - then goes. Both are
+					// read together, so neither can turn false again unseen between the two waits.
+					kotlinx.coroutines.flow.combine(
+						navController.currentBackStackEntryFlow,
+						snapshotFlow { BackRest.slidePlays(pagesShown.size) },
+					) { entry, sliding ->
+						!sliding &&
+							entry.destination.route == StakRoutes.PREPARING_DECK &&
 							navController.currentBackStackEntry?.destination?.route == StakRoutes.PREPARING_DECK
-					}
+					}.first { it }
 					navController.navigate(StakRoutes.MAIN) {
 						popUpTo(StakRoutes.PREPARING_DECK) { inclusive = true }
 					}
@@ -1022,12 +1112,17 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 					}
 				},
 				onSignIn = {
-					// Signed in = the demo account with its authored history
-					// (product audit, 2026-09-05); remembered across launches.
-					// A live sign-in (shared league, 2026-11-16) has signed in already: Home Main as it is.
-					if (!com.stak.demo.ui.Session.signedIn) com.stak.demo.ui.Session.signIn(demo = true)
-					navController.navigate(StakRoutes.MAIN) {
-						popUpTo(0) { inclusive = true }
+					// K1 (lead, finish brief 5k): a live sign-in's answer comes from the network, with no touch under it, and Home Main
+					// leaves one entry: it waits until the NavHost shows one page - a back swipe on this page may be playing - then
+					// goes (whenOnePageShows). The demo pair's tap, with one page shown, goes at once as before.
+					whenOnePageShows {
+						// Signed in = the demo account with its authored history
+						// (product audit, 2026-09-05); remembered across launches.
+						// A live sign-in (shared league, 2026-11-16) has signed in already: Home Main as it is.
+						if (!com.stak.demo.ui.Session.signedIn) com.stak.demo.ui.Session.signIn(demo = true)
+						navController.navigate(StakRoutes.MAIN) {
+							popUpTo(0) { inclusive = true }
+						}
 					}
 				},
 				// Shared league (2026-11-16; design 10.3): a website account whose email is not verified yet gets a fresh
@@ -1146,6 +1241,8 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 			// page (popEnterFor).
 			popEnterTransition = { popEnterFor(shellPop.value, reduceMotion.value, byFinger()) },
 		) {
+			// K1 (finish brief 5k): the shell is no phonePage, so it counts itself among the pages shown here.
+			CountsAsShown(it)
 			MainShell(
 				pendingTab = pendingShellTab,
 				pendingTabEndsFirstRun = pendingTabEndsFirstRun,
@@ -1431,6 +1528,8 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 				// (mayPop: this page is the top entry and not resting after the pop that uncovered it). A deliberate tap after the
 				// pop has played out logs out as before, and a hub reached by a push answers at once. It leaves no rest of its own:
 				// a refused tap changes nothing, and an accepted one clears the stack to Sign in.
+				// K1 (finish brief 5k; review-fix:android-5k): "at once" now means once the push has played out, and Log out is also
+				// refused while a back swipe on the hub, or its return after the swipe is let go short, plays (mayPop) - F-X1.
 				onLogOut = {
 					if (mayPop(entry)) {
 						com.stak.demo.ui.Session.signOut()
@@ -1593,11 +1692,15 @@ fun StakRoot(navController: NavHostController = rememberNavController()) {
 			)
 		}
 	}
+	}
 	// Undo after Unsave (owner pick, 2026-11-15: mock-up idea 5): the pill is drawn over the NavHost, not in
 	// MainShell, because on Android MainShell is one destination that every pushed page covers - here it shows
 	// on the page the Unsave lands on, as pictured: the collection, a tab, the inbox or the stock page itself.
 	// Hidden while the account lock is up, so Undo never acts from behind the gate.
 	com.stak.demo.ui.SaveUndoPill(visible = backEntry?.destination?.route != StakRoutes.LOCK)
+	// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe"; finish brief 5k):
+	// over everything above - every page and the Undo pill drawn on them - while a slide plays, so a tap then does nothing.
+	SlideTouchGuard(pagesShown)
 }
 
 /**
@@ -1632,17 +1735,33 @@ internal enum class PopStyle { HOUSE_BACK, FORWARD_PUSH, DISSOLVE, INSTANT }
  * rest: a control that pushed a page over its own (Create account's Back opening 01 Welcome; that link with no Create
  * account beneath) took nothing away, its page is still just beneath the new top, and it leaves none ([after]'s
  * beneath) - a push ends the wait (R1).
+ * K1 (owner, 2026-12-16: "Fix the freeze next (Recommended)" - "Taps wait until any slide has finished, including a
+ * cancelled back swipe, in both apps."; lead, finish brief 5k): "a page answers Back during its own 300 ms arrival" above
+ * no longer holds, and "a push ends the wait" ends it once the push has played out - no control answers while the
+ * NavHost shows more than one page ([slidePlays]). The entry test stays by id, the rest as it was.
  */
 internal object BackRest {
 	/** [resting] - the page a control's pop left on top - rests while [leaving], the control's own page, plays out. */
 	data class Rest(val resting: String, val leaving: String)
 
 	/**
+	 * K1 (finish brief 5k): does a slide play - does the NavHost show more than one page ([shown], StakRoot's pagesShown)?
+	 * A push, a pop, a back gesture's preview, its release or its return after a swipe let go short, the account lock's
+	 * 350 ms hold, the splash's own fade. Then no page takes a touch (SlideTouchGuard), no control that pops or acts at
+	 * once answers ([answers]), and a navigation the app makes on its own that can leave one entry waits (StakRoot's
+	 * whenOnePageShows).
+	 */
+	fun slidePlays(shown: Int): Boolean = shown > 1
+
+	/**
 	 * May a control on [page] that pops act now? Only while [page] is the top entry ([top]) and is not resting after the
 	 * pop that uncovered it ([rest], while its leaving page is still one of the NavHost's [visible] entries).
+	 * K1 (finish brief 5k): and only while no slide plays ([shown], [slidePlays]). Every control that pops or acts at once
+	 * asks this, so it waits even for a touch that was already down when the slide began, which the touch layer leaves to
+	 * its page (a pointer keeps the target it found at its DOWN).
 	 */
-	fun answers(page: String, top: String?, rest: Rest?, visible: Collection<String>): Boolean =
-		page == top && !(rest != null && rest.resting == page && rest.leaving in visible)
+	fun answers(page: String, top: String?, rest: Rest?, visible: Collection<String>, shown: Int): Boolean =
+		!slidePlays(shown) && page == top && !(rest != null && rest.resting == page && rest.leaving in visible)
 
 	/**
 	 * The rest a control on [page] leaves once it has acted: the page now on top ([top]) rests while [page] plays out -
@@ -1840,6 +1959,8 @@ private fun NavGraphBuilder.phonePage(
 		popExitTransition = popExitTransition,
 	) { entry ->
 		val scope = this
+		// K1 (finish brief 5k): the page counts itself among the pages the NavHost shows while it is composed.
+		CountsAsShown(entry)
 		PhoneColumn(bleed = bleed) { scope.content(entry) }
 	}
 }
@@ -1889,6 +2010,55 @@ private fun PhoneColumn(bleed: Boolean = false, content: @Composable () -> Unit)
 				),
 		) { content() }
 	}
+}
+
+/** K1 (finish brief 5k): the pages the NavHost shows right now, by entry id - StakRoot's pagesShown; none outside StakRoot. */
+private val LocalPagesShown = androidx.compose.runtime.staticCompositionLocalOf<SnapshotStateList<String>?> { null }
+
+/**
+ * K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe"; finish brief 5k):
+ * [entry]'s page is one of the pages the NavHost shows for as long as it is composed. Compose animation 1.7.2's
+ * AnimatedContent composes a page's slot from the moment it becomes the target - a push, a pop, a back gesture's first
+ * seek - until its exit has played out (AnimatedContent.kt 745-753, 787-799), and at rest only the current page's
+ * (729-736, which also drops the page beneath at once when a swipe let go short snaps back); the NavHost composes a
+ * page only for a slot that has an entry (NavHost.kt 690-708).
+ */
+@Composable
+private fun CountsAsShown(entry: NavBackStackEntry) {
+	val shown = LocalPagesShown.current ?: return
+	androidx.compose.runtime.DisposableEffect(shown, entry.id) {
+		shown.add(entry.id)
+		onDispose { shown.remove(entry.id) }
+	}
+}
+
+/**
+ * K1 (owner, 2026-12-16: "Fix the freeze next (Recommended)" - "Taps wait until any slide has finished, including a
+ * cancelled back swipe, in both apps."; lead, finish brief 5k): while the NavHost shows more than one page
+ * (BackRest.slidePlays) one transparent layer lies over the whole frame and takes every pointer event, so no page takes a
+ * touch and a tap then does nothing - refused, not kept for later. It draws nothing. Compose gives a touch only to the
+ * topmost of overlapping siblings that it hits (compose ui 1.7.2, InnerNodeCoordinator.kt 226-250: the first hit ends the
+ * search, and a pointerInput shares with no sibling, PointerInputModifierNode.kt 84), so nothing beneath is reached. The
+ * slide over, the layer goes at the next frame and touches reach the page as before. A pointer is hit-tested only at its
+ * DOWN (PointerInputEventProcessor.kt 96-110), so a touch already down when a slide begins keeps its page: a scroll, a
+ * deck card's drag or a sheet's drag in progress carries on to its lift, and a control that pops or acts at once still
+ * asks BackRest.answers, which refuses while the slide plays. What is no pointer event is not held here: system Back and
+ * the back gesture (the NavHost's and the pages' back handlers, R1), keys, and TalkBack's double tap (an accessibility
+ * action, out of this rule). Windows of their own - the BiometricPrompt, the system's dialogs, the two Material3 sheets
+ * (the risk picker, the player menu) - lie above the activity's window, outside this layer.
+ */
+@Composable
+private fun SlideTouchGuard(pagesShown: SnapshotStateList<String>) {
+	if (!BackRest.slidePlays(pagesShown.size)) return
+	Box(
+		modifier = Modifier
+			.fillMaxSize()
+			.pointerInput(Unit) {
+				awaitPointerEventScope {
+					while (true) awaitPointerEvent().changes.forEach { it.consume() }
+				}
+			},
+	)
 }
 
 /** A1 · How a tab switch moves: the prototype's Instant SWAP, or the house forward push. */

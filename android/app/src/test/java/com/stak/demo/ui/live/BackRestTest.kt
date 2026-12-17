@@ -13,6 +13,8 @@ import org.junit.Test
  * entry's controls act, by id) and the rest (the page a control's pop leaves on top ignores its own such controls until
  * the page that pop took away has played out). Which page a tap lands on, and when the NavHost settles, is walk 7's to
  * see. It sits beside the live tests because this is the app's one JVM test folder.
+ * Step 5k (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe"; finish brief
+ * 5k, K1): and the slide rule - no such control acts while the NavHost shows more than one page (BackRest.slidePlays).
  */
 class BackRestTest {
 	/**
@@ -24,11 +26,18 @@ class BackRestTest {
 	 * brief 5f, 2026-12-15) - the sell receipt's gesture closes take. [systemBack] is the NavHost's own Back (system or
 	 * predictive): it pops without asking and leaves no rest. [cancelledBackGesture] is the one settle that leaves a page
 	 * listed (T4, same ruling; review:android-5f's 5F-R1).
+	 * K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe"; finish brief 5k):
+	 * [shown] is how many pages the NavHost shows (StakRoot's pagesShown) - two from a push or a pop until it [settle]s, and
+	 * from a back swipe's start ([backSwipeStarts]) until its release has played out or its return has snapped back - and
+	 * [tap] asks it as mayPop does. It is not [visible]: the NavController lists one page while a swipe shows two, and two
+	 * at rest after a swipe let go short.
 	 */
 	private class Nav(vararg start: String) {
 		val stack = start.toMutableList()
 		private val transitioning = linkedSetOf<String>()
 		var rest: BackRest.Rest? = null
+		var shown = 1
+			private set
 
 		val top: String? get() = stack.lastOrNull()
 		val visible: List<String> get() = transitioning.filter { it != top } + listOfNotNull(top)
@@ -36,10 +45,12 @@ class BackRestTest {
 		fun push(id: String) {
 			top?.let { transitioning += it }
 			stack += id
+			shown = 2
 		}
 
 		fun pop() {
 			transitioning += stack.removeAt(stack.lastIndex)
+			shown = 2
 		}
 
 		/** popBackStack(route, inclusive = false): every page above [id] goes. */
@@ -59,13 +70,26 @@ class BackRestTest {
 			push(id)
 		}
 
-		fun settle() = transitioning.clear()
+		fun settle() {
+			transitioning.clear()
+			shown = 1
+		}
+
+		/**
+		 * K1: a back swipe has begun - the NavHost shows the page beneath under the finger, and keeps showing both through
+		 * the release or through the return after the swipe is let go short. The NavController lists nothing new: the
+		 * gesture's start prepares both entries and emits nothing (NavHost.kt 514-522, NavController.kt 377-384).
+		 */
+		fun backSwipeStarts() {
+			shown = 2
+		}
 
 		/**
 		 * A predictive back let go before its commit: the NavHost prepared the top page and the one beneath when the
 		 * gesture began, settles back on the top and completes only the entries it lists - so the page beneath, prepared
 		 * and never completed, is listed from then on, until a later navigation [settle]s (NavHost.kt and NavController.kt
 		 * 2.8.9: prepareForTransition emits nothing; markTransitionComplete then lists the prepared page at CREATED).
+		 * K1: the return has snapped back here, so one page is shown again (AnimatedContent 1.7.2, 729-736).
 		 */
 		fun cancelledBackGesture() {
 			settle()
@@ -73,7 +97,7 @@ class BackRestTest {
 		}
 
 		fun tap(page: String, action: () -> Unit = { pop() }): Boolean {
-			if (!BackRest.answers(page = page, top = top, rest = rest, visible = visible)) return false
+			if (!BackRest.answers(page = page, top = top, rest = rest, visible = visible, shown = shown)) return false
 			poppedBy(page, action)
 			return true
 		}
@@ -91,15 +115,15 @@ class BackRestTest {
 
 	@Test
 	fun theRulesThemselves() {
-		// The entry test: only the top entry, by id.
-		assertTrue(BackRest.answers(page = "b", top = "b", rest = null, visible = listOf("b")))
-		assertFalse(BackRest.answers(page = "a", top = "b", rest = null, visible = listOf("a", "b")))
-		assertFalse(BackRest.answers(page = "a", top = null, rest = null, visible = emptyList()))
+		// The entry test: only the top entry, by id (K1: each with one page shown, so no slide plays).
+		assertTrue(BackRest.answers(page = "b", top = "b", rest = null, visible = listOf("b"), shown = 1))
+		assertFalse(BackRest.answers(page = "a", top = "b", rest = null, visible = listOf("a", "b"), shown = 1))
+		assertFalse(BackRest.answers(page = "a", top = null, rest = null, visible = emptyList(), shown = 1))
 		// The rest: the resting page waits while the page its pop took away is still visible - and only that page waits.
 		val rest = BackRest.Rest(resting = "b", leaving = "c")
-		assertFalse(BackRest.answers(page = "b", top = "b", rest = rest, visible = listOf("c", "b")))
-		assertTrue(BackRest.answers(page = "b", top = "b", rest = rest, visible = listOf("b")))
-		assertTrue(BackRest.answers(page = "d", top = "d", rest = rest, visible = listOf("c", "b", "d")))
+		assertFalse(BackRest.answers(page = "b", top = "b", rest = rest, visible = listOf("c", "b"), shown = 1))
+		assertTrue(BackRest.answers(page = "b", top = "b", rest = rest, visible = listOf("b"), shown = 1))
+		assertTrue(BackRest.answers(page = "d", top = "d", rest = rest, visible = listOf("c", "b", "d"), shown = 1))
 		// What a control leaves: the page now on top rests while the control's own page plays out; nothing moved, no rest.
 		assertEquals(BackRest.Rest(resting = "b", leaving = "c"), BackRest.after(page = "c", top = "b", beneath = "a"))
 		assertEquals(BackRest.Rest(resting = "b", leaving = "c"), BackRest.after(page = "c", top = "b", beneath = null))
@@ -127,22 +151,49 @@ class BackRestTest {
 	}
 
 	@Test
-	fun aPageAnswersBackDuringItsOwnPush() {
-		// The entry test is by id, never the RESUMED test: the page arriving is the top entry from the navigate on.
+	fun noControlActsWhileTheNavHostShowsMoreThanOnePage() {
+		// K1 (owner, 2026-12-16: "Taps wait until any slide has finished, including a cancelled back swipe"; finish brief
+		// 5k): a slide plays exactly while the NavHost shows more than one page, and then even the top entry with no rest
+		// is refused; with one page shown the rules above decide alone.
+		assertFalse(BackRest.slidePlays(0))
+		assertFalse(BackRest.slidePlays(1))
+		assertTrue(BackRest.slidePlays(2))
+		assertTrue(BackRest.slidePlays(3))
+		assertTrue(BackRest.answers(page = "b", top = "b", rest = null, visible = listOf("b"), shown = 1))
+		assertFalse(BackRest.answers(page = "b", top = "b", rest = null, visible = listOf("b"), shown = 2))
+		assertFalse(BackRest.answers(page = "b", top = "b", rest = null, visible = listOf("a", "b"), shown = 2))
+		assertFalse(BackRest.answers(page = "b", top = "b", rest = null, visible = listOf("a", "b", "c"), shown = 3))
+		// The NavController's visible entries are no measure of it: two listed at rest after a swipe let go short, one shown.
+		assertTrue(BackRest.answers(page = "b", top = "b", rest = null, visible = listOf("a", "b"), shown = 1))
+	}
+
+	@Test
+	fun aPageAnswersBackOnceItsOwnPushHasPlayedOut() {
+		// R1 had the page arriving answer at once (the entry test is by id, never the RESUMED test, and the page arriving is
+		// the top entry from the navigate on). K1 (finish brief 5k): no control answers while the push still shows the page
+		// beneath; the entry test alone would have let it.
 		val nav = Nav("main", "profile")
 		nav.push("settings")
 		assertEquals(listOf("profile", "settings"), nav.visible)
+		assertTrue(BackRest.answers(page = "settings", top = nav.top, rest = nav.rest, visible = nav.visible, shown = 1))
+		assertFalse(nav.tap("settings"))
+		assertEquals(listOf("main", "profile", "settings"), nav.stack)
+		nav.settle()
 		assertTrue(nav.tap("settings"))
 		assertEquals("profile", nav.top)
 	}
 
 	@Test
-	fun aPagePushedDuringARestAnswersAtOnce() {
-		// A push ends the rest for the page it brings: its id is its own.
+	fun aPagePushedDuringARestWaitsOnlyForItsOwnPush() {
+		// A push ends the rest for the page it brings: its id is its own. K1 (finish brief 5k): it waits for its own push to
+		// play out, as every page does now, and no longer for anything else.
 		val nav = Nav("main", "inbox", "stock")
 		assertTrue(nav.tap("stock"))
 		assertFalse(nav.tap("inbox"))
 		nav.push("story")
+		assertFalse(nav.tap("story"))
+		assertTrue(BackRest.answers(page = "story", top = nav.top, rest = nav.rest, visible = nav.visible, shown = 1))
+		nav.settle()
 		assertTrue(nav.tap("story"))
 		// That pop rests the inbox again, until the story has played out.
 		assertFalse(nav.tap("inbox"))
@@ -202,11 +253,14 @@ class BackRestTest {
 		// covered, not taken away - so it leaves no rest (T4, lead ruling, finish brief 5f, 2026-12-15; it used to rest
 		// Welcome while the covered page played out): Welcome answers at once, as a pushed page does, while Create account's
 		// own circle, no longer the top entry, is refused.
+		// K1 (finish brief 5k): "at once" now means once its push has played out - no control answers during a slide.
 		val nav = Nav("create")
 		assertTrue(nav.tap("create") { nav.push("welcome") })
 		assertNull(nav.rest)
 		assertFalse(nav.tap("create") { nav.push("welcome-2") })
 		assertEquals(listOf("create", "welcome"), nav.stack)
+		assertFalse(nav.tap("welcome"))
+		nav.settle()
 		assertTrue(nav.tap("welcome"))
 	}
 
@@ -225,7 +279,7 @@ class BackRestTest {
 		assertEquals(listOf("sign-in", "create"), nav.visible)
 		// The rest the link used to leave would hold Create account's circle while Sign in is listed - until some later
 		// navigation settled ...
-		assertFalse(BackRest.answers(page = "create", top = "create", rest = BackRest.Rest(resting = "create", leaving = "sign-in"), visible = nav.visible))
+		assertFalse(BackRest.answers(page = "create", top = "create", rest = BackRest.Rest(resting = "create", leaving = "sign-in"), visible = nav.visible, shown = nav.shown))
 		// ... with none, the circle answers.
 		assertTrue(nav.tap("create") { nav.push("welcome") })
 		assertEquals(listOf("sign-in", "create", "welcome"), nav.stack)
@@ -299,34 +353,42 @@ class BackRestTest {
 
 	@Test
 	fun theRestNeverSticks() {
+		// K1 (finish brief 5k): each page below answers once the slide that brought it has played out (settle), as every
+		// page does now; what this test holds - no rest is left behind - is unchanged.
 		// An interrupted pop: a link pushes a page before the pop has played out; the settle ends every rest.
 		val linked = Nav("main", "profile", "settings")
 		linked.tap("settings")
 		linked.push("story")
+		assertFalse(linked.tap("story"))
+		linked.settle()
 		assertTrue(linked.tap("story"))
 		linked.settle()
 		assertTrue(linked.tap("profile"))
 
 		// The lock gate: pushed while the app is stopped during the pop; the return settles on the gate, the unlock pops
-		// it (not an on-screen control: no rest), and the page beneath answers.
+		// it (not an on-screen control: no rest), and the page beneath answers once the gate's fade-out has played out.
 		val locked = Nav("main", "profile", "settings")
 		locked.tap("settings")
 		locked.push("lock")
 		locked.settle()
 		locked.systemBack()
 		assertEquals("profile", locked.top)
+		assertFalse(locked.tap("profile"))
+		locked.settle()
 		assertTrue(locked.tap("profile"))
 
 		// A sign-out clears the stack: Sign in is a new entry and answers.
 		val signedOut = Nav("main", "profile", "settings")
 		signedOut.tap("settings")
 		signedOut.clearTo("sign-in")
+		signedOut.settle()
 		assertTrue(signedOut.tap("sign-in") { signedOut.replace("create") })
 
 		// The NavHost's own Back (system or predictive) pops without a rest: the page it uncovers answers.
 		val system = Nav("main", "profile", "settings")
 		system.systemBack()
 		assertNull(system.rest)
+		system.settle()
 		assertTrue(system.tap("profile"))
 
 		// A process restore, or a recreated activity, is a new composition: the stack comes back, the rest does not.
@@ -342,7 +404,7 @@ class BackRestTest {
 		assertTrue(nav.tap("check-email"))
 		assertEquals("edit", nav.top)
 		// The circle asks first and is ignored while Edit profile rests...
-		assertFalse(BackRest.answers(page = "edit", top = nav.top, rest = nav.rest, visible = nav.visible))
+		assertFalse(BackRest.answers(page = "edit", top = nav.top, rest = nav.rest, visible = nav.visible, shown = nav.shown))
 		// ... the system Back is not, and its pop rests the hub.
 		assertTrue(nav.poppedBy("edit"))
 		assertEquals("profile", nav.top)
@@ -350,5 +412,42 @@ class BackRestTest {
 		assertFalse(nav.poppedBy("edit"))
 		nav.settle()
 		assertTrue(nav.tap("profile"))
+	}
+
+	@Test
+	fun aBackCircleTapInsideACancelledSwipesReturnDoesNothingThenGoesBackOnce() {
+		// review-fix:android-5j's F-X1 (finish brief 5k, K1): a stock page right above the shell; a back swipe let go short.
+		// While its return plays, the NavController still lists one page and the page is still the top entry with no rest,
+		// so R1's rule alone would let the Back circle pop - leaving one entry while the NavHost is still in the gesture,
+		// which froze it part-slid. Now nothing happens, however many taps come; once the return has snapped back the circle
+		// goes back exactly once.
+		val nav = Nav("main", "stock")
+		nav.backSwipeStarts()
+		assertEquals(listOf("stock"), nav.visible)
+		assertTrue(BackRest.answers(page = "stock", top = nav.top, rest = nav.rest, visible = nav.visible, shown = 1))
+		repeat(3) { assertFalse(nav.tap("stock")) }
+		assertEquals(listOf("main", "stock"), nav.stack)
+		nav.cancelledBackGesture()
+		// Two entries listed at rest (T4), one page shown: the circle answers.
+		assertEquals(listOf("main", "stock"), nav.visible)
+		assertTrue(nav.tap("stock"))
+		assertEquals(listOf("main"), nav.stack)
+		assertFalse(nav.tap("stock"))
+		assertEquals(listOf("main"), nav.stack)
+	}
+
+	@Test
+	fun logOutInsideACancelledSwipesReturnDoesNothingThenSignsOutOnce() {
+		// F-X1 on the Profile hub (J1's Log out acts at once and asks the same rule, ProfileScreen's mayAct): Log out inside a
+		// let-go swipe's return clears nothing; a deliberate tap after the return signs out, and only that one.
+		val nav = Nav("main", "profile")
+		nav.backSwipeStarts()
+		assertFalse(nav.tap("profile") { nav.clearTo("sign-in") })
+		assertEquals(listOf("main", "profile"), nav.stack)
+		nav.cancelledBackGesture()
+		assertTrue(nav.tap("profile") { nav.clearTo("sign-in") })
+		assertEquals(listOf("sign-in"), nav.stack)
+		assertFalse(nav.tap("profile") { nav.clearTo("sign-in") })
+		assertEquals(listOf("sign-in"), nav.stack)
 	}
 }

@@ -359,11 +359,35 @@ export function BackButton({
 	);
 }
 
+/** The pages a Back button steps back to through the history, each with the motion it plays on the way. */
+export type BackReturns = Readonly<Record<string, ViewTransition | false>>;
+
+/** A path as the router matches it: in any case and without a trailing slash (Sign up opened as /signup/ or /SignUp). */
+const routePath = (path: string) => path.replace(/(.)\/+$/, "$1").toLowerCase();
+
 /**
  * The auth frames' "Back" (2:5707: 627/63, 40x40 r20 #192238, clipping, the 22px chevron frame centred): it goes where
- * the prototype wires it, with the prototype's PUSH RIGHT 0.3 s, whatever page the person came from.
+ * the prototype wires it (`to`), with the prototype's PUSH RIGHT 0.3 s. When the person came from that page it steps
+ * back through the history instead (the page they came from is the `authPreviousPath` a TextLink records), so the
+ * browser's back arrow agrees. `returnsTo` names the pages it steps back to that way, each with its own motion, and
+ * makes `to` only the way out from anywhere else (Sign in: the owner's ruling of 2026-12-16). Back acts once per
+ * press: the second click of a double click (a double tap) is dropped.
  */
-export function AuthBackButton({ to, search, className, onBack, viewTransition = PUSH_BACK }: { to: string; search?: Record<string, unknown>; className?: string; onBack?: () => void; viewTransition?: ViewTransition | false }) {
+export function AuthBackButton({
+	to,
+	search,
+	className,
+	onBack,
+	viewTransition = PUSH_BACK,
+	returnsTo,
+}: {
+	to: string;
+	search?: Record<string, unknown>;
+	className?: string;
+	onBack?: () => void;
+	viewTransition?: ViewTransition | false;
+	returnsTo?: BackReturns;
+}) {
 	const navigate = useNavigate();
 	const router = useRouter();
 	return (
@@ -372,10 +396,20 @@ export function AuthBackButton({ to, search, className, onBack, viewTransition =
 			aria-label="Back"
 			// below 1024 responsive.css stands it over the form column's left edge, keeping Figma's 63 from the top
 			data-auth-back=""
-			onClick={() => {
-				if (onBack) onBack();
-				else if (router.history.canGoBack() && router.history.location.state.authPreviousPath === to) {
-					if (viewTransition) backWithMotion(router, viewTransition);
+			onClick={(event) => {
+				// the second click of a double click (a double tap) belongs to the first press: an instant step back puts the
+				// previous page's own Back under the pointer (Sign in and Forgot password share the spot), so it reaches nothing
+				if (event.detail > 1) return;
+				if (onBack) {
+					onBack();
+					return;
+				}
+				const returns: BackReturns = returnsTo ?? { [routePath(to)]: viewTransition };
+				const recorded = router.history.canGoBack() ? router.history.location.state.authPreviousPath : undefined;
+				const from = recorded === undefined ? undefined : routePath(recorded);
+				if (from !== undefined && Object.hasOwn(returns, from)) {
+					const motion = returns[from];
+					if (motion) backWithMotion(router, motion);
 					else router.history.back();
 				} else navigate({ to, search: search as never, viewTransition, replace: true });
 			}}
@@ -464,6 +498,7 @@ export function AuthLayout({
 	backTo,
 	backSearch,
 	backTransition,
+	backReturnsTo,
 	onBack,
 	children,
 }: {
@@ -471,6 +506,8 @@ export function AuthLayout({
 	backTo: string;
 	backSearch?: Record<string, unknown>;
 	backTransition?: ViewTransition | false;
+	/** AuthBackButton's `returnsTo`: the pages Back steps back to when the person came from one of them. */
+	backReturnsTo?: BackReturns;
 	onBack?: () => void;
 	children: ReactNode;
 }) {
@@ -526,7 +563,14 @@ export function AuthLayout({
 			</aside>
 			<div data-auth-area="" className="absolute inset-y-0 right-0" style={{ left: PANEL }}>
 				{/* first in the DOM, as it is first on screen (the Tab order follows); z-1 keeps it above the form band */}
-				<AuthBackButton className="absolute left-[27px] top-[63px] z-[1]" to={backTo} search={backSearch} onBack={onBack} viewTransition={backTransition} />
+				<AuthBackButton
+					className="absolute left-[27px] top-[63px] z-[1]"
+					to={backTo}
+					search={backSearch}
+					onBack={onBack}
+					viewTransition={backTransition}
+					returnsTo={backReturnsTo}
+				/>
 				{/* `--auth-form-top` is read below 1024 only (responsive.css: the form's place in the reflowed page) */}
 				<div data-auth-band="" className="absolute left-0 h-[1024px] w-full" style={{ top: BAND, "--auth-form-top": `${formTop}px` } as CSSProperties}>
 					<div data-auth-form="" className="absolute left-1/2 flex -translate-x-1/2 items-center p-[10px]" style={{ top: formTop }}>

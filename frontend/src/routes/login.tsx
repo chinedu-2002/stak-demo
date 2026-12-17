@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { AU } from "@/app/auth/assets";
+import { PUSH_BACK } from "@/app/auth/motion";
 import { usePostAuthRedirect } from "@/app/auth/usePostAuthRedirect";
 import {
 	AuthHeading,
@@ -8,6 +9,7 @@ import {
 	AuthLayout,
 	AuthRedirectError,
 	authErrorMessage,
+	type BackReturns,
 	FieldError,
 	FootRow,
 	isEmail,
@@ -23,6 +25,14 @@ import { useAuth } from "../context/AuthContext";
 export const Route = createFileRoute("/login")({
 	component: LoginPage,
 });
+
+/**
+ * Back goes where the person came from: through the history to Sign up (the prototype's PUSH RIGHT 0.3 s) or to Forgot
+ * password (instant, as the two pages move both ways), else out to the landing page. The owner, 2026-12-16, on Back
+ * opening Sign up from every way in (the prototype wires it to Sign up, phone 1:836): "so i noticed when i click back
+ * from image 24 it takes me to image 25"; their pick: "Where you came from".
+ */
+const BACK_RETURNS: BackReturns = { "/signup": PUSH_BACK, "/forgot-password": false };
 
 /** Figma 2:5664 "Desktop · Sign in": visuals from the frame, auth logic from the previous login page. */
 function LoginPage() {
@@ -75,8 +85,8 @@ function LoginPage() {
 	}
 
 	return (
-		// prototype (phone 1:836): Back -> Sign up, PUSH RIGHT 0.3 s
-		<AuthLayout formTop={242} backTo="/signup">
+		// Back: where the person came from, else the landing page (BACK_RETURNS)
+		<AuthLayout formTop={242} backTo="/welcome" backReturnsTo={BACK_RETURNS}>
 			<form onSubmit={handleEmailSignIn} noValidate className="flex w-full flex-col items-start gap-[30px]">
 				<div className="flex w-full flex-col items-start gap-[14px]">
 					<div className="flex w-full flex-col items-start gap-[51px]">

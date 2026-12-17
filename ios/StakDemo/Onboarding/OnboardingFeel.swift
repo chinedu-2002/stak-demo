@@ -99,9 +99,9 @@ struct StepProgressBar: View {
 	}
 }
 
-/// The STAK mark in its circle - the guide voice's 32u circle (mark 18u) and the Quick check result's 24u one (mark
-/// 14u): #181F30 fill, a 1u #69B3CA 40% inside border, the white mark centred. Decorative for VoiceOver. Sizes are
-/// Figma units. Mirrors android GuideMark.
+/// The STAK mark in its circle - the guide voice's 32u circle (mark 18u; the Quick check result's 24u one left with
+/// that page, C1 2026-11-21): #181F30 fill, a 1u #69B3CA 40% inside border, the white mark centred. Decorative for
+/// VoiceOver. Sizes are Figma units. Mirrors android GuideMark.
 struct GuideMark: View {
 	let size: CGFloat
 	let mark: CGFloat
@@ -397,9 +397,11 @@ struct RiseIn<Content: View>: View {
 	}
 }
 
-/// The ring that draws closed (plan's today dot, You're all set, Discover's Day 1 and goal pills): an optional track
-/// circle under an arc from 12 o'clock with round caps, inset by half the stroke so the stroke's outer edge is the
-/// box the caller frames (the ProgressRing pattern). `lineWidth` is already scaled. Mirrors android FillRing.
+/// The ring that draws closed (Your plan's today dot and Discover's Daily goal done pill; the Day 1 pill's ring went
+/// with that pill on 2026-11-21, and You're all set's with that page - Y1, owner 2026-11-22): an optional track circle
+/// under an arc from 12 o'clock with round caps, inset by half
+/// the stroke so the stroke's outer edge is the box the caller frames (the ProgressRing pattern). `lineWidth` is
+/// already scaled. Mirrors android FillRing.
 struct FillRing: View {
 	let progress: CGFloat
 	let lineWidth: CGFloat

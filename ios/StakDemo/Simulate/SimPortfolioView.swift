@@ -222,12 +222,21 @@ private struct RealizedRow: View {
 }
 
 /// Shared sheet scaffold for the sell flow — scrim + r24 #181f30 sheet.
+/// M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and 9; finish brief 5): it rises and falls with its host's
+/// SheetMotion.transition, the scrim following it, and a pull on its handle or body moves it; let go past the line, it
+/// runs `onPullClose` (Components/SheetMotion.swift). Mirrors android SimSheet (sheetScrim, sheetSurface).
 private struct SimSheet<Content: View>: View {
 	let onDismiss: () -> Void
+	/// M4: what a pull let go past the line runs, with how far down the sheet was (0-1) - SellFlowHost, the one caller,
+	/// closes the state on show the way its scrim does. Declared before the content: the caller passes it - memberwise
+	/// order.
+	let onPullClose: (CGFloat) -> Void
 	@ViewBuilder let content: Content
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
+	/// M4: the finger's hold on the surface. Private wrapped state - not a memberwise argument.
+	@State private var pull = SheetPull()
 
 	var body: some View {
 		let u = figmaUnit
@@ -235,6 +244,8 @@ private struct SimSheet<Content: View>: View {
 			// Authored scrim: near-black at ~62%.
 			Color(argb: 0x9E02050E)
 				.ignoresSafeArea()
+				// M3: it fades in and out with the sheet and lightens as a pull takes the sheet down.
+				.sheetScrim(pull)
 				.onTapGesture(perform: onDismiss)
 			VStack(spacing: 0) {
 				// Handle at y10–14, content at y32 → 18 below the rect.
@@ -254,6 +265,8 @@ private struct SimSheet<Content: View>: View {
 			// Custom field's keyboard lifts the sheet so the field and Confirm sell stay above the keys.
 			// Nothing moves while the keyboard is down. Mirrors android SimSheet (imePadding).
 			.ignoresSafeArea(.container, edges: .bottom)
+			// M3 + M4: the rise and fall by its own height, the pull, the return.
+			.sheetSurface($pull, fill: Sim.cardBg, onPullClose: onPullClose)
 		}
 	}
 }
@@ -569,7 +582,11 @@ struct PositionClosedSheet: View {
 
 /// Sell → Position-closed flow, reused by the pick detail. Authored
 /// SMART_ANIMATE 350 (1:4698 -> 73:855): ONE sheet stays put while the
-/// confirm cross-fades into the receipt and the height eases along.
+/// confirm cross-fades into the receipt and the height eases along - the whole sheet now, as each change of state runs
+/// in the 350 ms ease-out (I-06 of finish brief 5; android's SizeTransform(tween(350, EaseOut))).
+/// M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and 9; finish brief 5): every close the sheet makes - the
+/// scrim, the confirm's Back, Not now, a pull past the line - slides it down (SheetMotion.exit, the rest of that curve
+/// after a pull); the receipt's exits ride out with the pick page, as before (its scrim and a pull run View portfolio).
 struct SellFlowHost: View {
 	/// The pick this flow sells (PickDetailView's tapped symbol).
 	let pick: PickSpec
@@ -577,6 +594,21 @@ struct SellFlowHost: View {
 	/// Authored exits for the receipt CTAs (73:855); nil falls back to onClose.
 	var onBackToSimulate: (() -> Void)? = nil
 	var onViewPortfolio: (() -> Void)? = nil
+	/// View portfolio's edge for a PULL of the receipt let go past the line (G4 b of finish brief 5g; lead, 2026-12-15 -
+	/// the twin of android's T5, SellFlowHost's onReceiptGestureClose): the host's closure that asks the entry test
+	/// alone (pullClose has the reason). nil = the pull runs onViewPortfolio, as the scrim's tap does. Declared before
+	/// `leaving`, where the one caller passes it - memberwise order.
+	var onPullViewPortfolio: (() -> Void)? = nil
+	/// The sheet has begun to close (lead, 2026-11-22; finish brief 5e, I3 - the twin of android's review fix G1,
+	/// ui/components/SheetMotion.kt SheetHost: "A sheet on its way out takes no touch"). The slide down (M3) carries
+	/// Confirm sell under the spot of Back, so a second tap could sell the position - "All" is the slice at rest - from
+	/// a sheet that is leaving; whether a view inside a removal transition still takes a tap is the Mac's to show, so
+	/// the flag closes it in logic. The HOST owns it - the page that shows and hides this flow, which outlives the
+	/// sheet: this flow sets it where one of its closes begins (closing, pullClose), the host clears it where it opens
+	/// the sheet again, and while it is set Confirm sell sells nothing and the sheet's controls take no touch. The
+	/// receipt's exits ride out with the page: they set nothing and keep their controls. Declared last, with no
+	/// default, so no host can leave it out - memberwise order.
+	@Binding var leaving: Bool
 
 	@State private var closed = false
 	/// The slice that was sold - the receipt shows it (PR #167).
@@ -596,27 +628,25 @@ struct SellFlowHost: View {
 	@State private var marketClosed = false
 
 	var body: some View {
-		SimSheet(onDismiss: {
-			if closed { (onViewPortfolio ?? onClose)() } else { onClose() }
-		}) {
+		SimSheet(onDismiss: { scrimClose() }, onPullClose: { fraction in pullClose(fraction) }) {
 			ZStack(alignment: .top) {
 				if failed {
 					// Try again goes back to the confirm (the slice kept); Not now closes, as on the buy ticket.
-					OrderFailedSheet(spec: failedSpec, onTryAgain: { failed = false }, onNotNow: onClose, marketClosed: marketClosed)
+					OrderFailedSheet(spec: failedSpec, onTryAgain: { withAnimation(.easeOut(duration: 0.35)) { failed = false } }, onNotNow: closing(onClose), marketClosed: marketClosed)
 						.transition(.opacity)
 				} else if !closed {
 					// Codex audit (2026-09-04): the confirm closes the position in
 					// PaperPortfolio exactly once - here, where the receipt appears.
 					// Review (2026-09-04): the receipt only follows a real sell.
-					SellConfirmSheet(pick: pick, onConfirm: { portion in sell(portion) }, onDismiss: onClose, placing: selling, mode: $sellMode, customText: $sellCustom)
+					SellConfirmSheet(pick: pick, onConfirm: { portion in sell(portion) }, onDismiss: closing(onClose), placing: selling, mode: $sellMode, customText: $sellCustom)
 						.transition(.opacity)
 				} else {
 					PositionClosedSheet(
 						// A live sell's receipt reads the server's fill (design 11.2).
 						pick: sold.map { League.soldSpec(pick, $0.trade) } ?? pick.scaled(soldPortion),
 						full: sold.map { $0.trade.closedPosition } ?? (soldPortion >= 0.999),
-						onBackToSimulate: onBackToSimulate ?? onClose,
-						onViewPortfolio: onViewPortfolio ?? onClose
+						onBackToSimulate: onBackToSimulate ?? closing(onClose),
+						onViewPortfolio: onViewPortfolio ?? closing(onClose)
 					)
 					.transition(.opacity)
 				}
@@ -624,10 +654,53 @@ struct SellFlowHost: View {
 			.animation(.easeOut(duration: 0.35), value: closed)
 			// The failed sheet cross-fades in and out like the buy ticket's (DiscoverBuyFlow, 350 ms).
 			.animation(.easeOut(duration: 0.35), value: failed)
+			// A sheet on its way out takes no touch on its controls (finish brief 5e, I3; G1's twin), where SwiftUI
+			// still gives a leaving view the change; the flag's own check in `sell` holds either way. The surface behind
+			// them still takes the tap, so it does not fall through to the page.
+			.allowsHitTesting(!leaving)
 		}
 		// The sell went through: a success tap in the hand as the receipt comes up (owner, 2026-11-15;
 		// round 2 spec stage 2). A sell the ledger refused leaves `closed` false and plays nothing.
 		.sensoryFeedback(.success, trigger: closed, condition: { _, isClosed in isClosed })
+	}
+
+	/// One of the sheet's closes (M3): the host's `action` - which takes the sheet away - inside the slide down.
+	/// The close begins here, so the host's flag is set first (`leaving`; finish brief 5e, I3; G1's twin).
+	private func closing(_ action: @escaping () -> Void) -> () -> Void {
+		return {
+			leaving = true
+			withAnimation(SheetMotion.exit) { action() }
+		}
+	}
+
+	/// The scrim: the receipt's View portfolio (it rides out with the page) once the pick is sold, else the close.
+	private func scrimClose() {
+		if closed, let onViewPortfolio {
+			onViewPortfolio()
+		} else {
+			closing(onClose)()
+		}
+	}
+
+	/// A pull let go past the line (M4): what the scrim does - the receipt's View portfolio, or the close, sliding on
+	/// from where the finger left the sheet, on the rest of the exit's curve.
+	/// G4 b (lead, 2026-12-15; finish brief 5g - the twin of android's T5; review:android-5f's 5F-R2): on the receipt
+	/// the pull runs the host's own closure for it when there is one (onPullViewPortfolio), which asks whether the pick
+	/// page is still the top entry and nothing more. Run through the taps' closure it also waited for a playing pop
+	/// (R1), and the receipt has no close of its own to fall back to - it rides out with its page: the finger had
+	/// already moved the sheet (SheetSurfaceMotion hands a release past the line to this function and leaves the sheet
+	/// where it was let go), so a refused pull left the receipt there, lower on the page and its scrim lighter - gone
+	/// from sight when pulled to the bottom - over a page that had not moved, until the next touch. R1: gestures keep
+	/// their own rules. The scrim's tap (scrimClose) and View portfolio's own keep both tests: refused, a tap has
+	/// moved nothing.
+	private func pullClose(_ fraction: CGFloat) {
+		if closed, let edge = onPullViewPortfolio ?? onViewPortfolio {
+			edge()
+			return
+		}
+		// A close begins here too: the host's flag first (`leaving`; finish brief 5e, I3; G1's twin).
+		leaving = true
+		withAnimation(SheetMotion.exitTail(from: fraction)) { onClose() }
 	}
 
 	/// The failed sheet's stock row (1:6036) for this pick: its badge, company, price and day's move, as the sell
@@ -644,11 +717,13 @@ struct SellFlowHost: View {
 	/// sheet (owner, 2026-11-16; decision O5), whose line says when orders open for a closed market (O3). Every other
 	/// account sells on the local ledger as before.
 	private func sell(_ portion: Double) {
-		guard !closed, !selling else { return }
+		// `leaving` (finish brief 5e, I3; G1's twin): nothing is sold from a sheet that has begun to close.
+		guard !closed, !selling, !leaving else { return }
 		guard League.shared.isLive else {
 			if PaperPortfolio.shared.sell(pick.symbol, portion: portion) {
 				soldPortion = portion
-				closed = true
+				// I-06: the whole sheet eases into the receipt's height.
+				withAnimation(.easeOut(duration: 0.35)) { closed = true }
 			}
 			return
 		}
@@ -663,10 +738,10 @@ struct SellFlowHost: View {
 				// refusal keeps the id for Try again.
 				orderId = UUID().uuidString
 				soldPortion = portion
-				closed = true
+				withAnimation(.easeOut(duration: 0.35)) { closed = true }
 			case .refused(let code):
 				marketClosed = code == "market_closed"
-				failed = true
+				withAnimation(.easeOut(duration: 0.35)) { failed = true }
 			}
 		}
 	}

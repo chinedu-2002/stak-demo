@@ -10,9 +10,10 @@ import SwiftUI
 struct TasteRevealView: View {
 	let onBack: () -> Void
 	let onLetsGo: () -> Void
-	/// False when Back from Your plan brings the reveal back (RootFlowView re-creates the page): the bars are full,
-	/// the words shown and the row in place at once - no replay, no tick (onboarding plan 3.8). The retake keeps the
-	/// default. Declared last - memberwise order.
+	/// False when Back from 08 Permissions brings the reveal back (RootFlowView re-creates the page; Your plan, the
+	/// page above it until C2 of 2026-11-21, left the onboarding): the bars are full, the words shown and the row in
+	/// place at once - no replay, no tick (onboarding plan 3.8). The retake keeps the default. Declared last -
+	/// memberwise order.
 	var entrance: Bool = true
 	@ObservedObject private var profile = UserProfile.shared
 	// Product audit (2026-09-05): the Risk style row opens a picker sheet.
@@ -31,10 +32,14 @@ struct TasteRevealView: View {
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
+	/// The account lock's gate is up over the tab shell (RootFlowView's lockGateUp; H1 of finish brief 5h - lead's ruling
+	/// U1 a, 2026-12-15). Only a retake's reveal, inside the shell, can see it turn true: in the onboarding no gate is
+	/// ever raised and the value is its default, false. Private wrapped state - not a memberwise argument.
+	@Environment(\.lockGateUp) private var lockGateUp
 
 	var body: some View {
 		let u = figmaUnit
-		// Settled from the start: Reduce Motion, or a return from Your plan (P1 + P8, owner picks 2026-11-16).
+		// Settled from the start: Reduce Motion, or a return from 08 Permissions (P1, owner pick 2026-11-16; C2).
 		let still: Bool = reduceMotion || !entrance
 		Artboard {
 			// P2 (owner pick, 2026-11-16): the step bar completes, 5/6 -> 6/6 with the first taste bar (250 ms in), and
@@ -135,6 +140,22 @@ struct TasteRevealView: View {
 					// Platform difference (system-owned, 2026-11-16): full width on an iPhone, a form sheet on an iPad;
 					// android caps its Material sheet at the column's 390u (ui/onboarding/TasteRevealScreen.kt).
 					.sheet(isPresented: $showRisk) { RiskStyleSheet(onDismiss: { showRisk = false }).environment(\.figmaUnit, figmaUnit) }
+					// H1 (lead's ruling U1 a, 2026-12-15; finish brief 5h - the review of step 5g's finding 5G-R1; older
+					// than round 5): the sheet CLOSES when the account lock's gate rises. The system draws a sheet above
+					// the app's whole view tree, the gate included: left open as the app left, it stood over the lock on
+					// the return, showing the account's risk style, and a row's tap wrote and saved a new one with no
+					// unlock. Closed inside a transaction with animations disabled, so no slide is left to play over the
+					// gate. The closure's new value is read, not the stored property. After the unlock the sheet stays
+					// closed (U1 d): the row opens it again. Never in the onboarding's own 07, where the value stays
+					// false; and with no sheet open the write changes nothing. Android: its picker is gone while LOCK is
+					// up and comes back after the unlock - its flag is saved state (ui/onboarding/TasteRevealScreen.kt;
+					// A-H2 of the same brief) - and the difference is accepted (U1 d).
+					.onChange(of: lockGateUp) { _, up in
+						guard up else { return }
+						var atOnce = Transaction()
+						atOnce.disablesAnimations = true
+						withTransaction(atOnce) { showRisk = false }
+					}
 
 					Text("Your deck adjusts as you swipe.")
 						.font(StakFont.geist(11 * u))
@@ -166,7 +187,7 @@ struct TasteRevealView: View {
 			if reduceMotion { settled = true }
 		}
 		.task {
-			// A return from Your plan (entrance false) shows the card settled: no wait, no tick.
+			// A return from 08 Permissions (entrance false) shows the card settled: no wait, no tick.
 			guard !reduceMotion, !settled, entrance else { return }
 			let bars = TasteModel.bars(profile.brandPicks, goal: profile.goal, risk: profile.risk).count
 			let total = Self.revealStart + Self.revealStagger * Double(max(bars - 1, 0)) + Self.revealFill

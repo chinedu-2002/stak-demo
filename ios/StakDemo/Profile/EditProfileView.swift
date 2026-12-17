@@ -14,6 +14,14 @@ struct EditProfileView: View {
 	let onBack: () -> Void
 	let onSaved: () -> Void
 	var onResetPassword: () -> Void = {}
+	/// May Save act now? The stack's own test at the tap (G1 of finish brief 5g; lead, 2026-12-15 - R4 of brief 5f: "a
+	/// control whose job ends in a pop ... does NOTHING while R1's wait is on"): this page is still the top entry and no
+	/// pop is playing (MainTabsView.mayPop). Save asks it BEFORE it writes; until now only onSaved's pop was refused, so
+	/// a Save tapped inside the wait wrote the profile and left the page up. The back circle needs no such test here:
+	/// a picked photo lives in this page's own state until Save, so Back has nothing to discard (android copies the
+	/// pick to a file, which its Back deletes after asking mayPop). Mirrors android EditProfileScreen's mayPop.
+	/// Declared last - memberwise order.
+	var mayPop: () -> Bool = { true }
 	@State private var seeded = false
 	@State private var name = ""
 	@State private var handle = ""
@@ -27,6 +35,9 @@ struct EditProfileView: View {
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
+	/// The account lock's gate is up over the tab shell (RootFlowView's lockGateUp; H1 of finish brief 5h - lead's ruling
+	/// U1 a, 2026-12-15). Private wrapped state - not a memberwise argument.
+	@Environment(\.lockGateUp) private var lockGateUp
 
 	var body: some View {
 		let u = figmaUnit
@@ -100,6 +111,20 @@ struct EditProfileView: View {
 			photo = photoData.flatMap { UIImage(data: $0) }
 		}
 		.photosPicker(isPresented: $showPhotoPicker, selection: $pickedItem, matching: .images)
+		// H1 (lead's ruling U1 a, 2026-12-15; finish brief 5h - the review of step 5g's finding 5G-R1; older than round
+		// 5): the photo picker CLOSES when the account lock's gate rises. The system draws it above the app's whole view
+		// tree, the gate included, so one left open as the app left stood over the lock on the return. Closed inside a
+		// transaction with animations disabled; the closure's new value is read, not the stored property. Closing it
+		// picks nothing: `pickedItem` is not written, so no photo is applied, and the draft beneath - the name, handle
+		// and email as typed, the photo as it was - is as the user left it. After the unlock the picker stays closed
+		// (U1 d): the avatar opens it again. With no picker open the write changes nothing. 09 Profile setup's picker
+		// (ProfileSetupView) is left as it is: that page is only ever in the onboarding, where no gate is raised.
+		.onChange(of: lockGateUp) { _, up in
+			guard up else { return }
+			var atOnce = Transaction()
+			atOnce.disablesAnimations = true
+			withTransaction(atOnce) { showPhotoPicker = false }
+		}
 		.onChange(of: pickedItem) { _, item in
 			guard let item else { return }
 			loadGen += 1
@@ -119,6 +144,10 @@ struct EditProfileView: View {
 	}
 
 	private func save() {
+		// G1 (lead, 2026-12-15; finish brief 5g - R4 of brief 5f): the stack is asked before anything is written. While
+		// a pop is playing, or once this page is no longer the top entry, Save does nothing at all: no name, photo,
+		// handle or email written, nothing sent to the league, no pop. What Save saves is unchanged.
+		guard mayPop() else { return }
 		let p = UserProfile.shared
 		p.displayName = name.trimmingCharacters(in: .whitespaces).capitalizedWords
 		p.photoData = photoData

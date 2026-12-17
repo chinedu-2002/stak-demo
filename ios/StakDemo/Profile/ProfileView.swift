@@ -32,9 +32,16 @@ struct ProfileView: View {
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
+	/// J1 (owner, 2026-12-16: "Fix the log-out bug in both apps"; finish brief 5j): a pop of the shell is playing - the one
+	/// that has just uncovered this hub (MainTabsView's popPlaying, R1). Each control here that acts at once waits for it to
+	/// play out, as Back does: Terms of service, Privacy policy, Delete account and Delete my account ask it before their
+	/// work; Log out waits in the shell (MainTabsView's onLogOut). Private wrapped state - not a memberwise argument.
+	@Environment(\.popPlaying) private var popPlaying
 
 	var body: some View {
 		let u = figmaUnit
+		// J1: read here, so every action below carries the flag as it now stands; the page renders again when it changes.
+		let atRest: Bool = !popPlaying
 		// Delete account's confirmation (lead ruling, 2026-11-16; decision O9): a live account is deleted on the STAK
 		// server too, so its sentence says everywhere; the persona and a local account keep the phone-only sentence.
 		let deleteWarning: String = liveAccount ? "This deletes your STAK account everywhere: this phone, the website and the leaderboard. It can\u{2019}t be undone." : "This removes your saves, paper portfolio and settings from this phone and signs you out. It can\u{2019}t be undone."
@@ -51,7 +58,8 @@ struct ProfileView: View {
 				VStack(spacing: 16 * u) {
 					ZStack {
 						Circle().fill(Prof.avatarBg)
-						if let data = profile.photoData, let photo = UIImage(data: data) {
+						// I-14 (M11 of finish brief 5): decoded once per photo (UserProfile.photo), not in every render. The same image.
+						if let photo = profile.photo {
 							Image(uiImage: photo)
 								.resizable()
 								.scaledToFill()
@@ -71,7 +79,8 @@ struct ProfileView: View {
 				}
 				SectionLabel(text: "YOUR STAK")
 				ProfileCard {
-					ProfileRow(label: "Taste & risk profile", value: ProfileTaste.summary(), action: onOpenTasteRisk)
+					// "Taste & risk", the page it opens (owner, 2026-11-21: "is best to shorten the words"; was "Taste & risk profile").
+					ProfileRow(label: "Taste & risk", value: ProfileTaste.summary(), action: onOpenTasteRisk)
 					// Live from the shared paper portfolio (product audit, 2026-09-05).
 					ProfileRow(label: "Paper portfolio", value: PaperPortfolio.wholeDollars(portfolio.portfolioValue), action: onOpenPortfolio)
 					ProfileRow(label: "Leaderboard rank", value: portfolio.rank.map { "#\($0) this week" } ?? "Unranked", action: onOpenLeaderboard)
@@ -80,8 +89,9 @@ struct ProfileView: View {
 				ProfileCard {
 					ProfileRow(label: "Notifications", icon: "IcProfBell") { onOpenSetting(.notifications) }
 					ProfileRow(label: "Contact support", icon: "IcProfSupport") { onOpenSetting(.help) }
-					ProfileRow(label: "Terms of service", icon: "IcProfTerms") { if let url = URL(string: termsURL) { UIApplication.shared.open(url) } }
-					ProfileRow(label: "Privacy policy", icon: "IcProfPrivacy") { if let url = URL(string: privacyURL) { UIApplication.shared.open(url) } }
+					// J1: the two links open the browser at once (no page is pushed), so they wait for the rest (atRest).
+					ProfileRow(label: "Terms of service", icon: "IcProfTerms") { if atRest, let url = URL(string: termsURL) { UIApplication.shared.open(url) } }
+					ProfileRow(label: "Privacy policy", icon: "IcProfPrivacy") { if atRest, let url = URL(string: privacyURL) { UIApplication.shared.open(url) } }
 				}
 				// Log out (1:5708): the hairline button. Its authored teal drop-shadow stack casts from a
 				// fill-less shape, so Figma renders nothing under it - no glow (verified 2026-09-05).
@@ -97,7 +107,8 @@ struct ProfileView: View {
 				.buttonStyle(.pressDim)
 				// Delete account (1:5710): Geist Medium 13 red at 85%; a tap unfolds the confirmation the
 				// FigJam App settings page carried (2026-09-14) - the wipe itself is unchanged.
-				Button { withAnimation(.easeOut(duration: 0.2)) { confirmDelete.toggle() } } label: {
+				// J1: the confirmation unfolds in place, at once, so the tap waits for the rest (atRest).
+				Button { if atRest { withAnimation(.easeOut(duration: 0.2)) { confirmDelete.toggle() } } } label: {
 					Text("Delete account")
 						.font(StakFont.geist(13 * u, .medium))
 						.foregroundStyle(Prof.red)
@@ -112,7 +123,8 @@ struct ProfileView: View {
 							.font(StakFont.geist(12 * u))
 							.stakLineHeight(17 * u, size: 12 * u, face: .geist)
 							.foregroundStyle(Prof.body)
-						Button(action: deleteAccount) {
+						// J1: the wipe starts at once, so the tap waits for the rest (atRest) and a refused tap deletes nothing.
+						Button(action: { if atRest { deleteAccount() } }) {
 							Text("Delete my account")
 								.font(StakFont.geist(13 * u, .medium))
 								.foregroundStyle(Prof.red)

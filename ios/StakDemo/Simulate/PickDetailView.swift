@@ -78,11 +78,21 @@ struct PickDetailView: View {
 	/// Back to Simulate (the forward push) and View portfolio (dissolve 300).
 	var onSellBackToSimulate: (() -> Void)? = nil
 	var onSellViewPortfolio: (() -> Void)? = nil
+	/// View portfolio's edge as a PULL of the receipt runs it (G4 b of finish brief 5g; lead, 2026-12-15 - the twin of
+	/// android's T5, PickDetailScreen's onReceiptGestureClose): the shell gives it the entry test alone, where the
+	/// receipt's taps also wait for a playing pop (MainTabsView.pageView; SellFlowHost.pullClose has the reason). nil
+	/// keeps the taps' closure for the pull. Declared last - memberwise order.
+	var onSellPullViewPortfolio: (() -> Void)? = nil
 
 	/// The pick the sell flow is closing (nil = no sheet). Snapshotted at
 	/// the Sell tap so the receipt (73:855) keeps showing the sold pick
 	/// after PaperPortfolio drops it.
 	@State private var selling: PickSpec? = nil
+	/// The sell sheet has begun to close (lead, 2026-11-22; finish brief 5e, I3 - G1's twin; SellFlowHost.leaving has
+	/// the reason). This page owns the flag, as the sheet's host: the flow sets it where one of its closes begins, the
+	/// Sell button clears it as it opens the sheet again, and while it is set Confirm sell sells nothing. Private
+	/// wrapped state - not a memberwise argument.
+	@State private var sellLeaving = false
 	/// The range pills select (user, 2026-09-05); "3M" keeps the authored SimChartLine (1:4631).
 	@State private var range = "3M"
 	@ObservedObject private var portfolio = PaperPortfolio.shared
@@ -222,7 +232,10 @@ struct PickDetailView: View {
 						// Review (2026-09-04): no Sell for a pick the ledger no longer
 						// holds (sold, or an authored fallback) - no phantom sell.
 						if portfolio.holds(symbol) {
-							Button { selling = pick } label: {
+							// M3 (owner ruling 2026-11-21, "All of them": item 14; finish brief 5): the sell sheet rises from below
+							// with its scrim fading in - it appeared at once.
+							// The sheet opens again: its leaving flag is cleared first (finish brief 5e, I3; G1's twin).
+							Button { sellLeaving = false; withAnimation(SheetMotion.enter) { selling = pick } } label: {
 								Text("Sell")
 									// 1:4695 (exact-design audit 2026-09-04): Sora Regular 14 - was Geist Medium.
 									.font(StakFont.sora(14 * u))
@@ -258,11 +271,21 @@ struct PickDetailView: View {
 				// The sell flow sells THIS pick (same authored template).
 				SellFlowHost(
 					pick: sellingPick,
-					// Authored (1:4698): the confirm's Back -> Pick detail, Instant.
+					// Authored (1:4698): the confirm's Back -> Pick detail, Instant - since M3 (owner, 2026-11-21) the sheet
+					// slides down (the flow's own close animates this).
 					onClose: { selling = nil },
 					onBackToSimulate: { if let onSellBackToSimulate { onSellBackToSimulate() } else { selling = nil; onBack() } },
-					onViewPortfolio: { if let onSellViewPortfolio { onSellViewPortfolio() } else { selling = nil; onBack() } }
+					onViewPortfolio: { if let onSellViewPortfolio { onSellViewPortfolio() } else { selling = nil; onBack() } },
+					// G4 b (lead, 2026-12-15; finish brief 5g): the receipt's pull, on the entry test alone; nil leaves the
+					// pull on the closure above. Before `leaving` - memberwise order.
+					onPullViewPortfolio: onSellPullViewPortfolio,
+					// This page's flag: the sheet has begun to close (finish brief 5e, I3; G1's twin). Last - memberwise order.
+					leaving: $sellLeaving
 				)
+				// M3 + M4: it rises and falls by its own height, the scrim following (Components/SheetMotion.swift).
+				.transition(SheetMotion.transition)
+				// Above its siblings, so its slide down is not drawn under the page as it leaves.
+				.zIndex(1)
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())

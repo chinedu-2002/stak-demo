@@ -4,10 +4,28 @@ import Foundation
 /// The demo persona reads the authored copy (1:5665 / 1:5732); a created account reads its own
 /// onboarding answers through TasteModel. Mirrors android ui/profile/ProfileTaste.kt.
 enum ProfileTaste {
-	/// The hub's YOUR STAK line: the strongest taste chip in sentence case · the risk style's lead word ("Tech curious · Growth").
+	/// The hub's YOUR STAK line, kept short (owner, 2026-11-21, on "Taste & risk profileConsumer brands · Conservative"
+	/// running together: "this is rubbish. is best to shorten the words"): the strongest taste in a word or two · the risk
+	/// style's lead word ("Tech · Growth", "Consumer · Conservative"); a word both halves share shows once ("Growth").
+	/// Mirrors android ProfileTaste.summary.
 	static func summary() -> String {
+		let taste = shortTaste(chips().first ?? "")
 		let lead = riskLabel().split(separator: "-").first.map(String.init) ?? riskLabel()
-		return sentence(chips().first ?? "") + " · " + (lead.split(separator: " ").first.map(String.init) ?? lead)
+		let risk = lead.split(separator: " ").first.map(String.init) ?? lead
+		return taste.lowercased() == risk.lowercased() ? taste : taste + " · " + risk
+	}
+
+	/// A taste chip's short form for the hub line (owner, 2026-11-21); the Taste & risk page keeps the chips whole.
+	static func shortTaste(_ chip: String) -> String {
+		switch chip {
+		case "Tech Curious": return "Tech"
+		case "High Growth": return "Growth"
+		case "Consumer Brands": return "Consumer"
+		case "Income Focused": return "Income"
+		case "Risk Aware": return "Risk aware"
+		case "Just Exploring": return "Exploring"
+		default: return sentence(chip)
+		}
 	}
 
 	/// The YOUR TASTE chips - the persona's authored three, else the account's strongest tastes.

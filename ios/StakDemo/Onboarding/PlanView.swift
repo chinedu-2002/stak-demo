@@ -26,20 +26,29 @@ enum PlanGoals {
 	static func detail(_ cards: Int) -> String { goal(cards).detail }
 }
 
-/// Your plan (new screen, owner picks P8 + P9, 2026-11-16: "all"; the clickable prototype's BUILD.plan), after 07 Taste
-/// reveal and before Create account: the kicker "STEP · YOUR PLAN" (no bar: the numbered steps ended at 6 of 6), the
+/// Your plan (new screen, owner picks P8 + P9, 2026-11-16: "all"; the clickable prototype's BUILD.plan). Out of the
+/// onboarding since 2026-11-21 (owner: "remove this page i dont want it in the onboarding process"; brief 4c C2): it
+/// opens only from Profile · Taste & risk's Daily goal "Change" (QuizRetakeFlow), which the ruling keeps. It shows
+/// the kicker "STEP · YOUR PLAN" (no bar: the numbered steps ended at 6 of 6), the
 /// DAILY GOAL rows (4, 8 or 12 cards; nothing preselected, Continue at half strength until one is chosen; the STAK mark
 /// says the row's line under them), YOUR STREAK - a week of seven 12u dots whose first is today's teal ring, drawn
-/// closed 300 ms in over 500 ms FastOutSlowIn - and PRACTICE MONEY. Continue keeps the goal (UserProfile.dailyGoal,
-/// and the draft, P14). Change mode (Profile · Taste & risk's Daily goal row, QuizRetake.active): the current goal is
-/// preselected and Continue writes it and returns there. Built from the skeletons the size build treats: Permissions'
+/// closed 300 ms in over 500 ms FastOutSlowIn - and PRACTICE MONEY. Change mode (Profile · Taste & risk's Daily goal
+/// row, QuizRetake.active): the current goal is preselected (none for an unset goal) and Continue writes it
+/// (UserProfile.dailyGoal; no draft since C2) and returns there. Built from the skeletons the size build treats: Permissions'
 /// header, MatrixQuizView's scrolling body, the usual CTA column. Mirrors android ui/onboarding/PlanScreen.kt.
 struct PlanView: View {
 	let onBack: () -> Void
 	let onContinue: () -> Void
-	/// False when Back from Create account brings the plan back: today's ring is drawn full at once (RootFlowView passes
-	/// `anim != .pushLeft`). Declared last - memberwise order.
+	/// False draws today's ring full at once. Since C2 (2026-11-21) every caller passes the default - the onboarding's
+	/// Back from Create account, which passed `anim != .pushLeft`, is gone. Declared before `mayPop` - memberwise order.
 	var entrance: Bool = true
+	/// May Continue act now? Its stack's own test at the tap (G1 of finish brief 5g; lead, 2026-12-15 - R4 of brief
+	/// 5f: "a control whose job ends in a pop ... does NOTHING while R1's wait is on"). In the Profile retake Continue
+	/// writes the goal and ends the retake with a pop (QuizRetakeFlow.finish), so it asks before it writes
+	/// (QuizRetakeFlow.mayEnd); the default serves a caller whose Continue pops nothing. Android's PlanScreen still
+	/// writes the goal before its NavHost asks (ui/onboarding/PlanScreen.kt, read 2026-12-15): its mirror is owed.
+	/// Declared last - memberwise order.
+	var mayPop: () -> Bool = { true }
 
 	/// The goal chosen (4, 8 or 12); 0 = none yet.
 	@State private var chosen: Int = PlanView.startGoal()
@@ -52,13 +61,12 @@ struct PlanView: View {
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
 
-	/// Onboarding starts from the draft (a return or a resume); change mode from the account's goal when it is one of the three.
+	/// The account's goal when it is one of the three; nothing chosen while it is unset (0, read elsewhere as the full
+	/// deck). The onboarding's draft branch went with Your plan's place in the flow (C2, 2026-11-21; as android's
+	/// PlanScreen).
 	private static func startGoal() -> Int {
-		if QuizRetake.active {
-			let current = UserProfile.shared.dailyGoal
-			return [4, 8, 12].contains(current) ? current : 0
-		}
-		return OnboardingDraft.shared.dailyGoal
+		let current = UserProfile.shared.dailyGoal
+		return [4, 8, 12].contains(current) ? current : 0
 	}
 
 	var body: some View {
@@ -134,9 +142,10 @@ struct PlanView: View {
 
 			VStack(spacing: 10 * u) {
 				AuthCta(text: "Continue", enabled: chosen > 0) {
-					guard chosen > 0 else { return }
+					// G1 (lead, 2026-12-15; finish brief 5g): the stack is asked before the goal is written (mayPop) - a
+					// Continue its pop would refuse changes nothing.
+					guard chosen > 0, mayPop() else { return }
 					UserProfile.shared.dailyGoal = chosen
-					if !QuizRetake.active { OnboardingDraft.shared.dailyGoal = chosen }
 					onContinue()
 				}
 				AuthSecondaryButton(text: "Back", action: onBack)

@@ -23,16 +23,19 @@ final class OnboardingDraft {
 		static let practiceTouched = "stak.onb.practiceTouched"
 		static let practiceGlowed = "stak.onb.practiceGlowed"
 		static let practiceLine = "stak.onb.practiceLine"
-		static let quickChoice = "stak.onb.quickChoice"
-		static let quickChecked = "stak.onb.quickChecked"
 		static let email = "stak.onb.email"
 		static let notif = "stak.onb.notif"
 		static let lock = "stak.onb.lock"
 		static let heroLanded = "stak.onb.heroLanded"
+		/// The removed Quick check's two keys (owner, 2026-11-21; lead ruling C1): read and written by nothing now, but a
+		/// draft a P13 build kept on a phone may still hold them, so clear() still takes them with the rest (as android's
+		/// RETIRED_QUICK_* keys).
+		static let retiredQuickChoice = "stak.onb.quickChoice"
+		static let retiredQuickChecked = "stak.onb.quickChecked"
 
 		static let all: [String] = [
 			step, picks, goal, risk, dailyGoal, practiceSwiped, practiceSaved, practiceTouched, practiceGlowed,
-			practiceLine, quickChoice, quickChecked, email, notif, lock, heroLanded
+			practiceLine, email, notif, lock, heroLanded, retiredQuickChoice, retiredQuickChecked
 		]
 	}
 
@@ -63,13 +66,14 @@ final class OnboardingDraft {
 		set { d.set(newValue, forKey: Key.risk) }
 	}
 
-	/// Your plan's daily goal (4, 8 or 12), on Continue; 0 = not chosen.
+	/// Your plan's daily goal (4, 8 or 12); 0 = not chosen. Written by no onboarding page since Your plan left the flow
+	/// (lead ruling C2, 2026-11-21); one kept by an earlier build is still restored (android KEY_DAILY_GOAL).
 	var dailyGoal: Int {
-		get { d.object(forKey: Key.dailyGoal) as? Int ?? 0 }
-		set { d.set(newValue, forKey: Key.dailyGoal) }
+		d.object(forKey: Key.dailyGoal) as? Int ?? 0
 	}
 
-	/// 03 Practice: committed swipes, saved symbols, the first touch, the one-time Continue glow and the line said.
+	/// 03 Practice: committed swipes, saved symbols (a Save adds one, a tap on Saved takes it out: C3, 2026-11-21), the
+	/// first touch, the one-time Continue glow and the line said. Read back only by the practice page itself.
 	var practiceSwiped: Int {
 		get { d.object(forKey: Key.practiceSwiped) as? Int ?? 0 }
 		set { d.set(newValue, forKey: Key.practiceSwiped) }
@@ -93,17 +97,6 @@ final class OnboardingDraft {
 	var practiceLine: String {
 		get { d.string(forKey: Key.practiceLine) ?? "" }
 		set { d.set(newValue, forKey: Key.practiceLine) }
-	}
-
-	/// The Quick check: the row chosen (-1 = none) and whether Check was tapped (one try).
-	var quickChoice: Int {
-		get { d.object(forKey: Key.quickChoice) as? Int ?? -1 }
-		set { d.set(newValue, forKey: Key.quickChoice) }
-	}
-
-	var quickChecked: Bool {
-		get { d.bool(forKey: Key.quickChecked) }
-		set { d.set(newValue, forKey: Key.quickChecked) }
 	}
 
 	/// The address the email path's verification page was opened for; "" = none.
@@ -137,37 +130,38 @@ final class OnboardingDraft {
 		step = id
 	}
 
-	/// The splash, signed out: the stack to show - 01 Welcome when nothing is kept, else the flow in order up to the
-	/// stored step (Welcome, Brand picks, Practice, Quick check, Goal, Risk, Taste reveal, Your plan, Create account,
-	/// then the email path's verification page, or Permissions and Profile setup). A verification step with no
-	/// stored address stops at Create account.
+	/// The splash, signed out: the stack to show - Create account when nothing is kept, else the flow in order up to
+	/// the stored step: Create account, then either the email path's verification page or (the verified page having
+	/// left the stack, as on the way) Welcome, Brand picks, Practice, Goal, Risk, Taste reveal, Permissions and Profile
+	/// setup. A verification step with no stored address stops at Create account. C5 (owner, 2026-11-21): the account
+	/// step is back before the onboarding (P13 had it after Your plan). A step the earlier build kept for a page that is
+	/// gone resumes at the page now after it: the Quick check at 04 Goal (C1), Your plan at 08 Permissions (C2).
+	/// Y1 (owner, 2026-11-22; finish brief 5d): 05 Risk and 07 Taste reveal are next to each other here as they always
+	/// were - 06 Preparing deck never stood in a rebuilt stack. A draft an earlier build kept while its loader sat
+	/// between them holds the reveal's own id ("taste_reveal") and resumes at 07. The loader now runs after 09's
+	/// Proceed, when the account exists and no draft is kept: an app closed during it - or, on an earlier build, on
+	/// the removed You're all set - is signed in with its first run pending, and the splash opens Home (Session),
+	/// never 09 again and never a loader.
 	func resumeStack() -> [FlowScreen] {
-		guard let step else { return [.welcome] }
+		guard let kept = step else { return [.createAccount] }
+		let at: String = kept == "quick_check" ? "goal" : (kept == "plan" ? "permissions" : kept)
+		if at == "create_account" { return [.createAccount] }
+		if at == "verify_email" {
+			let address = email
+			if address.isEmpty { return [.createAccount] }
+			let verify: [FlowScreen] = [FlowScreen.createAccount, FlowScreen.verifyEmail(email: address)]
+			return verify
+		}
 		let order: [(String, FlowScreen)] = [
-			("welcome", .welcome), ("brand_picks", .brandPicks), ("swipe_tutorial", .swipeTutorial),
-			("quick_check", .quickCheck), ("goal", .goal), ("risk", .risk), ("taste_reveal", .tasteReveal),
-			("plan", .plan), ("create_account", .createAccount)
+			("welcome", .welcome), ("brand_picks", .brandPicks), ("swipe_tutorial", .swipeTutorial), ("goal", .goal),
+			("risk", .risk), ("taste_reveal", .tasteReveal), ("permissions", .permissions), ("profile_setup", .profileSetup)
 		]
-		var stack: [FlowScreen] = []
+		var stack: [FlowScreen] = [.createAccount]
 		for (id, screen) in order {
 			stack.append(screen)
-			if id == step { return stack }
+			if id == at { return stack }
 		}
-		switch step {
-		case "verify_email":
-			let address = email
-			if address.isEmpty { return stack }
-			let verify: [FlowScreen] = [FlowScreen.verifyEmail(email: address)]
-			return stack + verify
-		case "permissions":
-			let rest: [FlowScreen] = [FlowScreen.permissions]
-			return stack + rest
-		case "profile_setup":
-			let rest: [FlowScreen] = [FlowScreen.permissions, FlowScreen.profileSetup]
-			return stack + rest
-		default:
-			return [.welcome]
-		}
+		return [.createAccount]
 	}
 
 	/// Session's init while signed out (P14): the kept answers go back into UserProfile, as the flow left them. Reads
@@ -194,24 +188,23 @@ final class OnboardingDraft {
 }
 
 extension FlowScreen {
-	/// The P14 step id this screen records (onboarding plan section 1); nil = records nothing. The loader records the
-	/// reveal it hands over to.
+	/// The P14 step id this screen records (onboarding plan section 1); nil = records nothing. Your plan records
+	/// nothing since it left the onboarding (C2, 2026-11-21). 06 Preparing deck records nothing since Y1 (owner,
+	/// 2026-11-22): it is the loader between 09's Proceed and Home now, shown only once the account exists. While it sat
+	/// between 05 and 07 it recorded the reveal it handed over to ("taste_reveal"), which still resumes at 07.
 	var draftStep: String? {
 		switch self {
+		case .createAccount: return "create_account"
+		case .verifyEmail: return "verify_email"
 		case .welcome: return "welcome"
 		case .brandPicks: return "brand_picks"
 		case .swipeTutorial: return "swipe_tutorial"
-		case .quickCheck: return "quick_check"
 		case .goal: return "goal"
 		case .risk: return "risk"
-		case .preparingDeck: return "taste_reveal"
 		case .tasteReveal: return "taste_reveal"
-		case .plan: return "plan"
-		case .createAccount: return "create_account"
-		case .verifyEmail: return "verify_email"
 		case .permissions: return "permissions"
 		case .profileSetup: return "profile_setup"
-		case .signIn, .forgotPassword, .checkEmail, .setPassword, .allSet: return nil
+		case .signIn, .forgotPassword, .checkEmail, .setPassword, .plan, .preparingDeck: return nil
 		}
 	}
 }

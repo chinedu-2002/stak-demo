@@ -33,6 +33,37 @@ enum Disc {
 	static let ctaBorder = StakColors.ctaBorderGradient
 }
 
+/// M6 (owner ruling 2026-11-21, "All of them" to the lead's option 7, "Flicks keep your finger's speed on the Discover
+/// deck and Home's news cards."; finish brief 5): the swiped card's fly-off leaves at the finger's release speed, never
+/// slower than the authored fly-off - 0.28 s ease-out to 500u, the card fading over 0.3 s. The commit rule is unchanged
+/// (110u, or a flick whose predicted end passes 110u after 20u), as is the rest pose; the snap-back is the critically
+/// damped StakSpring. The onboarding practice deck runs the same numbers (user, 2026-09-07: "the practice swipe must be
+/// Discover's swipe down, nothing else"). Mirrors android DeckFling (ui/discover/DiscoverScreen.kt).
+enum DeckFling {
+	/// The authored fly-off: 0.28 s ease-out.
+	static let flySeconds: Double = 0.28
+	/// The authored fade beside it: 0.3 s.
+	static let fadeSeconds: Double = 0.3
+	/// Ease-out, cubic (0, 0, 0.58, 1), leaves at 1 / 0.58 of its average speed.
+	private static let easeOutStart: Double = 1 / 0.58
+
+	/// How long (seconds) the card flies its `remaining` points when the finger let go at `speed` points per second
+	/// (down positive): the length at which ease-out leaves at the finger's speed, capped at the authored 0.28 s, so a
+	/// slow release flies as before and a fast one keeps its pace. A release read as still or upward flies the authored
+	/// 0.28 s. Android's flyMillis.
+	static func fly(remaining: CGFloat, speed: CGFloat) -> Double {
+		if remaining <= 0 || speed <= 0 { return DeckFling.flySeconds }
+		let atFingerSpeed: Double = DeckFling.easeOutStart * Double(remaining) / Double(speed)
+		return min(max(atFingerSpeed, 0.001), DeckFling.flySeconds)
+	}
+
+	/// How long (seconds) the card fades beside a `fly`-second flight: the authored 0.3 : 0.28, so the card is gone as it
+	/// lands rather than hanging there. Android's fadeMillis.
+	static func fade(fly: Double) -> Double {
+		fly * DeckFling.fadeSeconds / DeckFling.flySeconds
+	}
+}
+
 let discCtaGradient = LinearGradient(
 	stops: [
 		.init(color: Color(argb: 0xFFA6E4F7), location: 0.0889),
@@ -135,9 +166,23 @@ final class DeckSession: ObservableObject {
 	// Persisted per day (product audit, 2026-09-05): a relaunch resumes today's
 	// run, tomorrow lands a new deck. Mirrors android DeckSession.
 	private var loading = false
+	/// The run's day key, in the phone's own calendar as before. I-14 (owner ruling 2026-11-21, "All of them"; finish
+	/// brief 5 M11, "small repeated work leaves view bodies"): the formatter is made once and kept while the phone's locale
+	/// and time zone stay the ones it was made under, where every call built a new one (each Home and Discover appear runs
+	/// refreshDay); a change to either makes a new one, so every day reads as a new DateFormatter() reads it. Android's
+	/// twin reads java.time's LocalDate, which builds no formatter (no counterpart change).
 	private static func today() -> String {
-		let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"; return f.string(from: Date())
+		let locale: Locale = Locale.current
+		let zone: TimeZone = TimeZone.current
+		if let kept = DeckSession.dayFormat, kept.locale == locale, kept.zone == zone {
+			return kept.formatter.string(from: Date())
+		}
+		let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd"
+		DeckSession.dayFormat = (locale: locale, zone: zone, formatter: f)
+		return f.string(from: Date())
 	}
+	/// today()'s kept formatter, with the locale and time zone it was made under (I-14). Main thread only, as its callers.
+	private static var dayFormat: (locale: Locale, zone: TimeZone, formatter: DateFormatter)? = nil
 	/// The day THIS run belongs to (owner, 2026-11-15; round 2 spec 1d), set when a run starts - load()
 	/// and restart() - and the day every write persists, so a swipe after midnight stays on its own
 	/// run instead of relabelling yesterday's run as today's. Mirrors android DeckSession.
@@ -187,17 +232,12 @@ final class DeckSession: ObservableObject {
 		streakDay = day
 		StakStore.set(streak, for: "deck.streak")
 		StakStore.set(streakDay, for: "deck.streak_day")
-		// P12 (owner pick, 2026-11-16): a created account's first counted day says "Day 1 of your streak", once per
-		// account (StakStore "deck.day1_shown"); never the persona (StakStore.demoAccount - a store never reads
-		// Session.shared). An older account whose streak restarts at 1 sees it once too (flag F-A).
-		if !StakStore.demoAccount, streak == 1, !StakStore.bool("deck.day1_shown", default: false) {
-			StakStore.set(true, for: "deck.day1_shown")
-			pendingDayOne = true
-		}
+		// P12's "Day 1 of your streak" pill used to be armed here; removed by the owner, 2026-11-21 (see pendingGoalDone).
 	}
 
-	/// The Day 1 and Daily goal done pills a swipe earned, waiting for Discover (P12, P9).
-	private var pendingDayOne = false
+	/// The Daily goal done pill a swipe earned, waiting for Discover (P9). P12's "Day 1 of your streak" pill is REMOVED
+	/// (owner, 2026-11-21: "I dont like how i will be swiping down on stock card and it is showing streak days remove
+	/// that"); the streak itself still counts for Home's Go to Deck line. Mirrors android DeckSession.goalPending.
 	private var pendingGoalDone = false
 
 	/// P9 (owner pick, 2026-11-16): the run reached the plan's daily goal of 4 or 8 - "Daily goal done", once a day
@@ -212,12 +252,8 @@ final class DeckSession: ObservableObject {
 		pendingGoalDone = true
 	}
 
-	/// The pill the last swipe earned, Day 1 first, each taken once (P12, P9). File-private: DeckToast is.
+	/// The pill the last swipe earned (P9), taken once. File-private: DeckToast is.
 	fileprivate func takeToast() -> DeckToast? {
-		if pendingDayOne {
-			pendingDayOne = false
-			return .dayOne
-		}
 		if pendingGoalDone {
 			pendingGoalDone = false
 			return .goalDone
@@ -228,12 +264,22 @@ final class DeckSession: ObservableObject {
 	/// "2026-11-16" - the ISO calendar day the streak keeps (picks spec: ISO yyyy-MM-dd, local date): Gregorian
 	/// digits whatever the phone's calendar, like SystemNotifier.dayKey.
 	private static func isoDay(_ date: Date) -> String {
+		// I-14 (M11 of finish brief 5): made once and kept while the time zone stays the one it was made under - its
+		// calendar and locale are fixed - where each call built a new one (twice per Home deck-banner render, through
+		// currentStreak). A new time zone makes a new one, so each string is the one a new formatter gives.
+		let zone: TimeZone = TimeZone.current
+		if let kept = DeckSession.isoFormat, kept.zone == zone {
+			return kept.formatter.string(from: date)
+		}
 		let f = DateFormatter()
 		f.calendar = Calendar(identifier: .gregorian)
 		f.locale = Locale(identifier: "en_US_POSIX")
 		f.dateFormat = "yyyy-MM-dd"
+		DeckSession.isoFormat = (zone: zone, formatter: f)
 		return f.string(from: date)
 	}
+	/// isoDay's kept formatter, with the time zone it was made under (I-14). Main thread only, as its callers.
+	private static var isoFormat: (zone: TimeZone, formatter: DateFormatter)? = nil
 
 	/// The ISO day before the one `date` falls on - calendar arithmetic, so a month's end or a clock change
 	/// still lands on yesterday.
@@ -286,8 +332,8 @@ let googlBuy = BuySpec(
 	change: "▲ 0.8%", cashBefore: "$8,800.00", cashAfter: "$8,775.00", shares: "0.1397", symbol: "GOOGL"
 )
 
-/// One deck card's designed content (art + copy at the front-card scale).
-private struct DeckCard {
+/// One deck card's designed content (art + copy at the front-card scale). Equatable for FrontDeckCard's == (I-03).
+private struct DeckCard: Equatable {
 	let art: String
 	let ticker: String
 	let headline: String
@@ -409,19 +455,6 @@ struct DiscoverView: View {
 	/// The app coming back to the foreground renews the day's deck (owner, 2026-11-15; round 2 spec 1d).
 	/// Private wrapped state - not a memberwise argument; resetKey stays first.
 	@Environment(\.scenePhase) private var scenePhase
-	@State private var dragOffset: CGFloat = 0
-	@State private var frontOpacity: Double = 1
-	// Promote progress: 0 = the authored mid-slab geometry (1:1701,
-	// y 36.39 / 313.14 wide), 1 = settled in the front slot.
-	@State private var promote: CGFloat = 1
-	// Swipes must NEVER be eaten (user, 2026-09-02, mirrors android): the
-	// deck advances the moment a swipe commits and the swiped card flies
-	// off as a non-interactive GHOST above the live deck - the finger
-	// owns the new front card immediately, so any cadence lands.
-	@State private var flyingCard: DeckCard? = nil
-	@State private var flyOffset: CGFloat = 0
-	@State private var flyFade: Double = 0
-	@State private var flyGen = 0
 	/// One light tap in the hand each time a swipe commits or the Saved chip unsaves (owner, 2026-11-15;
 	/// round 2 spec stage 2; the tick, follow-up I8) - only at those moments, never while dragging. The
 	/// phone's own haptics setting decides whether it is felt. Private wrapped state - not a memberwise
@@ -455,63 +488,6 @@ struct DiscoverView: View {
 		return pool[((position % pool.count) + pool.count) % pool.count]
 	}
 
-
-	/// The deck advances: the front card leaves and the next promotes - the swipe
-	/// commit (from `committed` pt of travel) and the Save chip (from rest; user,
-	/// 2026-09-08: a saved card must not stay on the deck) share it, so Save reads
-	/// exactly like a swipe.
-	private func advance(committed: CGFloat, saving: DeckCard? = nil) {
-		let u = figmaUnit
-		if seen >= deckSize - 1 {
-			// The final card: the authored fly-off finishes
-			// before the end-of-deck receipt lands (1:2330).
-			withAnimation(.easeOut(duration: 0.28)) { dragOffset = 500 * u }
-			withAnimation(.easeOut(duration: 0.3)) { frontOpacity = 0 }
-			DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-				// The save lands once the card has left, so the card flying off is the one saved.
-				if let saving { MyStakHoldings.shared.add(saving.symbol) }
-				seen += 1
-				dragOffset = 0
-				frontOpacity = 1
-				promote = 1
-			}
-		} else {
-			// The frame's card shuffle (1:1627), commit-first:
-			// the swiped card becomes the ghost and the deck
-			// advances NOW - a second swipe grabs the next
-			// card even while the ghost is still flying.
-			flyingCard = saving ?? card(at: cursor)
-			flyGen += 1
-			let gen = flyGen
-			var reset = Transaction()
-			reset.disablesAnimations = true
-			withTransaction(reset) {
-				flyOffset = committed
-				flyFade = 1
-				// A saved card leaves the pool now - the next card shifts into this cursor,
-				// so only a swipe moves the cursor (Codex review, PR #167: AAPL was skipped).
-				if let saving { MyStakHoldings.shared.add(saving.symbol) }
-				seen += 1
-				if saving == nil { cursor += 1 }
-				dragOffset = 0
-				// The new front takes over at the mid-slab geometry
-				// the finger just revealed, then promotes forward.
-				promote = 0
-				// A velocity flick can commit before the crossfade
-				// finished - pick the alpha up from the reveal.
-				frontOpacity = Double(min(1, committed / (110 * u)))
-			}
-			DispatchQueue.main.async {
-				withAnimation(.easeOut(duration: 0.28)) { flyOffset = 500 * u }
-				withAnimation(.easeOut(duration: 0.3)) { flyFade = 0 }
-				withAnimation(.easeOut(duration: 0.2)) { promote = 1 }
-				withAnimation(.easeOut(duration: 0.12)) { frontOpacity = 1 }
-			}
-			DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-				if gen == flyGen { flyingCard = nil }
-			}
-		}
-	}
 
 	/// 1:2330 "Swipe today's deck again" and the tab re-tap restart the run:
 	/// the deck, this run's saves and its fills all return to zero.
@@ -587,98 +563,19 @@ struct DiscoverView: View {
 					// device. The shuffle lives inside the deck bounds — the
 					// diving card must never cover the gesture/CTA zone.
 					VStack(spacing: 0) {
-						ZStack(alignment: .top) {
-							// The authored deck (1:1627): the queued cards behind
-							// are the DESIGNED ILLUSION — the exact authored
-							// slabs, always (they give the illusion of a queue).
-							// user, 2026-09-04 (DE-STAK 04 · Discover 1:1916): the
-							// authored deck look wins - the baked exports, the next
-							// card's own Save pill peeking at the top included.
-							Image("DiscPeekTop")
-								.resizable()
-								.frame(width: 273.66 * u, height: 336.66 * u)
-								.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-								.offset(x: 39 * u, y: 0)
-							Image("DiscPeekMid")
-								.resizable()
-								.frame(width: 313.14 * u, height: 352.87 * u)
-								.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-								.offset(x: 18 * u, y: 24 * u)
-								.opacity(1 - min(1, max(0, dragOffset / (110 * u))))
-							if seen < deckSize - 1 {
-								// The design's queue is REAL cards (1:1701 = the next
-								// card behind the front one - file metadata,
-								// 2026-09-02): as the drag exposes the mid slab it
-								// crossfades into the LIVE next card at the SAME
-								// authored geometry, so the queue tells the truth.
-								let next = card(at: cursor + 1)
-								FrontDeckCard(card: next, onSave: {}, u: u, saved: savedCards.contains(next.symbol))
-									.scaleEffect(0.8947, anchor: .top)
-									.opacity(min(1, max(0, dragOffset / (110 * u))))
-									.offset(y: 36.39 * u)
-									.allowsHitTesting(false)
-							}
-							let frontCard = card(at: cursor)
-							// 1:1910 (prototype read 2026-10-07): Save keeps the card on the deck - the chip turns "Saved",
-							// the toast shows, and the swipe moves on. Supersedes the 2026-09-08 "save reads like a swipe" rule.
-							// Owner, 2026-11-15 ("i also want a user to unsave stock card"): a tap on the Saved chip
-							// unsaves - the same Unsave as the stock page; the chip reads Save again, the card stays.
-							FrontDeckCard(
-								card: frontCard,
-								onSave: { savedCards.insert(frontCard.symbol); deckToast = .saved; MyStakHoldings.shared.add(frontCard.symbol); feelSave += 1 },
-								u: u,
-								saved: savedCards.contains(frontCard.symbol),
-								onUnsave: {
-									savedCards.remove(frontCard.symbol)
-									deckToast = .removed
-									MyStakHoldings.shared.remove(frontCard.symbol); NewsSaves.shared.removeStories(ticker: frontCard.symbol)
-									feelTick += 1
-								}
-							)
-								.scaleEffect(0.8947 + 0.1053 * promote, anchor: .top)
-								.opacity(frontOpacity)
-								.offset(y: 54.65 * u - 18.26 * u * (1 - promote) + dragOffset)
-								.onTapGesture { onLearnMore(frontCard.symbol) }
-							if let ghost = flyingCard {
-								// The swiped-away card flying off above the live
-								// deck; input falls through to the front card.
-								FrontDeckCard(card: ghost, onSave: {}, u: u, saved: savedCards.contains(ghost.symbol))
-									.opacity(flyFade)
-									.offset(y: 54.65 * u + flyOffset)
-									.allowsHitTesting(false)
-							}
-						}
-						.frame(maxWidth: .infinity)
-						.frame(height: 484.65 * u, alignment: .top)
+						// I-03 (owner ruling 2026-11-21, "All of them" to the lead's option 5, "only the card you drag gets
+						// redrawn"; finish brief 5 M11): the deck - its cards and their drag, fly-off and promote - is its own view
+						// (DeckStack), so a drag frame runs the deck alone, not this page's header, ring, buttons and toast.
+						DeckStack(
+							onLearnMore: onLearnMore,
+							deckToast: $deckToast,
+							feelTick: $feelTick,
+							feelSave: $feelSave,
+							feelGoal: $feelGoal
+						)
 						// Unclipped and above its siblings: a dragged or flying
 						// card stays WHOLE past the deck bounds (2026-09-02).
 						.zIndex(1)
-						.contentShape(Rectangle())
-						.gesture(
-							DragGesture()
-								.onChanged { value in
-									dragOffset = max(0, value.translation.height)
-								}
-								.onEnded { value in
-									let committed = max(0, value.translation.height)
-									// Commit on distance OR on a fling (the predicted
-									// end folds velocity in) - a fast short flick
-									// advances too, the Instagram rule (2026-09-02).
-									let flung = value.predictedEndTranslation.height > 110 * u && committed > 20 * u
-									if committed > 110 * u || flung {
-										advance(committed: committed)
-										// P12 + P9 (owner picks, 2026-11-16): the pill this swipe earned - Day 1 of a new
-										// account's streak, or Daily goal done - in the toast's slot.
-										let earned = session.takeToast()
-										if let earned { deckToast = earned }
-										// The swipe commits: one light tap (round 2 spec stage 2); the swipe that reaches the
-										// daily goal plays success instead (P9). Day 1 adds no haptic of its own.
-										if earned == .goalDone { feelGoal += 1 } else { feelTick += 1 }
-									} else {
-										withAnimation(.easeOut(duration: 0.18)) { dragOffset = 0 }
-									}
-								}
-						)
 						.padding(.horizontal, 20 * u)
 						Spacer().frame(height: 10 * u)
 						VStack(spacing: 5 * u) {
@@ -729,39 +626,47 @@ struct DiscoverView: View {
 			// Saved toast (frame 1:1796) - the pill sits at the authored x 111
 			// (1:1965: x111 y122 w160), 4 left of the screen centre, not centred
 			// (Android band-diff vs the 2x export, 2026-09-04; mirrors android).
-			if let toast = deckToast {
-				VStack {
-					HStack(spacing: 0) {
-						// Toast 1:1965 authors rgba(36,43,61,0.48), r18, px16 py11, gap 9
-						// and a 17 bookmark (1:1966) - exact-design audit 2026-09-04. The removed
-						// pill (owner, 2026-11-15; no frame) is the same pill with the chip's outline bookmark.
-						// Day 1 (P12) and Daily goal done (P9; owner picks 2026-11-16) are the same pill with a ring.
-						HStack(spacing: 9 * u) {
-							toastIcon(toast, u)
-							Text(toastText(toast))
-								.font(StakFont.geist(12 * u, .medium))
-								.foregroundStyle(Color.white)
+			// M7 (owner ruling 2026-11-21, "All of them": item 15; finish brief 5): the pill fades in over 150 ms and out
+			// over 200 ms (UndoPillFade) - it came in at once and left on a bare withAnimation, a system spring (I-11); its
+			// 2.2 s and its place are unchanged, and a new message over a shown pill swaps at once, as android's does.
+			ZStack {
+				if let toast = deckToast {
+					VStack {
+						HStack(spacing: 0) {
+							// Toast 1:1965 authors rgba(36,43,61,0.48), r18, px16 py11, gap 9
+							// and a 17 bookmark (1:1966) - exact-design audit 2026-09-04. The removed
+							// pill (owner, 2026-11-15; no frame) is the same pill with the chip's outline bookmark.
+							// Daily goal done (P9; owner pick 2026-11-16) is the same pill with a ring.
+							HStack(spacing: 9 * u) {
+								toastIcon(toast, u)
+								Text(toastText(toast))
+									.font(StakFont.geist(12 * u, .medium))
+									.foregroundStyle(Color.white)
+							}
+							.padding(.horizontal, 16 * u)
+							.frame(height: 39 * u)
+							// Authored (1:1796): translucent pill — the peek slab shows through.
+							.background(Disc.chipBg.opacity(0.48), in: RoundedRectangle(cornerRadius: 18 * u))
+							Spacer(minLength: 0)
 						}
-						.padding(.horizontal, 16 * u)
-						.frame(height: 39 * u)
-						// Authored (1:1796): translucent pill — the peek slab shows through.
-						.background(Disc.chipBg.opacity(0.48), in: RoundedRectangle(cornerRadius: 18 * u))
-						Spacer(minLength: 0)
+						.padding(.leading, 111 * u)
+						.padding(.top, 78 * u)
+						Spacer()
 					}
-					.padding(.leading, 111 * u)
-					.padding(.top, 78 * u)
-					Spacer()
-				}
-				.transition(.opacity)
-				// Keyed by the message: a switch (save, then unsave) re-creates the pill, so each
-				// message schedules its own 2.2 s, and an older timer never hides a newer message.
-				.id(toast)
-				.onAppear {
-					DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) {
-						if deckToast == toast { withAnimation { deckToast = nil } }
+					.transition(.opacity)
+					// Each message keeps its own 2.2 s (a switch - save, then unsave - starts it again), and an older
+					// timer never hides a newer message.
+					.task(id: toast) {
+						try? await Task.sleep(nanoseconds: 2_200_000_000)
+						if Task.isCancelled { return }
+						// The UI work hops to the main queue, the house form after an await.
+						DispatchQueue.main.async {
+							if deckToast == toast { deckToast = nil }
+						}
 					}
 				}
 			}
+			.animation(UndoPillFade.animation(showing: deckToast != nil), value: deckToast != nil)
 
 		}
 		.background(StakColors.bg.ignoresSafeArea())
@@ -800,8 +705,8 @@ struct DiscoverView: View {
 		.sensoryFeedback(.success, trigger: feelGoal)
 	}
 
-	/// The pill's 17u icon (1:1966): the filled bookmark for a save, the chip's outline one for an unsave; Day 1's
-	/// ring fills as the pill appears (P12), Daily goal done's is full (P9).
+	/// The pill's 17u icon (1:1966): the filled bookmark for a save, the chip's outline one for an unsave; Daily goal
+	/// done's full ring (P9; P12's Day 1 pill, whose ring filled, was removed by the owner on 2026-11-21).
 	@ViewBuilder
 	private func toastIcon(_ toast: DeckToast, _ u: CGFloat) -> some View {
 		switch toast {
@@ -813,11 +718,8 @@ struct DiscoverView: View {
 			Image("IcSaveBookmark")
 				.resizable()
 				.frame(width: 17 * u, height: 17 * u)
-		case .dayOne:
-			DeckToastRing(fills: true)
-				.frame(width: 17 * u, height: 17 * u)
 		case .goalDone:
-			DeckToastRing(fills: false)
+			DeckToastRing()
 				.frame(width: 17 * u, height: 17 * u)
 		}
 	}
@@ -827,31 +729,304 @@ struct DiscoverView: View {
 		switch toast {
 		case .saved: return "Saved to My STAK"
 		case .removed: return "Removed from My STAK"
-		case .dayOne: return "Day 1 of your streak"
 		case .goalDone: return "Daily goal done: \(UserProfile.shared.dailyGoal) cards"
 		}
 	}
 }
 
-/// The Day 1 and Daily goal done pills' 17u ring (P12, P9; owner picks 2026-11-16): a 2u stroke (radius 7.5u), the
-/// #2A3346 track and the #69B3CA arc from 12 o'clock with a round cap - Discover's deck-ring colours. Day 1's fills
-/// 0 -> full over 400 ms FastOutSlowIn as the pill appears (Reduce Motion: full at once); the goal's is full.
-private struct DeckToastRing: View {
-	let fills: Bool
+/// Discover's deck as its own view (I-03; owner ruling 2026-11-21, "All of them" to the lead's option 5, "only the card
+/// you drag gets redrawn"; finish brief 5 M11): the queue slabs, the next card, the front card and the ghost, with the
+/// drag, fly-off and promote that move them, moved here from DiscoverView as they were. Their state lives here, so a
+/// drag frame runs this body alone - DiscoverView's header, ring, buttons and toast are not run again - and the cards
+/// themselves are not run again while only their place, scale or opacity changes (FrontDeckCard's ==, `.equatable()`).
+/// The toast and the haptics stay DiscoverView's, set through its bindings as before. Same cards, same motion, same
+/// pixels at rest. Android's deck already moves its cards through Animatable offsets read in the layout and draw
+/// phases (ui/discover/DiscoverScreen.kt), so a drag recomposes nothing there (no counterpart change).
+private struct DeckStack: View {
+	// Property order IS the memberwise-init argument order; the one call site (DiscoverView) passes them in this order.
+	/// A tap on the front card opens its stock (DiscoverView's onLearnMore).
+	let onLearnMore: (String) -> Void
+	/// DiscoverView's toast and haptic triggers: a Save, an unsave and a committed swipe set them as they did there.
+	@Binding var deckToast: DeckToast?
+	@Binding var feelTick: Int
+	@Binding var feelSave: Int
+	@Binding var feelGoal: Int
 
-	@State private var filled = false
-	/// Private wrapped state - not a memberwise argument.
+	/// The run, as DiscoverView reads it (the same proxies; private wrapped state - not memberwise arguments).
+	@ObservedObject private var session = DeckSession.shared
+	/// Observed so a save (or an Unsave in My STAK) re-reads the cards on the deck.
+	@ObservedObject private var holdings = MyStakHoldings.shared
+	private var seen: Int {
+		get { session.seen }
+		nonmutating set { session.seen = newValue }
+	}
+	private var cursor: Int {
+		get { session.cursor }
+		nonmutating set { session.cursor = newValue }
+	}
+	/// This run's saves (DiscoverView's savedCards).
+	private var savedCards: Set<String> {
+		get { session.saved }
+		nonmutating set { session.saved = newValue }
+	}
+	/// The cards still on the deck (DiscoverView's cards; the rule lives in cardsOnDeck).
+	private var cards: [DeckCard] {
+		cardsOnDeck(saved: session.saved, holdings: holdings)
+	}
+
+	/// The card at a run position over the cards still on the deck (the full design set when none are) - DiscoverView's
+	/// card(at:).
+	private func card(at position: Int) -> DeckCard {
+		let pool = cards.isEmpty ? deck : cards
+		return pool[((position % pool.count) + pool.count) % pool.count]
+	}
+
+	@State private var dragOffset: CGFloat = 0
+	@State private var frontOpacity: Double = 1
+	// Promote progress: 0 = the authored mid-slab geometry (1:1701,
+	// y 36.39 / 313.14 wide), 1 = settled in the front slot.
+	@State private var promote: CGFloat = 1
+	// Swipes must NEVER be eaten (user, 2026-09-02, mirrors android): the
+	// deck advances the moment a swipe commits and the swiped card flies
+	// off as a non-interactive GHOST above the live deck - the finger
+	// owns the new front card immediately, so any cadence lands.
+	@State private var flyingCard: DeckCard? = nil
+	@State private var flyOffset: CGFloat = 0
+	@State private var flyFade: Double = 0
+	@State private var flyGen = 0
+	/// Reduce Motion: a swiped card fades where it is instead of flying off (I-09, finish brief 5). Private wrapped state
+	/// - not a memberwise argument.
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
+	/// The front card's unscaled height, for its press dim's hit test (I-07). Private wrapped state - not a memberwise
+	/// argument.
+	@State private var frontCardHeight: CGFloat = 0
+	/// The front card's press dim (I-07): pressed while a touch rests on the card, cleared once it moves into the swipe
+	/// or when it started on the Save chip; back to idle as the touch ends or is cancelled. Private wrapped state - not a
+	/// memberwise argument.
+	@GestureState private var cardTouch = DeckCardTouch.idle
+
+	/// The deck advances: the front card leaves and the next promotes - the swipe
+	/// commit (from `committed` pt of travel) and the Save chip (from rest; user,
+	/// 2026-09-08: a saved card must not stay on the deck) share it, so Save reads
+	/// exactly like a swipe.
+	/// M6 (owner ruling 2026-11-21, "All of them": item 7; finish brief 5): `speed` is the finger's release speed in points
+	/// per second (down positive) and the card flies on at it, never slower than the authored 0.28 / 0.3 (DeckFling).
+	/// I-09 (android's twin too): under Reduce Motion the card fades where it is instead of flying.
+	private func advance(committed: CGFloat, speed: CGFloat = 0, saving: DeckCard? = nil) {
+		let u = figmaUnit
+		let flyTo: CGFloat = 500 * u
+		let fly: Double = DeckFling.fly(remaining: flyTo - committed, speed: speed)
+		let fade: Double = DeckFling.fade(fly: fly)
+		let flies: Bool = !reduceMotion
+		if seen >= deckSize - 1 {
+			// The final card: the authored fly-off finishes
+			// before the end-of-deck receipt lands (1:2330).
+			if flies { withAnimation(.easeOut(duration: fly)) { dragOffset = flyTo } }
+			withAnimation(.easeOut(duration: fade)) { frontOpacity = 0 }
+			DispatchQueue.main.asyncAfter(deadline: .now() + fade) {
+				// The save lands once the card has left, so the card flying off is the one saved.
+				if let saving { MyStakHoldings.shared.add(saving.symbol) }
+				seen += 1
+				dragOffset = 0
+				frontOpacity = 1
+				promote = 1
+			}
+		} else {
+			// The frame's card shuffle (1:1627), commit-first:
+			// the swiped card becomes the ghost and the deck
+			// advances NOW - a second swipe grabs the next
+			// card even while the ghost is still flying.
+			flyingCard = saving ?? card(at: cursor)
+			flyGen += 1
+			let gen = flyGen
+			var reset = Transaction()
+			reset.disablesAnimations = true
+			withTransaction(reset) {
+				flyOffset = committed
+				flyFade = 1
+				// A saved card leaves the pool now - the next card shifts into this cursor,
+				// so only a swipe moves the cursor (Codex review, PR #167: AAPL was skipped).
+				if let saving { MyStakHoldings.shared.add(saving.symbol) }
+				seen += 1
+				if saving == nil { cursor += 1 }
+				dragOffset = 0
+				// The new front takes over at the mid-slab geometry
+				// the finger just revealed, then promotes forward.
+				promote = 0
+				// A velocity flick can commit before the crossfade
+				// finished - pick the alpha up from the reveal.
+				frontOpacity = Double(min(1, committed / (110 * u)))
+			}
+			DispatchQueue.main.async {
+				// M6: on at the finger's speed (DeckFling); I-09: under Reduce Motion the ghost fades where it is.
+				if flies { withAnimation(.easeOut(duration: fly)) { flyOffset = flyTo } }
+				withAnimation(.easeOut(duration: fade)) { flyFade = 0 }
+				withAnimation(.easeOut(duration: 0.2)) { promote = 1 }
+				withAnimation(.easeOut(duration: 0.12)) { frontOpacity = 1 }
+			}
+			DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+				if gen == flyGen { flyingCard = nil }
+			}
+		}
+	}
+
+	/// Where the front card is in the deck's space - for its press dim's hit test (I-07): one card width at the promote's
+	/// scale, centred, from its top edge down its own height.
+	private func frontCardFrame(_ u: CGFloat) -> CGRect {
+		let scale: CGFloat = 0.8947 + 0.1053 * promote
+		let width: CGFloat = 350 * u * scale
+		let top: CGFloat = 54.65 * u - 18.26 * u * (1 - promote) + dragOffset
+		return CGRect(x: (350 * u - width) / 2, y: top, width: width, height: frontCardHeight * scale)
+	}
+
+	/// The front card's Save chip hit box in the deck's space (the template's art x 253-339, y 6-44): it takes its own
+	/// press, so a touch there does not dim the card.
+	private func frontChipFrame(_ u: CGFloat) -> CGRect {
+		let card: CGRect = frontCardFrame(u)
+		let scale: CGFloat = 0.8947 + 0.1053 * promote
+		return CGRect(x: card.minX + 253 * u * scale, y: card.minY + 6 * u * scale, width: 86 * u * scale, height: 38 * u * scale)
+	}
+
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
 
 	var body: some View {
 		let u = figmaUnit
-		FillRing(progress: !fills || filled || reduceMotion ? 1 : 0, lineWidth: 2 * u, track: Disc.divider, arc: Disc.teal)
-			.onAppear {
-				guard fills, !filled, !reduceMotion else { return }
-				withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.4)) { filled = true }
+		ZStack(alignment: .top) {
+			// The authored deck (1:1627): the queued cards behind
+			// are the DESIGNED ILLUSION — the exact authored
+			// slabs, always (they give the illusion of a queue).
+			// user, 2026-09-04 (DE-STAK 04 · Discover 1:1916): the
+			// authored deck look wins - the baked exports, the next
+			// card's own Save pill peeking at the top included.
+			Image("DiscPeekTop")
+				.resizable()
+				.frame(width: 273.66 * u, height: 336.66 * u)
+				.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+				.offset(x: 39 * u, y: 0)
+			Image("DiscPeekMid")
+				.resizable()
+				.frame(width: 313.14 * u, height: 352.87 * u)
+				.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+				.offset(x: 18 * u, y: 24 * u)
+				.opacity(1 - min(1, max(0, dragOffset / (110 * u))))
+			if seen < deckSize - 1 {
+				// The design's queue is REAL cards (1:1701 = the next
+				// card behind the front one - file metadata,
+				// 2026-09-02): as the drag exposes the mid slab it
+				// crossfades into the LIVE next card at the SAME
+				// authored geometry, so the queue tells the truth.
+				let next = card(at: cursor + 1)
+				FrontDeckCard(card: next, onSave: {}, u: u, saved: savedCards.contains(next.symbol))
+					// I-03: drawn again only when the card, the unit or its chip changes (FrontDeckCard's ==).
+					.equatable()
+					.scaleEffect(0.8947, anchor: .top)
+					.opacity(min(1, max(0, dragOffset / (110 * u))))
+					.offset(y: 36.39 * u)
+					.allowsHitTesting(false)
 			}
+			let frontCard = card(at: cursor)
+			// 1:1910 (prototype read 2026-10-07): Save keeps the card on the deck - the chip turns "Saved",
+			// the toast shows, and the swipe moves on. Supersedes the 2026-09-08 "save reads like a swipe" rule.
+			// Owner, 2026-11-15 ("i also want a user to unsave stock card"): a tap on the Saved chip
+			// unsaves - the same Unsave as the stock page; the chip reads Save again, the card stays.
+			FrontDeckCard(
+				card: frontCard,
+				onSave: { savedCards.insert(frontCard.symbol); deckToast = .saved; MyStakHoldings.shared.add(frontCard.symbol); feelSave += 1 },
+				u: u,
+				saved: savedCards.contains(frontCard.symbol),
+				onUnsave: {
+					savedCards.remove(frontCard.symbol)
+					deckToast = .removed
+					MyStakHoldings.shared.remove(frontCard.symbol); NewsSaves.shared.removeStories(ticker: frontCard.symbol)
+					feelTick += 1
+				}
+			)
+				// I-03: a drag frame moves, scales and fades it; its body runs again only when the card, the unit or the
+				// chip changes (FrontDeckCard's ==).
+				.equatable()
+				// The height its press dim measures against (I-07), before the promote's scale.
+				.background {
+					GeometryReader { proxy in
+						Color.clear
+							.onAppear { frontCardHeight = proxy.size.height }
+							.onChange(of: proxy.size.height) { _, height in frontCardHeight = height }
+					}
+				}
+				// I-07 (owner ruling 2026-11-21, "All of them": item 6, "large cards on iPhone don't dim when
+				// pressed"; M5 of finish brief 5): the card dims while pressed, as android's PressDim on it does -
+				// held 100 ms for a quick tap, then eased back; a touch that moves into the swipe clears it at once,
+				// and a touch on the Save chip dims the chip alone. The touch is read beside the swipe (below).
+				.modifier(PressDimEffect(pressed: cardTouch == .pressed, cancelled: cardTouch == .cleared))
+				.scaleEffect(0.8947 + 0.1053 * promote, anchor: .top)
+				.opacity(frontOpacity)
+				.offset(y: 54.65 * u - 18.26 * u * (1 - promote) + dragOffset)
+				.onTapGesture { onLearnMore(frontCard.symbol) }
+			if let ghost = flyingCard {
+				// The swiped-away card flying off above the live
+				// deck; input falls through to the front card.
+				FrontDeckCard(card: ghost, onSave: {}, u: u, saved: savedCards.contains(ghost.symbol))
+					// I-03: the flight moves and fades it; its body is not run again on the way (FrontDeckCard's ==).
+					.equatable()
+					.opacity(flyFade)
+					.offset(y: 54.65 * u + flyOffset)
+					.allowsHitTesting(false)
+			}
+		}
+		.frame(maxWidth: .infinity)
+		.frame(height: 484.65 * u, alignment: .top)
+		.contentShape(Rectangle())
+		.gesture(
+			DragGesture()
+				.onChanged { value in
+					dragOffset = max(0, value.translation.height)
+				}
+				.onEnded { value in
+					let committed = max(0, value.translation.height)
+					// Commit on distance OR on a fling (the predicted
+					// end folds velocity in) - a fast short flick
+					// advances too, the Instagram rule (2026-09-02).
+					let flung = value.predictedEndTranslation.height > 110 * u && committed > 20 * u
+					// M6 (owner ruling 2026-11-21, "All of them": item 7): the finger's release speed (points per
+					// second, down positive). It decides only how the card moves on; the commit rule stays the one above.
+					let speed: CGFloat = value.velocity.height
+					if committed > 110 * u || flung {
+						advance(committed: committed, speed: speed)
+						// P9 (owner pick, 2026-11-16): the pill this swipe earned - Daily goal done - in the
+						// toast's slot (P12's Day 1 of a new account's streak: removed by the owner, 2026-11-21).
+						let earned = session.takeToast()
+						if let earned { deckToast = earned }
+						// The swipe commits: one light tap (round 2 spec stage 2); the swipe that reaches the
+						// daily goal plays success instead (P9).
+						if earned == .goalDone { feelGoal += 1 } else { feelTick += 1 }
+					} else {
+						// M6: back to rest on M1's critically damped spring, keeping the finger's speed toward rest
+						// (none past it) - it was .easeOut(0.18); android's tween(180) is the same spring now (I-11).
+						withAnimation(StakSpring.settle(offset: committed, velocity: speed)) { dragOffset = 0 }
+					}
+				}
+		)
+		// The front card's press dim (I-07) reads the touch here, beside the swipe, so it never takes the
+		// swipe's or the chip's touches (the practice deck's coaching reads its touch the same way).
+		.simultaneousGesture(
+			DragGesture(minimumDistance: 0)
+				.updating($cardTouch) { value, touch, _ in
+					touch = touch.next(start: value.startLocation, translation: value.translation, card: frontCardFrame(u), chip: frontChipFrame(u))
+				}
+		)
+	}
+}
+
+/// The Daily goal done pill's 17u ring (P9; owner pick 2026-11-16): a 2u stroke (radius 7.5u), the #2A3346 track and a
+/// full #69B3CA ring - Discover's deck-ring colours. (P12's Day 1 pill, which filled it over 400 ms, was removed by the
+/// owner on 2026-11-21.)
+private struct DeckToastRing: View {
+	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
+	@Environment(\.figmaUnit) private var figmaUnit
+
+	var body: some View {
+		let u = figmaUnit
+		FillRing(progress: 1, lineWidth: 2 * u, track: Disc.divider, arc: Disc.teal)
 	}
 }
 
@@ -891,13 +1066,30 @@ struct ProgressRing: View {
 private enum DeckToast {
 	case saved
 	case removed
-	/// "Day 1 of your streak": a new account's first counted swipe (P12, owner pick 2026-11-16).
-	case dayOne
+	// P12's dayOne ("Day 1 of your streak") was removed by the owner on 2026-11-21.
 	/// "Daily goal done: 4 cards" / "8 cards": the swipe that reaches the plan's goal (P9).
 	case goalDone
 }
 
-private struct FrontDeckCard: View {
+/// Where the Discover front card's press dim stands for the touch on the deck (I-07; owner ruling 2026-11-21, item 6;
+/// M5 of finish brief 5): `pressed` while a touch that started on the card rests there; `cleared` once it moves 10 pt -
+/// the swipe's own start - or when it started off the card or on its Save chip, whose own press shows instead; back to
+/// `idle` when the touch ends. Android's PressDim on the card gives the same three (Press, Cancel, Release).
+private enum DeckCardTouch {
+	case idle
+	case pressed
+	case cleared
+
+	/// The state after this touch's latest move: a touch cleared stays cleared until it ends.
+	func next(start: CGPoint, translation: CGSize, card: CGRect, chip: CGRect) -> DeckCardTouch {
+		if self == .cleared { return .cleared }
+		if !card.contains(start) || chip.contains(start) { return .cleared }
+		if abs(translation.width) >= 10 || abs(translation.height) >= 10 { return .cleared }
+		return .pressed
+	}
+}
+
+private struct FrontDeckCard: View, Equatable {
 	// Property order IS the memberwise-init argument order; every call site
 	// goes card, onSave, u, saved[, showSave].
 	let card: DeckCard
@@ -911,6 +1103,17 @@ private struct FrontDeckCard: View {
 	/// A tap on the Saved chip (owner, 2026-11-15); nil keeps a saved chip inert. Added last:
 	/// callers pass card, onSave, u, saved[, showSave][, onUnsave].
 	var onUnsave: (() -> Void)? = nil
+
+	/// I-03 (owner ruling 2026-11-21, "All of them": item 5; finish brief 5 M11): two of these draw the same card when
+	/// the card, the unit, the chip's state and whether its Saved chip unsaves agree. The closures are left out - SwiftUI
+	/// cannot compare them, and they only ever act on this same card - so the deck (`.equatable()`) does not run this
+	/// body again on a frame that only moves the card. A new card, unit or chip state draws it again, with that render's
+	/// closures.
+	static func == (lhs: FrontDeckCard, rhs: FrontDeckCard) -> Bool {
+		let sameChip: Bool = (lhs.onUnsave == nil) == (rhs.onUnsave == nil)
+		let sameLook: Bool = lhs.u == rhs.u && lhs.saved == rhs.saved && lhs.showSave == rhs.showSave
+		return lhs.card == rhs.card && sameLook && sameChip
+	}
 
 	var body: some View {
 		DeckCardBody(card: card, onSave: onSave, u: u, saved: saved, showSave: showSave, onUnsave: onUnsave)
@@ -1179,12 +1382,21 @@ private struct EndOfDeck: View {
 // MARK: - Practice-buy sheets (1:1970 Buy / 85:1205 Order filled)
 
 /// Shared sheet scaffold — 45% #0a1020 scrim + r24 #181f30 sheet.
+/// M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and 9; finish brief 5): it rises and falls with its host's
+/// SheetMotion.transition, the scrim following it, and a pull on its handle or body moves it; let go past the line, it
+/// runs `onPullClose` (Components/SheetMotion.swift). Mirrors android SheetScaffold (sheetScrim, sheetSurface).
 struct SheetScaffold<Content: View>: View {
 	let onDismiss: () -> Void
+	/// M4: what a pull let go past the line runs, with how far down the sheet was (0-1) - DiscoverBuyFlow, the one
+	/// caller, closes the state on show the way its own Close/Back does. Declared before the content: the caller passes
+	/// it - memberwise order.
+	let onPullClose: (CGFloat) -> Void
 	@ViewBuilder let content: Content
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
+	/// M4: the finger's hold on the surface. Private wrapped state - not a memberwise argument.
+	@State private var pull = SheetPull()
 
 	var body: some View {
 		let u = figmaUnit
@@ -1192,6 +1404,8 @@ struct SheetScaffold<Content: View>: View {
 			// Authored ticket scrim rgba(0,0,0,0.6) (1:2158).
 			Color(argb: 0x99000000)
 				.ignoresSafeArea()
+				// M3: it fades in and out with the sheet and lightens as a pull takes the sheet down.
+				.sheetScrim(pull)
 				.onTapGesture(perform: onDismiss)
 			// The sheet surface is hit-testable (opaque background), so a tap inside it never reaches the
 			// scrim's dismiss - android SheetScaffold swallows it explicitly (reconfirmation walk 2026-10-07).
@@ -1214,6 +1428,8 @@ struct SheetScaffold<Content: View>: View {
 			// and Confirm stay above the keys. Nothing moves while the keyboard is down. Mirrors android
 			// SheetScaffold (imePadding).
 			.ignoresSafeArea(.container, edges: .bottom)
+			// M3 + M4: the rise and fall by its own height, the pull, the return.
+			.sheetSurface($pull, fill: Disc.sheetBg, onPullClose: onPullClose)
 		}
 	}
 }
@@ -1592,7 +1808,12 @@ struct OrderFailedSheet: View {
 /// Buy → Order-filled flow, reused by the Stock Detail page. Authored
 /// SMART_ANIMATE 350 (ticket 1:1970 -> receipt 85:1205; the same component
 /// backs 1:3423 -> 71:949 and 1:4232 -> 85:895): ONE sheet stays put while
-/// its content cross-fades and its height eases to the receipt's.
+/// its content cross-fades and its height eases to the receipt's - the whole sheet now, as each change of state runs
+/// in the 350 ms ease-out (I-06 of finish brief 5; android's SizeTransform(tween(350, EaseOut))).
+/// M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and 9; finish brief 5): every close the sheet makes - the
+/// scrim, Not yet / Back, Not now, Keep exploring / Done, a pull past the line - slides it down (SheetMotion.exit, the
+/// rest of that curve after a pull), as android's SheetHost does; the hosts' closes only change their state. The exits
+/// that ride out with their page (View in My STAK, View portfolio) are the hosts' own, as before.
 struct DiscoverBuyFlow: View {
 	let spec: BuySpec
 	let onClose: () -> Void
@@ -1605,8 +1826,18 @@ struct DiscoverBuyFlow: View {
 	var onTicketSecondary: (() -> Void)? = nil
 	/// Codex audit (2026-09-04): fired exactly once when the order fills -
 	/// the shell's DISCOVER flow counts it for the receipt (1:2330).
-	/// Declared last - memberwise order; MainTabsView passes it last.
+	/// Declared before `leaving` - memberwise order; MainTabsView passes it there.
 	var onFilled: () -> Void = {}
+	/// The sheet has begun to close (lead, 2026-11-22; finish brief 5e, I3 - the twin of android's review fix G1,
+	/// ui/components/SheetMotion.kt SheetHost: "A sheet on its way out takes no touch"). The slide down (M3) carries
+	/// Confirm under the spot of Not yet / Back, so a second tap could place the practice buy from a sheet that is
+	/// leaving; whether a view inside a removal transition still takes a tap is the Mac's to show, so the flag closes
+	/// it in logic. The HOST owns it - the view that shows and hides this flow, which outlives the sheet: this flow sets
+	/// it where one of its closes begins (closing, pullClose), the host clears it where it opens the sheet again, and
+	/// while it is set Confirm places no order, the receipt's primary goes nowhere and the sheet's controls take no
+	/// touch. An exit that rides out with its page (View in My STAK, View portfolio) sets nothing and keeps its
+	/// controls. Declared last, with no default, so no host can leave it out - memberwise order.
+	@Binding var leaving: Bool
 
 	@State private var filled = false
 	/// 11 · States - Practice buy · Failed (Chinedu_Mobile 1:6036, 2026-10-07): an order the ledger refused.
@@ -1633,10 +1864,10 @@ struct DiscoverBuyFlow: View {
 
 	var body: some View {
 		let live = ticket()
-		SheetScaffold(onDismiss: onClose) {
+		SheetScaffold(onDismiss: closing(onClose), onPullClose: { fraction in pullClose(fraction) }) {
 			ZStack(alignment: .top) {
 				if failed {
-					OrderFailedSheet(spec: live, onTryAgain: { failed = false }, onNotNow: onClose, marketClosed: marketClosed)
+					OrderFailedSheet(spec: live, onTryAgain: { withAnimation(.easeOut(duration: 0.35)) { failed = false } }, onNotNow: closing(onClose), marketClosed: marketClosed)
 						.transition(.opacity)
 				} else if !filled {
 					// Codex audit (2026-09-04): every host (Discover, Simulate, Stock
@@ -1645,7 +1876,8 @@ struct DiscoverBuyFlow: View {
 					PracticeBuySheet(
 						spec: live,
 						onConfirm: {
-							guard !filled, !placing else { return }
+							// `leaving` (finish brief 5e, I3; G1's twin): no order from a sheet that has begun to close.
+							guard !filled, !placing, !leaving else { return }
 							// Shared league (owner, 2026-11-16; design 11.2): a live account's order fills on the
 							// server at the live price - Confirm dims while it is out; the answer is the receipt, or
 							// the failed sheet (1:6036) for a refusal (a closed market, no live price, cash).
@@ -1661,12 +1893,12 @@ struct DiscoverBuyFlow: View {
 										// brief 2, I15; android OrderIds.next). A refusal keeps the id for Try again.
 										orderId = UUID().uuidString
 										onFilled()
-										filled = true
+										withAnimation(.easeOut(duration: 0.35)) { filled = true }
 									case .refused(let code):
 										// The market is closed (owner, 2026-11-16; decision O3): the sheet says when orders
 										// open. Every other refusal keeps the authored line.
 										marketClosed = code == "market_closed"
-										failed = true
+										withAnimation(.easeOut(duration: 0.35)) { failed = true }
 									}
 								}
 								return
@@ -1678,9 +1910,12 @@ struct DiscoverBuyFlow: View {
 								PaperPortfolio.shared.buy(spec, amount: amount); onFilled(); placed = true
 							}
 							// Practice buy · Failed (1:6036): the ledger would not take the order - the cash is untouched.
-							if placed { filled = true } else { failed = true }
+							// I-06: the whole sheet eases into the next state's height.
+							withAnimation(.easeOut(duration: 0.35)) {
+								if placed { filled = true } else { failed = true }
+							}
 						},
-						onDismiss: onTicketSecondary ?? onClose, secondary: ticketSecondary, amount: amount, onAmount: { amount = $0 }, placing: placing
+						onDismiss: closing(onTicketSecondary ?? onClose), secondary: ticketSecondary, amount: amount, onAmount: { amount = $0 }, placing: placing
 					)
 						.transition(.opacity)
 				} else {
@@ -1695,13 +1930,22 @@ struct DiscoverBuyFlow: View {
 							title: live.title, badge: live.badge, name: live.name, priceLine: filledPrice, change: live.change,
 							cashBefore: live.cashBefore, cashAfter: filledCash, shares: held, symbol: live.symbol
 						),
-						onDismiss: onClose, primary: filledPrimary, secondary: filledSecondary, onPrimary: onFilledPrimary, onSecondary: onFilledSecondary
+						onDismiss: closing(onClose), primary: filledPrimary, secondary: filledSecondary,
+						// The primary's own exit, or the close when a host gives none (as before, when nil fell back to
+						// onDismiss) - and nothing once the sheet has begun to close (finish brief 5e, I3; G1's twin): a
+						// second tap after Keep exploring / Done lands where the primary passes, and went to its page.
+						onPrimary: { if !leaving { (onFilledPrimary ?? closing(onClose))() } },
+						onSecondary: closing(onFilledSecondary ?? onClose)
 					)
 					.transition(.opacity)
 				}
 			}
 			.animation(.easeOut(duration: 0.35), value: filled)
 			.animation(.easeOut(duration: 0.35), value: failed)
+			// A sheet on its way out takes no touch on its controls (finish brief 5e, I3; G1's twin), where SwiftUI
+			// still gives a leaving view the change; the flag's own checks hold either way. The surface behind them
+			// still takes the tap, so it does not fall through to the page.
+			.allowsHitTesting(!leaving)
 		}
 		// The paper order filled: a success tap in the hand as the receipt comes up (owner, 2026-11-15;
 		// round 2 spec stage 2) - every host's ticket fills here. A refused order plays nothing.
@@ -1714,6 +1958,32 @@ struct DiscoverBuyFlow: View {
 				quoteChange = change
 			}
 		}
+	}
+
+	/// One of the sheet's closes (M3): the host's `action` - which takes the sheet away - inside the slide down.
+	/// The close begins here, so the host's flag is set first (`leaving`; finish brief 5e, I3; G1's twin).
+	private func closing(_ action: @escaping () -> Void) -> () -> Void {
+		return {
+			leaving = true
+			withAnimation(SheetMotion.exit) { action() }
+		}
+	}
+
+	/// A pull let go past the line (M4): the sheet closes exactly as its Close/Back does for the state on show - the
+	/// ticket's Not yet / Back, the failed sheet's Not now, the receipt's Keep exploring / Done - sliding on from where
+	/// the finger left it, on the rest of the exit's curve.
+	private func pullClose(_ fraction: CGFloat) {
+		let action: () -> Void
+		if failed {
+			action = onClose
+		} else if !filled {
+			action = onTicketSecondary ?? onClose
+		} else {
+			action = onFilledSecondary ?? onClose
+		}
+		// A close begins here too: the host's flag first (`leaving`; finish brief 5e, I3; G1's twin).
+		leaving = true
+		withAnimation(SheetMotion.exitTail(from: fraction)) { action() }
 	}
 
 	/// The ticket at the chosen stake. A live account's prices off the live quote - "— today" and "You get —" until

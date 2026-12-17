@@ -1,5 +1,7 @@
 import SwiftUI
 import UIKit
+// The news deck's pan fails at once on a touch away from a card, which needs the recogniser's writable state.
+import UIKit.UIGestureRecognizerSubclass
 
 /// Palette of the CHINEDU "02 · Home" frames.
 private enum Home {
@@ -67,7 +69,8 @@ private let deckCards: [DeckCard] = [
 /// rest pose when the thumb leaves (user, 2026-08-22).
 private final class DeckDragState: ObservableObject {
 	@Published var offsets: [CGFloat] = [0, 0, 0]
-	/// The card kept above its siblings (during drag + the 0.3s ease-back).
+	/// The card kept above its siblings: during the drag and its return home on M1's spring (M6; NewsDeck.settle clears
+	/// it when the spring is done - it was a 0.3 s ease-back).
 	@Published var raised: Int = -1
 	var active: Int = -1
 }
@@ -217,7 +220,9 @@ private struct TopNav: View {
 					}
 				}
 				.contentShape(Rectangle())
-				.onTapGesture { onBell() }
+				// I-07 (owner ruling 2026-11-21, "All of them": item 6; M5 of finish brief 5): the bell dims while pressed,
+				// as android's PressDim on it does (it was a tap with no pressed state). Its screen-reader element is as before.
+				.pressDimButton { onBell() }
 				// Screen readers (owner, 2026-11-15; round 2 spec stage 2): one element announced as a
 				// button, the unread dot spoken as its value, activated like the tap. No pixel changes.
 				.accessibilityElement(children: .ignore)
@@ -231,7 +236,9 @@ private struct TopNav: View {
 						Circle().fill(Home.navCircle)
 						// The picked photo when one exists (Codex audit 2026-09-04),
 						// as on the Profile hub; else the authored glyph (118:1633).
-						if let data = profile.photoData, let photo = UIImage(data: data) {
+						// I-14 (M11 of finish brief 5): decoded once per photo (UserProfile.photo), no longer in every
+						// render of this bar - the 30 s greeting tick and each inbox change included. The same image.
+						if let photo = profile.photo {
 							Image(uiImage: photo)
 								.resizable()
 								.scaledToFill()
@@ -276,7 +283,13 @@ private struct MarketMoodCard: View {
 	/// stage 2, follow-up I20). Declared after onOpenNews - memberwise order; HomeView passes it second.
 	var covered: Bool = false
 
-	@StateObject private var deckDrags = DeckDragState()
+	/// The deck's drag offsets, owned here and observed by the two NewsDeck copies alone (I-03; owner ruling 2026-11-21,
+	/// "All of them" to the lead's option 5, "only the card you drag gets redrawn"; finish brief 5 M11): @State keeps the
+	/// one instance for the card's life without subscribing this card to it. As a @StateObject it ran this whole body -
+	/// the title and its two lines, the gauge's row, the card's press - again on every frame of a lift; now a frame runs
+	/// only the decks that draw the moving card. Same instance, same decks, same pixels. Private wrapped state - not a
+	/// memberwise argument. Android's twin (R12): the deck reads the drag in its layout phase.
+	@State private var deckDrags = DeckDragState()
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
@@ -284,7 +297,8 @@ private struct MarketMoodCard: View {
 	var body: some View {
 		let u = figmaUnit
 		ZStack {
-			NewsDeck(drags: deckDrags, interactive: true)
+			// Covered, the deck's lift rests (M12): its pan sits on the window.
+			NewsDeck(drags: deckDrags, interactive: true, covered: covered)
 			// The frame's bottom strip (1:1175, 30px) backdrop-blurs the stack —
 			// redraw the same deck blurred, clipped to the card's last 30 units.
 			// An oversized child gets centered in the 30-unit band; shift it up
@@ -348,7 +362,9 @@ private struct MarketMoodCard: View {
 		.background(Home.cardBg)
 		.clipShape(RoundedRectangle(cornerRadius: 8 * u))
 		.contentShape(Rectangle())
-		.onTapGesture(perform: onOpenNews)
+		// I-07 (owner ruling 2026-11-21, "All of them": item 6; M5 of finish brief 5): the card dims while pressed, as
+		// android's PressDim on it does; a page scroll or a card's lift (NewsDeckPan) takes the touch and the press goes.
+		.pressDimButton(action: onOpenNews)
 	}
 }
 
@@ -358,9 +374,17 @@ private struct MarketMoodCard: View {
 /// production). A drag lifts the touched card above its siblings, reveals
 /// its full info, and eases back to the authored rest pose on release;
 /// the card is picked with a rotation-aware point test, topmost first.
+/// M12 / I-04 (owner ruling 2026-11-21, "All of them" to the lead's option 11, "Home scrolls even when your finger starts
+/// on the Market Mood card"; finish brief 5): the lift claims only an upward pull, more up than sideways, that starts
+/// on a card (NewsDeckPan); every other drag on the card - downward, sideways, or from where no card is - scrolls Home.
+/// It was a full-card high-priority drag that took every vertical drag there. M6 (item 7): a card goes home with the
+/// finger's release speed into M1's critically damped spring - the speed toward rest only, so it never passes its pose.
 private struct NewsDeck: View {
 	@ObservedObject var drags: DeckDragState
 	let interactive: Bool
+	/// A pushed page or the lock gate covers Home: the lift's pan rests, as it sits on the window (M12). Declared last -
+	/// memberwise order.
+	var covered: Bool = false
 	/// Absolute-translation tracker so drags accumulate clamped DELTAS like
 	/// the Android build (reversing after over-drag responds immediately).
 	@State private var lastDragY: CGFloat = 0
@@ -376,39 +400,51 @@ private struct NewsDeck: View {
 				NewsDeckCard(card: deckCards[i], story: stories[i])
 					.offset(y: drags.offsets[i])
 					// raised persists ~0.3s after release so the returning card
-					// keeps its lift for the whole ease-back (audit 2026-08-25).
+					// keeps its lift for the whole ease-back (audit 2026-08-25) - for the whole spring since M6.
 					.zIndex(drags.offsets[i] != 0 || drags.raised == i ? 1 : 0)
 			}
 			if interactive {
-				Color.clear
-					.contentShape(Rectangle())
-					.highPriorityGesture(
-						DragGesture(minimumDistance: 8)
-							.onChanged { value in
-								if drags.active < 0 {
-									drags.active = pickCard(at: value.startLocation, u: u)
-									lastDragY = 0
-									drags.raised = drags.active
-								}
-								let i = drags.active
-								guard i >= 0 else { return }
-								let delta = value.translation.height - lastDragY
-								lastDragY = value.translation.height
-								let maxUp = deckCards[i].maxUpU * u
-								drags.offsets[i] = min(0, max(-maxUp, drags.offsets[i] + delta))
-							}
-							.onEnded { _ in
-								let i = drags.active
-								drags.active = -1
-								lastDragY = 0
-								guard i >= 0 else { return }
-								withAnimation(.easeOut(duration: 0.3)) { drags.offsets[i] = 0 }
-								DispatchQueue.main.asyncAfter(deadline: .now() + 0.31) {
-									if drags.raised == i { drags.raised = -1 }
-								}
-							}
-					)
+				// The deck's bounds for the pan (it takes no touches itself): an upward pull from a card lifts it.
+				NewsDeckPan(
+					enabled: !covered,
+					onPick: { point in pickCard(at: point, u: u) },
+					onBegan: { i in
+						drags.active = i
+						lastDragY = 0
+						drags.raised = i
+					},
+					onChanged: { translation in follow(translation, u: u) },
+					onEnded: { speed in settle(speed) }
+				)
+				.allowsHitTesting(false)
+				.accessibilityHidden(true)
 			}
+		}
+	}
+
+	/// The lifted card follows the pull (unchanged): clamped deltas, from rest up to where its bottom edge enters the card.
+	private func follow(_ translation: CGFloat, u: CGFloat) {
+		let i = drags.active
+		guard i >= 0 else { return }
+		let delta = translation - lastDragY
+		lastDragY = translation
+		let maxUp = deckCards[i].maxUpU * u
+		drags.offsets[i] = min(0, max(-maxUp, drags.offsets[i] + delta))
+	}
+
+	/// The finger lets go (`speed` in points per second, down positive; 0 when the system cancels): home on M1's
+	/// critically damped spring with the speed toward rest (M6; android's StakSpring), the card kept above its siblings
+	/// until it is there.
+	private func settle(_ speed: CGFloat) {
+		let i = drags.active
+		drags.active = -1
+		lastDragY = 0
+		guard i >= 0 else { return }
+		let offset: CGFloat = drags.offsets[i]
+		withAnimation(StakSpring.settle(offset: offset, velocity: speed), completionCriteria: .removed) {
+			drags.offsets[i] = 0
+		} completion: {
+			if drags.raised == i, drags.active != i { drags.raised = -1 }
 		}
 	}
 
@@ -429,6 +465,155 @@ private struct NewsDeck: View {
 			}
 		}
 		return -1
+	}
+}
+
+/// The news deck's lift gesture (M12 / I-04 of finish brief 5; owner ruling 2026-11-21, "All of them": item 11). A
+/// SwiftUI drag cannot decline once it has started, so the lift is a UIKit pan on the window's root view, the pattern of
+/// the shell's interactive back (MainTabsView EdgePanBack): it gives up the moment a touch lands anywhere but on a news
+/// card (NewsDeck's own rotation-aware pick), begins only for a pull that goes up more than sideways, and Home's scroll
+/// waits for it only while such a touch could still be a lift - so a downward or sideways drag, or one from the card's
+/// empty top, scrolls the page as anywhere else. The view lies over the deck only to give the pan the deck's bounds and
+/// coordinates: it takes no touches. Off while a page or the lock gate covers Home (`enabled`). Bridged with
+/// UIViewRepresentable, as iOS 17 allows (UIGestureRecognizerRepresentable needs iOS 18). Android's twin is unchanged: M12
+/// names this an iPhone item.
+private struct NewsDeckPan: UIViewRepresentable {
+	/// Home is on screen with nothing over it.
+	let enabled: Bool
+	/// The card under a point of the deck, topmost first; -1 for none (NewsDeck.pickCard).
+	let onPick: (CGPoint) -> Int
+	/// A lift begins on this card.
+	let onBegan: (Int) -> Void
+	/// The pull from where the touch landed, in points (up negative).
+	let onChanged: (CGFloat) -> Void
+	/// The finger's speed as it lifts (points per second, down positive); 0 when the system cancels.
+	let onEnded: (CGFloat) -> Void
+
+	func makeCoordinator() -> Coordinator { Coordinator() }
+
+	func makeUIView(context: Context) -> NewsDeckPanView {
+		let view = NewsDeckPanView()
+		view.coordinator = context.coordinator
+		return view
+	}
+
+	func updateUIView(_ uiView: NewsDeckPanView, context: Context) {
+		let coordinator: Coordinator = context.coordinator
+		coordinator.onPick = onPick
+		coordinator.onBegan = onBegan
+		coordinator.onChanged = onChanged
+		coordinator.onEnded = onEnded
+		coordinator.enabled = enabled
+		uiView.pan?.isEnabled = enabled
+	}
+
+	static func dismantleUIView(_ uiView: NewsDeckPanView, coordinator: Coordinator) {
+		coordinator.enabled = false
+		uiView.detach()
+	}
+
+	/// Reports the lift to NewsDeck and decides when the pan may start.
+	final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+		var enabled = false
+		var onPick: (CGPoint) -> Int = { _ in -1 }
+		var onBegan: (Int) -> Void = { _ in }
+		var onChanged: (CGFloat) -> Void = { _ in }
+		var onEnded: (CGFloat) -> Void = { _ in }
+		/// The card the current touch landed on; -1 for none.
+		var card = -1
+
+		/// An upward pull, more up than sideways, from a card (I-04).
+		func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
+			guard enabled, card >= 0, let pan = gestureRecognizer as? UIPanGestureRecognizer else { return false }
+			let pull: CGPoint = pan.translation(in: pan.view)
+			return pull.y < 0 && abs(pull.y) > abs(pull.x)
+		}
+
+		/// Home's scroll waits until a touch on a card is ruled out as a lift; a touch anywhere else has already failed
+		/// the pan when it lands (NewsDeckRecognizer), so nothing waits there. Only a scroll view's own pan waits: its
+		/// touches still reach the card's press at once.
+		func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+			guard let scroll = otherGestureRecognizer.view as? UIScrollView else { return false }
+			return otherGestureRecognizer === scroll.panGestureRecognizer
+		}
+
+		@objc func pulled(_ pan: UIPanGestureRecognizer) {
+			switch pan.state {
+			case .began:
+				onBegan(card)
+				onChanged(pan.translation(in: pan.view).y)
+			case .changed:
+				onChanged(pan.translation(in: pan.view).y)
+			case .ended:
+				onEnded(pan.velocity(in: pan.view).y)
+			case .cancelled:
+				onEnded(0)
+			default:
+				break
+			}
+		}
+	}
+
+	/// The pan: it gives up the moment a touch lands anywhere but on a news card, so no scroll view is held up by it there.
+	final class NewsDeckRecognizer: UIPanGestureRecognizer {
+		/// The view over the deck: its bounds and coordinates are the deck's.
+		weak var deck: UIView?
+		/// Picks the card under the touch.
+		weak var picker: NewsDeckPan.Coordinator?
+
+		override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+			super.touchesBegan(touches, with: event)
+			guard state == .possible else { return }
+			guard let deck, let picker, let touch = touches.first else {
+				state = .failed
+				return
+			}
+			let point: CGPoint = touch.location(in: deck)
+			let card: Int = deck.bounds.contains(point) ? picker.onPick(point) : -1
+			picker.card = card
+			if card < 0 { state = .failed }
+		}
+	}
+
+	/// Lies over the deck and takes no touches. The pan goes on the window's root view, the app's own view tree, as the
+	/// shell's interactive back does.
+	final class NewsDeckPanView: UIView {
+		weak var coordinator: NewsDeckPan.Coordinator?
+		private(set) var pan: NewsDeckRecognizer?
+
+		override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? { nil }
+
+		override func didMoveToWindow() {
+			super.didMoveToWindow()
+			detach()
+			guard window != nil, let coordinator, let root = rootView() else { return }
+			let recognizer = NewsDeckRecognizer(target: coordinator, action: #selector(NewsDeckPan.Coordinator.pulled(_:)))
+			recognizer.deck = self
+			recognizer.picker = coordinator
+			recognizer.delegate = coordinator
+			recognizer.maximumNumberOfTouches = 1
+			// A tap on a card reaches the card's press and its Open News at once; the pan never holds its end back.
+			recognizer.delaysTouchesEnded = false
+			recognizer.isEnabled = coordinator.enabled
+			root.addGestureRecognizer(recognizer)
+			pan = recognizer
+		}
+
+		/// Takes the pan off the view it was added to.
+		func detach() {
+			if let pan { pan.view?.removeGestureRecognizer(pan) }
+			pan = nil
+		}
+
+		/// The window's root view: this view's last ancestor below the window.
+		private func rootView() -> UIView? {
+			var view: UIView = self
+			while let parent = view.superview {
+				if parent is UIWindow { return view }
+				view = parent
+			}
+			return nil
+		}
 	}
 }
 
@@ -510,7 +695,9 @@ private struct WhyThisMattersCard: View {
 		.frame(height: 91 * u)
 		.background(Home.cardBg, in: RoundedRectangle(cornerRadius: 8 * u))
 		.contentShape(Rectangle())
-		.onTapGesture(perform: onOpenMyStak)
+		// I-07 (owner ruling 2026-11-21, "All of them": item 6; M5 of finish brief 5): the card dims while pressed, its
+		// fill included, as android's PressDim on it does (it was a tap with no pressed state).
+		.pressDimButton(action: onOpenMyStak)
 	}
 }
 
@@ -586,7 +773,9 @@ private struct DeckBanner: View {
 		.background(Home.teal)
 		.clipShape(RoundedRectangle(cornerRadius: 8 * u))
 		.contentShape(Rectangle())
-		.onTapGesture(perform: onOpenDeck)
+		// I-07 (owner ruling 2026-11-21, "All of them": item 6; M5 of finish brief 5): the banner dims while pressed, its
+		// teal included, as android's PressDim on it does (it was a tap with no pressed state).
+		.pressDimButton(action: onOpenDeck)
 	}
 }
 

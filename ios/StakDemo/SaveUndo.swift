@@ -82,3 +82,18 @@ final class SaveUndo: ObservableObject {
 
 	private init() {}
 }
+
+/// M7's fades for the Undo pill (MainTabsView) and the Discover deck's toast (owner ruling 2026-11-21, "All of them" to
+/// the lead's option 15, "Soft fades instead of hard cuts inside pages: loading screens, the toast and the Undo pill";
+/// finish brief 5): in over 150 ms and out over 200 ms, ease-out; their times on screen and their places are unchanged.
+/// A pill already up stays up for a new message or a new unsave - it fades only as it comes and as it goes. Mirrors
+/// android UndoPillFade (ui/SaveUndo.kt).
+enum UndoPillFade {
+	static let inSeconds: Double = 0.15
+	static let outSeconds: Double = 0.2
+
+	/// The fade for a pill that is now `showing` (coming) or not (going).
+	static func animation(showing: Bool) -> Animation {
+		.easeOut(duration: showing ? UndoPillFade.inSeconds : UndoPillFade.outSeconds)
+	}
+}

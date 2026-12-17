@@ -44,12 +44,34 @@ struct StockDetailView: View {
 	var onPracticeBuyToSimulate: (() -> Void)? = nil
 	var onTab: ((MainTab) -> Void)? = nil
 	/// A News signal tile whose headline is a feed story opens that story (owner, 2026-11-15: "Tap to
-	/// see why"); nil leaves every tile as drawn. The init takes it last, defaulting to nil.
+	/// see why"); nil leaves every tile as drawn. The init takes it after `onTab`, defaulting to nil.
 	let onOpenArticle: ((String) -> Void)?
+	/// May this page's controls that pop act now? Its stack's own test at the tap (G1 of finish brief 5g; lead,
+	/// 2026-12-15 - R4 of brief 5f: "a control whose job ends in a pop ... does NOTHING while R1's wait is on"): the
+	/// page is still the top entry and no pop is playing (MainTabsView.mayPop). The controls that do work BEFORE they
+	/// pop ask it first, so a tap their pop would refuse changes nothing: Unsave on a My STAK stock (it unsaves, then
+	/// goes Back) and the save sheet's View in My STAK and Keep exploring (they save, then leave). Until now the pop
+	/// alone was refused, so a tap inside the wait left the stock unsaved - or saved - on a page that had not moved;
+	/// and a second Unsave taken by a page already leaving (if a view inside its removal takes a tap: the Mac's to
+	/// show) made SaveUndo note a stock with nothing left to put back, so the pill's Undo restored nothing.
+	/// Always true where the page's exits pop nothing: the wide window's pane. Mirrors android StockDetailScreen's
+	/// mayPop (ui/discover/StockDetailScreen.kt), which its Unsave asks; its save sheet's two exits still save before
+	/// the NavHost asks (read 2026-12-15): their mirror is owed. The init takes it last, defaulting to true.
+	let mayPop: () -> Bool
 
 	@State private var saved: Bool
 	@State private var showSuccess = false
 	@State private var showBuy = false
+	/// The save sheet, or the buy ticket, has begun to close (lead, 2026-11-22; finish brief 5e, I3 - the twin of
+	/// android's review fix G1, ui/components/SheetMotion.kt SheetHost: "A sheet on its way out takes no touch"). The
+	/// slide down (M3) carries a sheet's primary under the finger, where a second tap could land. This page owns the two
+	/// flags, as the sheets' host: each is set where a close of its sheet begins (the save sheet's closes below;
+	/// DiscoverBuyFlow.closing and pullClose for the ticket), cleared where the page opens that sheet again, and while it
+	/// is set the save sheet's exits run nothing (no second save, no page move) and the ticket's Confirm places no order.
+	/// An exit that rides out with the page (View in My STAK, Keep exploring) sets nothing. The init leaves them at
+	/// their defaults.
+	@State private var successLeaving = false
+	@State private var buyLeaving = false
 	/// Hoisted from AnalystCard - drives the 1:2579 tab bar and the fold
 	/// back to 16:1012 when the buy receipt's Done fires.
 	@State private var analystOpen = false
@@ -64,7 +86,8 @@ struct StockDetailView: View {
 		onKeepExploring: (() -> Void)? = nil,
 		onPracticeBuyToSimulate: (() -> Void)? = nil,
 		onTab: ((MainTab) -> Void)? = nil,
-		onOpenArticle: ((String) -> Void)? = nil
+		onOpenArticle: ((String) -> Void)? = nil,
+		mayPop: @escaping () -> Bool = { true }
 	) {
 		self.onBack = onBack
 		self.fromMyStak = fromMyStak
@@ -74,6 +97,7 @@ struct StockDetailView: View {
 		self.onPracticeBuyToSimulate = onPracticeBuyToSimulate
 		self.onTab = onTab
 		self.onOpenArticle = onOpenArticle
+		self.mayPop = mayPop
 		// Codex audit (2026-09-04): saved follows the holdings store, like the deck card.
 		// The Discover entry follows THIS RUN's saves, like the deck's Save chip:
 		// 1:2382/1:2579 author "Unsaved" for a stock My STAK already lists, and
@@ -173,12 +197,19 @@ struct StockDetailView: View {
 
 						VStack(spacing: 10 * u) {
 							if fromMyStak {
-								DetailCta(text: "Practice buy") { showBuy = true }
+								// M3 (owner ruling 2026-11-21): the ticket rises from below - it appeared at once.
+								// The ticket opens again: its leaving flag is cleared first (finish brief 5e, I3; G1's twin).
+								DetailCta(text: "Practice buy") { buyLeaving = false; withAnimation(SheetMotion.enter) { showBuy = true } }
 								// Codex audit (2026-09-04): Unsave drops the stock from the
 								// store so the Collection page and every count follow, then
 								// the authored Back -> Collection, Instant (16:1012).
 								// Mirrors android ui/discover/StockDetailScreen.kt.
 								DetailSecondary(text: "Unsave") {
+									// G1 (lead, 2026-12-15; finish brief 5g - R4 of brief 5f): the stack is asked BEFORE
+									// anything is unsaved (mayPop): while a pop is playing, or once this page is no longer
+									// the top entry, the tap does nothing at all - no unsave, no pill, no Back. onBack's
+									// own test stays (MainTabsView.goBack). As android's Unsave asks its mayPop first.
+									guard mayPop() else { return }
 									// Unsave clears this run's deck save too (Codex review, PR #167). Undo after Unsave
 									// (owner's pick, idea 5, 2026-11-15): SaveUndo makes the same three removals and the
 									// shell's pill offers Undo on the page Back lands on.
@@ -201,8 +232,11 @@ struct StockDetailView: View {
 								}
 							} else {
 								// Authored (1:2382 -> 92:969, SMART_ANIMATE 350): the
-								// save-success sheet scale-fades in like the News one.
-								DetailCta(text: "Save") { withAnimation(.easeOut(duration: 0.35)) { showSuccess = true } }
+								// save-success sheet scale-fades in like the News one - since M3 (owner ruling 2026-11-21,
+								// "All of them": item 14; finish brief 5) it rises from below with its scrim fading in, the
+								// scrim never scaling (I-12's split), as android's does (SheetHost).
+								// The sheet opens again: its leaving flag is cleared first (finish brief 5e, I3; G1's twin).
+								DetailCta(text: "Save") { successLeaving = false; withAnimation(SheetMotion.enter) { showSuccess = true } }
 								DetailSecondary(text: "Practice buy", action: practiceBuy)
 							}
 						}
@@ -227,26 +261,62 @@ struct StockDetailView: View {
 					f: f,
 					// Unauthored scrim tap - keeps its instant dismiss-and-mark.
 					// The scrim dismiss saves like the two CTAs do (Codex review, PR #167).
-					onDismiss: { showSuccess = false; saved = true; DeckSession.shared.saved.insert(f.symbol); MyStakHoldings.shared.add(f.symbol) },
+					// M3 (owner ruling 2026-11-21): the sheet slides down for it (DetailSavedSheet animates the close); the
+					// marks change at once, as before.
+					// The close begins here - the scrim's, and a pull's - so the page's flag is set with the marks
+					// (successLeaving; finish brief 5e, I3; G1's twin).
+					onDismiss: {
+						SheetMotion.still {
+							successLeaving = true
+							saved = true
+							DeckSession.shared.saved.insert(f.symbol)
+							MyStakHoldings.shared.add(f.symbol)
+						}
+						showSuccess = false
+					},
 					// Authored (92:969): View in My STAK -> Overview, the
 					// forward push; Keep exploring -> deck, dissolve 300 -
 					// the stock is marked saved before the page leaves.
+					// Neither runs once the sheet has begun to close (successLeaving; finish brief 5e, I3; G1's twin): the
+					// save is made by then, and a second tap that lands on the sliding sheet must not move the page.
+					// Without a shell exit each closes the sheet itself, and that close sets the flag too.
+					// G1 (lead, 2026-12-15; finish brief 5g - R4 of brief 5f): each saves and then leaves with the page,
+					// so each asks the stack before it saves (mayPop): refused there, the tap saves nothing and the sheet
+					// stays as it is. Where no page pops - the wide window's pane - mayPop is always true.
 					onViewInMyStak: {
+						guard !successLeaving, mayPop() else { return }
 						saved = true
 						DeckSession.shared.saved.insert(f.symbol)
 						MyStakHoldings.shared.add(f.symbol)
-						if let onViewInMyStak { onViewInMyStak() } else { showSuccess = false }
+						if let onViewInMyStak {
+							onViewInMyStak()
+						} else {
+							successLeaving = true
+							withAnimation(SheetMotion.exit) { showSuccess = false }
+						}
 					},
 					onKeepExploring: {
+						guard !successLeaving, mayPop() else { return }
 						saved = true
 						DeckSession.shared.saved.insert(f.symbol)
 						MyStakHoldings.shared.add(f.symbol)
-						if let onKeepExploring { onKeepExploring() } else { showSuccess = false }
-					}
+						if let onKeepExploring {
+							onKeepExploring()
+						} else {
+							successLeaving = true
+							withAnimation(SheetMotion.exit) { showSuccess = false }
+						}
+					},
+					// The page's flag, for the sheet's own controls (finish brief 5e, I3; G1's twin). Last - memberwise order.
+					leaving: $successLeaving
 				)
 				// Authored entry (SMART_ANIMATE 350): the News sheet's
-				// scale-in - 0.92 -> 1 + fade, 350 ease-out.
-				.transition(.asymmetric(insertion: .scale(scale: 0.92).combined(with: .opacity), removal: .opacity))
+				// scale-in - 0.92 -> 1 + fade, 350 ease-out. M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and
+				// 9; finish brief 5): it rises and falls by its own height, its scrim fading with it and never scaling (I-12's
+				// split), and drags down to close as its scrim does - as android's does (Components/SheetMotion.swift).
+				.transition(SheetMotion.transition)
+				// Above its siblings, so its slide down is not drawn under the page as it leaves.
+				.zIndex(1)
 			}
 			if showBuy {
 				DiscoverBuyFlow(
@@ -255,20 +325,33 @@ struct StockDetailView: View {
 					filledSecondary: "Done", ticketSecondary: "Back",
 					// Authored (71:949 / 71:994): View in My STAK -> Overview,
 					// the forward push.
+					// Without a shell exit the primary closes the ticket itself: a close of this page's own, so it sets the
+					// page's flag as the flow's closes do (buyLeaving; finish brief 5e, I3; G1's twin).
 					onFilledPrimary: {
-						if let onViewInMyStak { onViewInMyStak() } else { showBuy = false }
+						if let onViewInMyStak {
+							onViewInMyStak()
+						} else {
+							buyLeaving = true
+							withAnimation(SheetMotion.exit) { showBuy = false }
+						}
 					},
 					// Authored: Done -> the FOLDED detail (16:1012) - the
-					// sheet fades 300 and the Analyst section closes.
+					// sheet fades 300 and the Analyst section closes. M3 (owner, 2026-11-21): the sheet slides down
+					// (DiscoverBuyFlow animates its closes, as android's SheetHost does); the fold stays at once.
 					onFilledSecondary: {
-						analystOpen = false
-						withAnimation(.easeOut(duration: 0.3)) { showBuy = false }
+						SheetMotion.still { analystOpen = false }
+						showBuy = false
 					},
 					// Authored (1:3423): the ticket's secondary -> detail,
-					// DISSOLVE 300.
-					onTicketSecondary: { withAnimation(.easeOut(duration: 0.3)) { showBuy = false } }
+					// DISSOLVE 300 - the slide down since M3, as android's.
+					onTicketSecondary: { showBuy = false },
+					// The page's flag: the ticket has begun to close (finish brief 5e, I3; G1's twin). Last - memberwise order.
+					leaving: $buyLeaving
 				)
-				.transition(.opacity)
+				// M3 + M4: it rises and falls by its own height, the scrim following (Components/SheetMotion.swift).
+				.transition(SheetMotion.transition)
+				// Above its siblings, so its slide down is not drawn under the page as it leaves.
+				.zIndex(1)
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
@@ -288,7 +371,10 @@ struct StockDetailView: View {
 		if !fromMyStak, let onPracticeBuyToSimulate, hopsToSimulate(symbol) {
 			onPracticeBuyToSimulate()
 		} else {
-			showBuy = true
+			// M3 (owner ruling 2026-11-21): the ticket rises from below - it appeared at once.
+			// The ticket opens again: its leaving flag is cleared first (finish brief 5e, I3; G1's twin).
+			buyLeaving = false
+			withAnimation(SheetMotion.enter) { showBuy = true }
 		}
 	}
 }
@@ -575,9 +661,11 @@ private struct AnalystCard: View {
 		}
 		.padding(.horizontal, 16 * u)
 		.padding(.vertical, 14 * u)
-		.background(card, in: RoundedRectangle(cornerRadius: 16 * u))
 		.contentShape(Rectangle())
-		.onTapGesture { open.toggle() }
+		// I-07 (owner ruling 2026-11-21, "All of them": item 6; M5 of finish brief 5): the card's content dims while
+		// pressed, as android's PressDim does - its fill comes before android's clickable, so it stays (below, outside).
+		.pressDimButton { open.toggle() }
+		.background(card, in: RoundedRectangle(cornerRadius: 16 * u))
 	}
 }
 
@@ -729,9 +817,11 @@ private struct CompareCard: View {
 		}
 		.padding(.horizontal, 16 * u)
 		.padding(.vertical, 14 * u)
-		.background(card, in: RoundedRectangle(cornerRadius: 16 * u))
 		.contentShape(Rectangle())
-		.onTapGesture { open.toggle() }
+		// I-07 (owner ruling 2026-11-21, "All of them": item 6; M5 of finish brief 5): the card's content dims while
+		// pressed, as android's PressDim does - its fill comes before android's clickable, so it stays (below, outside).
+		.pressDimButton { open.toggle() }
+		.background(card, in: RoundedRectangle(cornerRadius: 16 * u))
 	}
 
 	private func compareRow(_ label: String, _ a: String, _ m: String, _ g: String, header: Bool = false, valueColor: Color? = nil) -> some View {
@@ -826,14 +916,22 @@ private struct SinceYouSavedCard: View {
 /// Saved-to-My-STAK sheet over the detail (92:969) — Apple row variant.
 /// Built inline (not on SheetScaffold) to pin the Android geometry: 14u
 /// item spacing, 11u stock-row spacing, and the Detail CTAs (sora 13).
+/// M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and 9; finish brief 5): it rises and falls with its host's
+/// SheetMotion.transition, the scrim following it; its scrim's close slides it down, and a pull past the line closes it
+/// the same way, from where the finger left it (Components/SheetMotion.swift). Mirrors android DetailSavedSheet.
 private struct DetailSavedSheet: View {
 	let f: DetailFacts
 	let onDismiss: () -> Void
 	let onViewInMyStak: () -> Void
 	let onKeepExploring: () -> Void
+	/// The sheet has begun to close - its host's flag (StockDetailView.successLeaving; finish brief 5e, I3; G1's
+	/// twin): the two buttons then take no touch. Declared last - memberwise order.
+	@Binding var leaving: Bool
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
+	/// M4: the finger's hold on the surface. Private wrapped state - not a memberwise argument.
+	@State private var pull = SheetPull()
 
 	var body: some View {
 		let u = figmaUnit
@@ -841,7 +939,10 @@ private struct DetailSavedSheet: View {
 			// Authored scrim rgba(12,19,32,0.55) (106:1037).
 			Color(argb: 0x8C0C1320)
 				.ignoresSafeArea()
-				.onTapGesture(perform: onDismiss)
+				// M3: it fades in and out with the sheet and lightens as a pull takes the sheet down.
+				.sheetScrim(pull)
+				// M3: the close slides the sheet down.
+				.onTapGesture { withAnimation(SheetMotion.exit) { onDismiss() } }
 			VStack(spacing: 14 * u) {
 				RoundedRectangle(cornerRadius: 2 * u)
 					.fill(Color(argb: 0xFF2A3346))
@@ -889,6 +990,10 @@ private struct DetailSavedSheet: View {
 					// 92:1205 authors Sora 14 - exact-design audit 2026-09-04.
 					DetailSecondary(text: "Keep exploring", action: onKeepExploring, size: 14)
 				}
+				// A sheet on its way out takes no touch on its buttons (finish brief 5e, I3; G1's twin), where SwiftUI
+				// still gives a leaving view the change; the host's own checks hold either way. The surface behind them
+				// still takes the tap, so it does not fall through to the page.
+				.allowsHitTesting(!leaving)
 			}
 			.padding(.horizontal, 20 * u)
 			.padding(.top, 10 * u)
@@ -896,6 +1001,10 @@ private struct DetailSavedSheet: View {
 			.frame(maxWidth: .infinity)
 			.background(card, in: UnevenRoundedRectangle(topLeadingRadius: 24 * u, topTrailingRadius: 24 * u))
 			.ignoresSafeArea(edges: .bottom)
+			// M3 + M4: the rise and fall by its own height, the pull - which closes as the scrim does - and the return.
+			.sheetSurface($pull, fill: card, onPullClose: { fraction in
+				withAnimation(SheetMotion.exitTail(from: fraction)) { onDismiss() }
+			})
 		}
 	}
 }

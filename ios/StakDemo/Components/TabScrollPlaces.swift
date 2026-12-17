@@ -48,6 +48,33 @@ final class TabScrollPlaces {
 	private init() {}
 }
 
+/// Re-tapping the open tab (owner ruling 2026-11-21, "All of them": item 16; M8 of finish brief 5): its page scrolls
+/// back to the top. MainTabsView names the page by its TabPageScroll key; that page's TabPageScroll, which observes
+/// this, scrolls. Discover's re-tap stays its own (a finished deck restarts, 1:2330). Mirrors android MainShell's re-tap
+/// count (navigation/StakNavHost.kt) and ScrollToTopOnRetap (ui/components/MainTabBar.kt), which calls
+/// animateScrollTo(0) on the tab page's scroll state.
+final class TabReselect: ObservableObject {
+	static let shared = TabReselect()
+
+	/// The page asked last (its TabPageScroll key).
+	private(set) var place = ""
+	/// One more for every re-tap, so the same page can be asked again.
+	@Published private(set) var count = 0
+
+	/// The scroll back to the top: android's animateScrollTo(0) runs Compose's default spring - damping ratio 1,
+	/// stiffness 1500 (Spring.StiffnessMedium) - written as SwiftUI's spring of the same mass, stiffness and damping
+	/// (damping = 2 x ratio x sqrt(stiffness) = 77.46; swiftui-ui 9).
+	static let scroll: Animation = .interpolatingSpring(mass: 1, stiffness: 1500, damping: 77.46)
+
+	/// Asks the page keyed `place` to scroll back to its top.
+	func scrollToTop(_ place: String) {
+		self.place = place
+		count += 1
+	}
+
+	private init() {}
+}
+
 /// The scroll view's own space, which the page's top edge is measured in (iOS 17 API).
 private let tabPlaceSpace = NamedCoordinateSpace.named("stak.tabPlace.space")
 
@@ -72,9 +99,12 @@ struct TabPageScroll<Content: View>: View {
 	/// False until the kept place is back: the rebuilt page's first layout sits at the top and must not
 	/// overwrite the place it is about to return to.
 	@State private var recording = false
+	/// Re-taps of the open tab (M8). Private wrapped state - not a memberwise argument.
+	@ObservedObject private var reselect = TabReselect.shared
 
 	var body: some View {
 		let mark = "stak.tabPlace.mark." + place
+		let topMark = "stak.tabPlace.top." + place
 		ScrollViewReader { proxy in
 			ScrollView(showsIndicators: showsIndicators) {
 				content()
@@ -85,6 +115,14 @@ struct TabPageScroll<Content: View>: View {
 							.frame(height: 1)
 							.id(mark)
 							.padding(.top, TabScrollPlaces.shared.offset(place))
+							.allowsHitTesting(false)
+							.accessibilityHidden(true)
+					}
+					.overlay(alignment: .top) {
+						// The page's top, where a re-tap of the open tab scrolls back to (M8): the same invisible mark.
+						Color.clear
+							.frame(height: 1)
+							.id(topMark)
 							.allowsHitTesting(false)
 							.accessibilityHidden(true)
 					}
@@ -112,6 +150,11 @@ struct TabPageScroll<Content: View>: View {
 					proxy.scrollTo(mark, anchor: .top)
 					recording = true
 				}
+			}
+			// A re-tap of this page's tab (M8): back to the top, animated; the place is recorded as the page moves.
+			.onChange(of: reselect.count) { _, _ in
+				guard reselect.place == place else { return }
+				withAnimation(TabReselect.scroll) { proxy.scrollTo(topMark, anchor: .top) }
 			}
 		}
 	}

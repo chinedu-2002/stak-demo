@@ -44,6 +44,16 @@ struct NewsDetailView: View {
 	/// passes false to the covered one: its hero releases its player (no
 	/// audio under the new article) and re-warms when Back uncovers it.
 	var isTop: Bool = true
+	/// May this page's controls that pop act now? Its stack's own test at the tap (G1 of finish brief 5g; lead,
+	/// 2026-12-15 - R4 of brief 5f: "a control whose job ends in a pop ... does NOTHING while R1's wait is on"): the
+	/// page is still the top entry and no pop is playing (MainTabsView.mayPop). The save sheet's View in My STAK saves
+	/// and then leaves with the page, so it asks first. As a rule its save changes nothing, the story having been saved
+	/// when Add to STAK opened the sheet; it does when that save was taken away meanwhile - a link opens the stock's
+	/// page over this one, and Unsave there forgets the stock's stories too - and that page's Back is the very pop
+	/// whose wait this page then stands in. Always true where nothing pops: the wide window's pane. Android's twin
+	/// still saves before its NavHost asks (ui/news/NewsDetailScreen.kt, read 2026-12-15): its mirror is owed. The
+	/// init takes it last, defaulting to true.
+	let mayPop: () -> Bool
 
 	/// SWIPE DIRECTION - the one place to flip it. `true` is the standard
 	/// pager convention: a finger swipe to the LEFT snaps to the NEXT story,
@@ -64,17 +74,25 @@ struct NewsDetailView: View {
 	private var savedIds: Set<String> { saves.ids }
 	/// The story whose save-success sheet is up (nil = none).
 	@State private var successId: String? = nil
+	/// The save-success sheet has begun to close (lead, 2026-11-22; finish brief 5e, I3 - the twin of android's review
+	/// fix G1, ui/components/SheetMotion.kt SheetHost: "A sheet on its way out takes no touch"). The slide down (M3)
+	/// carries View in My STAK under the spot of Back, where a second tap could land. This page owns the flag, as the
+	/// sheet's host: it is set where the sheet's close begins (Back and a pull, below), cleared where Add to STAK opens
+	/// the sheet again, and while it is set View in My STAK runs nothing (no second save, no page move). View in My
+	/// STAK itself rides out with the page and sets nothing. The init leaves it at its default.
+	@State private var successLeaving = false
 	/// One firm tap in the hand per save made on this page - the hero bookmark or Add to STAK (owner,
 	/// 2026-11-15; round 2 spec stage 2; a Save is the medium "confirm", follow-up I8). Counted here, not read
 	/// off NewsSaves, so a covered article under a READ NEXT push never taps too. The init leaves it at its default.
 	@State private var saveTick = 0
 
-	init(articleId: String = NewsArticleFeed.apple, onBack: @escaping () -> Void, onViewInMyStak: @escaping () -> Void = {}, onOpenArticle: @escaping (String) -> Void = { _ in }, isTop: Bool = true) {
+	init(articleId: String = NewsArticleFeed.apple, onBack: @escaping () -> Void, onViewInMyStak: @escaping () -> Void = {}, onOpenArticle: @escaping (String) -> Void = { _ in }, isTop: Bool = true, mayPop: @escaping () -> Bool = { true }) {
 		self.articleId = articleId
 		self.onBack = onBack
 		self.onViewInMyStak = onViewInMyStak
 		self.onOpenArticle = onOpenArticle
 		self.isTop = isTop
+		self.mayPop = mayPop
 		// The feed's canonical order; a story outside it (never, in the demo)
 		// still opens - as the only page.
 		let order = NewsArticleFeed.pageOrder
@@ -132,7 +150,10 @@ struct NewsDetailView: View {
 							// authored entry is Smart Animate 350 (1:1359, Codex parity
 							// audit 2026-09-04) - the dismiss below stays the 300 dissolve.
 							// The save is committed on the tap (Codex review, PR #167); the sheet's paths only navigate.
-							onAddToStak: { save(id); saveTick += 1; withAnimation(.easeOut(duration: 0.35)) { successId = id } },
+							// M3 (owner ruling 2026-11-21, "All of them": item 14; finish brief 5): the newer word - it rises
+							// from below with its scrim fading in, the scrim never scaling (I-12's split), as android's does.
+							// The sheet opens again: its leaving flag is cleared first (finish brief 5e, I3; G1's twin).
+							onAddToStak: { save(id); saveTick += 1; successLeaving = false; withAnimation(SheetMotion.enter) { successId = id } },
 							onOpenArticle: onOpenArticle
 						)
 						.tag(i)
@@ -148,13 +169,34 @@ struct NewsDetailView: View {
 				SaveSuccessOverlay(
 					// The story's own move when it carries one (the NVDA up-day story; owner, 2026-11-15).
 					facts: NewsArticleFeed.stockFacts(NewsArticleFeed.article(sheetId).ticker ?? "AAPL", story: sheetId),
-					onViewInMyStak: { save(sheetId); onViewInMyStak() },
-					onDismiss: {
+					// Not once the sheet has begun to close (successLeaving; finish brief 5e, I3; G1's twin): the save is made
+					// by then, and a second tap that lands on the sliding sheet must not move the page.
+					// G1 (lead, 2026-12-15; finish brief 5g - R4 of brief 5f): it saves and then leaves with the page, so it
+					// asks the stack before it saves (mayPop): refused there, the tap saves nothing and moves nothing.
+					onViewInMyStak: {
+						guard !successLeaving, mayPop() else { return }
 						save(sheetId)
-						withAnimation(.easeOut(duration: 0.3)) { successId = nil }
-					}
+						onViewInMyStak()
+					},
+					// M3 (owner ruling 2026-11-21): Back slides the sheet down - the overlay animates its close, as
+					// android's SheetHost does (it was the authored 300 dissolve); the save itself lands at once.
+					// The close begins here - Back's, and a pull's - so the page's flag is set with the save (successLeaving).
+					onDismiss: {
+						SheetMotion.still {
+							successLeaving = true
+							save(sheetId)
+						}
+						successId = nil
+					},
+					// The page's flag, for the sheet's own buttons (finish brief 5e, I3; G1's twin). Last - memberwise order.
+					leaving: $successLeaving
 				)
-				.transition(.asymmetric(insertion: .scale(scale: 0.92).combined(with: .opacity), removal: .opacity))
+				// M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and 9; finish brief 5): it rises and falls by
+				// its own height, the scrim fading with it and never scaling (I-12's split), and drags down to close as
+				// its Back does (Components/SheetMotion.swift).
+				.transition(SheetMotion.transition)
+				// Above its siblings, so its slide down is not drawn under the page as it leaves.
+				.zIndex(1)
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
@@ -408,6 +450,23 @@ private struct LiveStoryPage: View {
 	}
 }
 
+/// A pushed story's own enter has played out - the push that brings it in, or the Back that reveals it (rulings Z7
+/// and Z11, lead 2026-11-22; the twin of android's R11 - the owner's option 4 of 2026-11-21, "All of them": "Stories
+/// open cleanly. The video player is set up just after the page appears, not before"): false from that move's first
+/// frame until MainTabsView marks it (markArrived); true anywhere else - the wide window's story pane, which opens
+/// with no push, builds its player at once as before.
+private struct StoryArrivedKey: EnvironmentKey {
+	static let defaultValue: Bool = true
+}
+
+extension EnvironmentValues {
+	/// The story page's own enter has played out (StoryArrivedKey): its hero builds its player from then on.
+	var storyArrived: Bool {
+		get { self[StoryArrivedKey.self] }
+		set { self[StoryArrivedKey.self] = newValue }
+	}
+}
+
 /// 360x208 r10 hero — phone art, Tech & AI toast, play badge, bookmark/saved
 /// chip. The authored image is oversized (407x271.18 in the 360x208 card,
 /// top-left at -24,-15) — it keeps its exact authored frame (the Compose
@@ -445,6 +504,9 @@ private struct HeroImage: View {
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
+	/// The story page's own enter has played out (rulings Z7 and Z11, lead 2026-11-22; StoryArrivedKey): until then
+	/// the hero builds no player by itself - only a Play tap does. Private wrapped state - not a memberwise argument.
+	@Environment(\.storyArrived) private var arrived
 
 	var body: some View {
 		let u = figmaUnit
@@ -454,11 +516,22 @@ private struct HeroImage: View {
 			// #C4C4C4. Bundled posters cover it at rest, so the authored look is unchanged. Mirrors android
 			// NewsDetailScreen.kt's hero Box.
 			News.cardBg
-				.onAppear { if isActive { prebuffer() } }
+				// Z7 / Z11: a pushed story's first frame builds no player; its enter plays out first (below).
+				.onAppear { if isActive, arrived { prebuffer() } }
 				// The page swiped in or out (a page the pager built mid-drag
 				// appears inactive and picks its player up once it snaps current).
 				.onChange(of: isActive) { _, active in
-					if active { prebuffer() } else { release() }
+					if active {
+						if arrived { prebuffer() }
+					} else {
+						release()
+					}
+				}
+				// Z7 / Z11 (lead, 2026-11-22; the twin of android's R11): the page's own enter has played out - its
+				// push, or the Back that revealed it - and the current page builds its player now, the poster and
+				// glyph unchanged. Swiping to another story builds one at once, as before: the page has arrived by then.
+				.onChange(of: arrived) { _, now in
+					if now, isActive { prebuffer() }
 				}
 			if playing, case let .video(url, _, _, _) = media {
 				// A failed OR FINISHED stream returns to the poster + glyph
@@ -517,7 +590,11 @@ private struct HeroImage: View {
 						.clipped()
 				}
 				if case .video = media {
-					Button { playing = true } label: {
+					// Rulings Z7 and Z11 (lead, 2026-11-22; the twin of android's R11): a pushed story builds its player
+					// once its own enter has played out (`arrived`). A Play tap that comes sooner builds that same
+					// player at once, so the tap never waits and the clip never plays through a second player;
+					// prebuffer() does nothing when the player is there already, or for a YouTube clip.
+					Button { prebuffer(); playing = true } label: {
 						Image("IcHeroPlay")
 							.resizable()
 							.frame(width: 59.92 * u, height: 53.75 * u)
@@ -600,6 +677,10 @@ private struct HeroImage: View {
 	/// Cinema-fast start (user, 2026-08-30): the player is created (and
 	/// starts buffering) as soon as this page is the current one, so the play
 	/// tap finds a warm player; the poster holds until playback runs.
+	/// Since rulings Z7 and Z11 (lead, 2026-11-22) a pushed story waits for
+	/// its own enter to play out - its push, or the Back that reveals it
+	/// (`arrived`); a Play tap before that calls this at once. One player per
+	/// hero, whoever asks first.
 	private func prebuffer() {
 		guard heroPlayer == nil, case let .video(url, _, _, _) = media,
 			NewsMedia.youTubeEmbedURL(for: url) == nil, let direct = URL(string: url) else { return }
@@ -1083,13 +1164,21 @@ private struct ReadNext: View {
 /// sheet (101:1169). The stock row shows the SAVED stock's served facts
 /// (user, 2026-08-25: every article = the full Apple page with the
 /// story's own content; the frame's Apple row was placeholder).
+/// M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and 9; finish brief 5): it rises and falls with its host's
+/// SheetMotion.transition, the scrim following it; Back slides it down, and a pull past the line closes it exactly as
+/// Back does, from where the finger left it (Components/SheetMotion.swift). Mirrors android SaveSuccessSheet.
 private struct SaveSuccessOverlay: View {
 	let facts: NewsArticleFeed.StockFacts
 	let onViewInMyStak: () -> Void
 	let onDismiss: () -> Void
+	/// The sheet has begun to close - its host's flag (NewsDetailView.successLeaving; finish brief 5e, I3; G1's
+	/// twin): the two buttons then take no touch. Declared last - memberwise order.
+	@Binding var leaving: Bool
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
+	/// M4: the finger's hold on the surface. Private wrapped state - not a memberwise argument.
+	@State private var pull = SheetPull()
 
 	var body: some View {
 		let u = figmaUnit
@@ -1098,6 +1187,8 @@ private struct SaveSuccessOverlay: View {
 			// prototype connection - tapping it does not dismiss.
 			Color(argb: 0x8C0C1320)
 				.ignoresSafeArea()
+				// M3: it fades in and out with the sheet and lightens as a pull takes the sheet down.
+				.sheetScrim(pull)
 			VStack(spacing: 14 * u) {
 				RoundedRectangle(cornerRadius: 2 * u)
 					.fill(News.divider)
@@ -1156,7 +1247,8 @@ private struct SaveSuccessOverlay: View {
 							)
 					}
 					.buttonStyle(.pressDim)
-					Button(action: onDismiss) {
+					// M3: Back slides the sheet down (it was the authored 300 dissolve), as android's does.
+					Button { withAnimation(SheetMotion.exit) { onDismiss() } } label: {
 						Text("Back")
 							.font(StakFont.sora(14 * u))
 							.foregroundStyle(News.muted)
@@ -1170,6 +1262,10 @@ private struct SaveSuccessOverlay: View {
 					}
 					.buttonStyle(.pressDim)
 				}
+				// A sheet on its way out takes no touch on its buttons (finish brief 5e, I3; G1's twin), where SwiftUI
+				// still gives a leaving view the change; the host's own check holds either way. The surface behind them
+				// still takes the tap, so it does not fall through to the page.
+				.allowsHitTesting(!leaving)
 			}
 			.padding(.horizontal, 20 * u)
 			.padding(.top, 10 * u)
@@ -1183,6 +1279,10 @@ private struct SaveSuccessOverlay: View {
 					.fill(News.cardBg)
 			}
 			.ignoresSafeArea(edges: .bottom)
+			// M3 + M4: the rise and fall by its own height, the pull - which closes as Back does - and the return.
+			.sheetSurface($pull, fill: News.cardBg, onPullClose: { fraction in
+				withAnimation(SheetMotion.exitTail(from: fraction)) { onDismiss() }
+			})
 		}
 	}
 }

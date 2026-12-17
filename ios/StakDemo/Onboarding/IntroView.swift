@@ -7,17 +7,16 @@ import SwiftUI
 /// bundled render, glows included), and the sharp gradient "Get started"
 /// CTA with the "Takes about a minute" caption.
 ///
-/// Owner picks of 2026-11-16 ("all"): P15 - the caption reads "Takes a couple of minutes" (the path now holds the
-/// Quick check, the plan and the account). P13 - "Already have an account? Sign in" sits 14u under it (the auth kit's
-/// switch row), and the hero gives up that room: it fits the height left (about 469u instead of 488u on the 844
-/// frame, top still at 34.95u), as the prototype draws it. P1 - on the first arrival the hero lands (200 ms in it
-/// fades in over 260 ms EaseOut while it springs up from 14u low and 97% scale, response 0.42 / damping 0.7), then
-/// floats 3u on a 3.2 s sine while the page is up; a return (Back, a relaunch) skips the land, and Reduce Motion
-/// keeps the authored pose. Both are layer moves: no layout changes. Mirrors android IntroScreen.kt.
+/// Owner picks of 2026-11-16 ("all"): P15 - the caption reads "Takes a couple of minutes" (kept by the lead's C5
+/// ruling, 2026-11-21, although the Quick check, Your plan and the account step it counted have left the path after
+/// this page). P1 - on the first arrival the hero lands (200 ms in it fades in over 260 ms EaseOut while it springs up
+/// from 14u low and 97% scale, response 0.42 / damping 0.7), then floats 3u on a 3.2 s sine while the page is up; a
+/// return (Back, a relaunch) skips the land, and Reduce Motion keeps the authored pose. Both are layer moves: no
+/// layout changes. C5 (owner, 2026-11-21: the account step back before the onboarding) took out P13's "Already have
+/// an account? Sign in" row and gave the hero back its authored 342x488 box (F-D's shorter hero made room for that
+/// row). Mirrors android IntroScreen.kt.
 struct IntroView: View {
 	let onGetStarted: () -> Void
-	/// P13: the switch row's "Sign in" (RootFlowView dissolves to Sign in). Declared last - memberwise order.
-	var onSignIn: () -> Void = {}
 
 	/// The land plays on this arrival: the onboarding draft has not seen it yet (P14 keeps it across a relaunch).
 	@State private var landPending: Bool = !OnboardingDraft.shared.heroLanded
@@ -64,13 +63,13 @@ struct IntroView: View {
 				// the flattened group's first vector tops out at 235.5 in 1:179).
 				// The title's natural-height excess is absorbed by the gap above, so
 				// this is the authored pad (mirrors Android, 2026-09-05).
-				// P13: at most 342x488, fitted to the height left above the taller CTA block (it was a fixed
-				// 342x488, which would push the CTA off the artboard). The land and the float are layer moves.
+				// The authored 342x488 box again (C5, owner 2026-11-21): P13's fit to the height left above its taller
+				// CTA block (F-D) went with its Sign in row. The land and the float are layer moves.
 				TimelineView(.animation(minimumInterval: nil, paused: floatStart == nil || reduceMotion)) { context in
 					Image("IntroHeroBox")
 						.resizable()
 						.scaledToFit()
-						.frame(maxWidth: 342 * u, maxHeight: 488 * u)
+						.frame(width: 342 * u, height: 488 * u)
 						.opacity(landing && !heroShown ? 0 : 1)
 						.scaleEffect(landing && !heroSettled ? 0.97 : 1)
 						.offset(y: landing && !heroSettled ? 14 * u : 0)
@@ -88,9 +87,6 @@ struct IntroView: View {
 				Text("Takes a couple of minutes")
 					.font(StakFont.geist(11 * u))
 					.foregroundStyle(Auth.faintText)
-				// P13 (owner pick, 2026-11-16): 14u under the caption (the 10u gap plus 4u).
-				AuthSwitchRow(prefix: "Already have an account?", link: "Sign in", action: onSignIn)
-					.padding(.top, 4 * u)
 			}
 			.padding(.top, 8 * u)
 			.padding(.bottom, 26 * u)

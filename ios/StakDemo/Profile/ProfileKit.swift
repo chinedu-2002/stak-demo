@@ -154,12 +154,23 @@ struct ProfileRow: View {
 				Text(label)
 					.font(StakFont.geist(13 * u, .medium))
 					.foregroundStyle(StakColors.textPrimary)
-				Spacer()
+					.lineLimit(1)
+					// The label keeps its words; the value gives way (owner, 2026-11-21: the value ran into the label).
+					.layoutPriority(1)
+				Spacer(minLength: 12 * u)
+				// It sits at the right edge as before and ends in "…" only if it still cannot fit beside the label and
+				// a 12 gap (was fixedSize, which let a long value push into the label). Mirrors android ProfileRow.
 				Text(value.map { "\($0)  ›" } ?? "›")
 					.font(StakFont.geist(14 * u))
 					.foregroundStyle(value == nil ? Prof.muted : valueColor)
 					.lineLimit(1)
-					.fixedSize(horizontal: true, vertical: false)
+					.truncationMode(.tail)
+					// Between the label's 1 and the Spacer's 0, so the value is offered all the room the label and the
+					// 12 gap leave, as android's weighted value is. At the Spacer's priority the two share that room
+					// evenly (Apple's layoutPriority(_:) page, read 2026-11-21), and a value wider than half of it -
+					// "Risk aware · Conservative", a three-digit "#128 this week" - would end in "…" with room to
+					// spare (review, 2026-11-21).
+					.layoutPriority(0.5)
 			}
 			.padding(.horizontal, horizontalPadding * u)
 			.frame(maxWidth: .infinity)

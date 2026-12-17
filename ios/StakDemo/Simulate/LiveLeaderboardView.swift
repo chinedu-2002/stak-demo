@@ -80,7 +80,9 @@ struct LiveLeaderboardView: View {
 						}
 						ForEach(board.around) { LiveLeaderRow(row: $0) }
 					}
-					Text("Percentage return, not dollar size, so everyone competes on the same scale. This week ranks the trailing 7 days.")
+					// X4 (lead, finish brief 5, 2026-11-22): All time drops the sentence that names This week, as the demo
+					// board's All time does (lead ruling C4).
+					Text(LeagueText.explainer(allTime: period == "allTime"))
 						.font(StakFont.geist(11 * u))
 						.stakLineHeight(16 * u, size: 11 * u, face: .geist)
 						.foregroundStyle(Sim.faint)
@@ -123,8 +125,13 @@ struct LiveLeaderboardView: View {
 		let initial: String = me?.initial ?? player?.initial ?? ownInitial
 		let photo: String? = me?.photoURL ?? player?.photoURL
 		let rank: String = (me?.rank).map { String($0) } ?? "\u{2014}"
+		let allTime: Bool = period == "allTime"
 		let change: String
-		if let move = me?.rankChange, move > 0 {
+		if allTime {
+			// X4 (lead, finish brief 5, 2026-11-22): All time has no move line at all - never "new this week" - as the
+			// demo board's All time (lead ruling C4).
+			change = ""
+		} else if let move = me?.rankChange, move > 0 {
 			change = "\u{25B2} \(move) " + (move == 1 ? "spot" : "spots")
 		} else if let move = me?.rankChange, move < 0 {
 			// A drop (owner, 2026-11-16; decision O4): "▼ N spots", in the down red (LiveYouCard.changeDown).
@@ -139,10 +146,15 @@ struct LiveLeaderboardView: View {
 			rank: rank,
 			initial: initial,
 			photoURL: photo,
-			picks: (picks == 1 ? "1 pick" : "\(picks) picks") + " this week",
-			pct: PaperPortfolio.signedPct(pct),
+			// X4: All time drops "this week", as the demo board's All time (C4).
+			picks: LeagueText.youPicks(picks, allTime: allTime),
+			// X5 (lead, finish brief 5, 2026-11-22; owner: "it should same on website and on app"): a zero return reads
+			// "0.0%" in the website's label grey (#819ABB, its N23h rule), not "+0.0%" in teal.
+			pct: LeagueText.boardPct(pct),
 			change: change,
-			changeDown: (me?.rankChange ?? 0) < 0
+			changeDown: (me?.rankChange ?? 0) < 0,
+			pctFlat: LeagueText.printsZero(pct),
+			changeShown: !allTime
 		)
 	}
 }
@@ -182,6 +194,12 @@ struct LiveYouCard: View {
 	/// The rank fell since the last close: the change line reads in the down red, the app's market-move red (owner,
 	/// 2026-11-16; decision O4); a climb and "new this week" stay green. Declared last - memberwise order.
 	var changeDown: Bool = false
+	/// X5 (lead, finish brief 5, 2026-11-22): the return prints as zero ("0.0%") and takes the website's label grey,
+	/// #819ABB (Sim.muted), not the teal (N23h). Declared last - memberwise order.
+	var pctFlat: Bool = false
+	/// X4 (lead, finish brief 5, 2026-11-22): the move line shows - not on All time, which has none at all, as the demo
+	/// board's All time and android's live board (the line is dropped, not left empty). Declared last - memberwise order.
+	var changeShown: Bool = true
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
@@ -209,10 +227,12 @@ struct LiveYouCard: View {
 			VStack(alignment: .trailing, spacing: 2 * u) {
 				Text(pct)
 					.font(StakFont.sora(13 * u, .semiBold))
-					.foregroundStyle(Sim.teal)
-				Text(change)
-					.font(StakFont.geist(10 * u))
-					.foregroundStyle(changeDown ? Sim.red : Sim.green)
+					.foregroundStyle(pctFlat ? Sim.muted : Sim.teal)
+				if changeShown {
+					Text(change)
+						.font(StakFont.geist(10 * u))
+						.foregroundStyle(changeDown ? Sim.red : Sim.green)
+				}
 			}
 		}
 		.padding(.horizontal, 16 * u)
@@ -251,9 +271,11 @@ private struct LiveLeaderRow: View {
 					.foregroundStyle(Sim.faint) // 1:4171 #5c6b85
 			}
 			.frame(maxWidth: .infinity, alignment: .leading)
-			Text(PaperPortfolio.signedPct(row.returnPct))
+			// X5 (lead, finish brief 5, 2026-11-22): a zero return reads "0.0%" in the website's label grey (N23h), every
+			// other one as before.
+			Text(LeagueText.boardPct(row.returnPct))
 				.font(StakFont.sora(12 * u, .semiBold))
-				.foregroundStyle(Sim.headerGray)
+				.foregroundStyle(LeagueText.printsZero(row.returnPct) ? Sim.muted : Sim.headerGray)
 		}
 		.padding(.horizontal, 14 * u)
 		.padding(.vertical, 11 * u)

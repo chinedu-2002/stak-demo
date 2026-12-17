@@ -21,7 +21,7 @@ struct PermissionsView: View {
 	let onBack: () -> Void
 	let onContinue: () -> Void
 	/// False when Back from Profile setup brings the page back: the preview is in place at once (RootFlowView passes
-	/// `anim != .pushLeft`). Declared last - memberwise order.
+	/// `arrival != .pushLeft`; it read `anim` until the moves of 2026-11-21, M1). Declared last - memberwise order.
 	var entrance: Bool = true
 
 	/// On/on as today, or the answers already given (P14). Defaults read statics only.

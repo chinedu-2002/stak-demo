@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Session-scoped user identity captured in Onboarding · 09 Profile setup
 /// (Figma node 1:793). Mirrors android ui/UserProfile.kt: the display name
@@ -8,7 +9,13 @@ final class UserProfile: ObservableObject {
 	static let shared = UserProfile()
 
 	@Published var displayName: String = ""
-	@Published var photoData: Data? = nil
+	/// The picked photo's JPEG. A new photo, or none, lets go of the decoded one (`photo`, I-14).
+	@Published var photoData: Data? = nil {
+		didSet {
+			decodedPhoto = nil
+			photoDecoded = false
+		}
+	}
 	/// Profile · Edit (08 · Profile 1:5782): the leaderboard handle and the account email. Blank = the derived defaults below.
 	@Published var handle: String = ""
 	@Published var email: String = ""
@@ -66,6 +73,23 @@ final class UserProfile: ObservableObject {
 	/// is the source of truth (auto time zone from the network); nothing is
 	/// inferred from IP or location. Read live so travel is reflected.
 	var timeZoneId: String { TimeZone.current.identifier }
+
+	/// The photo as the avatars draw it (Home's top bar, the Profile hub): decoded from `photoData` on the first read
+	/// after it changes, then kept (I-14; owner ruling 2026-11-21, "All of them"; finish brief 5 M11, "small repeated work
+	/// leaves view bodies"). Each of those bodies decoded its own UIImage(data:) on every render - a new image each time,
+	/// whose pixels were then decoded again for the screen. nil with no photo, or with one that does not decode, as
+	/// before. Read on the main thread, as those bodies run. Android's avatars draw through Coil's AsyncImage, which
+	/// already decodes a photo once and keeps it (no counterpart change).
+	var photo: UIImage? {
+		if !photoDecoded {
+			decodedPhoto = photoData.flatMap { UIImage(data: $0) }
+			photoDecoded = true
+		}
+		return decodedPhoto
+	}
+	/// `photo`'s kept image, and whether it has been decoded since `photoData` last changed.
+	private var decodedPhoto: UIImage? = nil
+	private var photoDecoded = false
 
 	private init() {}
 }

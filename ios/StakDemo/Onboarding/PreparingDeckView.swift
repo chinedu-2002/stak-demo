@@ -4,23 +4,17 @@ import SwiftUI
 ///
 /// The closing loader: the box-and-coins hero (same flattened render as
 /// the intro), "Building your first deck..." in Sora SemiBold 22, and a
-/// live spinner with "Reading your brand picks". Auto-advances into the
-/// account flow once the deck is "ready".
+/// live spinner with "Reading your brand picks". Auto-advances into Home
+/// (first run) once the deck is "ready".
 ///
-/// P7 (owner pick, 2026-11-16): inside the same 1.8 s the caption steps "Reading your brand picks" (authored, so the
-/// screen at rest is the frame) -> "Matching your goal" at 600 ms -> "Setting your risk style" at 1200 ms - the
-/// taste model's three real inputs. Each step fades the old line out over 120 ms while the new one rises 4u and fades
-/// in over 180 ms EaseOut; Reduce Motion swaps them at once. The line's slot is as wide as the authored line, so the
-/// spinner never moves. No haptics. Mirrors android PreparingDeckScreen.kt.
+/// Y1 (owner, 2026-11-22: "i saw another load section it was not in the figma design remove that and replace it with
+/// the loading section that on figma design."; finish brief 5d): this is that loading section, back to exactly what
+/// its frame authors - the one caption, "Reading your brand picks". P7's cycling captions (owner pick, 2026-11-16:
+/// "Matching your goal", "Setting your risk style") are gone. It is now the timed loader between 09 Profile setup's
+/// Proceed and Home ("then loading state to the home section"; RootFlowView); it sat between 05 Risk and 07 Taste
+/// reveal before. No back control and no step counter, as authored. Mirrors android PreparingDeckScreen.kt.
 struct PreparingDeckView: View {
 	let onDone: () -> Void
-
-	/// Which caption shows: 0 the authored line, then 1 and 2 (P7).
-	@State private var captionStep = 0
-	/// Private wrapped state - not a memberwise argument.
-	@Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-	private static let captions: [String] = ["Reading your brand picks", "Matching your goal", "Setting your risk style"]
 
 	/// The window's artboard unit (StakWindow; owner pick C, 2026-11-16). Private wrapped state - not a memberwise argument.
 	@Environment(\.figmaUnit) private var figmaUnit
@@ -47,14 +41,10 @@ struct PreparingDeckView: View {
 				.offset(y: 604 * u)
 			HStack(spacing: 5 * u) {
 				Spinner()
-				// P7: a hidden copy of the authored line holds the slot's width; the live line sits over it.
-				ZStack(alignment: .leading) {
-					captionText(Self.captions[0], u)
-						.hidden()
-					captionText(Self.captions[captionStep], u)
-						.id(captionStep)
-						.transition(captionSwap(u))
-				}
+				Text("Reading your brand picks")
+					.font(StakFont.geist(12 * u))
+					.stakLineHeight(15 * u, size: 12 * u, face: .geist)
+					.foregroundStyle(Auth.faintText)
 			}
 			.offset(y: 650 * u)
 		}
@@ -62,43 +52,10 @@ struct PreparingDeckView: View {
 		.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
 		.background(StakColors.bg.ignoresSafeArea())
 		.task {
-			// Prototype: "After delay 1800ms" → 07 Taste reveal (dissolve).
+			// Prototype: "After delay 1800ms", then a dissolve - into Home first run since Y1 (RootFlowView); the frame's
+			// own edge leads to 07 Taste reveal.
 			try? await Task.sleep(for: .seconds(1.8))
 			onDone()
-		}
-		// P7: the caption steps at 600 and 1200 ms, inside the same hold.
-		.task {
-			try? await Task.sleep(for: .seconds(0.6))
-			if Task.isCancelled { return }
-			DispatchQueue.main.async { stepCaption(1) }
-			try? await Task.sleep(for: .seconds(0.6))
-			if Task.isCancelled { return }
-			DispatchQueue.main.async { stepCaption(2) }
-		}
-	}
-
-	private func captionText(_ s: String, _ u: CGFloat) -> some View {
-		Text(s)
-			.font(StakFont.geist(12 * u))
-			.stakLineHeight(15 * u, size: 12 * u, face: .geist)
-			.foregroundStyle(Auth.faintText)
-			.lineLimit(1)
-	}
-
-	/// The old line fades out over 120 ms; the new one rises 4u and fades in over 180 ms EaseOut. Reduce Motion: none.
-	private func captionSwap(_ u: CGFloat) -> AnyTransition {
-		if reduceMotion { return .identity }
-		return .asymmetric(
-			insertion: AnyTransition.opacity.combined(with: .offset(y: 4 * u)).animation(.easeOut(duration: 0.18)),
-			removal: AnyTransition.opacity.animation(.linear(duration: 0.12))
-		)
-	}
-
-	private func stepCaption(_ step: Int) {
-		if reduceMotion {
-			captionStep = step
-		} else {
-			withAnimation(.easeOut(duration: 0.18)) { captionStep = step }
 		}
 	}
 }

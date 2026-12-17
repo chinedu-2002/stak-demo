@@ -9,8 +9,9 @@ import SwiftUI
 /// gain bottom background) and scaled about its top-center, so y0
 /// stays at the screen top and nothing sinks on taller phones.
 ///
-/// Auto-advances after its 1200 ms hold — no tap-to-skip; the authored
-/// motion is delay-only (1:926) and the transition is owned by
+/// Auto-advances after its 600 ms hold — no tap-to-skip; the authored
+/// motion is delay-only (1:926, 1200 ms, halved by the owner's motion
+/// ruling: see the task below) and the transition is owned by
 /// RootFlowView.
 struct SplashView: View {
 	let onContinue: () -> Void
@@ -53,8 +54,10 @@ struct SplashView: View {
 		.background(StakColors.bg)
 		.ignoresSafeArea()
 		.task {
-			// Prototype: "After delay 1200ms" → Auth · Sign up.
-			try? await Task.sleep(for: .seconds(1.2))
+			// Prototype: "After delay 1200ms" → Auth · Sign up. A shorter launch (owner ruling 2026-11-21, "All of
+			// them": item 17; M9 of finish brief 5): the hold is 600 ms; the launch still shows only this authored
+			// frame (stak-rules 2.10) and RootFlowView's 350 ms dissolve stays. Mirrors android SplashScreen.
+			try? await Task.sleep(for: .seconds(0.6))
 			onContinue()
 		}
 	}

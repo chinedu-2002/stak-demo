@@ -70,19 +70,22 @@ private let midScale: CGFloat = 273.5 / 305.75
 /// Owner picks of 2026-11-16 ("all"): P2 - the step bar (3/6) beside the label. P1 - until the first touch the
 /// chevrons breathe and the front card shows the swipe (24 deck units down at 1.8 s and again 4 s later, springing
 /// back; never more than twice); after the third swipe Continue's glow brightens once. P3 + P4 - after the first
-/// swipe or Save the STAK mark's line takes the hint's slot, centred. P5 - Save responds, one way: the chip reads
-/// "Saved" with the filled glyph on every card of that stock, a firm tap plays and the mark says so; nothing is
-/// written to My STAK or the deck. In a retake the chip stays inert and nothing is kept. P14 - outside a retake the
-/// swipes, saves, the first touch, the glow and the line are kept on the phone, so a return or a relaunch picks up
-/// where the practice was. Reduce Motion: no breathe, no nudge, no glow.
-/// Ported from android/ ui/onboarding/SwipeTutorialScreen.kt.
+/// swipe or Save the STAK mark's line takes the hint's slot, centred. P5 - Save responds: the chip reads "Saved" with
+/// the filled glyph on every card of that stock, a firm tap plays and the mark says so. C3 (owner, 2026-11-21: "also
+/// is not letting me click unsaved. just only saved") - a tap on Saved unsaves: the chip reads Save again, the real
+/// deck's light unsave tick plays and the mark says "Unsaved. On your real deck it leaves My STAK." It is a demo
+/// ("anything user does should not have a inter in the main product"): nothing is written to My STAK, the deck, its
+/// ring, the streak or the taste either way - only this page's own state and the draft below. In a retake the chip
+/// stays inert and nothing is kept. P14 - outside a retake the swipes, saves, the first touch, the glow and the line
+/// are kept on the phone, so a return or a relaunch picks up where the practice was. Reduce Motion: no breathe, no
+/// nudge, no glow. Ported from android/ ui/onboarding/SwipeTutorialScreen.kt.
 struct SwipeTutorialView: View {
 	let onBack: () -> Void
 	let onContinue: () -> Void
 
 	/// Committed swipes - the deck position (P14: from the draft outside a retake). Defaults read statics only.
 	@State private var swiped: Int = QuizRetake.active ? 0 : OnboardingDraft.shared.practiceSwiped
-	/// The practice saves (symbols), one way (P5); never in a retake.
+	/// The practice saves (symbols): Save adds one (P5), a tap on Saved takes it out (C3, 2026-11-21); never in a retake.
 	@State private var saved: Set<String> = QuizRetake.active ? [] : OnboardingDraft.shared.practiceSaved
 	/// The first touch ends the coaching for good (P1).
 	@State private var touched: Bool = QuizRetake.active ? false : OnboardingDraft.shared.practiceTouched
@@ -98,6 +101,9 @@ struct SwipeTutorialView: View {
 	@State private var breatheStart = Date()
 	/// One firm tap per practice Save (P5; StakHaptics.confirm on android).
 	@State private var feelSave = 0
+	/// One light tap per practice unsave - the tick the real deck's unsave plays (C3, lead 2026-11-21; DiscoverView's
+	/// feelTick, StakHaptics.tick on android).
+	@State private var feelUnsave = 0
 	/// Private wrapped state - not a memberwise argument.
 	@Environment(\.accessibilityReduceMotion) private var reduceMotion
 	@State private var dragOffset: CGFloat = 0
@@ -176,7 +182,7 @@ struct SwipeTutorialView: View {
 						// The promote: from the authored mid-slab geometry (y 21,
 						// 273.5 wide) into the front slot as `promote` settles - the
 						// queue visibly steps forward.
-						// P5 (owner pick, 2026-11-16): its chip saves the practice card, one way (practiceSave).
+						// P5 (owner pick, 2026-11-16): its chip saves the practice card; C3 (2026-11-21): Saved unsaves it (practiceSave).
 						let front = deck[swiped % 3]
 						FrontDeckCard(card: front, onSave: { practiceSave(front) }, u: u2, saved: saved.contains(front.symbol))
 							.scaleEffect(midScale + (1 - midScale) * promote, anchor: .top)
@@ -210,6 +216,10 @@ struct SwipeTutorialView: View {
 								// folds velocity in) - a fast short flick advances too,
 								// the Instagram rule (Discover, 2026-09-02).
 								let flung = value.predictedEndTranslation.height > 110 * u2 && committed > 20 * u2
+								// M6 (owner ruling 2026-11-21, "All of them": item 7; finish brief 5): the practice swipe is
+								// Discover's swipe (user, 2026-09-07), so it carries the finger's release speed the same way -
+								// DeckFling for the fly-off, StakSpring for the way back. The commit rule above is unchanged.
+								let speed: CGFloat = value.velocity.height
 								if committed > 110 * u2 || flung {
 									// The swipe count once this one lands (P3 reactions, P1 glow, P14 draft).
 									let count = swiped + 1
@@ -234,9 +244,15 @@ struct SwipeTutorialView: View {
 										// finished - pick the alpha up from the reveal.
 										frontOpacity = Double(min(1, committed / (110 * u2)))
 									}
+									// M6: on at the finger's speed, never slower than the authored 0.28 / 0.3 (DeckFling); I-09
+									// (android's twin too): under Reduce Motion the ghost fades where it is, as Discover's.
+									let flyTo: CGFloat = 500 * u2
+									let fly: Double = DeckFling.fly(remaining: flyTo - committed, speed: speed)
+									let fade: Double = DeckFling.fade(fly: fly)
+									let flies: Bool = !reduceMotion
 									DispatchQueue.main.async {
-										withAnimation(.easeOut(duration: 0.28)) { flyOffset = 500 * u2 }
-										withAnimation(.easeOut(duration: 0.3)) { flyFade = 0 }
+										if flies { withAnimation(.easeOut(duration: fly)) { flyOffset = flyTo } }
+										withAnimation(.easeOut(duration: fade)) { flyFade = 0 }
 										withAnimation(.easeOut(duration: 0.2)) { promote = 1 }
 										withAnimation(.easeOut(duration: 0.12)) { frontOpacity = 1 }
 									}
@@ -245,8 +261,9 @@ struct SwipeTutorialView: View {
 									}
 									afterSwipe(count)
 								} else {
-									// Compose tween(180) — default FastOutSlowIn curve.
-									withAnimation(.timingCurve(0.4, 0, 0.2, 1, duration: 0.18)) { dragOffset = 0 }
+									// M6: M1's critically damped spring with the finger's speed toward rest (none past it) - it
+									// was Compose's tween(180), FastOutSlowIn; android's is the same spring now.
+									withAnimation(StakSpring.settle(offset: committed, velocity: speed)) { dragOffset = 0 }
 								}
 							}
 					)
@@ -297,6 +314,8 @@ struct SwipeTutorialView: View {
 		.sensoryFeedback(.impact(weight: .light), trigger: swiped)
 		// P5: a practice Save plays the firm confirm, as a Save does everywhere (StakHaptics.confirm on android).
 		.sensoryFeedback(.impact(weight: .medium), trigger: feelSave)
+		// C3: a practice unsave plays the light tick, as the real deck's unsave does (StakHaptics.tick on android).
+		.sensoryFeedback(.impact(weight: .light), trigger: feelUnsave)
 		// P1 nudge: 1.8 s in (the 300 ms push plus 1.5 s) the front card shows the swipe, and again 4 s after that,
 		// while nothing has been touched.
 		.task {
@@ -366,11 +385,20 @@ struct SwipeTutorialView: View {
 		}
 	}
 
-	/// P5 (owner pick, 2026-11-16): Save on a practice card, one way - the chip reads Saved on every card of that
-	/// stock, a firm tap, the mark's line. Nothing goes to My STAK or the deck. Inert in a retake.
+	/// P5 (owner pick, 2026-11-16): Save on a practice card - the chip reads Saved on every card of that stock, a firm
+	/// tap, the mark's line. C3 (lead's ruling, 2026-11-21; supersedes the 2026-11-15 one-way rule for the practice
+	/// only): a tap on Saved unsaves - the chip reads Save again, the real deck's light tick, the mark's line - and the
+	/// draft keeps the new set. Nothing goes to My STAK or the deck either way. Inert in a retake.
 	private func practiceSave(_ card: DeckCard) {
 		touch()
-		guard !QuizRetake.active, !saved.contains(card.symbol) else { return }
+		guard !QuizRetake.active else { return }
+		if saved.contains(card.symbol) {
+			saved.remove(card.symbol)
+			OnboardingDraft.shared.practiceSaved = saved
+			feelUnsave += 1
+			say("Unsaved. On your real deck it leaves My STAK.")
+			return
+		}
 		saved.insert(card.symbol)
 		OnboardingDraft.shared.practiceSaved = saved
 		feelSave += 1
@@ -477,11 +505,19 @@ private struct DeckCardBody: View {
 				SaveChip(u: u, saved: saved)
 					.padding(.top, 6 * u)
 					.padding(.trailing, 4 * u)
+					// The hit box below speaks for the chip: read once, as a button (X6).
+					.accessibilityHidden(true)
 				if let onSave {
 					Button(action: onSave) {
 						Color.clear.frame(width: 86 * u, height: 38 * u)
 					}
 					.buttonStyle(.pressDim)
+					// X6 (lead, finish brief 5, 2026-11-22: "the practice deck's Save/Saved chip tells screen readers only
+					// "Save" / "Saved" (and the unsave action as "Unsave"), never "My STAK""): nothing in the practice
+					// reaches My STAK, so its chip has its own words, not Discover's "Save to My STAK" / "Remove from My
+					// STAK" - it was an unlabelled button. No pixel changes. Mirrors android SaveChipWords.PRACTICE.
+					.accessibilityLabel(saved ? "Saved" : "Save")
+					.accessibilityHint(saved ? "Unsave" : "")
 					.padding(.top, 2 * u)
 					.padding(.trailing, 6 * u)
 				}
@@ -544,7 +580,8 @@ private struct DeckCardBody: View {
 }
 
 /// rgba(255,255,255,0.09) Save pill with the small bookmark; "Saved" with the filled glyph once the practice saved
-/// the stock (P5, owner pick 2026-11-16 - the 1:2042 state Discover's chip draws; one way here).
+/// the stock (P5, owner pick 2026-11-16 - the 1:2042 state Discover's chip draws); back to Save when a tap unsaves it
+/// (C3, 2026-11-21), as on Discover.
 private struct SaveChip: View {
 	let u: CGFloat
 	/// The 1:2042 "Saved" state. Declared last - memberwise order.

@@ -40,7 +40,7 @@ enum LiveAuth {
 		/// email goes out by itself: the page has its Resend link).
 		case verify
 		/// This phone's own pending sign-up, signed in to again, its address verified already: on as the verification
-		/// page goes on for a verified new account (08 Permissions).
+		/// page goes on for a verified new account (01 Welcome, C5, 2026-11-21).
 		case verified
 		case failed(FirebaseAuthRest.Failure)
 	}
@@ -51,8 +51,9 @@ enum LiveAuth {
 	/// is still up when the answer lands: only the page's own reaction is skipped then - by the page, once it was left
 	/// (its PageWatch; finish brief 3, I3), and its push by the router too (RootFlowView; finish brief 2, A4/I8). The
 	/// one answer not kept is that of a phone that has moved on to another account meanwhile (`keepsSignUp`).
-	/// EMAIL_EXISTS for this phone's own pending sign-up (finish brief 2, A5/I9) - Back from the verification page or
-	/// from 08 Permissions, or a resumed flow, then Create account with the same address - is no dead end: the typed
+	/// EMAIL_EXISTS for this phone's own pending sign-up (finish brief 2, A5/I9) - Back from the verification page (on
+	/// android also from 01 Welcome, which has no back control here), or a resumed flow, then Create account with the
+	/// same address - is no dead end: the typed
 	/// address and password sign in to it and the flow goes on as a new account's (`resumePendingSignUp`).
 	/// Sign-ups run one at a time (finish brief 3, I3; android LiveAuth's `signingUp` Mutex): a second tap - from a
 	/// Create account page left and opened again while the first answer was still out - waits for that answer and

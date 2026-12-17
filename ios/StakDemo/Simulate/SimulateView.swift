@@ -52,6 +52,11 @@ struct SimulateView: View {
 
 	/// The locally hosted ticket's spec (nil = no ticket).
 	@State private var buy: BuySpec? = nil
+	/// The locally hosted ticket has begun to close (lead, 2026-11-22; finish brief 5e, I3 - G1's twin;
+	/// DiscoverBuyFlow.leaving has the reason): this page's flag, as that ticket's host - set by the flow's closes,
+	/// cleared where practiceBuy opens the ticket again. The shell hosts the ticket today (onPracticeBuy), so this one
+	/// only serves the fallback. Private wrapped state - not a memberwise argument.
+	@State private var buyLeaving = false
 	/// Codex audit (2026-09-04): the paper ledger - rows, pick count and
 	/// the saved rows' "In portfolio" line follow it.
 	@ObservedObject private var portfolio = PaperPortfolio.shared
@@ -195,7 +200,13 @@ struct SimulateView: View {
 			}
 			if let spec = buy {
 				// 85:895 authors "View portfolio" / "Done" on the Simulate add-success sheet.
-				DiscoverBuyFlow(spec: spec, onClose: { buy = nil }, filledPrimary: "View portfolio", filledSecondary: "Done", ticketSecondary: "Back")
+				// `leaving`: this page's flag for its own ticket (finish brief 5e, I3; G1's twin). Last - memberwise order.
+				DiscoverBuyFlow(spec: spec, onClose: { buy = nil }, filledPrimary: "View portfolio", filledSecondary: "Done", ticketSecondary: "Back", leaving: $buyLeaving)
+					// M3 + M4 (owner ruling 2026-11-21, "All of them": items 14 and 9; finish brief 5): it rises and falls
+					// by its own height, the scrim following, as the shell's ticket does (Components/SheetMotion.swift).
+					.transition(SheetMotion.transition)
+					// Above its siblings, so its slide down is not drawn under the page as it leaves.
+					.zIndex(1)
 			}
 		}
 		.background(StakColors.bg.ignoresSafeArea())
@@ -210,7 +221,13 @@ struct SimulateView: View {
 	/// The tapped row's ticket: raised to the shell when it hosts the
 	/// sheet, else shown here.
 	private func practiceBuy(_ spec: BuySpec) {
-		if let onPracticeBuy { onPracticeBuy(spec) } else { buy = spec }
+		if let onPracticeBuy {
+			onPracticeBuy(spec)
+		} else {
+			// The local ticket opens again: its leaving flag is cleared first (finish brief 5e, I3; G1's twin).
+			buyLeaving = false
+			withAnimation(SheetMotion.enter) { buy = spec }
+		}
 	}
 
 	/// Codex audit (2026-09-04): a saved stak that has been bought reads

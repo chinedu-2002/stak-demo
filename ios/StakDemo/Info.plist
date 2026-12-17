@@ -59,6 +59,13 @@
 	<string>LaunchScreenPad</string>
 	<key>UIUserInterfaceStyle</key>
 	<string>Dark</string>
+	<!-- 120 Hz on the iPhones that have it (owner ruling 2026-11-21, "All of them" to the lead's option 5, "iPhone: 120 Hz
+	     on iPhones that support it"; finish brief 5 M11, motion audit I-02): Apple's ProMotion page (read 2026-11-22):
+	     without this key "Core Animation won't access higher frame rates (above 60Hz)" in an iPhone app; Boolean true;
+	     "The iPad Pro doesn't require this special configuration." No pixel at rest changes. Android draws at the
+	     display's own rate and has no such key (no counterpart). -->
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

@@ -230,6 +230,40 @@ enum LeagueOrders {
 	}
 }
 
+/// The leaderboard's strings that the two boards share (LeaderboardView, LiveLeaderboardView). Mirrors android
+/// LeagueText (ui/live/LeagueContract.kt).
+enum LeagueText {
+	/// "1 pick" / "12 picks" (product audit, 2026-09-05: a first buy read "1 picks").
+	static func picks(_ count: Int) -> String {
+		count == 1 ? "1 pick" : "\(count) picks"
+	}
+
+	/// X4 (lead, finish brief 5, 2026-11-22): the You card's second line - "12 picks this week" on This week; on All time
+	/// the count alone, as the demo board's All time reads (lead ruling C4).
+	static func youPicks(_ count: Int, allTime: Bool) -> String {
+		allTime ? LeagueText.picks(count) : LeagueText.picks(count) + " this week"
+	}
+
+	/// The board's explainer: All time keeps the first sentence and drops the one that names This week (C4, X4).
+	static func explainer(allTime: Bool) -> String {
+		allTime ? LeagueText.explainerLead : LeagueText.explainerLead + " This week ranks the trailing 7 days."
+	}
+
+	private static let explainerLead = "Percentage return, not dollar size, so everyone competes on the same scale."
+
+	/// X5 (lead, finish brief 5, 2026-11-22, from walk 6; owner: "it should same on website and on app"): a return on the
+	/// leaderboard as the website prints it (its N23h rule, stak-demo-web live/format.ts signedPctOrZero): "+4.2%" and
+	/// "-3.0%" as before, and a return that prints as zero at one decimal reads "0.0%" with no sign - it was "+0.0%".
+	static func boardPct(_ pct: Double) -> String {
+		LeagueText.printsZero(pct) ? "0.0%" : PaperPortfolio.signedPct(pct)
+	}
+
+	/// The website's printsZero at one decimal (N23h): such a return is neutral and takes the label grey, #819ABB.
+	static func printsZero(_ pct: Double) -> Bool {
+		!pct.isFinite || String(format: "%.1f", abs(pct)) == "0.0"
+	}
+}
+
 // MARK: - The API's objects (design 9.1). Optional where the contract allows null; the app ignores fields it does not read.
 
 /// PlayerRow: one place on a board, as the server ranks it (the uid never leaves the server).

@@ -13,8 +13,8 @@ struct CreateAccountView: View {
 	/// The email path goes through Email verification first (FigJam entry flow, 2026-09-14); Google / Apple skip it via `onCreateAccount`.
 	var onVerifyEmail: (String) -> Void = { _ in }
 	/// Shared league (finish brief 2, A5/I9; live config only): this phone's own pending sign-up, picked up again with
-	/// its address already verified, goes on as the verification page continues a verified new account (08
-	/// Permissions) - the pending sign-up kept, where the pills' `onCreateAccount` drops it. Android's
+	/// its address already verified, goes on as the verification page continues a verified new account (01 Welcome
+	/// since C5, 2026-11-21) - the pending sign-up kept, where the pills' `onCreateAccount` drops it. Android's
 	/// `onAccountVerified`. Declared last - memberwise order.
 	var onAccountVerified: () -> Void = {}
 
@@ -32,7 +32,7 @@ struct CreateAccountView: View {
 	@State private var passwordServerError: String? = nil
 	/// Shared league (finish brief 3, I3): this page's word that it is still on screen, as Sign in keeps one. A live
 	/// sign-up whose answer lands after the page was left still keeps its account on the phone (LiveAuth.signUp); only
-	/// this page's own reaction is skipped - the push to the verification page or to 08 Permissions, the error lines -
+	/// this page's own reaction is skipped - the push to the verification page or to 01 Welcome, the error lines -
 	/// as android's page scope stops waiting for its answer. Private wrapped state - not a memberwise argument.
 	@State private var watch = LiveAuth.PageWatch()
 	private var emailError: String? { AuthRules.emailError(email) }
@@ -64,9 +64,9 @@ struct CreateAccountView: View {
 								.font(StakFont.sora(26 * u, .semiBold))
 								.stakLineHeight(33 * u, size: 26 * u, face: .sora)
 								.foregroundStyle(StakColors.textPrimary)
-							// P13 (owner pick, 2026-11-16): the account now comes after the quiz and the plan. Was "Enter your
-							// details below to continue".
-							Text("Save your taste and plan to your account.")
+							// The authored subtitle again (C5, owner 2026-11-21: the account step is back before the onboarding);
+							// P13 (2026-11-16) had "Save your taste and plan to your account.".
+							Text("Enter your details below to continue")
 								.font(StakFont.geist(12 * u))
 								.stakLineHeight(16 * u, size: 12 * u, face: .geist)
 								.foregroundStyle(Auth.subtitleGray)

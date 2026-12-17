@@ -63,7 +63,10 @@ struct AuthWatermark: View {
 	}
 }
 
-/// 40pt #192238 circle with the #AEAEAE back chevron.
+/// 40pt #192238 circle with the #AEAEAE back chevron. Its tap box is at least 48 pt square (owner ruling 2026-11-21,
+/// "All of them": item 10; M10 of finish brief 5): an invisible box around the drawn circle that the layout takes back,
+/// so nothing visible moves - the house form of UndoPill's Undo (MainTabsView). Mirrors android AuthBackCircle
+/// (ui/onboarding/AuthKit.kt, 48 dp).
 struct AuthBackCircle: View {
 	let action: () -> Void
 
@@ -72,6 +75,9 @@ struct AuthBackCircle: View {
 
 	var body: some View {
 		let u = figmaUnit
+		// M10: the box grows to 48 pt each way - points, the platform's measure, not artboard units - or stays the
+		// circle when the circle is the bigger.
+		let grow: CGFloat = max(0, (48 - 40 * u) / 2)
 		Button(action: action) {
 			ZStack {
 				Circle().fill(Auth.navCircle)
@@ -80,8 +86,13 @@ struct AuthBackCircle: View {
 					.frame(width: 22 * u, height: 22 * u)
 			}
 			.frame(width: 40 * u, height: 40 * u)
+			// The tap box grows here...
+			.padding(grow)
+			.contentShape(Rectangle())
 		}
 		.buttonStyle(.pressDim)
+		// ...and the layout takes the growth back, so the circle sits where it did.
+		.padding(-grow)
 		.accessibilityLabel("Back")
 	}
 }

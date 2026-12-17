@@ -59,7 +59,8 @@ final class StakWindowState: ObservableObject {
 	/// 4, I2 = android's A2): from launch until the splash has faded into the next page, the splash's column and a
 	/// one-column frame are not clipped at the sides (a two-column frame never reaches the ball), so the ball is drawn
 	/// whole into the navy beside the column and only the window's edge cuts it. RootFlowView sets it false once that
-	/// fade is over; the tab shell keeps the frame's own clip meanwhile (SplashBleedGuard). Never true on an iPhone: its
+	/// fade is over; the tab shell keeps the frame's own clip meanwhile (SplashBleedGuard), and the page arriving from the
+	/// splash covers the navy beside the column (SplashSideGround; D18, 2026-11-21). Never true on an iPhone: its
 	/// splash, like everything else there, is unchanged.
 	@Published var splashBleed: Bool = StakWindowState.splashBleeds
 	/// An iPad, the device whose splash bleeds (`splashBleed`). The owner's pick names tablets and leaves phones as
@@ -156,6 +157,60 @@ private struct SplashBleedGuard: ViewModifier {
 	}
 }
 
+/// The page that arrives from the iPad splash - the tab shell, the lock gate, or the auth and onboarding flow - evens
+/// out the glass ball's fade at the column's edge (lead ruling D18, finish brief 4b, 2026-11-21; walk 4 measured the
+/// seam on android).
+/// In the 0.35 s dissolve the arriving page is drawn over the leaving splash, so inside the column the ball fades with
+/// the splash's opacity and under the page's (b x b, b = 1 - progress), while beside it, where no page reached, it
+/// faded with the splash's alone (b): a brighter band at the column's edge for about 100-270 ms. Two parts:
+/// - The page fades as one layer (compositingGroup), as android's fade layer does: SwiftUI's opacity otherwise reaches
+///   each of the page's layers on its own (Apple's compositingGroup() page; parity.md section 4), and at a cold start
+///   five opaque ones lie over the ball inside the column (the shell's and Home's grounds, Home · Loading's ground,
+///   backing and picture), so the ball would leave the column far sooner than the side area. This alone evens a
+///   two-column frame, where the ball stays inside the frame and the pages' frame-wide grounds already cover it.
+/// - While StakWindowState.splashBleed is on and the frame is one column (only then is StakWindow's side clip lifted
+///   and does the ball run past the frame), navy beside the frame across the window, clear over the frame itself and
+///   outside the page's group: every point is then covered by one layer at the page's opacity - the page inside the
+///   column, the navy beside it - and nothing of it depends on how far an off-screen group reaches. Navy on navy, so it
+///   never shows, and it goes with the bleed, 1.0 s after the fade starts.
+/// With both, beside and inside fade as b x b at every frame; if SwiftUI draws the leaving splash on top instead (no
+/// zIndex is set), both stay b. On an iPhone nothing changes: content as it is.
+/// Mirrors android StakFit.splashSideGround (ui/components/StakWindow.kt; MainShell's ground on a two-column frame).
+/// Platform difference (open, 2026-11-21): android paints no ground beside a one-column frame - a page fading there
+/// cannot draw beyond its own box (its StakFit.splashSideGround KDoc) - and the same fade layer clips the leaving splash's
+/// ball to the column from the dissolve's first translucent frame, so on a tablet held upright android shows the old cut
+/// at the column's edge for those 350 ms, not a band; here the ball fades evenly. A question for the lead (review of
+/// round 4b, read in source, not yet seen on a device).
+private struct SplashSideGround: ViewModifier {
+	/// Private wrapped state - not a memberwise argument.
+	@ObservedObject private var state = StakWindowState.shared
+	/// The window's fit (StakWindow). Private wrapped state - not a memberwise argument.
+	@Environment(\.stakFit) private var fit
+
+	@ViewBuilder
+	func body(content: Content) -> some View {
+		if StakWindowState.splashBleeds {
+			content
+				.compositingGroup()
+				.background {
+					if state.splashBleed && !fit.wide {
+						// The window's width: navy, the frame's width left clear, navy - the side areas only.
+						HStack(spacing: 0) {
+							StakColors.bg
+							Color.clear
+								.frame(width: fit.frameWidth)
+							StakColors.bg
+						}
+						.frame(width: fit.window.width)
+						.ignoresSafeArea()
+					}
+				}
+		} else {
+			content
+		}
+	}
+}
+
 extension View {
 	/// A RootFlowView page as one phone column on a wide window (PhoneColumn; owner pick C, 2026-11-16). `sideways`:
 	/// the iPad splash's column, not clipped at its sides (owner, 2026-11-21).
@@ -166,5 +221,11 @@ extension View {
 	/// RootFlowView's tab shell keeps the frame's clip while the iPad splash bleeds (SplashBleedGuard; owner, 2026-11-21).
 	func splashBleedGuard() -> some View {
 		modifier(SplashBleedGuard())
+	}
+
+	/// A RootFlowView page arriving from the iPad splash covers the navy beside its column while the splash bleeds and
+	/// fades in as one layer, so the glass ball fades evenly across the column's edge (SplashSideGround; D18, 2026-11-21).
+	func splashSideGround() -> some View {
+		modifier(SplashSideGround())
 	}
 }

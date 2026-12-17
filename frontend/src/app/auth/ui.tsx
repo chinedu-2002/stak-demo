@@ -52,7 +52,8 @@ export const AUTH_INK = {
 /**
  * The auth frames clip their form (Figma's "Form" frame: the button glow stops at its 440 edges) and their foot rows.
  * A control's keyboard ring (the app's 2px #69b3ca, 2px out) would be cut there, so while one shows it the clip
- * reaches the ring's 4px further; the unfocused page keeps Figma's clip.
+ * reaches the ring's 4px further; the unfocused page keeps Figma's clip (Sign in's bottom edge aside: AuthLayout's
+ * glowFadesBelow).
  */
 const RING_ROOM = "has-[:focus-visible]:[overflow-clip-margin:4px]";
 
@@ -459,6 +460,7 @@ export function AuthLayout({
 	backSearch,
 	backTransition,
 	onBack,
+	glowFadesBelow = false,
 	children,
 }: {
 	formTop: number;
@@ -466,6 +468,16 @@ export function AuthLayout({
 	backSearch?: Record<string, unknown>;
 	backTransition?: ViewTransition | false;
 	onBack?: () => void;
+	/**
+	 * The form column clips like Figma's "Form" frame: the button's glow stops at its 440 edges and at the column's
+	 * bottom, so where a foot row ends the column just under the button the glow stops in a straight line under that
+	 * row. `glowFadesBelow` gives the clip 32 px of room under the last row, taken back by an equal negative margin
+	 * (nothing moves; below 1024 it is the page's own 32 px end), and the glow fades out inside it, about 22 px under
+	 * the row. The column stays `overflow: clip` on both axes: Chrome applies RING_ROOM's clip margin only then (with
+	 * the bottom left open instead, the keyboard rings of the controls on the column's edges lost their sides).
+	 * Sign in only: the owner, 2026-12-16, on its "New to STAK? Create account" row: "it looks cut".
+	 */
+	glowFadesBelow?: boolean;
 	children: ReactNode;
 }) {
 	// the app's catalog chunk starts downloading while the person signs in, so /home is ready when they land
@@ -524,7 +536,7 @@ export function AuthLayout({
 				{/* `--auth-form-top` is read below 1024 only (responsive.css: the form's place in the reflowed page) */}
 				<div data-auth-band="" className="absolute left-0 h-[1024px] w-full" style={{ top: BAND, "--auth-form-top": `${formTop}px` } as CSSProperties}>
 					<div data-auth-form="" className="absolute left-1/2 flex -translate-x-1/2 items-center p-[10px]" style={{ top: formTop }}>
-						<div className={cn("flex w-[440px] flex-col items-center justify-center gap-[26px] overflow-clip", RING_ROOM)}>{children}</div>
+						<div className={cn("flex w-[440px] flex-col items-center justify-center gap-[26px] overflow-clip", glowFadesBelow && "-mb-[32px] pb-[32px]", RING_ROOM)}>{children}</div>
 					</div>
 				</div>
 			</div>

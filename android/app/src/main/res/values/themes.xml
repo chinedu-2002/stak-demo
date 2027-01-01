@@ -12,5 +12,8 @@
              (PreSplashView). Android 12+ ignores this flag for launcher taps; values-v31 uses a
              translucent window instead. -->
         <item name="android:windowDisablePreview">true</item>
+        <!-- Below Android 9 androidx.biometric shows its own fingerprint dialog, an AppCompat alert: it gets AppCompat's dark dialog theme and error colour, or STAK crashed at the lock (owner, 2026-12-17: "Fix the Android 8 crash"). -->
+        <item name="alertDialogTheme">@style/Theme.AppCompat.Dialog.Alert</item>
+        <item name="colorError">?android:attr/colorError</item>
     </style>
 </resources>

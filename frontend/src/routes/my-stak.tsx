@@ -61,17 +61,17 @@ function WatchRow({ brand, onRemove, onClick }: {
 
 			{/* Name + meta */}
 			<div className="ml-[11px] min-w-0 flex-1">
-				<div className="flex items-center justify-between">
-					<p className="text-[14px] font-semibold leading-none dark:text-slate-300 text-slate-600">{brand.name}</p>
+				<div className="flex flex-wrap items-center justify-between gap-x-[12px] gap-y-[6px]">
+					<p className="min-w-0 break-words text-[14px] font-semibold leading-snug dark:text-slate-300 text-slate-600">{brand.name}</p>
 					{quote ? (
-						<p className={`mr-[25px] text-[13px] font-semibold ${up ? "text-emerald-400" : "text-rose-400"}`}>
+						<p className={`shrink-0 text-[13px] font-semibold ${up ? "text-emerald-400" : "text-rose-400"}`}>
 							{up ? "+" : ""}{quote.changePercent.toFixed(2)}%
 						</p>
 					) : (
 						<div className="mr-[25px] h-[13px] w-[40px] rounded dark:bg-slate-700/50 bg-slate-200/70 animate-pulse" />
 					)}
 				</div>
-				<div className="mt-[6px] flex items-center gap-[9px] text-[10px] leading-none text-slate-500">
+				<div className="mt-[6px] flex flex-wrap items-center gap-[9px] text-[10px] leading-snug text-slate-500">
 					<span>{categoryMeta}</span>
 					{quote && (
 						<>
@@ -107,7 +107,7 @@ function StakWatchList({ brands, onRemove, onClick }: {
 	return (
 		<div className="relative overflow-hidden rounded-[12px] border border-blue-500/70 bg-surface-1 shadow-[0_0_0_1px_rgba(168,85,247,.35),0_18px_55px_rgba(0,0,0,.55)]">
 			<div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(circle at 95% 0%, rgba(168,85,247,.16), transparent 34%), radial-gradient(circle at 0% 100%, rgba(59,130,246,.14), transparent 34%)" }} />
-			<div className="relative z-10 px-[13px] py-[11px] space-y-[4px]">
+			<div className="relative z-10 grid grid-cols-1 gap-x-[16px] gap-y-[4px] px-[13px] py-[11px] lg:grid-cols-2 2xl:grid-cols-3">
 				{visible.map((brand) => (
 					<WatchRow
 						key={brand.id}
@@ -698,23 +698,23 @@ function MyStakPage() {
 	const brandDetailOverlay = selectedBrand && createPortal(
 		<div className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-background">
 			{/* Scrollable body */}
-			<div className="flex-1 overflow-y-auto pb-[env(safe-area-inset-bottom,20px)] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+			<div className="mx-auto min-h-0 w-full max-w-5xl flex-1 overflow-y-auto pb-[env(safe-area-inset-bottom,20px)] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
 
 				{/* Header */}
 				<header className="flex items-center px-[20px] pt-[8px] pb-[14px]">
-					<div className="flex items-center gap-[12px]">
+					<div className="flex min-w-0 items-center gap-[12px]">
 						<button
 							type="button"
 							onClick={handleCloseDetail}
-							className="grid h-[36px] w-[36px] place-items-center rounded-full bg-foreground/[0.07] text-foreground/80 active:bg-foreground/[0.12] transition-colors"
+							className="grid h-[36px] w-[36px] shrink-0 place-items-center rounded-full bg-foreground/[0.07] text-foreground/80 active:bg-foreground/[0.12] transition-colors"
 						>
 							<ChevronLeft size={22} />
 						</button>
 						<div className="grid h-[50px] w-[50px] shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-[0_8px_24px_rgba(0,0,0,.35)] ring-2 ring-white/15">
 							<BrandLogo brand={selectedBrand} className="w-[38px] h-[38px] rounded-full" />
 						</div>
-						<div>
-							<h1 className="text-[21px] font-bold leading-none tracking-[-0.03em]">{selectedBrand.name}</h1>
+						<div className="min-w-0">
+							<h1 className="break-words text-[21px] font-bold leading-snug tracking-[-0.03em]">{selectedBrand.name}</h1>
 							{stockData?.quote ? (
 								<p className="mt-[6px] text-[12px] font-medium dark:text-slate-400 text-slate-500">
 									Today:{" "}
@@ -1130,9 +1130,9 @@ function MyStakPage() {
 						<ChevronRight size={18} className={`shrink-0 transition-transform text-foreground/40 ${compareOpen ? "rotate-90" : ""}`} />
 					</button>
 					{compareOpen && <div className="px-[16px] pb-[14px]">
-						<div className="overflow-hidden rounded-[9px] border border-foreground/10 bg-surface-1/70">
+						<div role="region" aria-label="Company comparison" tabIndex={0} className="overflow-x-auto overscroll-x-contain rounded-[9px] border border-foreground/10 bg-surface-1/70">
 							{/* Company header row */}
-							<div className="grid border-b border-foreground/10" style={{ gridTemplateColumns: "1.15fr 0.85fr 0.85fr 0.85fr" }}>
+							<div className="grid min-w-[480px] border-b border-foreground/10" style={{ gridTemplateColumns: "1.15fr 0.85fr 0.85fr 0.85fr" }}>
 								<div className="border-r border-foreground/10" />
 								{/* Selected brand — locked */}
 								<div className="border-r border-foreground/10 py-[8px] text-center">
@@ -1176,7 +1176,7 @@ function MyStakPage() {
 							{(["peRatio", "revenueGrowth", "profitMargin", "marketCap"] as const).map((key, i, arr) => (
 								<div
 									key={key}
-									className={`grid text-[13px] ${i < arr.length - 1 ? "border-b border-foreground/10" : ""}`}
+									className={`grid min-w-[480px] text-[13px] ${i < arr.length - 1 ? "border-b border-foreground/10" : ""}`}
 									style={{ gridTemplateColumns: "1.15fr 0.85fr 0.85fr 0.85fr" }}
 								>
 									<div className="border-r border-foreground/10 px-[7px] py-[5px] font-semibold dark:text-slate-300 text-slate-600">
@@ -1286,9 +1286,9 @@ function MyStakPage() {
 
 
 	return (
-		<div className="min-h-full bg-background text-foreground">
+		<div className="app-page min-h-full bg-background text-foreground">
 			{/* Dashboard header */}
-			<div className="relative overflow-hidden px-[22px] pt-[18px] pb-[22px] bg-background">
+			<div className="relative overflow-hidden pt-[18px] pb-[22px] bg-background">
 
 
 				<div className="relative z-10">
@@ -1299,7 +1299,7 @@ function MyStakPage() {
 						</div>
 					</div>
 
-					<div className="mt-[22px] grid grid-cols-4 gap-[10px]">
+					<div className="mt-[22px] grid grid-cols-2 gap-[10px] min-[400px]:grid-cols-4">
 						<StatCard
 							icon={<Bookmark size={20} />}
 							iconColor="blue"
@@ -1334,10 +1334,10 @@ function MyStakPage() {
 			<button
 				type="button"
 				onClick={() => window.dispatchEvent(new CustomEvent("open-brief", { detail: { source: "mystak" } }))}
-				className="w-full px-[18px] pt-[18px] pb-[4px] text-left"
+				className="w-full pt-[18px] pb-[4px] text-left"
 			>
 				<div className="rounded-[16px] border border-white/[0.08] bg-surface-1 px-[16px] py-[16px] shadow-[0_18px_50px_rgba(0,0,0,.45)]">
-					<div className="flex items-center justify-between">
+					<div className="flex flex-wrap items-center justify-between gap-[12px]">
 						<div className="flex items-center gap-[12px]">
 							<FileText size={21} className="text-blue-400" strokeWidth={2.1} />
 							<h2 className="text-[15px] font-medium text-foreground/85">Daily Brief</h2>
@@ -1353,8 +1353,8 @@ function MyStakPage() {
 						const topThemeLabel = topCategory.title + " " + topCategory.subtitle;
 						const moverUp = (topMover?.changePercent ?? 0) >= 0;
 						return (
-							<div className="mt-[20px] flex items-center">
-								<div className="flex flex-1 items-center gap-[13px]">
+							<div className="mt-[20px] flex flex-col items-start gap-[16px] sm:flex-row sm:items-center sm:gap-0">
+								<div className="flex min-w-0 flex-1 items-center gap-[13px]">
 									<div className={`grid h-[40px] w-[40px] shrink-0 place-items-center rounded-full border ${spyUp ? "border-emerald-500/55 bg-emerald-500/10 text-emerald-400 shadow-[0_0_24px_rgba(16,185,129,.12)]" : "border-rose-500/55 bg-rose-500/10 text-rose-400 shadow-[0_0_24px_rgba(244,63,94,.12)]"}`}>
 										<TrendingUp size={21} strokeWidth={2.1} />
 									</div>
@@ -1369,8 +1369,8 @@ function MyStakPage() {
 										<p className="mt-[4px] text-[11px] text-slate-500 line-clamp-1">{briefSubtitle}</p>
 									</div>
 								</div>
-								<div className="mx-[18px] h-[39px] w-px bg-foreground/[0.08]" />
-								<div className="w-[150px] space-y-[8px] text-[11px]">
+								<div className="mx-[18px] hidden h-[39px] w-px bg-foreground/[0.08] sm:block" />
+								<div className="w-full space-y-[8px] text-[11px] sm:w-[150px] sm:shrink-0">
 									<div className="flex items-center justify-between gap-2">
 										<span className="text-slate-500">Top Theme</span>
 										<span className="text-blue-400">{topThemeLabel}</span>
@@ -1395,7 +1395,7 @@ function MyStakPage() {
 			{accountLoading || allBrandsList === undefined ? (
 				/* Loading skeleton -- also covers the catalog still loading, so a user
 				   with a real Stak doesn't briefly see the "empty" state below */
-				<div className="px-[18px] pt-[18px] pb-6 space-y-[8px]">
+				<div className="pt-[18px] pb-6 space-y-[8px]">
 					{[...Array(4)].map((_, i) => (
 						<div key={i} className="flex items-center gap-[12px] rounded-[9px] px-[5px] py-[8px]">
 							<div className="h-[38px] w-[38px] shrink-0 rounded-full dark:bg-slate-700/50 bg-slate-200/70 animate-pulse" />
@@ -1427,7 +1427,7 @@ function MyStakPage() {
 				</div>
 			) : (
 				/* Stock list */
-				<div className="px-[18px] pt-[18px] pb-6">
+				<div className="pt-[18px] pb-6">
 					<StakWatchList
 						brands={swipedBrands}
 						onRemove={handleRemoveFromStak}

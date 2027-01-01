@@ -34,7 +34,9 @@ function Root() {
 	const { resolvedTheme, setTheme, reapplyTheme } = useTheme();
 	const location = useLocation();
 	const navigate = useNavigate();
-	const isAuthPage = ["/welcome", "/login", "/signup", "/forgot-password", "/reset-password", "/onboarding", "/verify-email"].includes(location.pathname);
+	// /delete-account is Google Play's public deletion link (owner, 2026-11-21): it shows signed out, unverified or not
+	// onboarded, standing alone like the other auth pages.
+	const isAuthPage = ["/welcome", "/login", "/signup", "/forgot-password", "/reset-password", "/onboarding", "/verify-email", "/delete-account"].includes(location.pathname);
 	const isSubPage = location.pathname.startsWith("/profile/") || location.pathname.startsWith("/brand/");
 	const [searchOpen, setSearchOpen] = useState(false);
 	const [briefOpen, setBriefOpen] = useState(false);
@@ -216,9 +218,9 @@ function Root() {
 	}
 
 	return (
-		<div className="fixed inset-0 flex flex-col bg-background">
+		<div className="fixed inset-0 flex min-h-0 min-w-0 flex-col bg-background">
 
-			<div ref={scrollRef} data-scroll-root className={`flex-1 overflow-y-auto overscroll-y-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${isAuthPage ? "" : "pb-[calc(4rem+env(safe-area-inset-bottom))]"}`}>
+			<div ref={scrollRef} data-scroll-root className={`min-h-0 min-w-0 flex-1 overflow-x-clip overflow-y-auto overscroll-y-contain [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${isAuthPage ? "" : "pt-[env(safe-area-inset-top)] pb-[calc(4.5rem+env(safe-area-inset-bottom))]"}`}>
 				<PullToRefresh scrollRef={scrollRef} onRefresh={() => {
 						queryClient.invalidateQueries();
 						setRefreshKey((k) => k + 1);

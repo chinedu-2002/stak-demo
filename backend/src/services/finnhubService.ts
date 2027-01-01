@@ -382,3 +382,124 @@ export async function searchNewsArticles(query: string): Promise<FinnhubArticle[
 	await cacheSet(cacheKey, result, NEWS_CACHE_TTL_MS);
 	return result;
 }
+
+// ── Quotes (League fills and valuations) ─────────────────────────────────────
+// Real prices only: no key, a provider error or a zero price returns null, never a guess.
+
+// Same non-US -> US ADR mapping as routes/stock.ts TICKER_MAP, so a League fill prices
+// the same instrument the stock page shows.
+const QUOTE_SYMBOL_MAP: Record<string, string> = {
+	"OR.PA": "LRLCY",
+	OR: "LRLCY",
+	"MC.PA": "LVMUY",
+};
+
+export function resolveQuoteSymbol(symbol: string): string {
+	const upper = symbol.toUpperCase();
+	return QUOTE_SYMBOL_MAP[upper] ?? upper;
+}
+
+export interface Quote {
+	/** The symbol that was asked for. */
+	symbol: string;
+	/** Finnhub `c`. */
+	price: number;
+	change: number | null;
+	changePct: number | null;
+	prevClose: number | null;
+	/** Finnhub `t` (time of the last trade), epoch ms. */
+	tradeTime: number | null;
+	/** When this backend fetched it, epoch ms. */
+	fetchedAt: number;
+	source: "finnhub";
+}
+
+const QUOTE_CACHE_TTL_MS = 60 * 1000;
+const quoteInFlight = new Map<string, Promise<Quote | null>>();
+
+const finiteOrNull = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+/**
+ * Finnhub /quote with key rotation, in-flight de-duplication and a 60 s cache.
+ * `maxAgeMs` bounds how old a cached quote may be (League fills ask for 15 s).
+ */
+export async function getQuote(symbol: string, opts: { maxAgeMs?: number } = {}): Promise<Quote | null> {
+	const maxAgeMs = opts.maxAgeMs ?? QUOTE_CACHE_TTL_MS;
+	const resolved = resolveQuoteSymbol(symbol);
+	const cacheKey = `quote:svc:${resolved}`;
+	const cached = await cacheGet<Quote>(cacheKey);
+	if (cached && Date.now() - cached.fetchedAt <= maxAgeMs) return { ...cached, symbol };
+
+	let pending = quoteInFlight.get(resolved);
+	if (!pending) {
+		pending = (async (): Promise<Quote | null> => {
+			if (getFinnhubKeys().length === 0) return null;
+			try {
+				const res = await finnhubFetch((key) => `${FINNHUB_BASE}/quote?symbol=${encodeURIComponent(resolved)}&token=${key}`);
+				if (!res || !res.ok) return null;
+				const raw = (await res.json()) as Record<string, unknown>;
+				const price = finiteOrNull(raw.c);
+				if (price === null || price <= 0) return null; // Finnhub answers c:0 for unknown symbols
+				const t = finiteOrNull(raw.t);
+				const pc = finiteOrNull(raw.pc);
+				const quote: Quote = {
+					symbol: resolved,
+					price,
+					change: finiteOrNull(raw.d),
+					changePct: finiteOrNull(raw.dp),
+					prevClose: pc !== null && pc > 0 ? pc : null,
+					tradeTime: t !== null && t > 0 ? t * 1000 : null,
+					fetchedAt: Date.now(),
+					source: "finnhub",
+				};
+				await cacheSet(cacheKey, quote, QUOTE_CACHE_TTL_MS);
+				return quote;
+			} catch (error) {
+				console.warn(`Finnhub quote unavailable for ${resolved}:`, error instanceof Error ? error.message : error);
+				return null;
+			}
+		})();
+		quoteInFlight.set(resolved, pending);
+		pending.finally(() => quoteInFlight.delete(resolved)).catch(() => {});
+	}
+	const quote = await pending;
+	return quote ? { ...quote, symbol } : null;
+}
+
+export interface UsMarketStatus {
+	isOpen: boolean;
+	session: "pre" | "regular" | "post" | null;
+	holiday: string | null;
+	fetchedAt: number;
+}
+
+/**
+ * Finnhub's live US exchange status (catches half days and unscheduled closures),
+ * cached 60 s. Null when unknown (no key, provider error) -- never "closed" by default.
+ */
+export async function getUsMarketStatus(): Promise<UsMarketStatus | null> {
+	const cacheKey = "market-status:us:live";
+	const cached = await cacheGet<UsMarketStatus>(cacheKey);
+	if (cached) return cached;
+	if (getFinnhubKeys().length === 0) return null;
+	try {
+		const res = await finnhubFetch((key) => `${FINNHUB_BASE}/stock/market-status?exchange=US&token=${key}`);
+		if (!res || !res.ok) return null;
+		const data = (await res.json()) as { isOpen?: unknown; session?: unknown; holiday?: unknown };
+		if (typeof data.isOpen !== "boolean") return null;
+		const session = data.session === "regular" ? "regular"
+			: data.session === "pre-market" ? "pre"
+			: data.session === "post-market" ? "post"
+			: null;
+		const status: UsMarketStatus = {
+			isOpen: data.isOpen,
+			session,
+			holiday: typeof data.holiday === "string" && data.holiday ? data.holiday : null,
+			fetchedAt: Date.now(),
+		};
+		await cacheSet(cacheKey, status, 60 * 1000);
+		return status;
+	} catch {
+		return null;
+	}
+}

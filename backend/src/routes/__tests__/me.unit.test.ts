@@ -13,6 +13,8 @@ const sessionSetMock = vi.fn().mockResolvedValue(undefined);
 const collectionMock = vi.fn((name: string) => {
 	if (name === "users") return { doc: docMock };
 	if (name === "sessions") return { doc: vi.fn(() => ({ set: sessionSetMock })) };
+	// The deleted-account check on the writing routes (services/deletedAccounts.ts): no tombstone, an account in use.
+	if (name === "deletedAccounts") return { doc: () => ({ get: async () => ({ exists: false }) }) };
 	throw new Error(`Unexpected collection ${name}`);
 });
 

@@ -1,24 +1,40 @@
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import "@/components/auth-layout.css";
 import { useAuth } from "../context/AuthContext";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { StakLogo } from "@/components/StakLogo";
 
 import { getProfile } from "@/lib/api";
+import { DELETE_ACCOUNT_PATH } from "@/data/deleteAccount";
 
 export const Route = createFileRoute("/login")({
 	component: LoginPage,
+	// The delete-account page's Sign in comes back to it once signed in (finish brief 4, W2); no other address is followed.
+	validateSearch: (search: Record<string, unknown>): { redirect?: typeof DELETE_ACCOUNT_PATH } =>
+		search.redirect === DELETE_ACCOUNT_PATH ? { redirect: DELETE_ACCOUNT_PATH } : {},
 });
 
 function LoginPage() {
 	const { user, loading, onboardingCompleted, signInWithGoogle, signInWithEmail, logout } = useAuth();
 	const navigate = useNavigate();
+	const { redirect } = Route.useSearch();
 	const [signingIn, setSigningIn] = useState(false);
 	const [email, setEmail] = useState("");
 	const [password, setPassword] = useState("");
 	const [showPassword, setShowPassword] = useState(false);
 
 	useEffect(() => {
+		if (!loading && user && redirect) {
+			// Signed in from the delete-account page: straight back to it (it asks an unverified address to verify first).
+			// The forced refresh still finds an account deleted on the server.
+			user.getIdToken(true)
+				.then(() => navigate({ to: redirect, replace: true }))
+				.catch(() => {
+					logout().catch(() => {});
+				});
+			return;
+		}
 		if (!loading && user) {
 			// Block unverified email/password users — redirect them to verify their inbox
 			const isPasswordProvider = user.providerData[0]?.providerId === "password";
@@ -44,7 +60,7 @@ function LoginPage() {
 					logout().catch(() => {});
 				});
 		}
-	}, [user, loading, navigate, logout]);
+	}, [user, loading, navigate, logout, redirect]);
 
 	async function handleEmailSignIn(e: React.FormEvent) {
 		e.preventDefault();
@@ -108,7 +124,7 @@ function LoginPage() {
 	}
 
 	return (
-		<div className="relative flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6 overflow-hidden">
+		<div className="original-auth-screen relative flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6 overflow-hidden">
 			{/* Logo — top left */}
 			<Link to="/welcome" className="absolute top-5 left-6 flex items-center gap-2 hover:opacity-80 transition-opacity z-10">
 				<StakLogo size={28} />
@@ -119,7 +135,7 @@ function LoginPage() {
 				{/* Heading */}
 				<div>
 					<h1 className="text-[26px] font-extrabold text-foreground">Enter your info to sign in</h1>
-					<p className="dark:text-slate-400 text-slate-500 mt-1">Or get started with a new account.</p>
+					<p className="dark:text-slate-400 text-slate-500 mt-1">Continue with your email or Google account.</p>
 				</div>
 
 				{/* Form */}
@@ -214,13 +230,6 @@ function LoginPage() {
 
 				</div>
 
-				{/* Sign Up Link */}
-				<p className="dark:text-slate-400 text-slate-500 text-sm pt-2">
-					Don't have an account yet?{" "}
-					<Link to="/signup" className="text-blue-400 hover:text-blue-300 font-medium">
-						Sign up
-					</Link>
-				</p>
 			</div>
 
 		</div>

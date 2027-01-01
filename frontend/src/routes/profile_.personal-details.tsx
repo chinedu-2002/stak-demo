@@ -109,7 +109,7 @@ function PersonalDetailsPage() {
 				<div className="w-12" />
 			</div>
 
-			<div className="max-w-lg mx-auto px-4 pt-8">
+			<div className="w-full max-w-2xl mx-auto px-[var(--app-gutter,1rem)] pt-8">
 				{/* Avatar */}
 				<div className="flex flex-col items-center mb-8">
 					<div className="relative mb-3">
@@ -124,8 +124,8 @@ function PersonalDetailsPage() {
 							)}
 						</div>
 					</div>
-					<p className="text-lg font-bold">{user.displayName || "STAK User"}</p>
-					<span className="text-xs text-zinc-500 mt-0.5">{user.email}</span>
+					<p className="max-w-full break-words text-center text-lg font-bold">{user.displayName || "STAK User"}</p>
+					<span className="max-w-full break-all text-center text-xs text-zinc-500 mt-0.5">{user.email}</span>
 				</div>
 
 				{/* Account Info */}
@@ -150,7 +150,7 @@ function PersonalDetailsPage() {
 									maxLength={50}
 								/>
 							) : (
-								<p className="text-sm font-medium text-foreground truncate">{user.displayName || "Not set"}</p>
+								<p className="break-words text-sm font-medium text-foreground">{user.displayName || "Not set"}</p>
 							)}
 						</div>
 						{editingName ? (
@@ -176,7 +176,7 @@ function PersonalDetailsPage() {
 						</div>
 						<div className="flex-1 min-w-0">
 							<p className="text-[10px] text-zinc-500 font-medium uppercase tracking-wider mb-0.5">Email</p>
-							<p className="text-sm font-medium text-foreground truncate">{user.email}</p>
+							<p className="break-all text-sm font-medium text-foreground">{user.email}</p>
 						</div>
 						{user.emailVerified && (
 							<span className="text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full shrink-0">Verified</span>
@@ -202,7 +202,7 @@ function PersonalDetailsPage() {
 									maxLength={20}
 								/>
 							) : (
-								<p className="text-sm font-medium text-foreground truncate">{phone || "Not set"}</p>
+								<p className="break-words text-sm font-medium text-foreground">{phone || "Not set"}</p>
 							)}
 						</div>
 						{editingPhone ? (

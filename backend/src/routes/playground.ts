@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { authMiddleware } from "../authMiddleware.js";
+import { rejectDeletedAccount } from "../services/deletedAccounts.js";
 import { cacheGet, cacheSet } from "../lib/cache.js";
 import { getGeminiKeys } from "../services/geminiService.js";
 import { adminDb } from "../firebaseAdmin.js";
@@ -121,7 +122,9 @@ function parseQuestions(raw: string): unknown[] {
 	throw new Error("Response is not an array");
 }
 
-playgroundRouter.post("/generate", authMiddleware, async (req: import("../authMiddleware.js").AuthenticatedRequest, res) => {
+// It writes for the caller (playgroundCache/{uid}_{dayKey} and a per-uid cache entry), so a deleted
+// account's still-valid token gets 401 account_deleted (services/deletedAccounts.ts; finish brief 4, B9).
+playgroundRouter.post("/generate", authMiddleware, rejectDeletedAccount, async (req: import("../authMiddleware.js").AuthenticatedRequest, res) => {
 	const uid = req.user!.uid;
 	const rawDayKey = String(req.body?.dayKey ?? getEasternDateKey());
 	const rawTier = Number(req.body?.tier ?? 0);

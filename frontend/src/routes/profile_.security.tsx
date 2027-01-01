@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useAuth } from "../context/AuthContext";
 import { useState, useRef } from "react";
 import { toast } from "sonner";
@@ -9,7 +9,7 @@ import {
 	sendPasswordResetEmail,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
-import { ChevronLeft, Lock, Shield, Eye, EyeOff, KeyRound, Mail } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock, Shield, Eye, EyeOff, KeyRound, Mail, Trash2 } from "lucide-react";
 
 export const Route = createFileRoute("/profile_/security")({
 	component: SecurityPage,
@@ -108,7 +108,7 @@ function SecurityPage() {
 				<div className="w-12" />
 			</div>
 
-			<div className="max-w-lg mx-auto px-4 pt-8">
+			<div className="w-full max-w-2xl mx-auto px-[var(--app-gutter,1rem)] pt-8">
 
 				{/* Sign-in Method */}
 				<p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2 px-1">Sign-in Method</p>
@@ -218,12 +218,24 @@ function SecurityPage() {
 					<button
 						type="button"
 						onClick={handleSendReset}
-						className="mt-4 w-full flex items-center justify-center gap-2 text-xs text-zinc-500 hover:dark:text-zinc-300 text-zinc-700 transition-colors py-2"
+						className="mt-4 w-full flex flex-wrap items-center justify-center gap-2 break-all text-xs text-zinc-500 hover:dark:text-zinc-300 text-zinc-700 transition-colors py-2"
 					>
 						<Mail className="w-3.5 h-3.5" />
 						Forgot password? Send reset email to {user.email}
 					</button>
 				)}
+
+				{/* Account: the website's account deletion page (owner, 2026-11-21; Google Play's deletion link) */}
+				<p className="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-2 px-1 mt-6">Account</p>
+				<div className="rounded-xl bg-white/80 dark:bg-surface-1/80 backdrop-blur border border-zinc-200 dark:border-slate-700/30">
+					<Link to="/delete-account" className="flex items-center gap-3 px-4 py-3.5 rounded-xl hover:bg-foreground/[0.03] transition-colors">
+						<div className="w-8 h-8 rounded-lg bg-red-500/15 flex items-center justify-center shrink-0">
+							<Trash2 className="w-4 h-4 text-red-400" />
+						</div>
+						<span className="flex-1 min-w-0 text-sm font-medium text-red-500 dark:text-red-400">Delete account</span>
+						<ChevronRight className="w-4 h-4 text-zinc-500 shrink-0" />
+					</Link>
+				</div>
 			</div>
 		</div>
 	);

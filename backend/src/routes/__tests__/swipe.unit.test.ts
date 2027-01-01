@@ -9,6 +9,8 @@ const docMock = vi.fn(() => ({}));
 const collectionMock = vi.fn((name: string) => {
 	if (name === "users") return { doc: docMock };
 	if (name === "swipes") return { add: addMock };
+	// The deleted-account check on the two POSTs (services/deletedAccounts.ts): no tombstone, an account in use.
+	if (name === "deletedAccounts") return { doc: () => ({ get: async () => ({ exists: false }) }) };
 	throw new Error(`Unexpected collection ${name}`);
 });
 

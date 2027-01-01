@@ -101,7 +101,7 @@ function HelpSupportPage() {
 				<div className="w-12" />
 			</div>
 
-			<div className="max-w-lg mx-auto px-4 pt-8">
+			<div className="w-full max-w-2xl mx-auto px-[var(--app-gutter,1rem)] pt-8">
 
 				{/* Intro */}
 				<div className="flex flex-col items-center text-center mb-8">

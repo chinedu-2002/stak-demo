@@ -4,6 +4,40 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+	--app-content-max: 80rem;
+	--app-gutter: clamp(1rem, 2.5vw, 3rem);
+}
+
+/* Keep overview grids useful on large monitors while preserving readable detail columns. */
+@media (min-width: 1920px) {
+	:root { --app-content-max: 96rem; }
+}
+@media (min-width: 2560px) {
+	:root { --app-content-max: 112rem; }
+}
+
+.app-page {
+	width: 100%;
+	max-width: var(--app-content-max);
+	min-width: 0;
+	margin-inline: auto;
+	padding-left: max(var(--app-gutter), env(safe-area-inset-left, 0px));
+	padding-right: max(var(--app-gutter), env(safe-area-inset-right, 0px));
+}
+
+.discovery-stack {
+	width: 100%;
+	max-width: clamp(28rem, 30vw, 42rem);
+	min-width: 0;
+	margin-inline: auto;
+}
+
+/* A landscape phone scrolls its cards instead of shrinking their text to fit its height. */
+.discovery-card-placeholder {
+	height: clamp(460px, calc(100dvh - 200px), 650px);
+}
+
 body {
 	@apply m-0;
 	font-family:
@@ -174,6 +208,7 @@ input::-webkit-credentials-auto-fill-button {
 	}
 	html, body, #app {
 		height: 100%;
+		min-width: 0;
 		overflow: hidden;
 	}
 	body {

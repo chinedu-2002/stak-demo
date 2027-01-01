@@ -3,11 +3,19 @@ import { adminDb, adminAuth } from "../firebaseAdmin.js";
 import { authMiddleware, type AuthenticatedRequest } from "../authMiddleware.js";
 import { checkAndIncrementSwipeLimit } from "../services/swipeLimitService.js";
 import { getEasternDateKey } from "@stak/shared";
+import rateLimit from "express-rate-limit";
+import { AccountDeletionError, deleteAccount, errorCode } from "../services/accountDeletion.js";
+import { markAccountDeleted, rejectDeletedAccount } from "../services/deletedAccounts.js";
 
 export const meRouter = Router();
 
+// Every route here that writes for the caller (GET / included: it creates users/{uid} and logs a
+// session) runs rejectDeletedAccount after authMiddleware, so a deleted account's still-valid token
+// gets 401 account_deleted and writes nothing (services/deletedAccounts.ts; finish brief 4, B9).
+// DELETE / is not checked, so it can always run again; the read-only GETs are not either.
+
 // GET /api/me — get user profile (requires auth)
-meRouter.get("/", authMiddleware, async (req: AuthenticatedRequest, res) => {
+meRouter.get("/", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 
@@ -55,7 +63,7 @@ meRouter.get("/", authMiddleware, async (req: AuthenticatedRequest, res) => {
 });
 
 // PUT /api/me — update user profile (requires auth)
-meRouter.put("/", authMiddleware, async (req: AuthenticatedRequest, res) => {
+meRouter.put("/", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 		const { displayName, phone, preferences, onboardingCompleted } = req.body;
@@ -102,6 +110,43 @@ meRouter.put("/", authMiddleware, async (req: AuthenticatedRequest, res) => {
 	}
 });
 
+// DELETE /api/me — delete the caller's whole account (design.md 9.10, owner decision O9):
+// their league data, then users/{uid}, then the Firebase Auth user
+// (services/accountDeletion.ts). 204 with no body; safe to send again, and a retry after a
+// failure finishes what the failed call left. Limited like the league's other signed-in
+// writes, 10 a minute per player, on top of the authLimiter every /api/me route has.
+// Before any of it, the tombstone deletedAccounts/{uid} (finish brief 4, B9): from then on every
+// route that writes for the caller answers 401 account_deleted, also while a later step fails and
+// until a repeat finishes; a repeat keeps the first tombstone and runs every step again.
+const deleteAccountLimiter = rateLimit({
+	windowMs: 60 * 1000,
+	max: 10,
+	standardHeaders: true,
+	legacyHeaders: false,
+	message: { error: "Too many requests, please try again later." },
+	keyGenerator: (req) => `uid:${(req as AuthenticatedRequest).user?.uid ?? "anonymous"}`,
+});
+
+meRouter.delete("/", authMiddleware, deleteAccountLimiter, async (req: AuthenticatedRequest, res) => {
+	try {
+		await markAccountDeleted(req.user!.uid);
+	} catch (error) {
+		// Nothing is deleted without the tombstone: the account stays as it was, and a retry starts over.
+		console.error(`[Account] DELETE /api/me failed: Account deletion stopped at the tombstone step (${errorCode(error)})`);
+		res.status(500).json({ error: "Failed to delete account", code: "internal" });
+		return;
+	}
+	try {
+		await deleteAccount(req.user!.uid);
+		res.status(204).end();
+	} catch (error) {
+		// No personal data in the log: the failed step and the error's code, never its message.
+		const detail = error instanceof AccountDeletionError ? error.message : `unexpected error (${errorCode(error)})`;
+		console.error(`[Account] DELETE /api/me failed: ${detail}`);
+		res.status(500).json({ error: "Failed to delete account", code: "internal" });
+	}
+});
+
 // GET /api/me/stak — get user's saved brand IDs (requires auth)
 meRouter.get("/stak", authMiddleware, async (req: AuthenticatedRequest, res) => {
 	try {
@@ -117,7 +162,7 @@ meRouter.get("/stak", authMiddleware, async (req: AuthenticatedRequest, res) => 
 });
 
 // PUT /api/me/stak — save user's brand IDs (requires auth)
-meRouter.put("/stak", authMiddleware, async (req: AuthenticatedRequest, res) => {
+meRouter.put("/stak", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 		const { brandIds } = req.body;
@@ -154,7 +199,7 @@ meRouter.get("/passed", authMiddleware, async (req: AuthenticatedRequest, res) =
 });
 
 // PUT /api/me/passed — save passed brands with timestamps
-meRouter.put("/passed", authMiddleware, async (req: AuthenticatedRequest, res) => {
+meRouter.put("/passed", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 		const { entries } = req.body;
@@ -196,7 +241,7 @@ meRouter.get("/intel-state", authMiddleware, async (req: AuthenticatedRequest, r
 });
 
 // PUT /api/me/intel-state — save intel card queue, last shown date, and read card IDs
-meRouter.put("/intel-state", authMiddleware, async (req: AuthenticatedRequest, res) => {
+meRouter.put("/intel-state", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 		const { lastDate, queue, readIds } = req.body;
@@ -237,7 +282,7 @@ meRouter.get("/daily-swipes", authMiddleware, async (req: AuthenticatedRequest, 
 // swipe-gesture path, which merges the same check into its own per-swipe request
 // instead of calling this — avoids a second concurrent transaction on the same doc).
 // Replaces a previous PUT here that let the client set an arbitrary count directly.
-meRouter.post("/swipes/increment", authMiddleware, async (req: AuthenticatedRequest, res) => {
+meRouter.post("/swipes/increment", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 		const result = await checkAndIncrementSwipeLimit(uid, req.body?.todayKey);
@@ -264,7 +309,7 @@ meRouter.get("/deck-order", authMiddleware, async (req: AuthenticatedRequest, re
 });
 
 // PUT /api/me/deck-order — save swipe deck order
-meRouter.put("/deck-order", authMiddleware, async (req: AuthenticatedRequest, res) => {
+meRouter.put("/deck-order", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 		const { order } = req.body;

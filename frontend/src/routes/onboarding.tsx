@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import "@/components/auth-layout.css";
 import { useState, useRef, useEffect, useMemo, type MouseEvent, type TouchEvent } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useAccount } from "@/context/AccountContext";
@@ -200,7 +201,7 @@ function OnboardingPage() {
 	];
 
 	return (
-		<div className="relative flex flex-col items-center justify-start min-h-screen bg-[#0f1629] px-6 overflow-hidden">
+		<div className="original-onboarding relative flex flex-col items-center justify-start min-h-screen bg-[#0f1629] px-6 overflow-hidden">
 			{/* Progress dots */}
 			{step < 5 && (
 				<div className="absolute top-8 left-1/2 -translate-x-1/2 flex gap-2">

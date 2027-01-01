@@ -11,6 +11,7 @@ import {
 import { getISOWeek } from "../services/streakService.js";
 import { getFinnhubKeys } from "../services/finnhubService.js";
 import { getGeminiKeys } from "../services/geminiService.js";
+import { rejectDeletedAccount } from "../services/deletedAccounts.js";
 
 export const dailyBriefRouter = Router();
 
@@ -913,7 +914,9 @@ Tone: confident, conversational, no financial advice, no disclaimers.`;
 }
 
 // GET /api/daily-brief/generated-lesson
-dailyBriefRouter.get("/generated-lesson", authMiddleware, async (req: AuthenticatedRequest, res) => {
+// It writes a per-uid cache entry (and spends Gemini calls) for the caller, so a deleted account's
+// still-valid token gets 401 account_deleted (services/deletedAccounts.ts; finish brief 4, B9).
+dailyBriefRouter.get("/generated-lesson", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 		const userSnap = await adminDb.collection("users").doc(uid).get();
@@ -976,7 +979,10 @@ const SESSION_PRIMARY_DECKS: Record<Mood, Record<Session, DeckDef>> = {
 };
 
 // GET /api/daily-brief
-dailyBriefRouter.get("/", authMiddleware, async (req: AuthenticatedRequest, res) => {
+// It writes a per-uid cache entry (the personal impact text) for the caller, so a deleted account's
+// still-valid token gets 401 account_deleted (services/deletedAccounts.ts; finish brief 4, B9).
+// GET /featured-lesson above is the same for everyone and writes nothing of the caller's: not checked.
+dailyBriefRouter.get("/", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const uid = req.user!.uid;
 

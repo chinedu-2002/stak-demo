@@ -59,7 +59,7 @@ function NewsCard({ article }: Readonly<{ article: NewsArticle }>) {
 			href={article.url}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="block bg-white dark:bg-surface-1/50 border border-zinc-200 dark:dark:border-slate-700/50 border-slate-200 rounded-2xl p-5 shadow-sm dark:shadow-none hover:border-orange-400/50 dark:hover:border-orange-500/40 transition-all group"
+			className="block min-w-0 bg-white dark:bg-surface-1/50 border border-zinc-200 dark:dark:border-slate-700/50 border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm dark:shadow-none hover:border-orange-400/50 dark:hover:border-orange-500/40 transition-all group [overflow-wrap:anywhere]"
 		>
 			{article.image && (
 				<div className="w-full h-40 rounded-xl overflow-hidden mb-4 bg-zinc-100 dark:bg-slate-800">
@@ -74,8 +74,8 @@ function NewsCard({ article }: Readonly<{ article: NewsArticle }>) {
 				</div>
 			)}
 
-			<div className="flex items-center justify-between mb-3">
-				<div className="flex items-center gap-2">
+			<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-3">
+				<div className="flex min-w-0 flex-wrap items-center gap-2">
 						<span className="px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide bg-blue-500/15 text-blue-400 uppercase">
 						{article.type}
 					</span>
@@ -190,7 +190,7 @@ function FeedPage() {
 	return (
 		<div className="min-h-full bg-background">
 			<MarketBar />
-			<div className="max-w-2xl mx-auto px-4 pt-4 pb-24">
+			<div className="app-page pt-4 pb-24">
 				{/* Header */}
 				<div className="mb-4">
 					<h1 className="text-[22px] font-extrabold text-foreground">Market News</h1>
@@ -233,7 +233,7 @@ function FeedPage() {
 				{/* ── SEARCH RESULTS ── */}
 				{isSearching && (
 					<>
-						<div className="mb-4 flex items-center justify-between">
+						<div className="mb-4 flex flex-wrap items-center justify-between gap-3 [overflow-wrap:anywhere]">
 							<p className="text-sm font-semibold text-zinc-700 dark:dark:text-zinc-300 text-zinc-700">
 								Results for <span className="text-orange-500">"{activeQuery}"</span>
 							</p>
@@ -247,7 +247,7 @@ function FeedPage() {
 						</div>
 
 						{searchLoading && (
-							<div className="space-y-4">
+							<div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
 								{Array.from({ length: 3 }).map((_, i) => <SkeletonCard key={i} />)}
 							</div>
 						)}
@@ -272,7 +272,7 @@ function FeedPage() {
 										</p>
 									</div>
 								) : (
-									<div className="space-y-4">
+									<div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
 										{(searchData?.articles ?? []).map((article, i) => (
 											<NewsCard key={`${article.datetime}-${i}`} article={article} />
 										))}
@@ -287,7 +287,7 @@ function FeedPage() {
 				{!isSearching && (
 					<>
 						{isLoading && (
-							<div className="space-y-4">
+							<div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
 								{Array.from({ length: PAGE_SIZE }).map((_, i) => <SkeletonCard key={i} />)}
 							</div>
 						)}
@@ -312,7 +312,7 @@ function FeedPage() {
 										<p className="text-zinc-500 dark:dark:text-zinc-400 text-zinc-600">No news available right now.</p>
 									</div>
 								) : (
-									<div className="space-y-4">
+									<div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
 										{visibleArticles.map((article, i) => (
 											<NewsCard key={`${article.datetime}-${i}`} article={article} />
 										))}

@@ -30,13 +30,35 @@ describe("BottomNav", () => {
 		} as any);
 	});
 
-	it("renders all five nav items: Discover, My STAK, News, Playground, Profile", () => {
+	it("renders all six nav items: Discover, My STAK, News, Playground, League, Profile", () => {
 		render(<BottomNav />);
 		expect(screen.getByText("Discover")).toBeInTheDocument();
 		expect(screen.getByText("My STAK")).toBeInTheDocument();
 		expect(screen.getByText("News")).toBeInTheDocument();
 		expect(screen.getByText("Playground")).toBeInTheDocument();
+		expect(screen.getByText("League")).toBeInTheDocument();
 		expect(screen.getByText("Profile")).toBeInTheDocument();
+	});
+
+	it("puts League (/league) between Playground and Profile, in a six-column grid (owner, 2026-11-21)", () => {
+		render(<BottomNav />);
+		const links = screen.getAllByRole("link");
+		expect(links.map((a) => a.getAttribute("href"))).toEqual(["/", "/my-stak", "/feed", "/playground", "/league", "/profile"]);
+		expect(links[0].parentElement?.className).toContain("grid-cols-6");
+	});
+
+	it("shows League as active, with its tinted icon background, on /league and the League's own pages", () => {
+		for (const pathname of ["/league", "/league/lineup"]) {
+			mockedUseRouterState.mockReturnValue({ location: { pathname } } as any);
+			const { unmount } = render(<BottomNav />);
+			const league = screen.getByText("League").closest("a")!;
+			expect(league.className).toContain("text-yellow-500");
+			expect(league.getAttribute("aria-current")).toBe("page");
+			expect(league.querySelector("div")?.className).toContain("bg-yellow-500/10");
+			// only one tab is the current page
+			expect(screen.getByText("Playground").closest("a")!.getAttribute("aria-current")).toBeNull();
+			unmount();
+		}
 	});
 
 	it("renders My STAK as a Link to /my-stak", () => {

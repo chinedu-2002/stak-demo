@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Compass, Layers, Newspaper, Gamepad2, UserCircle } from "lucide-react";
+import { Compass, Layers, Newspaper, Gamepad2, Trophy, UserCircle } from "lucide-react";
 import { useAccount } from "@/context/AccountContext";
 
 
@@ -36,6 +36,15 @@ const NAV_ITEMS = [
 		activeBg: "bg-pink-500/10",
 		dotColor: "bg-pink-500 dark:bg-pink-400",
 	},
+	// The League tab (owner, 2026-11-21): the live competition the apps' Simulate ranks, in the League page's own gold.
+	{
+		to: "/league",
+		label: "League",
+		icon: Trophy,
+		activeColor: "text-yellow-500 dark:text-yellow-400",
+		activeBg: "bg-yellow-500/10",
+		dotColor: "bg-yellow-500 dark:bg-yellow-400",
+	},
 	{
 		to: "/profile",
 		label: "Profile",
@@ -62,9 +71,9 @@ export function BottomNav({ onSearchClose, searchActive }: { onSearchClose?: () 
 	};
 
 	return (
-		<nav className="fixed bottom-0 left-0 right-0 bg-background border-t border-foreground/[0.06] z-[60] pb-[env(safe-area-inset-bottom)]">
-			<div className="max-w-7xl mx-auto px-2 sm:px-4">
-				<div className="flex items-center justify-around h-16">
+		<nav aria-label="Main navigation" className="fixed bottom-0 left-0 right-0 bg-background border-t border-foreground/[0.06] z-[60] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+			<div className="max-w-5xl mx-auto px-1 sm:px-4">
+				<div className="grid grid-cols-6 items-center h-[4.5rem]">
 					{NAV_ITEMS.map((item) => {
 						const active = isActive(item.to);
 						const Icon = item.icon;
@@ -73,8 +82,9 @@ export function BottomNav({ onSearchClose, searchActive }: { onSearchClose?: () 
 							<Link
 								key={item.to}
 								to={item.to}
+								aria-current={active ? "page" : undefined}
 								onClick={searchActive ? onSearchClose : undefined}
-								className={`flex flex-col items-center gap-[3px] py-2 px-3 sm:px-5 transition-colors ${
+								className={`flex min-w-0 flex-col items-center gap-[3px] py-1.5 px-1 sm:px-5 transition-colors ${
 									active
 										? item.activeColor
 										: "text-slate-400 dark:text-zinc-500 hover:text-foreground/70"

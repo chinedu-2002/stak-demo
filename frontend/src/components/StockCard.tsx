@@ -122,7 +122,7 @@ function TagPill({ tag, s }: { tag: TagDef; s: number }) {
 	const isRisk = ["high_risk", "moderate_risk", "low_risk"].includes(tag.key);
 	return (
 		<div
-			className={`flex items-center justify-center rounded-full border ${cls}`}
+			className={`flex min-w-0 items-center justify-center text-center rounded-full border ${cls}`}
 			style={{
 				gap: Math.round(6 * s),
 				paddingLeft: Math.round(10 * s),
@@ -130,7 +130,7 @@ function TagPill({ tag, s }: { tag: TagDef; s: number }) {
 				paddingTop: Math.round(5 * s),
 				paddingBottom: Math.round(5 * s),
 				fontSize: Math.round(12 * s),
-				lineHeight: `${Math.round(12 * s)}px`,
+				lineHeight: `${Math.round(15 * s)}px`,
 			}}
 		>
 			{isRisk && <BarChart3 size={Math.round(11 * s)} />}
@@ -246,7 +246,7 @@ export function StockCard({ brand, quote, isTopCard = false, scale = 1, isPopula
 			{/* Text is always white — it sits on top of the dark gradient overlay regardless of mode */}
 			<div
 				className="absolute inset-x-0 bottom-0 z-20 flex flex-col px-[22px]"
-				style={{ top: "38%", paddingBottom: sp(22) }}
+				style={{ top: "28%", paddingBottom: sp(22) }}
 			>
 				<h1
 					className="font-bold leading-none tracking-[-0.03em] text-white"
@@ -258,12 +258,12 @@ export function StockCard({ brand, quote, isTopCard = false, scale = 1, isPopula
 				>{brand.ticker} · {getExchange(brand.ticker)}</p>
 
 				{/* Price + chart */}
-				<div className="flex items-start justify-between" style={{ marginTop: sp(14) }}>
+				<div className="flex flex-wrap items-start justify-between gap-x-2" style={{ marginTop: sp(14) }}>
 					{isTopCard ? (
 						<div>
 							{quote ? (
 								<>
-									<div className="flex items-center" style={{ gap: sp(11) }}>
+									<div className="flex flex-wrap items-center gap-y-1" style={{ gap: sp(11) }}>
 										<p className="font-bold leading-none tracking-[-0.03em] text-white" style={{ fontSize: sp(24) }}>
 											${quote.price.toFixed(2)}
 										</p>
@@ -283,7 +283,7 @@ export function StockCard({ brand, quote, isTopCard = false, scale = 1, isPopula
 							) : null}
 						</div>
 					) : <div />}
-					<div style={{ marginTop: sp(22) }}>
+					<div className="shrink-0">
 						<MiniChart positive={priceUp} id={brand.ticker} s={scale} />
 					</div>
 				</div>
@@ -316,9 +316,7 @@ export function StockCard({ brand, quote, isTopCard = false, scale = 1, isPopula
 								<span>Popular among investors</span>
 							</div>
 						</div>
-					) : (
-						<div style={{ height: sp(38) }} />
-					)}
+					) : null}
 				</div>
 			</div>
 		</div>

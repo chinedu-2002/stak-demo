@@ -4,11 +4,15 @@ import { authMiddleware, type AuthenticatedRequest } from "../authMiddleware.js"
 import { recordActivity } from "../services/streakService.js";
 import { updateUserTasteProfile } from "../services/tasteProfileService.js";
 import { checkAndIncrementSwipeLimit } from "../services/swipeLimitService.js";
+import { rejectDeletedAccount } from "../services/deletedAccounts.js";
 
 export const swipeRouter = Router();
 
+// The two POSTs write for the caller (swipes/, events/, users/{uid}), so a deleted account's
+// still-valid token gets 401 account_deleted there (services/deletedAccounts.ts; finish brief 4, B9).
+
 // POST /api/swipe — record a swipe action (requires auth)
-swipeRouter.post("/", authMiddleware, async (req: AuthenticatedRequest, res) => {
+swipeRouter.post("/", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const { brandId, direction, ticker, categories, stakSize, timeOnCardMs, swipeVelocity, todayKey } = req.body;
 		const uid = req.user!.uid;
@@ -95,7 +99,7 @@ swipeRouter.post("/", authMiddleware, async (req: AuthenticatedRequest, res) => 
 // POST /api/swipe/event — record an engagement event
 // brandId is optional — supports both brand events (learn_more, brand_tap) and
 // non-brand events (tab_view, earnings_calendar_open, news_search, intel_card_view, etc.)
-swipeRouter.post("/event", authMiddleware, async (req: AuthenticatedRequest, res) => {
+swipeRouter.post("/event", authMiddleware, rejectDeletedAccount, async (req: AuthenticatedRequest, res) => {
 	try {
 		const { type, brandId, ticker, categories, params, todayKey } = req.body;
 		const uid = req.user!.uid;

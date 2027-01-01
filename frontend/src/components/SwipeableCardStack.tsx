@@ -151,6 +151,8 @@ export function SwipeableCardStack({
 	const [isExiting, setIsExiting] = useState(false);
 	const [timeUntilReset, setTimeUntilReset] = useState(getTimeUntilReset);
 	const [scale, setScale] = useState(1);
+	const [availableWidth, setAvailableWidth] = useState(355);
+	const stackRef = useRef<HTMLDivElement>(null);
 	const [savedCount, setSavedCount] = useState(initialSavedCount);
 	const [passedCount, setPassedCount] = useState(initialPassedCount);
 	const [skippedCount, setSkippedCount] = useState(initialSkippedCount);
@@ -165,14 +167,21 @@ export function SwipeableCardStack({
 
 	useEffect(() => {
 		const update = () => {
-			const wScale = Math.min(1, (window.innerWidth - 20) / 355);
-			const hScale = Math.min(1, (window.innerHeight - 260) / 550);
-			setScale(Math.max(0.75, Math.min(wScale, hScale)));
+			const width = stackRef.current?.clientWidth ?? Math.min(window.innerWidth - 36, 448);
+			setAvailableWidth(width);
+			// Fit the front card to its actual column. Short windows scroll instead of reducing the type.
+			const monitorScale = Math.max(1, Math.min(1.35, window.innerWidth / 1440));
+			setScale(Math.min(monitorScale, width / 295));
 		};
 		update();
+		const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+		if (stackRef.current) observer?.observe(stackRef.current);
 		window.addEventListener('resize', update);
-		return () => window.removeEventListener('resize', update);
-	}, []);
+		return () => {
+			observer?.disconnect();
+			window.removeEventListener('resize', update);
+		};
+	}, [loading, hasReachedLimit, currentIndex >= deck.length]);
 
 	const dragStartPos = useRef({ x: 0, y: 0 });
 	const dragStartTime = useRef(0);
@@ -432,8 +441,8 @@ export function SwipeableCardStack({
 	// Show skeleton loading state while deck is being prepared
 	if (loading) {
 		return (
-			<div className="flex flex-col items-center w-full max-w-md mx-auto">
-				<div className="relative w-full rounded-2xl" style={{ height: 'min(calc(100dvh - 200px), 550px)' }}>
+			<div ref={stackRef} className="discovery-stack flex flex-col items-center">
+				<div className="discovery-card-placeholder relative w-full rounded-2xl">
 					{/* Stacked skeleton cards */}
 					{[0, 1].map((i) => (
 						<div
@@ -550,28 +559,29 @@ export function SwipeableCardStack({
 	const skipHighlight  = skipProgress;
 
 	// Derived dimensions — all scale proportionally from the base 355×550 design
-	const cW  = Math.round(355 * scale);
+	const cW  = Math.min(availableWidth, Math.round(440 * scale));
 	const cH  = Math.round(550 * scale);
 	const cardW = Math.round(295 * scale);
-	const cardH = Math.round(520 * scale);
-	const c2Left = Math.round(70  * scale);
+	const cardH = Math.round(540 * scale);
+	const c2Left = Math.max(0, Math.min(Math.round(70 * scale), cW - Math.round(325 * scale)));
 	const c2Top  = Math.round(20  * scale);
 	const c2W    = Math.round(290 * scale);
 	const c2H    = Math.round(505 * scale);
-	const c3Left = Math.round(140 * scale);
+	const c3Left = Math.max(0, Math.min(Math.round(140 * scale), cW - Math.round(330 * scale)));
 	const c3Top  = Math.round(40  * scale);
 	const c3W    = Math.round(280 * scale);
 	const c3H    = Math.round(490 * scale);
 	const stakLeft = Math.round(148 * scale);
 
 	return (
-		<div className="flex flex-col w-full max-w-md mx-auto">
+		<div ref={stackRef} className="discovery-stack flex flex-col">
 			{/* Card section */}
-			<div className="relative mx-auto" style={{ width: cW, height: cH }}>
+			<div className="relative mx-auto overflow-x-clip" style={{ width: cW, height: cH }}>
 
 				{/* Card 3 -- furthest back */}
 				{deck[currentIndex + 2] && (
 					<div
+						aria-hidden="true"
 						className="absolute overflow-hidden rounded-[24px] border border-foreground/15 shadow-xl pointer-events-none"
 						style={{
 							left:      isExiting ? c2Left : c3Left,
@@ -593,6 +603,7 @@ export function SwipeableCardStack({
 				{/* Card 2 -- middle */}
 				{deck[currentIndex + 1] && (
 					<div
+						aria-hidden="true"
 						className="absolute overflow-hidden rounded-[24px] border border-foreground/20 shadow-xl pointer-events-none"
 						style={{
 							left:      isExiting ? 0      : c2Left,
@@ -683,15 +694,15 @@ export function SwipeableCardStack({
 			</div>
 
 			{/* Every swipe insight row */}
-			<section className="flex items-center justify-center gap-4 text-center text-[13px] leading-[18px] dark:text-slate-300 text-slate-600 mt-3 px-4">
+			<section className="flex items-center justify-center gap-3 sm:gap-4 text-center text-[13px] leading-[18px] dark:text-slate-300 text-slate-600 mt-3 px-1 sm:px-4">
 				<div className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full border border-blue-400/35 bg-blue-500/10 text-blue-300 shadow-[0_0_20px_rgba(59,130,246,.18)]">
 					<Brain className="w-[26px] h-[26px]" />
 				</div>
-				<p>Every swipe <span className="text-cyan-400 font-semibold">teaches</span> STAK what kind<br />of investor you're becoming.</p>
+				<p className="min-w-0">Every swipe <span className="text-cyan-400 font-semibold">teaches</span> STAK what kind of investor you're becoming.</p>
 			</section>
 
 			{/* Action buttons */}
-			<section className="mt-4 grid grid-cols-4 gap-3 px-6 text-center">
+			<section className="mt-4 grid grid-cols-4 gap-1 sm:gap-3 px-0 sm:px-6 text-center">
 				<ActionBtn
 					icon={<X className="w-[24px] h-[24px]" strokeWidth={2.5} />}
 					label="Pass"

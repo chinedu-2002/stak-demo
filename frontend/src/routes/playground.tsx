@@ -146,7 +146,7 @@ function OptionBtn({
 			<div className={`grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[9px] text-[13px] font-extrabold transition-colors ${c.badge} ${popped ? "answer-pop" : ""}`}>
 				{icon}
 			</div>
-			<p className="text-[14px] font-medium text-foreground leading-snug">{text}</p>
+			<p className="min-w-0 break-words text-[14px] font-medium text-foreground leading-snug">{text}</p>
 		</button>
 	);
 }
@@ -502,10 +502,10 @@ function PlaygroundPage() {
 	// ── Home screen ───────────────────────────────────────────────────────────
 	return (
 		<div className="min-h-full bg-background text-foreground">
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+			<div className="app-page pt-[20px] pb-[32px]">
 
 				{/* Header */}
-				<div className="flex items-center justify-between mb-[4px]">
+				<div className="flex flex-wrap items-center justify-between gap-3 mb-[4px]">
 					<div className="flex items-center gap-[10px]">
 						<StakLogo size={26} />
 						<h1 className="text-[24px] font-extrabold tracking-[-0.03em]">Playground</h1>
@@ -531,7 +531,7 @@ function PlaygroundPage() {
 								{currentLevel.name === "Beginner" ? "🌱" : currentLevel.name === "Learner" ? "📚" : currentLevel.name === "Investor" ? "📈" : currentLevel.name === "Analyst" ? "🔬" : "🏆"}
 							</div>
 							<div className="flex-1 min-w-0">
-								<div className="flex items-center justify-between">
+								<div className="flex flex-wrap items-center justify-between gap-2">
 									<p className={`text-[18px] font-extrabold tracking-tight ${currentLevel.color}`}>{currentLevel.name}</p>
 									<p className="text-[14px] font-extrabold text-foreground">{totalXp} <span className="text-[11px] font-semibold dark:text-slate-400 text-slate-500">XP</span></p>
 								</div>
@@ -601,9 +601,9 @@ function PlaygroundPage() {
 				})()}
 
 				{/* Weekly Pack */}
-				{/* All Sections — 2-column grid */}
+				{/* Explore cards adapt to the available page width. */}
 				<p className="text-[11px] font-semibold uppercase tracking-wide dark:text-slate-400 text-slate-500 mb-[10px]">Explore</p>
-				<div className="grid grid-cols-2 gap-[10px] mb-[10px]">
+				<div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-3 gap-[10px] mb-[10px]">
 					{[
 						{
 							colorKey: "lessons", icon: <BookOpen size={20} />, title: "Lessons",
@@ -742,7 +742,7 @@ function LessonLibrary({
 
 	return (
 		<div className="min-h-full bg-background text-foreground">
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+			<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 				<BackBtn onClick={onBack} />
 				<div className="flex items-center justify-between mb-[2px]">
 					<h2 className="text-[22px] font-extrabold">Today's Lessons</h2>
@@ -938,7 +938,7 @@ function LessonPlayer({
 	return (
 		<div className="min-h-full bg-background text-foreground flex flex-col">
 			{XPFloat}
-			<div className="max-w-lg mx-auto w-full px-[18px] pt-[20px] pb-[32px] flex flex-col flex-1">
+			<div className="max-w-3xl mx-auto w-full px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px] flex flex-col flex-1">
 				{/* Nav */}
 				<div className="flex items-center justify-between mb-[16px]">
 					<BackBtn onClick={onBack} />
@@ -1134,7 +1134,7 @@ function BattleDetail({ battleId, onBack, onResult, battlesPool, alreadyWon }: {
 	return (
 		<div className="min-h-full bg-background text-foreground">
 			{XPFloat}
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+			<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 				<BackBtn onClick={onBack} label="All Battles" />
 				{alreadyWon && (
 					<div className="flex items-center gap-[8px] rounded-[10px] bg-emerald-500/10 border border-emerald-500/25 px-[12px] py-[8px] mb-[14px]">
@@ -1166,7 +1166,7 @@ function BattleDetail({ battleId, onBack, onResult, battlesPool, alreadyWon }: {
 						} else if (isSelected) cls = "border-blue-500/60 bg-blue-500/10";
 						return (
 							<button key={side} type="button" onClick={() => handlePick(side)}
-								className={`rounded-[14px] border px-[16px] py-[18px] text-center transition-all relative ${cls}`}>
+								className={`min-w-0 break-words rounded-[14px] border px-[12px] sm:px-[16px] py-[18px] text-center transition-all relative ${cls}`}>
 								{/* Crown on winner */}
 								{isWinner && <span className="absolute -top-[14px] left-1/2 -translate-x-1/2 text-[20px]">👑</span>}
 								<p className="text-[15px] font-extrabold text-foreground">{ticker}</p>
@@ -1189,7 +1189,7 @@ function BattleDetail({ battleId, onBack, onResult, battlesPool, alreadyWon }: {
 						{valA && valB && (
 							<div className="rounded-[12px] border border-foreground/10 bg-surface-1 px-[14px] py-[12px]">
 								<p className="text-[11px] uppercase tracking-wide dark:text-slate-400 text-slate-500 mb-[8px]">Live {battle.metricLabel}</p>
-								<div className="flex items-center justify-between">
+								<div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 break-words">
 									<div>
 										<p className="text-[12px] dark:text-slate-400 text-slate-500">{battle.nameA}</p>
 										<p className={`text-[20px] font-extrabold ${liveWinner === "A" ? "text-emerald-400" : "text-foreground"}`}>{valA}</p>
@@ -1268,7 +1268,7 @@ function BattlesView({ onBack, dayKey, dailyCompleted, onDailyComplete, dailyBat
 
 	return (
 		<div className="min-h-full bg-background text-foreground">
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+			<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 				<BackBtn onClick={onBack} />
 				<h2 className="text-[22px] font-extrabold mb-[2px]">Stock Battles</h2>
 				<div className="flex items-center gap-[8px] mb-[16px]">
@@ -1365,7 +1365,7 @@ function EarningsLabView({ onBack, dayKey, dailyCompleted, onDailyComplete, dail
 		return (
 			<div className="min-h-full bg-background text-foreground">
 				{XPFloat}
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 				<BackBtn onClick={backToList} label="All Scenarios" />
 					<div className="flex items-center gap-[10px] mb-[16px]">
 						<div className="grid h-[40px] w-[40px] place-items-center rounded-[10px] bg-purple-500/10 text-purple-400">
@@ -1388,7 +1388,7 @@ function EarningsLabView({ onBack, dayKey, dailyCompleted, onDailyComplete, dail
 						<div className="p-[14px] bg-surface-1">
 							<p className="text-[13px] dark:text-slate-300 text-slate-600 leading-relaxed mb-[12px]">{scenario.context}</p>
 							{/* Actual results vs. estimate, plus where the stock sat going in */}
-							<div className="grid grid-cols-3 gap-[8px]">
+							<div className="grid grid-cols-1 min-[400px]:grid-cols-3 gap-[8px]">
 								<div className="rounded-[10px] border border-foreground/[0.07] bg-foreground/[0.03] p-[10px] text-center">
 									<p className="text-[9px] font-semibold uppercase tracking-wide dark:text-slate-500 text-slate-400 mb-[3px]">Revenue</p>
 									<p className="text-[14px] font-extrabold">{scenario.revenueActual ?? scenario.revenueExpected}</p>
@@ -1487,7 +1487,7 @@ function EarningsLabView({ onBack, dayKey, dailyCompleted, onDailyComplete, dail
 
 	return (
 		<div className="min-h-full bg-background text-foreground">
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+			<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 				<BackBtn onClick={onBack} />
 				<h2 className="text-[22px] font-extrabold mb-[2px]">Earnings Lab</h2>
 				<div className="flex items-center gap-[8px] mb-[16px]">
@@ -1553,7 +1553,7 @@ function RiskLabView({ onBack, dailyRiskIds, dayLabel, dayKey, dailyCompleted, o
 		return (
 			<div className="min-h-full bg-background text-foreground">
 			{XPFloat}
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<div className={`rounded-[18px] border ${tier.border} ${tier.bg} p-[24px] mb-[16px] text-center`}>
 						<span className="text-[56px] block mb-[10px]">{tier.emoji}</span>
@@ -1575,7 +1575,7 @@ function RiskLabView({ onBack, dailyRiskIds, dayLabel, dayKey, dailyCompleted, o
 		const completedRisk = dailyIds.filter(r => dailyCompleted?.has(r.id));
 		return (
 			<div className="min-h-full bg-background text-foreground">
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<div className="rounded-[16px] border border-emerald-500/25 bg-emerald-500/[0.07] p-[18px] text-center mb-[20px]">
 						<span className="text-[40px] block mb-[8px]">✅</span>
@@ -1616,7 +1616,7 @@ function RiskLabView({ onBack, dailyRiskIds, dayLabel, dayKey, dailyCompleted, o
 	if (!scenario) {
 		return (
 			<div className="min-h-full bg-background text-foreground">
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<h2 className="text-[22px] font-extrabold mb-[8px]">Risk Lab</h2>
 					{isGenerating
@@ -1647,7 +1647,7 @@ function RiskLabView({ onBack, dailyRiskIds, dayLabel, dayKey, dailyCompleted, o
 
 	return (
 		<div className="min-h-full bg-background text-foreground">
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+			<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 				<BackBtn onClick={onBack} />
 				<div className="flex items-center justify-between mb-[20px]">
 					<div>
@@ -1732,7 +1732,7 @@ function MoodSimulatorView({ onBack, dayKey, dailyCompleted, onDailyComplete, da
 		return (
 			<div className="min-h-full bg-background text-foreground">
 			{XPFloat}
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<div className={`rounded-[18px] border ${tier.border} ${tier.bg} p-[24px] mb-[16px] text-center`}>
 						<span className="text-[56px] block mb-[10px]">{tier.emoji}</span>
@@ -1754,7 +1754,7 @@ function MoodSimulatorView({ onBack, dayKey, dailyCompleted, onDailyComplete, da
 		const completedMood = dailyIdsMood.filter(m => dailyCompleted?.has(m.id));
 		return (
 			<div className="min-h-full bg-background text-foreground">
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<div className="rounded-[16px] border border-emerald-500/25 bg-emerald-500/[0.07] p-[18px] text-center mb-[20px]">
 						<span className="text-[40px] block mb-[8px]">✅</span>
@@ -1795,7 +1795,7 @@ function MoodSimulatorView({ onBack, dayKey, dailyCompleted, onDailyComplete, da
 	if (!scenario) {
 		return (
 			<div className="min-h-full bg-background text-foreground">
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<h2 className="text-[22px] font-extrabold mb-[8px]">Market Mood</h2>
 					{isGenerating
@@ -1822,7 +1822,7 @@ function MoodSimulatorView({ onBack, dayKey, dailyCompleted, onDailyComplete, da
 
 	return (
 		<div className="min-h-full bg-background text-foreground">
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+			<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 				<BackBtn onClick={onBack} />
 				<div className="flex items-center justify-between mb-[20px]">
 					<div>
@@ -2361,7 +2361,7 @@ function PracticeModeView({ onBack }: { onBack: () => void }) {
 		return (
 			<div className="min-h-full bg-background text-foreground">
 				{XPFloat}
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<div className={`rounded-[18px] border ${tier.border} ${tier.bg} p-[24px] mb-[16px] text-center`}>
 						<span className="text-[56px] block mb-[10px]">{tier.emoji}</span>
@@ -2417,7 +2417,7 @@ function PracticeModeView({ onBack }: { onBack: () => void }) {
 	if (!sessionStarted) {
 		return (
 			<div className="min-h-full bg-background text-foreground">
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<h2 className="text-[22px] font-extrabold mb-[4px]">Skill Drills</h2>
 					<p className="text-[13px] dark:text-slate-400 text-slate-500 mb-[24px]">Quick questions to sharpen your investing instincts</p>
@@ -2473,7 +2473,7 @@ function PracticeModeView({ onBack }: { onBack: () => void }) {
 			return (
 				<div className="min-h-full bg-background text-foreground">
 					{XPFloat}
-					<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+					<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 						<BackBtn onClick={onBack} />
 						<div className="flex items-center justify-between mb-[14px]">
 							<h2 className="text-[20px] font-extrabold">{ROUND_LABELS.sentiment}</h2>
@@ -2512,7 +2512,7 @@ function PracticeModeView({ onBack }: { onBack: () => void }) {
 		return (
 			<div className="min-h-full bg-background text-foreground">
 				{XPFloat}
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} label="Playground" />
 					<div className="flex items-center justify-between mb-[14px]">
 						<h2 className="text-[20px] font-extrabold">{ROUND_LABELS.sentiment}</h2>
@@ -2559,7 +2559,7 @@ function PracticeModeView({ onBack }: { onBack: () => void }) {
 			return (
 				<div className="min-h-full bg-background text-foreground">
 					{XPFloat}
-					<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+					<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 						<BackBtn onClick={onBack} />
 						<div className="flex items-center justify-between mb-[14px]">
 							<h2 className="text-[20px] font-extrabold">{ROUND_LABELS.nextstep}</h2>
@@ -2598,7 +2598,7 @@ function PracticeModeView({ onBack }: { onBack: () => void }) {
 		return (
 			<div className="min-h-full bg-background text-foreground">
 				{XPFloat}
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} label="Playground" />
 					<div className="flex items-center justify-between mb-[14px]">
 						<h2 className="text-[20px] font-extrabold">{ROUND_LABELS.nextstep}</h2>
@@ -2875,7 +2875,7 @@ function WatchlistGameView({ onBack }: { onBack: () => void }) {
 	if (phase === "goal") {
 		return (
 			<div className="min-h-full bg-background text-foreground">
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<BackBtn onClick={onBack} />
 					<h2 className="text-[22px] font-extrabold mb-[4px]">Build Your Watchlist</h2>
 					<p className="text-[13px] dark:text-slate-400 text-slate-500 mb-[24px]">Choose a strategy to get started.</p>
@@ -2914,7 +2914,7 @@ function WatchlistGameView({ onBack }: { onBack: () => void }) {
 			const options = brandsForSlot(searchSlot, searchQuery);
 			return (
 				<div className="fixed inset-0 z-50 bg-background text-foreground flex flex-col">
-					<div className="flex items-center gap-[12px] px-[18px] pt-[20px] pb-[14px] border-b border-foreground/10">
+					<div className="w-full max-w-3xl mx-auto flex items-center gap-[12px] px-[18px] pt-[20px] pb-[14px] border-b border-foreground/10">
 						<button type="button" onClick={() => { setSearchSlot(null); setSearchQuery(""); }} className="text-[13px] dark:text-slate-400 text-slate-500 flex items-center gap-[4px]">
 							<ChevronRight size={14} className="rotate-180" /> Back
 						</button>
@@ -2922,7 +2922,7 @@ function WatchlistGameView({ onBack }: { onBack: () => void }) {
 							<p className="text-[11px] dark:text-slate-400 text-slate-500 uppercase tracking-wide">{slotDef?.emoji} {slotDef?.label}</p>
 						</div>
 					</div>
-					<div className="px-[18px] pt-[14px] pb-[10px]">
+					<div className="w-full max-w-3xl mx-auto px-[18px] pt-[14px] pb-[10px]">
 						<input
 							type="text"
 							autoFocus
@@ -2932,7 +2932,7 @@ function WatchlistGameView({ onBack }: { onBack: () => void }) {
 							className="w-full h-[42px] rounded-[12px] border border-foreground/10 bg-surface-1 px-[14px] text-[14px] outline-none placeholder:text-slate-500"
 						/>
 					</div>
-					<div className="flex-1 overflow-y-auto px-[18px] pb-[32px] space-y-[8px]">
+					<div className="min-h-0 w-full max-w-3xl mx-auto flex-1 overflow-y-auto px-[18px] pb-[32px] space-y-[8px]">
 						{options.map(b => {
 							const logo = brandLogo(b.id);
 							return (
@@ -2967,7 +2967,7 @@ function WatchlistGameView({ onBack }: { onBack: () => void }) {
 
 		return (
 			<div className="min-h-full bg-background text-foreground">
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 					<button type="button" onClick={() => setPhase("goal")} className="flex items-center gap-[6px] text-[13px] dark:text-slate-400 text-slate-500 mb-[16px]">
 						<ChevronRight size={14} className="rotate-180" /> Goals
 					</button>
@@ -3054,7 +3054,7 @@ function WatchlistGameView({ onBack }: { onBack: () => void }) {
 
 	return (
 		<div className="min-h-full bg-background text-foreground">
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[32px]">
+			<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px]">
 				<button type="button" onClick={() => setPhase("building")} className="flex items-center gap-[6px] text-[13px] dark:text-slate-400 text-slate-500 mb-[16px]">
 					<ChevronRight size={14} className="rotate-180" /> Edit Picks
 				</button>
@@ -3479,7 +3479,7 @@ function SandboxView({ onBack }: { onBack: () => void }) {
 		return (
 			<>
 				<div className="fixed inset-0 z-40 bg-[#0d0d0d]/70" onClick={closeOrder} />
-				<div className="fixed left-0 right-0 z-50 rounded-t-[24px] bg-background border border-foreground/10 px-[20px] pt-[20px] max-w-lg mx-auto shadow-2xl" style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))", paddingBottom: "calc(env(safe-area-inset-bottom) + 24px)" }}>
+				<div className="fixed left-0 right-0 z-50 rounded-t-[24px] bg-background border border-foreground/10 px-[20px] pt-[20px] max-h-[calc(100dvh-6rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain max-w-lg mx-auto shadow-2xl" style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))", paddingBottom: "calc(env(safe-area-inset-bottom) + 24px)" }}>
 					<div className="w-[40px] h-[4px] rounded-full bg-foreground/15 mx-auto mb-[18px]" />
 					<div className="flex items-center justify-between mb-[18px]">
 						<h3 className="text-[18px] font-extrabold">
@@ -3545,7 +3545,7 @@ function SandboxView({ onBack }: { onBack: () => void }) {
 								/>
 							</div>
 							{/* Quick amount buttons */}
-							<div className="flex justify-center gap-[8px] mb-[16px]">
+							<div className="flex flex-wrap justify-center gap-[8px] mb-[16px]">
 								{[25, 50, 100, 500].map(amt => (
 									<button key={amt} type="button" onClick={() => setOrderAmount(Math.min(amt, sandboxCash))}
 										className={`text-[12px] font-bold px-[10px] py-[5px] rounded-full border transition-colors active:opacity-70 ${orderAmount === amt ? "bg-violet-500/15 border-violet-500/40 text-violet-400" : "border-foreground/15 dark:text-slate-400 text-slate-500"}`}>
@@ -3641,7 +3641,7 @@ function SandboxView({ onBack }: { onBack: () => void }) {
 
 		return (
 			<div className="min-h-full bg-background text-foreground">
-				<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[120px]">
+				<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[120px]">
 					<BackBtn onClick={() => { setActiveStock(null); setOrderAction(null); }} label="Portfolio" />
 					<div className="flex items-center gap-[14px] mb-[24px]">
 						{brand ? (
@@ -3850,7 +3850,7 @@ function SandboxView({ onBack }: { onBack: () => void }) {
 						</div>
 					)}
 				</div>
-				<div className="fixed left-0 right-0 z-30 max-w-lg mx-auto px-[18px] pt-[12px] bg-background/95 backdrop-blur-sm border-t border-foreground/[0.06]" style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))", paddingBottom: "12px" }}>
+				<div className="fixed left-0 right-0 z-30 w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[12px] bg-background/95 backdrop-blur-sm border-t border-foreground/[0.06]" style={{ bottom: "calc(4rem + env(safe-area-inset-bottom))", paddingBottom: "12px" }}>
 					<div className={`grid gap-[10px] ${inPortfolio ? "grid-cols-2" : "grid-cols-1"}`}>
 						<button
 							type="button"
@@ -3891,7 +3891,7 @@ function SandboxView({ onBack }: { onBack: () => void }) {
 
 	return (
 		<div className="min-h-full bg-background text-foreground">
-			<div className="max-w-lg mx-auto px-[18px] pt-[20px] pb-[120px]">
+			<div className="w-full max-w-3xl mx-auto px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[120px]">
 				<BackBtn onClick={onBack} />
 				<div className="mb-[6px]">
 					<h2 className="text-[24px] font-extrabold">Sandbox</h2>
@@ -4076,9 +4076,9 @@ function SandboxView({ onBack }: { onBack: () => void }) {
 			{/* Search overlay */}
 			{showSearch && (
 				<div className="fixed inset-0 z-50 bg-background flex flex-col">
-					<div className="px-[18px] pt-[56px] pb-[12px] border-b border-foreground/[0.06]">
+					<div className="w-full max-w-3xl mx-auto px-[18px] pt-[56px] pb-[12px] border-b border-foreground/[0.06]">
 						<div className="flex items-center gap-[12px]">
-							<div className="flex-1 flex items-center gap-[10px] rounded-[12px] border border-foreground/15 bg-foreground/[0.04] px-[14px] py-[10px]">
+							<div className="min-w-0 flex-1 flex items-center gap-[10px] rounded-[12px] border border-foreground/15 bg-foreground/[0.04] px-[14px] py-[10px]">
 								<Star size={15} className="dark:text-slate-500 text-slate-400 shrink-0" />
 								<input
 									type="text"
@@ -4086,7 +4086,7 @@ function SandboxView({ onBack }: { onBack: () => void }) {
 									onChange={e => setSearchQuery(e.target.value)}
 									placeholder="Search stocks…"
 									autoFocus
-									className="flex-1 bg-transparent text-[15px] text-foreground placeholder:dark:text-slate-500 placeholder:text-slate-400 outline-none"
+									className="min-w-0 flex-1 bg-transparent text-[15px] text-foreground placeholder:dark:text-slate-500 placeholder:text-slate-400 outline-none"
 								/>
 								{searchQuery && (
 									<button type="button" onClick={() => setSearchQuery("")}
@@ -4099,7 +4099,7 @@ function SandboxView({ onBack }: { onBack: () => void }) {
 							</button>
 						</div>
 					</div>
-					<div className="flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden px-[18px] py-[8px]">
+					<div className="min-h-0 w-full max-w-3xl mx-auto flex-1 overflow-y-auto [&::-webkit-scrollbar]:hidden px-[18px] py-[8px]">
 						{searchResults.length === 0 ? (
 							<p className="text-[14px] dark:text-slate-400 text-slate-500 text-center py-[40px]">No matches found</p>
 						) : (
@@ -4194,7 +4194,7 @@ function PlaygroundOnboarding({ onDone }: { onDone: (startView: ActiveView | nul
 
 	return (
 		<div className="min-h-full bg-background text-foreground flex flex-col">
-			<div className="max-w-lg mx-auto w-full px-[18px] pt-[20px] pb-[32px] flex flex-col flex-1">
+			<div className="max-w-3xl mx-auto w-full px-[18px] sm:px-6 lg:px-8 pt-[20px] pb-[32px] flex flex-col flex-1">
 
 				{/* Progress dots */}
 				<div className="flex items-center justify-center gap-[8px] mb-[32px] mt-[8px]">

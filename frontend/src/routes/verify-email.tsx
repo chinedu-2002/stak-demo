@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import "@/components/auth-layout.css";
 import { useAuth } from "../context/AuthContext";
 import { useEffect, useRef, useState } from "react";
 import { auth } from "../lib/firebase";
@@ -69,13 +70,13 @@ function VerifyEmailPage() {
 			});
 	}, [pendingCode]);
 
-	// Only redirect to /signup if there is no user and no pending verification code.
+	// Only redirect to /login if there is no user and no pending verification code.
 	// Check sessionStorage directly (sync) to avoid racing setPendingCode's async state update.
 	useEffect(() => {
 		if (loading) return;
 		if (dispatchingRef.current) return;
 		if (!user && !pendingCode && !sessionStorage.getItem("pendingVerifyCode")) {
-			navigate({ to: "/signup" });
+			navigate({ to: "/login" });
 		}
 	}, [user, loading, pendingCode, navigate]);
 
@@ -104,9 +105,9 @@ function VerifyEmailPage() {
 				const code = (err as { code?: string }).code ?? "";
 				if (code === "auth/user-token-expired" || code === "auth/user-not-found") {
 					clearInterval(pollRef.current!);
-					toast.error("Verification window expired. Please sign up again.");
+					toast.error("Verification window expired. Please sign in again.");
 					await logout();
-					if (mounted) navigate({ to: "/signup" });
+					if (mounted) navigate({ to: "/login" });
 				}
 			}
 		}
@@ -152,9 +153,9 @@ function VerifyEmailPage() {
 		} catch (err: unknown) {
 			const code = (err as { code?: string }).code ?? "";
 			if (code === "auth/user-token-expired" || code === "auth/user-not-found") {
-				toast.error("Verification window expired. Please sign up again.");
+				toast.error("Verification window expired. Please sign in again.");
 				await logout();
-				navigate({ to: "/signup" });
+				navigate({ to: "/login" });
 			}
 		} finally {
 			setChecking(false);
@@ -215,7 +216,7 @@ function VerifyEmailPage() {
 		// Expired or already used
 		if (codeValid === false) {
 			return (
-				<div className="flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6">
+				<div className="original-auth-screen relative flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6">
 					<div className="absolute top-5 left-6 flex items-center gap-2">
 						<StakLogo size={28} />
 						<span className="text-foreground text-base font-bold tracking-wider">STAK</span>
@@ -262,7 +263,7 @@ function VerifyEmailPage() {
 
 		// Valid — show confirmation button
 		return (
-			<div className="flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6">
+			<div className="original-auth-screen relative flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6">
 				<div className="absolute top-5 left-6 flex items-center gap-2">
 					<StakLogo size={28} />
 					<span className="text-foreground text-base font-bold tracking-wider">STAK</span>
@@ -309,7 +310,7 @@ function VerifyEmailPage() {
 	if (!user) return null;
 
 	return (
-		<div className="flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6">
+		<div className="original-auth-screen relative flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6">
 			{/* Logo */}
 			<div className="absolute top-5 left-6 flex items-center gap-2">
 				<StakLogo size={28} />
@@ -365,7 +366,7 @@ function VerifyEmailPage() {
 				{/* Sign out */}
 				<button
 					type="button"
-					onClick={async () => { await logout(); navigate({ to: "/signup" }); }}
+					onClick={async () => { await logout(); navigate({ to: "/login" }); }}
 					className="text-sm text-slate-500 hover:dark:text-slate-300 text-slate-600 transition-colors"
 				>
 					Wrong email? Sign out and try again

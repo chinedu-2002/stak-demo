@@ -95,7 +95,7 @@ export function MarketBar() {
 				onClick={() => setExpanded((v) => !v)}
 				className="w-full text-left border-b border-zinc-700/50 bg-zinc-800/30 transition-all"
 			>
-				<div className="flex items-center justify-center gap-2 py-1.5 px-4 text-xs font-medium dark:text-zinc-400 text-zinc-600">
+				<div className="flex flex-wrap items-center justify-center gap-2 py-1.5 px-4 text-xs font-medium dark:text-zinc-400 text-zinc-600">
 					<span>🔴</span>
 					<span className="font-semibold">Market Closed</span>
 					<span className="text-zinc-600">·</span>
@@ -107,7 +107,7 @@ export function MarketBar() {
 				</div>
 
 				{expanded && (
-					<div className="px-6 pb-3 pt-1 grid grid-cols-3 gap-x-6 gap-y-1.5 text-xs border-t border-zinc-700/30">
+					<div className="mx-auto max-w-5xl px-4 sm:px-6 pb-3 pt-1 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-1.5 text-xs border-t border-zinc-700/30">
 						<div>
 							<p className="text-zinc-600 text-[10px] uppercase tracking-wide">Price</p>
 							<p className="font-bold dark:text-zinc-300 text-zinc-700">${quote.price.toFixed(2)}</p>
@@ -151,7 +151,7 @@ export function MarketBar() {
 			onClick={() => setExpanded((v) => !v)}
 			className={`w-full text-left border-b transition-all ${color}`}
 		>
-			<div className="flex items-center justify-center gap-2 py-1.5 px-4 text-xs font-medium">
+			<div className="flex flex-wrap items-center justify-center gap-2 py-1.5 px-4 text-xs font-medium">
 				<span>{up ? "📈" : "📉"}</span>
 				<span className="dark:text-zinc-400 text-zinc-600">Market Today</span>
 				<span className="font-semibold">S&amp;P 500</span>
@@ -162,7 +162,7 @@ export function MarketBar() {
 			</div>
 
 			{expanded && (
-				<div className="px-6 pb-3 pt-1 grid grid-cols-3 gap-x-6 gap-y-1.5 text-xs border-t border-current/10">
+				<div className="mx-auto max-w-5xl px-4 sm:px-6 pb-3 pt-1 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-1.5 text-xs border-t border-current/10">
 					<div>
 						<p className="text-zinc-500 text-[10px] uppercase tracking-wide">Price</p>
 						<p className="font-bold text-foreground">${quote.price.toFixed(2)}</p>

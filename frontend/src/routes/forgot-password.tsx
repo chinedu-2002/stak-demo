@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import "@/components/auth-layout.css";
 import { useAuth } from "../context/AuthContext";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -36,7 +37,7 @@ function ForgotPasswordPage() {
 	}
 
 	return (
-		<div className="relative flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6 overflow-hidden">
+		<div className="original-auth-screen relative flex flex-col items-center justify-center min-h-screen bg-[#0f1629] px-6 overflow-hidden">
 			<FloatingBrands />
 
 			<div className="relative z-10 w-full max-w-sm space-y-6 text-center">

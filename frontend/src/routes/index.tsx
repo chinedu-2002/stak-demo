@@ -534,7 +534,7 @@ function App() {
 			</div>
 
 
-			<div className="max-w-7xl mx-auto px-[18px] pt-8 pb-2 sm:pb-4">
+			<div className="app-page pt-5 sm:pt-8 pb-4 sm:pb-6">
 				<div className="relative flex flex-col items-center">
 				{(() => {
 					const todayStart = new Date(); todayStart.setHours(0, 0, 0, 0);
@@ -589,7 +589,7 @@ function App() {
 
 			{/* Swap Picker Sheet - shown when Stak is full */}
 			<Sheet open={swapPickerOpen} onOpenChange={handleSheetOpenChange}>
-				<SheetContent side="bottom" className="bg-surface-1 dark:border-slate-700/50 border-slate-200 h-[70vh]">
+				<SheetContent side="bottom" className="bg-surface-1 dark:border-slate-700/50 border-slate-200 h-[80dvh] sm:mx-auto sm:max-w-3xl sm:rounded-t-2xl px-4">
 					<SheetHeader className="mb-4">
 						<SheetTitle className="text-foreground text-xl flex items-center gap-2">
 							<AlertTriangle className="w-5 h-5 text-orange-500" />
@@ -609,7 +609,7 @@ function App() {
 						Tap a stock below to remove it and add {pendingBrand?.name}:
 					</p>
 
-					<div className="space-y-3 overflow-y-auto max-h-[calc(70vh-200px)] pb-4">
+					<div className="min-h-0 flex-1 space-y-3 overflow-y-auto pb-4">
 						{swipedBrands.map((brand) => (
 							<button
 								type="button"

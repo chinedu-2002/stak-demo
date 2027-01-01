@@ -110,9 +110,9 @@ export function SearchView({ open, onClose, onSwipeRight }: SearchViewProps) {
 
 	return (
 		<>
-			<div className="fixed inset-x-0 top-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] bg-white dark:bg-background z-50 flex flex-col">
+			<div className="fixed inset-x-0 top-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] bg-white dark:bg-background z-50 flex min-h-0 min-w-0 flex-col pt-[env(safe-area-inset-top)]">
 				{/* Sticky header + search — never scrolls */}
-				<div className="shrink-0 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4">
+				<div className="app-page shrink-0 pt-4 sm:pt-8 pb-4">
 					{/* Header */}
 					<div className="mb-6 flex items-center gap-3">
 						<button
@@ -148,8 +148,8 @@ export function SearchView({ open, onClose, onSwipeRight }: SearchViewProps) {
 				</div>
 
 				{/* Scrollable results area */}
-				<div className="flex-1 overflow-y-auto">
-				<div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+				<div className="min-h-0 min-w-0 flex-1 overflow-y-auto">
+				<div className="app-page pb-8">
 
 					{/* Results */}
 					{query.trim() ? (
@@ -158,7 +158,7 @@ export function SearchView({ open, onClose, onSwipeRight }: SearchViewProps) {
 								<p className="text-sm text-zinc-500 dark:dark:text-zinc-400 text-zinc-600">
 									Search results — tap to explore the vibe.
 								</p>
-								<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+								<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 min-[1920px]:grid-cols-5 gap-6">
 									{results.map((brand) => (
 										<div
 											key={brand.id}

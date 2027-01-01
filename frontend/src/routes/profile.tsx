@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { computeDisplayCategoryPercentages } from "@stak/shared";
+import { useLeaguePhoto } from "@/hooks/useLeaguePhoto";
 
 const DISPLAY_CATEGORIES = [
 	{ key: "techCurious",     label: "Tech Curious",       color: "from-blue-500 to-cyan-500",    bg: "bg-blue-500/10",    text: "text-blue-300"    },
@@ -51,6 +52,13 @@ function ProfilePage() {
 	const { account, updatePreferences } = useAccount();
 	const { resolvedTheme, setTheme } = useTheme();
 	const navigate = useNavigate();
+
+	// The avatar's photo (owner, 2026-11-21): the leaderboard's, then the Google photo, then the initial; a photo that
+	// fails to load gives way to the next. Change photo / Remove photo set the league photo (W3).
+	const leaguePhoto = useLeaguePhoto();
+	const [failedPhotos, setFailedPhotos] = useState<string[]>([]);
+	const avatarSrc = leaguePhoto.sources.find((url) => !failedPhotos.includes(url)) ?? null;
+	const photoInput = useRef<HTMLInputElement>(null);
 
 	// Stak brands — derived from Firestore account (only the count is ever used here)
 	const { data: allBrands } = useBrandsList();
@@ -167,34 +175,95 @@ function ProfilePage() {
 				<FloatingIcon src="https://s3-symbol-logo.tradingview.com/coinbase--600.png"           className="w-6 h-6 top-[150px] right-[6%] rotate-7" />
 			</div>
 
-			<div className="relative max-w-lg mx-auto px-4 pt-2">
+			<div className="relative w-full max-w-4xl mx-auto px-[var(--app-gutter,1rem)] pt-2">
 
 				{/* ════════ PROFILE HEADER ════════ */}
 				<div className="flex flex-col items-center gap-1.5 mb-5">
 					<div className="relative mb-1">
 						<div className="absolute -inset-2 rounded-full bg-gradient-to-br from-purple-500/20 to-cyan-500/20 blur-lg" />
 						<div className="relative w-[80px] h-[80px] rounded-full ring-[3px] ring-purple-400/40 overflow-hidden bg-zinc-200 dark:bg-slate-800 shadow-xl shadow-purple-900/30">
-							{user.photoURL ? (
-								<img src={user.photoURL} alt="Profile" className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+							{avatarSrc ? (
+								<img
+									key={avatarSrc}
+									src={avatarSrc}
+									alt="Profile"
+									className="w-full h-full object-cover"
+									referrerPolicy="no-referrer"
+									onError={() => setFailedPhotos((failed) => [...failed, avatarSrc])}
+								/>
 							) : (
 								<div className="w-full h-full bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center text-[26px] font-extrabold text-foreground">
 									{displayName.charAt(0).toUpperCase()}
 								</div>
 							)}
+							{leaguePhoto.busy && (
+								<div aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-black/40">
+									<div className="w-6 h-6 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+								</div>
+							)}
 						</div>
 					</div>
 
-					<h1 className="text-xl font-bold tracking-tight">{displayName}</h1>
+					{/* The league photo (W3): a square JPEG made in this browser, shown on the board and in the apps */}
+					<input
+						ref={photoInput}
+						type="file"
+						accept="image/*"
+						className="hidden"
+						aria-hidden="true"
+						tabIndex={-1}
+						data-testid="profile-photo-input"
+						onChange={(e) => {
+							const file = e.target.files?.[0];
+							e.target.value = "";
+							if (!file) return;
+							setFailedPhotos([]);
+							void leaguePhoto.change(file);
+						}}
+					/>
+					<div className="flex items-center gap-2" aria-busy={leaguePhoto.busy || undefined}>
+						<button
+							type="button"
+							onClick={() => photoInput.current?.click()}
+							disabled={leaguePhoto.busy}
+							className="text-[11px] text-violet-400 font-medium disabled:opacity-50"
+						>
+							Change photo
+						</button>
+						{leaguePhoto.own && (
+							<>
+								<span aria-hidden="true" className="text-[11px] text-zinc-500">·</span>
+								<button
+									type="button"
+									onClick={() => {
+										setFailedPhotos([]);
+										void leaguePhoto.remove();
+									}}
+									disabled={leaguePhoto.busy}
+									className="text-[11px] dark:text-zinc-400 text-zinc-600 font-medium disabled:opacity-50"
+								>
+									Remove photo
+								</button>
+							</>
+						)}
+					</div>
+					{leaguePhoto.error && (
+						<p role="alert" className="max-w-full text-center text-[12px] text-red-500 dark:text-red-400">
+							{leaguePhoto.error}
+						</p>
+					)}
+
+					<h1 className="max-w-full break-words text-center text-xl font-bold tracking-tight">{displayName}</h1>
 
 					<span style={{ pointerEvents: "none" }} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 border border-emerald-400/30 dark:border-emerald-400/25 text-emerald-600 dark:text-emerald-300 text-xs font-medium">
 						<span className="text-sm">{starsDisplay}</span> {level.label} Investor
 					</span>
 
-					<span style={{ pointerEvents: "none" }} className="text-xs dark:text-zinc-400 text-zinc-600 select-none">{email}</span>
+					<span style={{ pointerEvents: "none" }} className="max-w-full break-all text-center text-xs dark:text-zinc-400 text-zinc-600 select-none">{email}</span>
 				</div>
 
 				{/* ════════ STATS CARDS ════════ */}
-				<div className="space-y-[10px] mb-[18px]">
+				<div className="grid grid-cols-1 gap-[10px] mb-[18px] md:grid-cols-2">
 
 					{/* STAK Taste */}
 					<div className="rounded-[14px] border border-violet-500/20 bg-surface-1 p-[14px]">
@@ -351,7 +420,7 @@ function ProfilePage() {
 		{activeBadge && createPortal(
 			<div style={{ position: "fixed", inset: 0, zIndex: 9999, display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: "6rem" }}>
 				<div aria-hidden="true" className="fixed inset-0" onClick={() => setActiveBadge(null)} />
-				<div className="relative z-[1] bg-white dark:bg-surface-1 rounded-2xl border border-zinc-200 dark:border-orange-400/20 shadow-2xl p-5 mx-4 max-w-xs w-full text-center">
+				<div className="relative z-[1] max-h-[calc(100dvh-8rem)] overflow-y-auto bg-white dark:bg-surface-1 rounded-2xl border border-zinc-200 dark:border-orange-400/20 shadow-2xl p-5 mx-4 max-w-xs w-full text-center">
 					<div className={`text-4xl mb-2 ${activeBadge.progress < 1 ? "grayscale opacity-50" : ""}`}>{activeBadge.emoji}</div>
 					<p className="text-base font-bold mb-1">{activeBadge.label}</p>
 					<p className="text-sm text-zinc-500 dark:dark:text-zinc-400 text-zinc-600">{activeBadge.desc}</p>

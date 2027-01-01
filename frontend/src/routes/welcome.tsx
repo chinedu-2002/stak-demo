@@ -2784,7 +2784,7 @@ export function LandingPage() {
 	}, []);
 
 	const handleLogin = useCallback(() => navigate({ to: "/login" }), [navigate]);
-	const handleSignup = useCallback(() => navigate({ to: "/signup" }), [navigate]);
+	const handleSignup = useCallback(() => navigate({ to: "/login" }), [navigate]);
 	const handleEmail = useCallback(() => {
 		window.location.href = "mailto:hello@stakstocks.com";
 	}, []);

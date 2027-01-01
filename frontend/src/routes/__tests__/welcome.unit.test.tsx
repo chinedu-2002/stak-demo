@@ -131,10 +131,10 @@ describe("hero", () => {
 		expect(document.querySelector('img[src*="hero-box-v3-dt-2x"]')).not.toBeNull();
 	});
 
-	it.each(ALL)("%s: 'Get started' navigates to /signup", (_name, width) => {
+	it.each(ALL)("%s: 'Get started' navigates to /login", (_name, width) => {
 		renderAt(width);
 		fireEvent.click(screen.getAllByText("Get started")[0]);
-		expect(mockNavigate).toHaveBeenCalledWith({ to: "/signup" });
+		expect(mockNavigate).toHaveBeenCalledWith({ to: "/login" });
 	});
 });
 

@@ -18,6 +18,7 @@ import { recommendationsRouter } from "./routes/recommendations.js";
 import { dailyBriefRouter } from "./routes/dailyBrief.js";
 import { playgroundRouter } from "./routes/playground.js";
 import { brandAdminRouter } from "./routes/brandAdmin.js";
+import { mountLeague, scheduleLeagueJobs } from "./routes/league.js";
 import { syncNewIPOs } from "./services/ipoService.js";
 
 dotenv.config();
@@ -30,6 +31,7 @@ const allowedOrigins = [
 	"http://localhost:3001",
 	"http://localhost:3002",
 	"http://localhost:3003",
+	"http://localhost:3100",
 	"https://stak-demo.vercel.app",
 	"https://thestak.org",
 	"https://www.thestak.org",
@@ -85,6 +87,7 @@ app.use("/api/admin/brands", brandAdminRouter);
 app.use("/api/recommendations", authLimiter, recommendationsRouter);
 app.use("/api/daily-brief", authLimiter, dailyBriefRouter);
 app.use("/api/playground", authLimiter, playgroundRouter);
+mountLeague(app, { publicLimiter, authLimiter });
 
 // Convenience redirect: /analytics → /analytics.html
 app.get("/analytics", (_req, res) => res.redirect("/analytics.html"));
@@ -122,4 +125,5 @@ app.listen(PORT, () => {
 		}
 	});
 	console.log("[Cleanup] Cron scheduled — runs every hour");
+	scheduleLeagueJobs();
 });

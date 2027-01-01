@@ -85,7 +85,7 @@ describe("SearchView", () => {
 		) as HTMLElement;
 		expect(overlay).toBeInTheDocument();
 		expect(overlay.className).not.toContain("inset-0");
-		expect(overlay.className).toContain("bottom-[calc(4rem+env(safe-area-inset-bottom))]");
+		expect(overlay.className).toContain("bottom-[calc(4.5rem+env(safe-area-inset-bottom))]");
 	});
 
 	it("renders the search input", () => {

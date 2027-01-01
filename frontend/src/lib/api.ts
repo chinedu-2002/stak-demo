@@ -1,5 +1,6 @@
 import { auth } from "./firebase";
 import { getTodayKey } from "./utils";
+import { forgetDeletedAccountInThisBrowser } from "../data/deleteAccount";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3001";
 
@@ -7,6 +8,40 @@ async function getAuthToken(): Promise<string | null> {
 	const user = auth.currentUser;
 	if (!user) return null;
 	return user.getIdToken();
+}
+
+/**
+ * The server's code on a 401 for a token whose account was deleted (finish brief 4, B9). A Firebase ID token stays
+ * valid for up to an hour after DELETE /api/me, so another tab, another browser or the app can still send one; the
+ * server refuses it with this code and writes nothing for that account.
+ */
+export const ACCOUNT_DELETED = "account_deleted";
+
+/** A failed answer's JSON object body; null when there is none or it is not JSON (a proxy page, an empty body). */
+async function errorBody(response: Response): Promise<Record<string, unknown> | null> {
+	try {
+		if (typeof response.json !== "function") return null;
+		const parsed: unknown = await response.json();
+		return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : null;
+	} catch {
+		return null;
+	}
+}
+
+/**
+ * On a 401 `account_deleted` the site signs out (finish brief 4, W2; owner 2026-11-21 answer 5), so an open tab cannot
+ * go on using - or bring back - an account that was deleted here, in another tab, on another device or in the app.
+ * True when it was that answer; nothing is retried then.
+ */
+function endDeletedSession(status: number, body: Record<string, unknown> | null): boolean {
+	if (status !== 401 || body?.code !== ACCOUNT_DELETED) return false;
+	// The account was deleted somewhere else (another tab or browser, or the app): this browser also drops its own
+	// copies for it - the day's swipe state, the deck order and the Playground questions - as the delete page does
+	// for a delete made here (lead, 2026-11-21, round 4b review's question).
+	const uid = auth.currentUser?.uid;
+	if (uid) forgetDeletedAccountInThisBrowser(uid);
+	if (typeof auth.signOut === "function") auth.signOut().catch(() => {});
+	return true;
 }
 
 async function apiRequest<T>(
@@ -30,6 +65,8 @@ async function apiRequest<T>(
 	});
 
 	if (!response.ok) {
+		// A deleted account's still-valid token (B9): sign out here too.
+		if (response.status === 401) endDeletedSession(response.status, await errorBody(response));
 		throw new Error(`API error: ${response.status} ${response.statusText}`);
 	}
 
@@ -479,4 +516,341 @@ export async function generatePlaygroundQuestions(
 		method: "POST",
 		body: JSON.stringify({ dayKey, tier, type, count }),
 	}).then(r => r.questions ?? []);
+}
+
+// League -- the same competition as the apps' Simulate ranking (one board for
+// the website and both apps). Practice orders fill on the STAK server at real
+// prices (the client never sends a price); boards rank percentage return:
+// "week" is the trailing 7 days, plus "allTime". Money is in dollars, percents
+// in percent units (9.4321 = +9.4321 %), times are ISO strings.
+
+export type LeaguePeriod = "week" | "allTime";
+export type LeagueSession = "pre" | "regular" | "post" | "closed";
+
+export interface LeaguePlayerRow {
+	rank: number;
+	/** Public player id (never the uid). */
+	id: string;
+	/** Already in public form ("Maya A."): show as is. */
+	displayName: string;
+	initial: string;
+	/** Absolute URL; null = show the initial. */
+	photoURL: string | null;
+	returnPct: number;
+	/** Open positions (distinct symbols held). */
+	picks: number;
+	isMe: boolean;
+}
+
+export interface LeagueMeRow {
+	/** Null until the first practice trade (then `listed` is false too). */
+	rank: number | null;
+	id: string | null;
+	displayName: string;
+	initial: string;
+	photoURL: string | null;
+	returnPct: number;
+	picks: number;
+	isMe: true;
+	listed: boolean;
+	/** Places gained since the last close (+12 = up 12); null = no rank then. */
+	rankChange: number | null;
+	provisional: boolean;
+}
+
+export interface LeagueMarket {
+	session: LeagueSession;
+	/** Practice trades fill in the regular US session only. */
+	tradable: boolean;
+	nextOpen: string | null;
+}
+
+export interface LeagueAccountSummary {
+	startingCash: number;
+	cash: number;
+	positionsValue: number;
+	value: number;
+	allTime: { change: number; pct: number };
+	week: { change: number; pct: number; baseValue: number; baseDay: string | null };
+	rank: { week: number | null; allTime: number | null; weekChange: number | null; allTimeChange: number | null; provisional: boolean };
+	picks: number;
+	tradeCount: number;
+	firstTradeAt: string | null;
+}
+
+export interface LeaguePosition {
+	symbol: string;
+	name: string;
+	shares: number;
+	avgPrice: number;
+	costBasis: number;
+	price: number;
+	priceAt: string;
+	/** "last_fill" = no fresher quote: valued at this account's last real fill price. */
+	priceSource: "finnhub" | "yahoo_ext" | "last_fill";
+	value: number;
+	gain: number;
+	/** Return since the position was bought. */
+	gainPct: number;
+	dayChangePct: number | null;
+	weekChange: number | null;
+	vsMarketPct: number | null;
+	firstBoughtAt: string;
+	lastTradeAt: string;
+}
+
+export interface LeagueRealized {
+	tradeId: string;
+	symbol: string;
+	soldAt: string;
+	shares: number;
+	price: number;
+	amount: number;
+	realizedPnl: number;
+	closedPosition: boolean;
+}
+
+export interface LeagueTrade {
+	/** The clientOrderId the order was sent with. */
+	id: string;
+	side: "buy" | "sell";
+	symbol: string;
+	shares: number;
+	price: number;
+	amount: number;
+	realizedPnl: number | null;
+	cashAfter: number;
+	closedPosition: boolean;
+	filledAt: string;
+	quote: { source: "finnhub" | "yahoo_ext"; session: LeagueSession; at: string };
+}
+
+export interface LeagueMeResponse {
+	/** False until the first practice trade (nothing is stored before it). */
+	joined: boolean;
+	player: { id: string | null; displayName: string; initial: string; photoURL: string | null };
+	account: LeagueAccountSummary;
+	/** Newest trade first. */
+	positions: LeaguePosition[];
+	realized: LeagueRealized[];
+	asOf: string;
+	market: LeagueMarket;
+}
+
+export interface LeagueTradesResponse {
+	trades: LeagueTrade[];
+	nextCursor: string | null;
+}
+
+/** buy: dollars to spend; sell: `portion` (1 = all, 0.5 = half) or dollar `amount`. */
+export type LeagueOrderRequest =
+	| { clientOrderId: string; side: "buy"; symbol: string; amount: number }
+	| { clientOrderId: string; side: "sell"; symbol: string; portion: number }
+	| { clientOrderId: string; side: "sell"; symbol: string; amount: number };
+
+export interface LeagueOrderResponse {
+	/** True when this clientOrderId had already filled: the first result, nothing filled twice. */
+	replayed: boolean;
+	trade: LeagueTrade;
+	/** Null when a sell closed the position. */
+	position: LeaguePosition | null;
+	account: LeagueAccountSummary;
+	market: LeagueMarket;
+}
+
+export interface LeagueBoardResponse {
+	period: LeaguePeriod;
+	label: "Trailing 7 days" | "All time";
+	asOf: string | null;
+	computedAt: string | null;
+	nextUpdateAt: string | null;
+	/** Some prices could not be refreshed: figures are from the last real prices. */
+	stale: boolean;
+	playerCount: number;
+	/** SPY over the same period; null for allTime and while its base close is unknown. */
+	benchmark: { symbol: "SPY"; returnPct: number | null };
+	top: LeaguePlayerRow[];
+	/** Rows next to the caller (without the caller and without ranks already in `top`). */
+	around: LeaguePlayerRow[];
+	me: LeagueMeRow;
+}
+
+/** A failed league call. `code` is the API's error code ("market_closed", ...), null when the body had none. */
+export class LeagueApiError extends Error {
+	readonly status: number;
+	readonly code: string | null;
+	readonly body: Record<string, unknown> | null;
+
+	constructor(status: number, statusText: string, body: Record<string, unknown> | null) {
+		const code = typeof body?.code === "string" ? body.code : null;
+		super(`API error: ${status} ${statusText}${code ? ` (${code})` : ""}`);
+		this.name = "LeagueApiError";
+		this.status = status;
+		this.code = code;
+		this.body = body;
+	}
+}
+
+/**
+ * apiRequest for the league routes: every league failure answers
+ * { error, code, ...extra }, so this one reads the body into a LeagueApiError.
+ * An expired token is refreshed once and the same request sent once more (an
+ * order keeps its clientOrderId, so a resend can never fill twice).
+ */
+async function leagueRequest<T>(
+	endpoint: string,
+	options: RequestInit = {},
+	retried = false,
+): Promise<T> {
+	const token = await getAuthToken();
+
+	const headers: Record<string, string> = {
+		"Content-Type": "application/json",
+		...((options.headers as Record<string, string>) || {}),
+	};
+
+	if (token) {
+		headers.Authorization = `Bearer ${token}`;
+	}
+
+	const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+		...options,
+		headers,
+	});
+
+	if (response.status === 401) {
+		const body = await errorBody(response);
+		// A deleted account's still-valid token (B9): the site signs out, and refreshing would not help.
+		if (endDeletedSession(401, body)) throw new LeagueApiError(401, response.statusText, body);
+		if (token && !retried && auth.currentUser) {
+			await auth.currentUser.getIdToken(true);
+			return leagueRequest<T>(endpoint, options, true);
+		}
+		throw new LeagueApiError(response.status, response.statusText, body);
+	}
+
+	if (!response.ok) {
+		let body: Record<string, unknown> | null = null;
+		try {
+			const parsed: unknown = await response.json();
+			if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) body = parsed as Record<string, unknown>;
+		} catch {
+			// Not JSON (a proxy page, an empty body): the status still says what happened.
+		}
+		throw new LeagueApiError(response.status, response.statusText, body);
+	}
+
+	return response.json();
+}
+
+/** The caller's practice account, positions (valued at live prices) and the market session. */
+export function getLeagueMe() {
+	return leagueRequest<LeagueMeResponse>("/api/league/me");
+}
+
+/** The caller's practice trades, newest first. */
+export function getLeagueTrades(limit = 50, cursor?: string) {
+	const params = new URLSearchParams({ limit: String(limit) });
+	if (cursor) params.set("cursor", cursor);
+	return leagueRequest<LeagueTradesResponse>(`/api/league/me/trades?${params.toString()}`);
+}
+
+/** Places one practice order; the server fills it at the live price. Never retry on 409/429/503. */
+export function placeLeagueOrder(order: LeagueOrderRequest) {
+	return leagueRequest<LeagueOrderResponse>("/api/league/orders", {
+		method: "POST",
+		body: JSON.stringify(order),
+	});
+}
+
+/** The live ranking: the top rows, the rows around the caller, and the caller's own row. */
+export function getLeagueLeaderboard(period: LeaguePeriod = "week", top = 5, around = 1) {
+	const params = new URLSearchParams({ period, top: String(top), around: String(around) });
+	return leagueRequest<LeagueBoardResponse>(`/api/league/leaderboard?${params.toString()}`);
+}
+
+/**
+ * A fresh idempotency key (UUID v4) for one order confirm. Reuse it when
+ * resending that same confirm: the server replays the first fill.
+ */
+export function newClientOrderId(): string {
+	const cryptoApi = globalThis.crypto;
+	if (cryptoApi && typeof cryptoApi.randomUUID === "function") return cryptoApi.randomUUID();
+	// randomUUID needs a secure context; getRandomValues does not.
+	const bytes = new Uint8Array(16);
+	if (cryptoApi && typeof cryptoApi.getRandomValues === "function") cryptoApi.getRandomValues(bytes);
+	else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+	bytes[6] = (bytes[6] & 0x0f) | 0x40;
+	bytes[8] = (bytes[8] & 0x3f) | 0x80;
+	const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+	return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
+// League photo (design 9.7; the Profile page's Change photo / Remove photo, finish brief 4 W3). The body is a JPEG
+// this browser re-encoded (src/lib/leaguePhoto.ts), base64 without a data: prefix, at most 300,000 bytes decoded.
+
+/** Uploads the league photo: the board, the apps and this site show it from the URL it answers. */
+export function uploadLeaguePhoto(photo: { contentType: "image/jpeg" | "image/png"; data: string }) {
+	return leagueRequest<{ photoURL: string }>("/api/league/me/photo", {
+		method: "PUT",
+		body: JSON.stringify(photo),
+	});
+}
+
+/** Removes the league photo uploaded before (a Google account's own photo is not touched). */
+export function clearLeaguePhoto() {
+	return leagueRequest<{ photoURL: null }>("/api/league/me/photo", { method: "DELETE" });
+}
+
+// Account deletion (DELETE /api/me, design 9.10; the website's /delete-account page, finish brief 4 W2).
+
+/**
+ * Whether DELETE /api/me's failed first answer is sent once more (design 9.0, as the apps decide it: android
+ * ui/live/LeagueContract.kt LeagueErrors). A 401 is (the token is refreshed first), unless it says the account is
+ * already deleted; so is a 403 `email_not_verified` while this browser knows the address IS verified (the token's claim
+ * is older than the verification). Only while the session is still the account the first request left for: sent for
+ * another account, the same request would delete that one, which cannot be taken back.
+ */
+export function deleteRetriesOnce(
+	status: number,
+	code: string | null,
+	emailVerified: boolean,
+	uidAtFirstSend: string | null,
+	uidNow: string | null,
+): boolean {
+	if (uidAtFirstSend === null || uidAtFirstSend !== uidNow) return false;
+	if (status === 401) return code !== ACCOUNT_DELETED;
+	return status === 403 && code === "email_not_verified" && emailVerified;
+}
+
+async function sendDeleteMe(token: string | null): Promise<Response> {
+	const headers: Record<string, string> = { "Content-Type": "application/json" };
+	if (token) headers.Authorization = `Bearer ${token}`;
+	return fetch(`${API_BASE_URL}/api/me`, { method: "DELETE", headers });
+}
+
+/**
+ * Deletes the signed-in STAK account everywhere: its league data and its place on the boards, its league photos,
+ * users/{uid}, its daily Playground questions (playgroundCache, brief 4b D16 / B10) and the login itself
+ * (DELETE /api/me). Any 2xx is success: the answer is 204 with no body, never read
+ * (decision O9). A refusal throws a LeagueApiError carrying the API's `code`; no answer at all throws what fetch threw.
+ */
+export async function deleteMyAccount(): Promise<void> {
+	const user = auth.currentUser;
+	const uid = user?.uid ?? null;
+	let response = await sendDeleteMe(user ? await user.getIdToken() : null);
+	if (response.ok) return;
+	let body = await errorBody(response);
+	const code = typeof body?.code === "string" ? body.code : null;
+	const now = auth.currentUser;
+	if (now && deleteRetriesOnce(response.status, code, now.emailVerified, uid, now.uid)) {
+		const token = await now.getIdToken(true);
+		// The refresh was awaited: the session must still be the first request's account.
+		if (auth.currentUser?.uid === uid) {
+			response = await sendDeleteMe(token);
+			if (response.ok) return;
+			body = await errorBody(response);
+		}
+	}
+	throw new LeagueApiError(response.status, response.statusText, body);
 }

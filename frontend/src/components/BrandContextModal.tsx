@@ -308,7 +308,7 @@ export function BrandContextModal({ brand, open, onClose, onAddToStak }: BrandCo
 			<div className="absolute inset-0 bg-black/50" />
 
 			<div
-				className="relative w-full max-w-lg mx-auto rounded-t-[24px] flex flex-col overflow-hidden bg-surface-2"
+				className="relative w-full max-w-2xl mx-auto rounded-t-[24px] flex min-h-0 flex-col overflow-y-auto overscroll-contain bg-surface-2 pb-[env(safe-area-inset-bottom)]"
 				style={{
 					maxHeight: "80dvh",
 					transform: `translateY(${dragY}px)`,

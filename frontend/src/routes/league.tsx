@@ -1,13 +1,36 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { Trophy, Swords, Medal, Crown } from "lucide-react";
+import { LeagueBoard } from "@/components/LeagueBoard";
+import { useLeagueBoard } from "@/hooks/useLeague";
+import type { LeaguePeriod } from "@/lib/api";
 
 export const Route = createFileRoute("/league")({
 	component: LeaguePage,
 });
 
+/** The board's two periods, named as the apps' chips name them. */
+const PERIODS: { value: LeaguePeriod; label: string }[] = [
+	{ value: "week", label: "This week" },
+	{ value: "allTime", label: "All time" },
+];
+
+/** The League's own pages (each one has "Back to League"). */
+const LEAGUE_PAGES = [
+	{ to: "/league/lineup", icon: "📋", label: "Your Lineup", desc: "Buy and sell at live prices" },
+	{ to: "/league/performance", icon: "📊", label: "This Week's Performance", desc: "How your picks are doing" },
+	{ to: "/league/results", icon: "🏆", label: "This Week's Results", desc: "You vs the S&P 500" },
+] as const;
+
 function LeaguePage() {
+	const navigate = useNavigate();
+	// The competition lives here: the live ranking the apps' Simulate shows (one
+	// board for the website and both apps), refreshed every 60 s while open.
+	const [period, setPeriod] = useState<LeaguePeriod>("week");
+	const { data: board, isLoading, error } = useLeagueBoard(period);
+
 	return (
-		<div className="min-h-full bg-background text-foreground flex flex-col items-center justify-center px-6 pb-24 relative overflow-hidden">
+		<div className="min-h-full bg-background text-foreground flex flex-col items-center justify-center px-4 sm:px-6 py-8 sm:py-12 relative overflow-hidden">
 
 			{/* Background glow */}
 			<div className="absolute inset-0 pointer-events-none">
@@ -26,7 +49,7 @@ function LeaguePage() {
 			</div>
 
 			{/* Main content */}
-			<div className="relative text-center max-w-sm">
+			<div className="relative w-full text-center max-w-sm sm:max-w-xl lg:max-w-3xl">
 				{/* Trophy icon */}
 				<div className="relative mx-auto w-24 h-24 mb-6">
 					<div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-yellow-400/30 to-amber-500/20 blur-xl" />
@@ -37,7 +60,8 @@ function LeaguePage() {
 
 				{/* Badge */}
 				<span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-400/30 text-yellow-500 dark:text-yellow-400 text-xs font-bold tracking-wider uppercase mb-4">
-					🚧 Coming Soon
+					<span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-current" />
+					Live
 				</span>
 
 				<h1 className="text-4xl font-extrabold tracking-tight mb-3">
@@ -50,20 +74,50 @@ function LeaguePage() {
 					Compete with other investors, climb the leaderboard, and prove your Stak is the best in the game.
 				</p>
 
-				{/* Teaser features */}
-				<div className="space-y-3 text-left">
-					{[
-						{ icon: "🏆", label: "Weekly Competitions",  desc: "New matchups every Monday"         },
-						{ icon: "📊", label: "Live Leaderboard",     desc: "See how your Stak ranks in real time" },
-						{ icon: "🥇", label: "Badges & Rewards",     desc: "Earn exclusive investor titles"   },
-					].map((f) => (
-						<div key={f.label} className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/60 dark:bg-surface-1/60 backdrop-blur border border-zinc-200/60 dark:border-yellow-400/10">
-							<span className="text-xl shrink-0">{f.icon}</span>
-							<div>
+				{/* The live board: This week (the trailing 7 days) and All time, names, photos and your own row */}
+				<section className="mb-3 rounded-xl bg-white/60 dark:bg-surface-1/60 backdrop-blur border border-zinc-200/60 dark:border-yellow-400/10 p-4 sm:p-6 text-left">
+					<LeagueBoard
+						board={board}
+						period={period}
+						isLoading={isLoading}
+						error={error}
+						controls={
+							<div className="flex flex-wrap gap-2 mb-4">
+								{PERIODS.map((p) => (
+									<button
+										key={p.value}
+										type="button"
+										aria-pressed={period === p.value}
+										onClick={() => setPeriod(p.value)}
+										className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors ${
+											period === p.value
+												? "bg-yellow-500/15 border-yellow-400/40 text-yellow-600 dark:text-yellow-400"
+												: "border-zinc-200/60 dark:border-slate-700/50 text-zinc-500 dark:text-zinc-400 hover:text-foreground"
+										}`}
+									>
+										{p.label}
+									</button>
+								))}
+							</div>
+						}
+					/>
+				</section>
+
+				{/* The League's pages */}
+				<div className="grid gap-3 text-left lg:grid-cols-3">
+					{LEAGUE_PAGES.map((f) => (
+						<button
+							key={f.label}
+							type="button"
+							onClick={() => navigate({ to: f.to })}
+							className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/60 dark:bg-surface-1/60 backdrop-blur border border-zinc-200/60 dark:border-yellow-400/10 text-left hover:border-yellow-400/40 transition-colors"
+						>
+							<span aria-hidden="true" className="text-xl shrink-0">{f.icon}</span>
+							<div className="min-w-0 break-words">
 								<p className="text-sm font-semibold">{f.label}</p>
 								<p className="text-[11px] text-zinc-500 dark:dark:text-zinc-400 text-zinc-600">{f.desc}</p>
 							</div>
-						</div>
+						</button>
 					))}
 				</div>
 			</div>

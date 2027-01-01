@@ -9,6 +9,7 @@ import { ExampleTopBar } from "@/app/ui/ExampleTopBar";
 import { cn } from "@/lib/utils";
 import { D } from "./assets";
 import { deckCopy } from "./data";
+import { swipedLabel } from "./ring";
 
 /**
  * Figma 2:6451 "EXAMPLE · Desktop · Discover deck (click + keyboard)" (00 References), reachable as
@@ -148,8 +149,8 @@ export function ExampleDeck({ card, name, saved, kicker, counter, total, toast, 
 		<div className="relative max-lg:min-h-0!" style={{ minHeight: 1024 - 88 }}>
 			{/* the crumb is the page's title for assistive tech (h1), as the product deck's "Discover" is */}
 			<ExampleTopBar heading crumb={"Discover  ·  Today’s deck"} right={`${counter} / ${total}`} />
-			{/* the bar's "1 / 12" is decoration; progress is announced here, as the product deck's counter is */}
-			<p role="status" className="sr-only">{`${counter} of ${total} cards`}</p>
+			{/* the bar's count is decoration ("0 / 12" before any swipe; the frame's "1 / 12" was the old rule's); progress is announced here, as the product deck's ring is */}
+			<p role="status" className="sr-only">{swipedLabel(counter, total)}</p>
 			{/* below 1024 in flow on the column, 62 (CARD_TOP) under the content's top as at 1440: the card's 420, centred, where
 			    the column holds the frame's arrangement (a window of 872 or more); the column's width under 872 */}
 			<div className="absolute max-lg:static max-lg:mx-auto max-lg:mt-[62px] max-[872px]:w-full!" style={{ left: colCentre(CARD_W, 5), top: CARD_TOP, width: CARD_W }}>

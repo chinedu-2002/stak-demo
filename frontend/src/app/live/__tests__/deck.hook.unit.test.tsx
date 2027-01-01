@@ -71,16 +71,19 @@ function observeDeckWrites() {
 }
 
 describe("useDeck guest persistence", () => {
-	it("counts the card in front: counter is index + 1, a Save leaves it, a Pass moves it, Previous brings it back (N29a)", async () => {
+	it("counts the cards swiped: 0 before any swipe, a Save leaves it, a Pass moves it, Previous brings it back (owner, 2026-11-21)", async () => {
 		const { result } = renderHook(() => useDeck({ quotes: false }));
 		const first = result.current.current!.symbol;
-		expect([result.current.index, result.current.counter, result.current.total]).toEqual([0, 1, DECK_SIZE]);
+		expect([result.current.index, result.current.counter, result.current.total]).toEqual([0, 0, DECK_SIZE]);
 		await act(async () => { await result.current.save(first, 122.1); });
-		expect(result.current.counter).toBe(1); // "2/12" on a saved first card is the frame's own preview address (2:3089)
+		expect(result.current.counter).toBe(0); // a Save keeps the card in front: no swipe yet
 		await act(async () => { await result.current.pass(first); });
-		expect([result.current.index, result.current.counter]).toEqual([1, 2]);
+		expect([result.current.index, result.current.counter]).toEqual([1, 1]);
 		act(() => result.current.go(0));
-		expect(result.current.counter).toBe(1);
+		expect(result.current.counter).toBe(0);
+		// the last card in front: eleven swiped
+		act(() => result.current.go(DECK_SIZE - 1));
+		expect([result.current.index, result.current.counter, result.current.done]).toEqual([DECK_SIZE - 1, DECK_SIZE - 1, false]);
 		// never past the last card: a finished deck reads 12 of 12
 		act(() => result.current.go(DECK_SIZE));
 		expect([result.current.index, result.current.counter, result.current.done]).toEqual([DECK_SIZE, DECK_SIZE, true]);

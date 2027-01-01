@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { homePromos, marketMood } from "@/app/data/home";
+import { swipedCount } from "@/app/discover/ring";
 import { FRAME_NOW } from "@/app/live/clock";
 import {
 	cardsLeft,
@@ -89,9 +90,11 @@ describe("the deck card's line", () => {
 		expect(deckPromoBody(deck({ index: 0, decided: 0 }), reader({ completedDecks: 1 }))).toBe("12 cards left in today’s deck");
 	});
 
-	it("counts down as the person decides (one pass: 11; a save keeps the card in front: 11 too), the showcase flag or not", () => {
+	it("counts down as the person swipes (one pass: 11; a Save keeps the card in front: still 12, the ring's 0/12), the showcase flag or not", () => {
 		expect(deckPromoBody(deck({ index: 1, decided: 1 }), reader())).toBe("11 cards left in today’s deck");
-		expect(deckPromoBody(deck({ index: 0, decided: 1 }), reader())).toBe("11 cards left in today’s deck");
+		// a Save with no swipe (brief 4b D15): 12 - swipes, as the apps' "N cards left" and the ring count it
+		expect(deckPromoBody(deck({ index: 0, decided: 1 }), reader())).toBe("12 cards left in today’s deck");
+		expect(deckPromoBody(deck({ index: 2, decided: 5 }), reader({ saves: 3 }))).toBe("10 cards left in today’s deck");
 		expect(deckPromoBody(deck({ index: 11, decided: 11 }), reader())).toBe("1 card left in today’s deck");
 		expect(deckPromoBody(deck({ index: 3, decided: 0 }), reader({ saves: 19, showcase: true }))).toBe("9 cards left in today’s deck");
 	});
@@ -104,8 +107,9 @@ describe("the deck card's line", () => {
 
 	it("is NOT done while the deck is open, even with every card decided (the review of 2026-11-09)", () => {
 		// every card decided, the pointer back on card 6 or still on a saved card 12: the control opens the DECK, so the
-		// line must not say the deck is done (the recap exists only once the person has moved past the last card)
-		expect(deckPromoBody(deck({ index: 5, decided: 12 }), reader({ completedDecks: 1 }))).toBe("1 card left in today’s deck");
+		// line must not say the deck is done (the recap exists only once the person has moved past the last card); the
+		// count is the cards not yet swiped (D15): 7 with the pointer on card 6, the ring's 5/12
+		expect(deckPromoBody(deck({ index: 5, decided: 12 }), reader({ completedDecks: 1 }))).toBe("7 cards left in today’s deck");
 		expect(deckPromoBody(deck({ index: 11, decided: 12 }), reader())).toBe("1 card left in today’s deck");
 	});
 });
@@ -141,15 +145,31 @@ describe("the See picks caption", () => {
 		expect(picksCaption(1)).toBe("You have 1 stock pick waiting for you");
 		expect(picksCaption(cardsLeft(deck({ index: 11, decided: 11 })))).toBe("You have 1 stock pick waiting for you");
 	});
+
+	it("stays at Figma's 12 after a Save with no swipe: the ring still reads 0/12 (D15)", () => {
+		expect(picksCaption(cardsLeft(deck({ index: 0, decided: 1 })))).toBe(homePromos.picks.caption);
+		expect(picksCaption(cardsLeft(deck({ index: 1, decided: 3 })))).toBe("You have about 11 stock picks waiting for you");
+	});
 });
 
 describe("cards left (the deck card and the See picks caption)", () => {
-	it("follows the deck's own counter: the larger of the decisions and the pointer", () => {
+	it("follows the deck's ring, 12 - swipes as on the apps: the total less the pointer, whatever was saved (D15)", () => {
 		expect(cardsLeft(deck())).toBe(12);
 		expect(cardsLeft(deck({ index: 3, decided: 1 }))).toBe(9);
-		expect(cardsLeft(deck({ index: 1, decided: 4 }))).toBe(8);
+		// decisions that are no swipe (a Save, a practice buy, a Save on the card's own page) leave the count
+		expect(cardsLeft(deck({ index: 0, decided: 1 }))).toBe(12);
+		expect(cardsLeft(deck({ index: 1, decided: 4 }))).toBe(11);
 		expect(cardsLeft(deck({ index: 12, decided: 7, done: true }))).toBe(0);
 		expect(cardsLeft(deck({ index: 20, decided: 20, done: true }))).toBe(0);
+	});
+
+	it("adds up with the ring while the deck is open: cards left + the ring's count = 12, whatever was decided (D15)", () => {
+		for (let index = 0; index < 12; index++) {
+			for (const decided of new Set([0, index, Math.min(12, index + 1), 12])) {
+				const open = deck({ index, decided });
+				expect(cardsLeft(open) + swipedCount(open.index, open.total)).toBe(12);
+			}
+		}
 	});
 
 	it("a deck that is not done always has the card in front left: the last card saved but not passed", () => {

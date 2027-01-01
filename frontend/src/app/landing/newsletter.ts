@@ -28,7 +28,12 @@ export const TRAP_FIELD = { type: "text", name: "company", tabIndex: -1, autoCom
 export function acceptSubscription(email: string, trap: string): string | null {
 	if (trap) return null;
 	const address = email.trim();
-	return address ? address : null;
+	if (!address) return null;
+	// TODO(human): STAK's own rules an address must pass before the mail app opens. The browser's type="email" check has
+	// already run, but it accepts "a@b" (no dot in the domain) and any length. Return null to drop the press, or the
+	// address (normalised if you choose). Keep "  a@b.co " -> "a@b.co" working: routes/__tests__/welcome.unit.test.tsx
+	// checks it.
+	return address;
 }
 
 /**

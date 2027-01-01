@@ -8,6 +8,7 @@ import { DeckCard } from "@/app/discover/DeckCard";
 import { DeckSkeleton } from "@/app/discover/DeckSkeleton";
 import { ExampleDeck, exampleCardName } from "@/app/discover/ExampleDeck";
 import { ProgressRing } from "@/app/discover/ProgressRing";
+import { swipedCount, swipedLabel } from "@/app/discover/ring";
 import { deckCopy, deckHeader } from "@/app/discover/data";
 import { recordKept } from "@/app/discover/run";
 import { useCardSwipe } from "@/app/discover/swipe";
@@ -184,21 +185,20 @@ function DiscoverPage() {
 	 * The deck as the ticket showed it, held from Confirm until the result sheet closes: the order is the card's deck
 	 * decision and a buy saves the company (D5, FOUNDATION-API section 4), which would turn the front card's chip to Saved
 	 * under the scrim, while the prototype draws the same deck under the ticket and its result (1:2084 -> 1:2875). The
-	 * ring's number does not move with a buy (N29a, below). "Keep exploring" then dissolves into the deck as it now is.
+	 * ring's number does not move with a buy (a buy is no swipe, below). "Keep exploring" then dissolves into the deck as it now is.
 	 */
 	const [held, setHeld] = useState<{ saved: boolean } | null>(null);
 	const centreSaved = held?.saved ?? (state === "saved" || (!!centre && centre.saved));
 	/*
-	 * THE RING NAMES THE CARD IN FRONT (coordinator ruling N29a, replacing N27t; the hunt's I-01 and CH-04): its number is
-	 * index + 1, like its arc and like both phones (android ui/discover/DiscoverScreen.kt:453 `count = seen + 1`, :595: the
-	 * Save chip leaves `seen` alone; ios Discover/DiscoverView.swift:368 and :442), in every real state: Save leaves it,
-	 * Pass moves it on, Previous brings it back. Before, the number counted decisions (a saved first card read 2/12 with
-	 * NVDA still in front, and after Pass then Previous the first card read 2/12 over a 1/12 arc). Only the desktop frame
-	 * 2:3089 "deck · saved" reads 2/12 over the first card: that frame's own figure stays on its own preview address
-	 * (?state=saved), nowhere else.
+	 * THE RING COUNTS THE CARDS SWIPED (owner, 2026-11-21: "Count swipes: 0/12", on both apps and the website; replacing
+	 * coordinator ruling N29a, under which it named the card in front, index + 1, as Figma's 1/12 and 2/12 draw it): its
+	 * number and its arc are the cards moved past, the pointer (src/app/discover/ring.ts). 0/12 with the ring empty before
+	 * any swipe, k/12 after k: Pass moves it on, Previous brings it back, and Save, a practice buy and a Save on the
+	 * card's own page leave it. The last card reads 11/12; passing it opens the receipt's 12/12. The frame previews
+	 * (?i=, ?state=) show the same count as the state they stand for: Figma's 1/12 (2:2944, 2:3239) and 2/12 (2:3089)
+	 * were the old rule's figures.
 	 */
-	const position = Math.min(deck.total, index + 1);
-	const counter = Math.min(deck.total, position + (state === "saved" ? 1 : 0));
+	const counter = swipedCount(index, deck.total);
 	const price = centre?.quote?.price ?? 0;
 	const ticketUp = phase.kind === "buy" || state === "buy";
 	const filledUp = phase.kind === "filled" || state === "filled";
@@ -386,11 +386,9 @@ function DiscoverPage() {
 
 	/**
 	 * "Keep exploring": the sheet dissolves back to the deck as it was (300 ms ease-out, 1:3093 -> 1:1741: the same card
-	 * in front, as the Android deck keeps it too). The buy is that card's decision, and the ring still names the card in
-	 * front: a buy leaves the number where it is, like Save and like a Save made on the card's own page (ruling N29a: the
-	 * ring is index + 1, as both phones draw it, android DiscoverScreen.kt:453 and :595; only Pass and Previous move it;
-	 * the frame's "2/12" over a kept card, 2:3089, shows on the frame's own preview address alone). The person moves on
-	 * with › or Save. Esc and a click on the scrim leave the same way.
+	 * in front, as the Android deck keeps it too). The buy is that card's decision, and no swipe: the ring's count of
+	 * swiped cards stays where it is, like after a Save and a Save made on the card's own page (owner, 2026-11-21; only
+	 * Pass and Previous move it). The person moves on with › or Save. Esc and a click on the scrim leave the same way.
 	 */
 	const keepExploring = () => {
 		runTransition("dissolve", () => {
@@ -636,12 +634,15 @@ function DiscoverPage() {
 					<h1 className="font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]">{deckHeader.title}</h1>
 					<p className="font-geist text-[11px] font-medium leading-[14px] tracking-[0.88px] text-[#819abb]">{deck.theme.kicker}</p>
 				</div>
-				<div className="relative size-[52.8px] overflow-clip" role="status" aria-label={`${counter} of ${deck.total} cards`}>
-					{/* "Ring" 2:2951: Figma's export where the frames draw it (the 1/12 arc of 2:2944 / 2:3089 / 2:3239) */}
-					<ProgressRing scale={1} value={position} total={deck.total} file={position === 1 ? D.ring : undefined} />
+				<div className="relative size-[52.8px] overflow-clip" role="status" aria-label={swipedLabel(counter, deck.total)}>
 					{/*
-					 * 2:2958 "1/12" / 2:3103 "2/12": Sora 13.2, left-aligned at x 14.2158 and growing to the right. A two-figure
-					 * count would run 2px into the stroke there (Figma draws none), so 10/12 to 12/12 sit on the ring's centre.
+					 * "Ring" 2:2951: Figma's export where the file draws the state (the 1/12 arc of 2:2944 / 2:3089 / 2:3239, now one
+					 * swipe in); 0/12 is the empty track, every other count the same geometry plotted (ProgressRing)
+					 */}
+					<ProgressRing scale={1} value={counter} total={deck.total} file={counter === 1 ? D.ring : undefined} />
+					{/*
+					 * 2:2958 "1/12" / 2:3103 "2/12": Sora 13.2, left-aligned at x 14.2158 and growing to the right, as 0/12 is. A
+					 * two-figure count would run 2px into the stroke there (Figma draws none), so 10/12 and 11/12 sit on the ring's centre.
 					 */}
 					<p
 						className={cn(

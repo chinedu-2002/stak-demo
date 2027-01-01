@@ -35,17 +35,21 @@ export function whyBody(tickers: readonly string[], isAffected: (ticker: string)
 export type DeckState = { readonly total: number; readonly index: number; readonly decided: number; readonly done: boolean };
 
 /**
- * The cards of today's deck the person has not gone through yet: none once the deck is done (a replayed deck can end on
- * cards saved before, which only move the pointer and count as no decision), otherwise the total less the cards behind
- * the deck's counter (the deck's own "n/12" counts the larger of the decisions and the pointer).
- * A deck that is not done always has at least the card in front left (the review of 2026-11-09: with eleven cards passed
- * and the twelfth SAVED but still in front, every card was decided and this returned 0, so Home and My STAK said "Today's
- * deck is done" with "See the recap", and the control opened the deck: the recap exists only once the person has moved
- * past the last card, which is what `done` says).
+ * The cards of today's deck the person has not swiped yet, counted as the apps count them, 12 - swipes (android
+ * ui/discover/DiscoverScreen.kt and ios Discover/DiscoverView.swift DeckSession.bannerLine): the total less the pointer,
+ * which is the deck's ring (src/app/discover/ring.ts swipedCount; the owner's "Count swipes" of 2026-11-21, lead ruling
+ * D15 of brief 4b: "it should same on website and on app"). A Save, a practice buy and a Save on the card's own page keep
+ * the card in front, so they leave the count where it is: until D15 the larger of the decisions and the pointer was
+ * taken, and a Save with no swipe read 11 left while the ring read 0/12. Home's deck card, the See picks caption and My
+ * STAK read this count. None once the deck is done (a replayed deck can end on cards saved before: they only move the
+ * pointer). A deck that is not done always has at least the card in front left (the review of 2026-11-09: with eleven
+ * cards passed and the twelfth SAVED but still in front, Home and My STAK must not say "Today's deck is done" with "See
+ * the recap" while the control opens the deck: the recap exists only once the person has moved past the last card,
+ * which is what `done` says).
  */
 export function cardsLeft(deck: DeckState): number {
 	if (deck.done) return 0;
-	return Math.max(1, deck.total - Math.max(deck.decided, deck.index));
+	return Math.max(1, deck.total - deck.index);
 }
 
 /**

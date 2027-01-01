@@ -145,23 +145,23 @@ describe("AAPL: the frames' copy for the design, the catalog after the first act
 describe("a Save on a deck card's own page is its deck decision (discover-stock #5)", () => {
 	const useBoth = () => ({ live: useLive(), deck: useDeck({ quotes: false }), store: useDeckAwareSave() });
 
-	it("records the save in today's run and keeps the card in the deck, the ring still naming the card in front (N29a)", async () => {
+	it("records the save in today's run and keeps the card in the deck, the ring's count of swipes unmoved (owner, 2026-11-21)", async () => {
 		const { result } = renderHook(useBoth, { wrapper });
 		expect(result.current.deck.order[0]).toBe("NVDA");
-		expect(result.current.deck.counter).toBe(1);
+		expect(result.current.deck.counter).toBe(0);
 		await act(() => result.current.store.save("NVDA", 122.1));
 		expect(result.current.live.savedTickers.has("NVDA")).toBe(true);
 		expect(result.current.live.deck?.saved).toEqual(["NVDA"]);
 		expect(result.current.deck.order[0]).toBe("NVDA");
 		expect(result.current.deck.cards[0]?.saved).toBe(true);
-		// a Save is not a move: the counter is the card in front (index + 1), like the phones' ring (N29a)
-		expect(result.current.deck.counter).toBe(1);
+		// a Save is no swipe: the ring counts the cards moved past, like the phones' ring (owner, 2026-11-21)
+		expect(result.current.deck.counter).toBe(0);
 		expect(result.current.deck.decided.has("NVDA")).toBe(true);
 		// Unsave reverses it
 		await act(() => result.current.store.unsave("NVDA"));
 		expect(result.current.live.savedTickers.has("NVDA")).toBe(false);
 		expect(result.current.live.deck?.saved).toEqual([]);
-		expect(result.current.deck.counter).toBe(1);
+		expect(result.current.deck.counter).toBe(0);
 	});
 
 	it("saves a company outside today's deck to My STAK only", async () => {

@@ -7,6 +7,7 @@
 import { DAILY_SWIPE_LIMIT } from "@stak/shared/swipeLimit";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { deckCards as authoredCards, deckHeader, type DeckArt, type DeckCardData } from "@/app/discover/data";
+import { swipedCount } from "@/app/discover/ring";
 import { useAccount } from "@/context/AccountContext";
 import { getLocalDateKey } from "@/lib/utils";
 import { allTickers, betaOf, brandByTicker, normalizeTicker, primaryCategoryOf, tickerLine, tickersInCategories } from "./catalog";
@@ -203,9 +204,9 @@ export type Deck = {
 	index: number;
 	current: DeckCard | undefined;
 	/**
-	 * "n" of "n/12": the card in front, index + 1, like the ring's arc and like both phones (coordinator ruling N29a,
-	 * 2026-11-09: android DiscoverScreen.kt:453 / :595, ios DiscoverView.swift:368 / :442). A Save leaves it; Pass moves
-	 * it; Previous brings it back. Only the frame's own preview address reads "2/12" on a saved first card (2:3089).
+	 * "n" of "n/12": the cards swiped, the pointer (owner, 2026-11-21: count swipes, on both apps and the website,
+	 * src/app/discover/ring.ts; replacing coordinator ruling N29a's card in front, index + 1). 0 before any swipe, 12 once
+	 * the last card is passed. A Save leaves it; Pass moves it; Previous brings it back.
 	 */
 	counter: number;
 	total: number;
@@ -280,7 +281,7 @@ export function useDeck(opts: { quotes?: boolean } = {}): Deck {
 		[progress],
 	);
 	const current = cards[index];
-	const counter = Math.min(DECK_SIZE, index + 1);
+	const counter = swipedCount(index, DECK_SIZE);
 
 	const patch = useCallback(
 		(fn: (p: DeckProgress) => Partial<DeckProgress>) =>

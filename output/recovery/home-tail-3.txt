@@ -1,0 +1,403 @@
+				className="pointer-events-none absolute top-[36px] block h-[22px] w-[88px]"
+				style={{ left: open ? 28 : 22, opacity: open ? 1 : 0, transition: navTransition("left", "opacity") }}
+			>
+				<FigmaFile src={A.logo} width={88} height={22} y={0.4414} className="absolute left-0 top-0" />
+			</span>
+			{/* "Hide Â· stroke 28" exists only in the open variants (161.038,33); it fades out with its frame (-6px) */}
+			<button
+				ref={hideRef}
+				type="button"
+				aria-label="Hide navigation"
+				aria-expanded={true}
+				inert={!open}
+				onClick={toggle}
+				className={cn("absolute top-[33px] size-[28px] cursor-pointer rounded-[6px]", !open && "pointer-events-none")}
+				style={{ left: open ? 161.038 : 155.038, opacity: open ? 1 : 0, transition: navTransition("left", "opacity") }}
+			>
+				<img alt="" src={A.navHide} width={28} height={28} className="absolute inset-0 size-full" />
+			</button>
+			{/* "Show Â· stroke 28" exists only in the closed variants (22,33); it fades in with its frame (28 -> 22) */}
+			<button
+				ref={showRef}
+				type="button"
+				aria-label="Show navigation"
+				aria-expanded={menu ? menu.expanded : false}
+				aria-controls={menu?.controls}
+				aria-haspopup={menu ? "dialog" : undefined}
+				inert={open}
+				onClick={toggle}
+				className={cn("absolute top-[33px] size-[28px] cursor-pointer rounded-[6px]", open && "pointer-events-none")}
+				style={{ left: open ? 28 : 22, opacity: open ? 0 : 1, transition: navTransition("left", "opacity") }}
+			>
+				<img alt="" src={A.navShow} width={28} height={28} className="absolute inset-0 size-full" />
+			</button>
+
+			<nav aria-label="Main">
+				{ITEMS.map((item, i) => (
+					<NavItem key={item.key} item={item} top={92 + i * 48} open={open} active={active} current={current} />
+				))}
+			</nav>
+
+			{/* "Frame 1618869266" sits on the frame's bottom (constraint MAX): "Vector 87" at 1024 - 100 and the account row
+			    25 below it. Figma paints the 0.5px rule over two pixel rows (923.75-924.25); its file drawn half a pixel down
+			    spreads over the same two rows (as an <img> it would fill one). The closed rail clips the 216 line to 72. */}
+			<NavRule />
+			<AccountRow open={open} active={active === "profile"} />
+		</aside>
+	);
+}
+
+/**
+ * "Nav Â· <section>": 184x40 (open, padding 12) / 40x40 (closed, padding 8, centred), radius 10, 6% white when active.
+ * The active row draws its 24px filled icon and a Geist SemiBold 16 #D9D9D9 label; the others a 20px outline icon and
+ * Geist Medium 13 #AEAEAE. The label keeps its x (12 + icon + 12) and fades; the icon slides to the rail's centre.
+ */
+function NavItem({
+	item,
+	top,
+	open,
+	active,
+	current,
+}: { item: (typeof ITEMS)[number]; top: number; open: boolean; active: NavKey; current: NavKey | null }) {
+	const isActive = item.key === active;
+	// Profile frames (2:2476, 2:2555, 2:2760) override the Home row: no fill, a 24px outline icon, Geist SemiBold 13 #AEAEAE
+	const onProfile = active === "profile" && item.key === "home";
+	const size = isActive || onProfile ? 24 : 20;
+	const icon = isActive ? A.nav[item.key].on : onProfile ? A.nav.home.profile : A.nav[item.key].off;
+	return (
+		<Link
+			to={item.to}
+			viewTransition={false}
+			// the highlight (and its aria-current) is the rail's own rule; TanStack adds aria-current="page" to any link its
+			// matcher finds active (path prefix + partial search), which on a stock EXAMPLE page (Home highlighted)
+			// could announce another item too. Exact matching keeps its automatic state to the one URL where it
+			// always coincides with the highlight.
+			activeOptions={{ exact: true }}
+			aria-current={item.key === current ? "page" : undefined}
+			className={cn(
+				"absolute left-[16px] block h-[40px] cursor-pointer overflow-clip rounded-[10px]",
+				isActive && "bg-[rgba(255,255,255,0.06)]",
+			)}
+			style={{ top, width: open ? 184 : 40, transition: navTransition("width") }}
+		>
+			<img
+				alt=""
+				src={icon}
+				width={size}
+				height={size}
+				className="absolute"
+				style={{ left: open ? 12 : (40 - size) / 2, top: (40 - size) / 2, width: size, height: size, transition: navTransition("left") }}
+			/>
+			<span
+				className="absolute inset-y-0 left-0 flex w-[184px] items-center"
+				style={{ paddingLeft: 12 + size + 12, opacity: open ? 1 : 0, transition: navTransition("opacity") }}
+			>
+				<span
+					className={cn(
+						"stak-ink whitespace-nowrap font-geist",
+						isActive
+							? "text-[16px] font-semibold leading-[21px] text-[#d9d9d9] [--ink:#d9d9d9]"
+							: onProfile
+								? "text-[13px] font-semibold leading-[17px] text-[#aeaeae] [--ink:#aeaeae]"
+								: "text-[13px] font-medium leading-[17px] text-[#aeaeae] [--ink:#aeaeae]",
+					)}
+				>
+					{item.label}
+				</span>
+			</span>
+		</Link>
+	);
+}
+
+/**
+ * "Sidebar Â· Account row" (set 2:7362, documented copy 2:8070): Full 184x48 (padding 12, gap 12) / Rail 40x48
+ * (padding 6, centred), #141B2C, radius 10. Active (Profile pages) adds a 1px #242F4B stroke inside that Figma counts in
+ * the layout: the Full row's children sit 1px further right. The name column hugs Figma's 92px (long names truncate
+ * inside it); the Rail variant hides the column and the settings icon, so they fade while the avatar slides to the
+ * rail's centre. Its accessible name starts with the visible name ("Hamza, Profile"), so a speech user who says the
+ * name they see reaches it (WCAG 2.5.3).
+ */
+function AccountRow({ open, active }: { open: boolean; active: boolean }) {
+	const account = useAccountDisplay();
+	const inset = active ? 1 : 0;
+	return (
+		<Link
+			to="/profile"
+			viewTransition={false}
+			aria-label={`${account.name}, Profile`}
+			aria-current={active ? "page" : undefined}
+			className={cn(
+				"absolute bottom-[27px] left-[16px] block h-[48px] cursor-pointer overflow-clip rounded-[10px] bg-[#141b2c]",
+				active && "shadow-[inset_0_0_0_1px_#242f4b]",
+			)}
+			style={{ width: open ? 184 : 40, transition: navTransition("width") }}
+		>
+			{/* the 0.778px #242F4B stroke sits OUTSIDE the 28px circle in Figma: a ring, not a border. The "H" text box hugs its
+			    glyph rounded up to a whole pixel (8x12 for "H"), and the circle's auto layout centres that box (x 10, y 8) with the
+			    glyph left-aligned in it: the box takes the same rounded width here, so the glyph starts where Figma's does. */}
+			<span
+				className="absolute top-[10px] flex size-[28px] items-center justify-center rounded-[14px] bg-[#242b3d] shadow-[0_0_0_0.778px_#242f4b]"
+				style={{ left: open ? 12 + inset : 6, transition: navTransition("left") }}
+			>
+				<span
+					className="whitespace-nowrap font-sora text-[9.625px] font-semibold leading-[12px] text-[#9eadc7]"
+					style={{ width: "calc-size(max-content, round(up, size, 1px))" }}
+				>
+					{account.initial}
+				</span>
+			</span>
+			<span
+				className="absolute top-[9.5px] flex w-[92px] flex-col items-start gap-px overflow-clip whitespace-nowrap"
+				style={{ left: 52 + inset, opacity: open ? 1 : 0, transition: navTransition("opacity") }}
+			>
+				<span className="stak-ink max-w-full truncate font-geist text-[13px] font-semibold leading-[17px] text-[#d9d9d9] [--ink:#d9d9d9]">{account.name}</span>
+				<span className="stak-ink max-w-full truncate font-geist text-[8.5px] leading-[11px] text-[#819abb] [--ink:#819abb]">{account.sidebarLine}</span>
+			</span>
+			{/* "settings" 17x17 at x 156, y 15.5. The Rail variants keep this layer and the name column hidden (2:8108 / 2:8098,
+			    visible false), and Smart Animate pairs only visible layers, so both dissolve where they stand while the row
+			    narrows over them (the row clips). */}
+			<FigmaFile
+				src={A.settings}
+				width={17}
+				height={17}
+				y={0.5}
+				className="absolute top-[15px]"
+				style={{ left: 156 + inset, opacity: open ? 1 : 0, transition: navTransition("opacity") }}
+			/>
+		</Link>
+	);
+}
+
+/**
+ * "Vector 87" (2:6743 / skeleton 2:2010), shared with the loading frames' rail: a 0.5px stroke centred on y 924 (1024 - 100),
+ * render bounds 923.75-924.25. Its exported file is a 216x1 canvas with the line's centre at 0.25, so the canvas starts at
+ * 923.75: 0.75 into a two-pixel box at 923. The closed rail (72) clips the 216 line, as Figma's 72-wide variant draws it.
+ */
+export function NavRule() {
+	return <FigmaFile src={A.navRule} width={216} height={1} y={0.75} className="absolute bottom-[99px] left-0" />;
+}
+27:export const hairline = (width: number, color: string) => `inset 0 0 0 ${width}px ${color}`;
+29:export const outsideHairline = (width: number, color: string) => `0 0 0 ${width}px ${color}`;
+84:export function BackRing({ radius }: { radius: number }) {
+92:				width: `calc(100% + ${devicePx(2 * RING_OUT)})`,
+93:				height: `calc(100% + ${devicePx(2 * RING_OUT)})`,
+124:function strokeRing(height: number, radius: number) {
+131:		`<rect style='x:0.5px;y:0.5px;width:calc(100% - 1px);height:calc(100% - 1px)' rx='${radius + 0.5}' fill='none' stroke='url(#s)' stroke-width='1'/></svg>`;
+135:const ringFor = (height: number, radius: number) => {
+148:export function StrokeRing({ height = 52, radius = 6 }: { height?: number; radius?: number }) {
+171:export function GhostRing({ height = 52, radius = 6 }: { height?: number; radius?: number }) {
+182:				width: `calc(100% + ${devicePx(2 * RING_OUT)})`,
+183:				height: `calc(100% + ${devicePx(2 * RING_OUT)})`,
+290:export function labelled(children: ReactNode, widths?: Readonly<Record<string, number>>): ReactNode {
+326: * LIGHT_INK; a bare string becomes Figma's whole-pixel label box. The row carries `data-canon-label`, a hook for a
+331:export function PrimaryButton({ as = "button", width, height = 52, className, style, children, type = "button", ...rest }: Props) {
+336:			<span data-canon-label="" className={cn("inline-flex items-center gap-[8px]", LIGHT_INK, LABEL_ROW_BASELINE)}>
+/**
+ * Figma's label boxes of the canon's labels (Geist Medium 14 white, the text layers of the 106 button frames read on
+ * 2026-10-18). Chrome's run rounded up gives the same width for all of them but two ("Review saves in My STAK" 164.91
+ * -> 165 against Figma's 166, "Confirm practice sell" 135.53 -> 136 against 137), whose glyphs would otherwise start
+ * half a pixel right of Figma's; a label found here takes Figma's box.
+ */
+export const CANON_LABELS: Readonly<Record<string, number>> = {
+	"Add to STAK": 81,
+	"Back to Simulate": 113,
+	"Confirm practice buy": 137,
+	"Confirm practice sell": 137,
+	Continue: 60,
+	"Continue Â· 5 picked": 126,
+	"Create account": 101,
+	"Get started": 75,
+	"Go to todayâ€™s deck": 123,
+	"Learn more": 74,
+	"Lets go!": 52,
+	"Open mail app": 95,
+	"Practice buy": 82,
+	"Practice buy your saves": 156,
+	"Proceed to home": 112,
+	"Review saves in My STAK": 166,
+	Save: 33,
+	"Save changes": 92,
+	"Save new password": 131,
+	"See todayâ€™s pick": 109,
+	"Send reset link": 99,
+	"Sign in": 45,
+	"Try again": 60,
+	Unsave: 49,
+	"View in My STAK": 109,
+};
+
+/**
+ * White text on the buttons drawn at Figma's stroke weight. Chrome's glyph rasteriser picks its contrast table from the
+ * text colour's luminance and paints light text 1.2-1.3x the ink Figma paints with the same font, size and weight
+ * (measured on 2026-10-18 against Figma's renders: Practice buy 1.19, Learn more 1.32, Confirm practice buy 1.18-1.21,
+ * Sell 1.32; Sign in 1.19). Painted as its inverse (black, through -webkit-text-fill-color, so the declared colour
+ * stays white) and inverted back by a colour filter, the label is rasterised with the dark-text table: Sign in measures
+ * 0.97 of Figma's ink. Weight, size, colour and opacity are unchanged; images inside (the News plus 2:4542) are
+ * pre-inverted so they come out as authored. Forced-colours mode draws the plain system colours.
+ * The same technique as src/app/home/ink.css (Home and the page header).
+ */
+export const LIGHT_INK =
+	"[filter:invert(1)] [-webkit-text-fill-color:#000] [&_img]:[filter:invert(1)] [&_svg]:[filter:invert(1)] forced-colors:[filter:none] forced-colors:[-webkit-text-fill-color:currentcolor] forced-colors:[&_img]:[filter:none] forced-colors:[&_svg]:[filter:none]";
+/**
+ * LIGHT_INK for the #819abb labels of the Back rows, Log out and the 60x30 Sell pills: painted as #7e6544 (its inverse)
+ * and inverted back. Measured on 2:1311's "Back": 1.06 of Figma's ink as plain text, 1.006 this way.
+ */
+export const MUTED_INK =
+	"[filter:invert(1)] [-webkit-text-fill-color:#7e6544] forced-colors:[filter:none] forced-colors:[-webkit-text-fill-color:currentcolor]";
+
+/**
+ * A button label's baseline where Figma draws it. Figma rounds every text's baseline to a whole pixel inside its text
+ * box: read from Figma's own render bounds of the reference boards' 400-odd text layers against the fonts' glyph boxes,
+ * the baseline sits exactly round(AÂ·size + (line - (A + D)Â·size) / 2) below the box top (Geist Medium 14 / 20.69: 15,
+ * not 15.32; Sora 14.45 / auto: 14; Sora 12 / auto: 12). The app's plain-text rule in src/styles.css aims at the
+ * unrounded value, which put a canon label 0.32px below Figma's baseline before Chrome rounds it to a pixel: on a
+ * button at y + .8 a whole row low (the article's Add to STAK 2:4541 at y 662.8: ink +0.68px, now -0.32px), and the
+ * same 0.28 device px low on the zoomed canvas below 1440 wherever the rounding falls. This overrides that rule's
+ * `top` on the label only: Figma's rounded baseline (in layout px) minus Chrome's own baseline in the line box (ascent
+ * and descent rounded to device pixels, the leading's upper half floored: the rule's terms), plus 1/64px so that a
+ * baseline Figma puts on a half pixel (a button on a whole pixel: its label box at .5) is drawn on the lower of the two
+ * rows, the same side for every dialect. Box, height (the rule's) and glyphs are unchanged.
+ */
+export const FIGMA_BASELINE =
+	"[top:calc(round(nearest,var(--stak-fa)*1em_+_(1lh_-_(var(--stak-fa)_+_var(--stak-fd))*1em)/2,1px)_+_0.015625px_-_round(nearest,var(--stak-fa)*1em,var(--stak-dpx))_-_round(down,(1lh_-_round(nearest,var(--stak-fa)*1em,var(--stak-dpx))_-_round(nearest,var(--stak-fd)*1em,var(--stak-dpx)))/2_+_0.01px,var(--stak-dpx)))]";
+/**
+ * FIGMA_BASELINE for the label boxes of a label row (the canon's row, the ghosts' and the ticket Back row's): every span
+ * child, whether labelled() made it from a bare string or the call site passed its own box (Sign in, Create account â€¦).
+ */
+export const LABEL_ROW_BASELINE =
+	"[&>span]:[top:calc(round(nearest,var(--stak-fa)*1em_+_(1lh_-_(var(--stak-fa)_+_var(--stak-fd))*1em)/2,1px)_+_0.015625px_-_round(nearest,var(--stak-fa)*1em,var(--stak-dpx))_-_round(down,(1lh_-_round(nearest,var(--stak-fa)*1em,var(--stak-dpx))_-_round(nearest,var(--stak-fd)*1em,var(--stak-dpx)))/2_+_0.01px,var(--stak-dpx)))]";
+
+/**
+ * Bare text children in Figma's text box: its authored width when `widths` knows the string, else the run rounded up
+ * (LABEL_BOX); other children unchanged. The row that holds them puts them on Figma's baseline (LABEL_ROW_BASELINE).
+ */
+export function labelled(children: ReactNode, widths?: Readonly<Record<string, number>>): ReactNode {
+	return Children.map(children, (child) => {
+		if (typeof child !== "string" && typeof child !== "number") return child;
+		const width = typeof child === "string" ? widths?.[child] : undefined;
+		return width === undefined ? (
+			<span className={LABEL_BOX}>{child}</span>
+		) : (
+			<span className="shrink-0 text-left" style={{ width }}>
+				{child}
+			</span>
+		);
+	});
+}
+
+/**
+ * The canon's frame (2:8023 "Add to STAK", the board's CANON): horizontal auto layout, padding 0, items 8 apart,
+ * centred both ways (instances named "Frame 267" carry 7 / 14 or 7.2263 / 14.4526 padding, which moves nothing at their
+ * fixed widths: the label row is centred either way).
+ */
+const BASE = cn(
+	CANON_BOX,
+	"flex items-center justify-center overflow-clip whitespace-nowrap rounded-[6px] font-geist text-[14px] font-medium leading-[20.69px] text-white",
+	// below 1024 a contextual width never runs past the column it sits in (SPEC R3: the Figma width is the maximum)
+	"max-lg:max-w-full",
+);
+
+type Props = ComponentProps<"button"> & {
+	/** `span` draws the same box as plain content, for the inside of a Link that is the control itself (no button nested in the anchor). */
+	as?: "button" | "span";
+	/** The contextual width in px; without it the button fills its column. */
+	width?: number;
+	height?: number;
+};
+
+/**
+ * The canon primary. Its children sit in one row (icon + label 8 apart, as "Add to STAK" 2:8051 / 2:4541) drawn with
+ * LIGHT_INK; a bare string becomes Figma's whole-pixel label box. The row carries `data-canon-label`, a hook for a
+ * container that has to move the label alone, never for its look: a panel centred with a half-pixel transform (the
+ * alternate Simulate sheet 2:1079 at y 298.5) makes Chrome round the label's baseline twice, a whole row below
+ * Figma's (2:1113: +1.03 px), and half a pixel up inside that one panel puts it back on Figma's row (+0.04 px).
+ */
+export function PrimaryButton({ as = "button", width, height = 52, className, style, children, type = "button", ...rest }: Props) {
+	const classes = cn(BASE, width === undefined && "w-full", className);
+	const css: CSSProperties = { width, height, backgroundImage: GRADIENT, filter: GLOW_FILTER, ...style };
+	const content = (
+		<>
+			<span data-canon-label="" className={cn("inline-flex items-center gap-[8px]", LIGHT_INK, LABEL_ROW_BASELINE)}>
+				{labelled(children, CANON_LABELS)}
+			</span>
+			<StrokeRing height={height} />
+		</>
+	);
+	if (as === "span") {
+		return (
+			<span className={classes} style={css}>
+				{content}
+			</span>
+		);
+	}
+	return (
+		<button type={type} className={classes} style={css} {...rest}>
+			{content}
+		</button>
+	);
+}
+					    layer's exposure -0.23 / contrast +0.2 applied; the 1x and 2x files re-verified byte-identical 2026-10-11).
+					    DensityImg (CORE-API section 8): the same <img> up to 2560; past it the 2x / 4x export that covers the canvas
+					    zoom, so the art stays sharp on 4K / 5K / 8K screens (the browser alone picks by devicePixelRatio and drew
+					    the 108 file at 162 on a 4K screen). */}
+					<DensityImg {...HOME.cautionIcon} className="absolute left-0 top-0 size-[108px]" width={108} height={108} />
+				</div>
+				<div data-node-id="2:475" className={cn("flex w-[203.657px] flex-col items-start gap-[6.171px]", WHY.column)}>
+					{/* Figma paints the title's baseline on row 13 of its 16px box (12.61 rounded); Chrome's lands on row 12, so the
+					    text starts a pixel lower in its box (padding, so the box and the column keep Figma's heights). Both texts
+					    are white on the dark card: stak-ink (ink.css) draws them at Figma's stroke weight. */}
+					<div data-node-id="2:476" className={cn("flex h-[16px] w-full flex-col items-start pt-[1px]", WHY.titleBox)}>
+						<p className={cn("stak-ink whitespace-nowrap font-sora text-[14.4px] font-normal leading-[15.429px] text-white [--ink:#ffffff]", WHY.title)}>{homePromos.why.title}</p>
+					</div>
+					<div data-node-id="2:478" className="flex min-h-[31px] w-full flex-col items-start">
+						{/* Geist Light 12.34 on Figma's 15.43 line, two lines in a 31px box. Figma rounds each line's baseline to a whole
+						    row, 12 and 28 below the box top (763.6 and 779.6 on the page: a 16-row pitch); Chrome's 15.43 line boxes put
+						    the second baseline 15 rows under the first, a row above Figma's. A 16px line keeps both baselines on Figma's
+						    rows (measured against the render 2026-10-18); the -1px margin keeps the box at Figma's 31 so the column and
+						    the title stay where they are. */}
+						<p className="stak-ink -mb-px w-full font-geist text-[12.343px] font-light leading-[16px] text-white [--ink:#ffffff]">{body}</p>
+					</div>
+				</div>
+			</div>
+		</Link>
+	);
+}
+
+/**
+ * "Deck promo" 2:480, the deck card: 430 x 119, #69B3CA, radius 8.2286, clipped. In the frame the "Illustration" 2:487
+ * starts 35.86 from the left (8.34% of the card) and "Promo copy" 2:481 (160.46 wide, MIN / CENTER) 235.39 from it
+ * (54.742%, 37.316% wide), 34.15 from the right. The card stretches with the column above 1440, and the approved rule
+ * applies inside it as everywhere (coordinator ruling 14:55, 2026-10-11): the art and the copy keep those fractions of
+ * the real card width, so the copy moves right with the card and the right margin grows in proportion (7.94% of the
+ * card: 67.9px at 2560, 106.4px at 3840) instead of a fixed 235px from the left, which left the right half empty, the
+ * layout the user rejected on the 32-inch screen. The art itself and the button keep their size (nothing scales above
+ * 1440); the text re-flows in the wider column. At 1440 nothing changes. Layer order as in Figma: "Promo copy" 2:481
+ * below, "Illustration" 2:487 above (DeckIllustration.tsx).
+ */
+function DeckPromoCard({ remaining, decided }: { remaining: number; decided: number }) {
+	const body = decided === 0 ? homePromos.deck.body : remaining === 0 ? "Todayâ€™s deck is done. Fresh picks tomorrow." : `${remaining} card${remaining === 1 ? "" : "s"} left in todayâ€™s deck`;
+	return (
+		<Link to="/discover" viewTransition={false} className={cn("relative block h-[119px] w-[48.588%] cursor-pointer overflow-clip rounded-[8.229px] bg-[#69b3ca]", PROMO_CARD)}>
+			{/* "Promo copy" 2:481 (MIN / CENTER): 235.39 from the left (54.742% of the card), 160.46 wide (37.316%), its centre
+			    0.67 below the card's (a column centred in 1.34-119); the text (Geist Light 12.34, line 15.43, black) 10.29 above
+			    the button. On the narrowest phones (under 360) the block is the pill's width at an 8 right margin (compact.ts). */}
+			<div data-node-id="2:481" className={cn("absolute bottom-0 left-[54.742%] top-[1.343px] flex w-[37.316%] flex-col items-start justify-center gap-[10.286px]", DECK.copy)}>
+				<p className="w-full font-geist text-[12.343px] font-light leading-[15.429px] text-black">{body}</p>
+				{/* "Go to Deck button" 2:483: 126.5143 x 32.9143, #0A1020, radius 15.4286, auto layout centred, 3.0857 apart, 4.7279
+				    padding top and bottom; the label 2:484 (Geist Medium 11.82, Figma's box 62 x 15, left-aligned in it, white on the
+				    dark pill: stak-ink) and arrow-right 2:485 (16.4571 at 87.5714 / 8.2286). The pill sits on a fraction of a pixel
+				    (946.3906 / 761.357 on the page at 1440) and Figma anti-aliases its edges there, where Chrome snaps a background
+				    to whole pixels: the fill is an SVG rect on Figma's fraction (SubpixelRect) and the arrow is Figma's file drawn
+				    from the whole pixel above its position (1033.962 / 769.586). */}
+				<span data-node-id="2:483" className="relative flex h-[32.914px] w-[126.514px] shrink-0 items-center justify-center gap-[3.086px] py-[4.728px]">
+					<SubpixelRect left={0} top={0} width={126.5143} height={32.9143} radius={15.4286} fill="#0a1020" shift={{ x: 0.3906, y: 0.357 }} />
+					<span data-node-id="2:484" className="stak-ink relative h-[15px] w-[62px] whitespace-nowrap text-left font-geist text-[11.82px] font-medium leading-[15px] text-white [--ink:#ffffff]">
+						{homePromos.deck.cta}
+					</span>
+					<span data-node-id="2:485" className="relative size-[16.457px] shrink-0">
+						<FigmaFile src={A.arrowRight} width={16.4571} height={16.4571} x={0.962} y={0.586} className="absolute" style={{ left: -0.962, top: -0.586 }} />
+					</span>
+				</span>
+			</div>
+			{/* the Illustration's layers are placed by their authored x (35.86 and on); this anchor moves the group's left edge
+			    to 8.34% of the card (35.86 at 1440, 71.3 at 2560, 111.8 at 3840) without scaling the art (only the narrowest

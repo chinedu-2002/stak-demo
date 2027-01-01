@@ -1,0 +1,1 @@
+import{j as o,a1 as t}from"./index-C1Mkkkh3.js";import{S as m}from"./SimulateHome-gMC733_I.js";import"./portfolio-V3jPB8Ca.js";import"./showcase-Bpkh0QEM.js";import"./Sheet-C9yi3-Qs.js";import"./sheets-CGpr_7u0.js";import"./useTradeRequest-CpJ0QWIB.js";const c=()=>o.jsx(m,{search:t.useSearch()});export{c as component};

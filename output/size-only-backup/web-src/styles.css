@@ -1,0 +1,809 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+
+body {
+	@apply m-0;
+	font-family:
+		-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu",
+		"Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Force sonner toasts above all modals */
+[data-sonner-toaster] {
+	z-index: 99999 !important;
+}
+
+code {
+	font-family:
+		source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+	display: none;
+}
+.no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+/* Hide browser-native password reveal button (Edge/Chrome) */
+input::-ms-reveal,
+input::-ms-clear {
+	display: none;
+}
+input::-webkit-credentials-auto-fill-button {
+	display: none;
+}
+
+:root {
+	--background: #ffffff;
+	--foreground: oklch(0.141 0.005 285.823);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.141 0.005 285.823);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.141 0.005 285.823);
+	--primary: oklch(0.21 0.006 285.885);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.967 0.001 286.375);
+	--secondary-foreground: oklch(0.21 0.006 285.885);
+	--muted: oklch(0.967 0.001 286.375);
+	--muted-foreground: oklch(0.552 0.016 285.938);
+	--accent: oklch(0.967 0.001 286.375);
+	--accent-foreground: oklch(0.21 0.006 285.885);
+	--destructive: oklch(0.577 0.245 27.325);
+	--destructive-foreground: oklch(0.577 0.245 27.325);
+	--border: oklch(0.92 0.004 286.32);
+	--input: oklch(0.92 0.004 286.32);
+	--ring: oklch(0.871 0.006 286.286);
+	--chart-1: oklch(0.646 0.222 41.116);
+	--chart-2: oklch(0.6 0.118 184.704);
+	--chart-3: oklch(0.398 0.07 227.392);
+	--chart-4: oklch(0.828 0.189 84.429);
+	--chart-5: oklch(0.769 0.188 70.08);
+	--radius: 0.625rem;
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.141 0.005 285.823);
+	--sidebar-primary: oklch(0.21 0.006 285.885);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.967 0.001 286.375);
+	--sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+	--sidebar-border: oklch(0.92 0.004 286.32);
+	--sidebar-ring: oklch(0.871 0.006 286.286);
+	/* Surface elevation scale */
+	--surface-1: #f8fafc;
+	--surface-2: #f1f5f9;
+	--surface-3: #e8edf4;
+}
+
+.dark {
+	--background: #000000;
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.141 0.005 285.823);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.141 0.005 285.823);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.985 0 0);
+	--primary-foreground: oklch(0.21 0.006 285.885);
+	--secondary: oklch(0.274 0.006 286.033);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.274 0.006 286.033);
+	--muted-foreground: oklch(0.705 0.015 286.067);
+	--accent: oklch(0.274 0.006 286.033);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.396 0.141 25.723);
+	--destructive-foreground: oklch(0.637 0.237 25.331);
+	--border: oklch(0.274 0.006 286.033);
+	--input: oklch(0.274 0.006 286.033);
+	--ring: oklch(0.442 0.017 285.786);
+	--chart-1: oklch(0.488 0.243 264.376);
+	--chart-2: oklch(0.696 0.17 162.48);
+	--chart-3: oklch(0.769 0.188 70.08);
+	--chart-4: oklch(0.627 0.265 303.9);
+	--chart-5: oklch(0.645 0.246 16.439);
+	--sidebar: oklch(0.21 0.006 285.885);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.274 0.006 286.033);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(0.274 0.006 286.033);
+	--sidebar-ring: oklch(0.442 0.017 285.786);
+	/* Surface elevation scale */
+	--surface-1: #0d0d0d;
+	--surface-2: #141414;
+	--surface-3: #1c1c1c;
+}
+
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+	--color-sidebar: var(--sidebar);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-surface-1: var(--surface-1);
+	--color-surface-2: var(--surface-2);
+	--color-surface-3: var(--surface-3);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	header,
+	main,
+	nav {
+		border: 0 !important;
+		box-shadow: none !important;
+		border-color: transparent !important;
+		outline: none !important;
+	}
+	html,
+	body,
+	#app {
+		height: 100%;
+		overflow: hidden;
+	}
+	/* The desktop app scrolls the document: its frames run 1024-2050px tall and a laptop window is ~730, so the
+	   rule above cut every page at the window's edge (Discover's Practice buy and Learn more, the article, Sign up)
+	   with no way to reach the rest. The scrollbar stays hidden like the landing's (the frames draw none),
+	   sideways overflow (a card leaving the deck) is clipped, and an open sheet holds the page still. */
+	html.stak-desktop,
+	html.stak-desktop body,
+	html.stak-desktop #app {
+		overflow: visible;
+	}
+	html.stak-desktop {
+		scrollbar-width: none;
+	}
+	html.stak-desktop body {
+		overflow-x: clip;
+	}
+	html.stak-desktop:has(dialog[open]) body {
+		overflow: hidden;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+}
+
+/* Page entrance animation */
+@keyframes page-enter {
+	0% {
+		opacity: 0;
+		filter: blur(4px);
+	}
+	100% {
+		opacity: 1;
+		filter: blur(0px);
+	}
+}
+
+.page-transition {
+	animation: page-enter 0.35s ease-out both;
+}
+
+/* Flip rotation for brand logos */
+@keyframes flip-y {
+	0% {
+		transform: rotateY(0deg);
+	}
+	100% {
+		transform: rotateY(360deg);
+	}
+}
+
+/* Animated glow pulse for vibe bars */
+@keyframes glow-pulse {
+	0%,
+	100% {
+		opacity: 1;
+		filter: brightness(1);
+	}
+	50% {
+		opacity: 0.85;
+		filter: brightness(1.3);
+	}
+}
+
+/* Confetti burst — fires on lesson completion */
+@keyframes confetti-fall {
+	0% {
+		transform: translateY(-20px) rotate(0deg);
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(60px) rotate(720deg);
+		opacity: 0;
+	}
+}
+
+.confetti-piece {
+	position: absolute;
+	width: 8px;
+	height: 8px;
+	border-radius: 2px;
+	animation: confetti-fall 1s ease-out forwards;
+}
+
+/* Floating XP reward indicator */
+@keyframes xp-float {
+	0% {
+		opacity: 0;
+		transform: translateY(0px) scale(0.7);
+	}
+	15% {
+		opacity: 1;
+		transform: translateY(-12px) scale(1.05);
+	}
+	70% {
+		opacity: 1;
+		transform: translateY(-48px) scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-72px) scale(0.9);
+	}
+}
+
+.xp-float {
+	animation: xp-float 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	pointer-events: none;
+}
+
+/* Answer reveal pulse — fires when correct badge appears */
+@keyframes answer-pop {
+	0% {
+		transform: scale(1);
+	}
+	40% {
+		transform: scale(1.18);
+	}
+	70% {
+		transform: scale(0.95);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+.answer-pop {
+	animation: answer-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Animated shimmer for CTA button border */
+@keyframes border-shimmer {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+
+/* ── STAK app (desktop rebuild, Figma SGodL9Eyc2FkEejpv5ixQE) — self-hosted fonts, same files as the Android app ── */
+@font-face {
+	font-family: "Geist";
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/geist_light.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Geist";
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/geist_regular.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Geist";
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/geist_medium.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Geist";
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/geist_semibold.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Geist";
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/geist_bold.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Sora";
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/sora_light.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Sora";
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/sora_regular.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Sora";
+	font-weight: 500;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/sora_medium.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Sora";
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/sora_semibold.ttf") format("truetype");
+}
+@font-face {
+	font-family: "Sora";
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/sora_bold.ttf") format("truetype");
+}
+
+@theme {
+	--font-geist: "Geist", sans-serif;
+	--font-sora: "Sora", sans-serif;
+}
+
+/* sheets and tickets fade in like the prototype's 0.3 s dissolve */
+@keyframes stak-sheet-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.stak-sheet-in {
+	animation: stak-sheet-in 0.3s ease-out both;
+}
+
+/* sheets are native modal dialogs: the dialog box is the scrim, the panel sits centred inside it */
+.stak-dialog {
+	position: fixed;
+	inset: 0;
+	width: auto;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: var(--stak-scrim, rgba(0, 0, 0, 0.66));
+	color: inherit;
+	overflow: clip;
+	z-index: 50;
+}
+.stak-dialog::backdrop {
+	background: transparent;
+}
+
+/* interaction floor: every control answers the pointer and the keyboard the same way */
+.stak-canvas :where(a, button, [role="button"], summary):focus-visible {
+	outline: 2px solid #69b3ca;
+	outline-offset: 2px;
+}
+.stak-canvas :where(input, textarea, select):focus-visible {
+	outline: 2px solid #69b3ca;
+	outline-offset: 0;
+}
+.stak-press {
+	transition:
+		transform 120ms ease,
+		filter 160ms ease,
+		opacity 160ms ease,
+		background-color 160ms ease;
+}
+.stak-press:hover {
+	filter: brightness(1.07);
+}
+.stak-press:active {
+	transform: scale(0.985);
+}
+.stak-press:disabled,
+.stak-press[aria-disabled="true"] {
+	cursor: default;
+	filter: none;
+	transform: none;
+	opacity: 0.6;
+}
+
+/* Unspecified transitions are instant. The prototype's typed flows opt in below or in their feature styles. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0s;
+}
+
+/* the prototype's typed route transitions (the Simulate flows): forward push 300 ms, dissolve 300 ms, Smart Animate 350 ms,
+   all ease-out; a navigation opts in with types ["stak-push-left"] / ["stak-dissolve"] / ["stak-smart"] */
+@keyframes stak-push-out-left {
+	from { transform: translateX(0); }
+	to { transform: translateX(-100%); }
+}
+@keyframes stak-push-in-left {
+	from { transform: translateX(100%); }
+	to { transform: translateX(0); }
+}
+html:active-view-transition-type(stak-push-left)::view-transition-old(root) {
+	animation: stak-push-out-left 300ms ease-out both;
+}
+html:active-view-transition-type(stak-push-left)::view-transition-new(root) {
+	animation: stak-push-in-left 300ms ease-out both;
+}
+html:active-view-transition-type(stak-dissolve)::view-transition-old(root),
+html:active-view-transition-type(stak-dissolve)::view-transition-new(root) {
+	animation-duration: 300ms;
+	animation-timing-function: ease-out;
+}
+html:active-view-transition-type(stak-smart)::view-transition-old(root),
+html:active-view-transition-type(stak-smart)::view-transition-new(root) {
+	animation-duration: 350ms;
+	animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stak-sheet-in {
+		animation: none;
+	}
+	.stak-press {
+		transition: none;
+	}
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
+	}
+	html:active-view-transition-type(stak-push-left, stak-dissolve, stak-smart)::view-transition-old(root),
+	html:active-view-transition-type(stak-push-left, stak-dissolve, stak-smart)::view-transition-new(root) {
+		animation: none;
+	}
+}
+
+/* standalone pages: the 1024-tall frame band is centred in taller windows; header chrome subtracts it to stay at the top */
+.stak-canvas {
+	--stak-band: max(0px, calc((100vh / var(--stak-zoom, 1) - 1024px) / 2));
+	/* the content column of the frames (1134 at 1440, nav open), as wide as the real window allows */
+	--stak-col: calc(var(--stak-vw, 1440px) - 306px);
+}
+
+/* ── The size system (src/app/FitCanvas.tsx; the API for every page: .claude/tools/responsive-2026-10-24/CORE-API.md).
+   phone < 640 · tablet 640-1023 (zoom 1, the canvas is the window) · laptop 1024-1439 (the 1440 canvas zoomed down) ·
+   desktop 1440-2560 (zoom 1, the fraction rule) · big > 2560 (the 2560 x 1440 layout zoomed up, capped at 2.4 : 1 and
+   centred). Everything at 1024 and wider is exactly what it was; the compact rules live under (width < 1024px). ── */
+:root {
+	/* 1 below 1024 (max-lg:), 0 from 1024 up: col() / colPlus() / colCentre() and the auth toaster switch on it */
+	--stak-compact: 0;
+}
+/* the laptop canvas is the 1440 frame zoomed down; below 1024 the canvas is the window's own width */
+@media (width >= 1024px) {
+	.stak-canvas {
+		min-width: 1440px;
+	}
+}
+/* past 2560 the canvas is at most CAP layout px wide (2.4 x the layout height) and centred on the page background
+   (#0a1020: the dark theme's body is #000, which only ever shows beside a capped canvas) */
+html[data-stak-size="big"] .stak-canvas {
+	max-width: var(--stak-cap, none);
+	margin-inline: auto;
+}
+html[data-stak-size="big"] body {
+	background-color: #0a1020;
+}
+@media (width < 1024px) {
+	:root {
+		--stak-compact: 1;
+	}
+	/* the compact shell: tablet = Figma's 72 closed rail + 24 gutters (x 96, as 2:8435 places the column); on a notched
+	   phone in landscape (index.html sets viewport-fit=cover) the shell keeps inside the safe area (0 everywhere else) */
+	.stak-canvas {
+		--stak-gutter: 24px;
+		--stak-rail: 72px;
+		--stak-col: calc(
+			var(--stak-vw, 100vw) - var(--stak-rail) - 2 * var(--stak-gutter) - env(safe-area-inset-left, 0px) -
+				env(safe-area-inset-right, 0px)
+		);
+	}
+	.stak-figma[data-shell] {
+		padding-left: env(safe-area-inset-left, 0px);
+		padding-right: env(safe-area-inset-right, 0px);
+	}
+}
+@media (width < 640px) {
+	/* phone = a 64 top bar above the content and 16 gutters */
+	.stak-canvas {
+		--stak-gutter: 16px;
+		--stak-rail: 0px;
+	}
+	/* no rail on the page: the EXAMPLE ticket's content-area scrim (ticket.css) starts at the window's edge */
+	.stak-figma[data-shell="phone"] {
+		--stak-example-nav: 0px;
+	}
+	/* the EXAMPLE frames' 64 top bar (ExampleTopBar) sits at the top of the content: the page starts below it, as at 1440 */
+	main:has(> #stak-example-topbar > *) > [data-stak-content] {
+		padding-top: 88px;
+	}
+}
+
+/* Sheets below 1024 (src/app/ui/Sheet.tsx): min(the frame's width, window - 32) wide, centred on whole pixels (no
+   authored offset), scrolling inside themselves when taller than the window - 32. Beats the page sheets' own placement
+   (sheets.css / ticket.css position the panel with !important for the 1024+ frames). */
+@media (width < 1024px) {
+	.stak-dialog[data-sheet] {
+		container-type: size;
+		--stak-sheet-inset-x: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+		--stak-sheet-inset-y: max(16px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px));
+	}
+	.stak-dialog[data-sheet] > div[data-sheet-panel] {
+		top: 0 !important;
+		left: 0 !important;
+		width: min(var(--stak-sheet-w, 480px), 100cqw - 2 * var(--stak-sheet-inset-x)) !important;
+		max-height: calc(100cqh - 2 * var(--stak-sheet-inset-y));
+		overflow-x: hidden;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		translate: round(up, calc(50cqw - 50%), 1px) round(up, calc(50cqh - 50%), 1px) !important;
+	}
+	.stak-dialog[data-sheet] > div[data-sheet-panel] > * {
+		flex-shrink: 0;
+	}
+}
+
+/* A shallow desktop window needs the same scrollable sheet, without changing full-height desktop frames. */
+@media (width >= 1024px) and (height < 600px) {
+	.stak-dialog[data-sheet] {
+		container-type: size;
+	}
+	.stak-dialog[data-sheet] > div[data-sheet-panel] {
+		top: 0 !important;
+		max-height: calc(100cqh - 32px);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		translate: -50% round(up, calc(50cqh - 50%), 1px) !important;
+	}
+	.stak-dialog[data-sheet] > div[data-sheet-panel] > * {
+		flex-shrink: 0;
+	}
+}
+
+.stak-dialog [data-sheet-panel]:focus-visible {
+	outline: 2px solid #69b3ca;
+	outline-offset: 2px;
+}
+
+/* The compact menu (AppShell NavDrawer): Figma's open sidebar, 216 wide, over the sheets' scrim, sliding in from the
+   left on the sidebar's own Smart Animate timing (280 ms, cubic-bezier(0, 0, 0.58, 1)); reduced motion: instant.
+   A native modal <dialog> (top layer, the page inert). Where the browser can keep a closed dialog in the top layer
+   (display / overlay allow-discrete) it stays drawn while it slides out, passing clicks through; elsewhere it closes
+   at once (the slide in still runs: @starting-style). */
+.stak-drawer {
+	position: fixed;
+	inset: 0;
+	width: auto;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: inherit;
+	background-color: rgba(0, 0, 0, 0.66);
+	overflow-x: clip;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	transition: background-color 280ms cubic-bezier(0, 0, 0.58, 1);
+}
+@supports (overlay: auto) {
+	.stak-drawer {
+		transition:
+			background-color 280ms cubic-bezier(0, 0, 0.58, 1),
+			display 280ms allow-discrete,
+			overlay 280ms allow-discrete;
+	}
+}
+.stak-drawer::backdrop {
+	background: transparent;
+}
+.stak-drawer:not([open]) {
+	background-color: transparent;
+	pointer-events: none;
+}
+.stak-drawer-panel {
+	display: flex;
+	/* the sidebar's 216, plus a notched phone's safe-area insets (0 elsewhere) filled with the sidebar's own #080d1a */
+	width: calc(216px + env(safe-area-inset-left, 0px));
+	padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+	background-color: #080d1a;
+	/* the window's height, at least the open sidebar's own (the nav ends at 324, the bottom group is 100 tall) */
+	min-height: max(100%, 448px);
+	transition: translate 280ms cubic-bezier(0, 0, 0.58, 1);
+}
+.stak-drawer:not([open]) .stak-drawer-panel {
+	translate: -100% 0;
+}
+@starting-style {
+	.stak-drawer[open] {
+		background-color: transparent;
+	}
+	.stak-drawer[open] .stak-drawer-panel {
+		translate: -100% 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.stak-drawer,
+	.stak-drawer-panel {
+		transition: none;
+	}
+}
+
+/* Figma paints a text's baseline at a fraction of a pixel: top + (L - (A + D) * size) / 2 + A * size (A / D: the
+   font's ascent / descent per em, L: the line height). Chrome rounds the ascent and descent to whole pixels, floors
+   the ascent half of the leading and paints the baseline on the nearest pixel, so a text can land up to ~1.2px off
+   Figma's row. This shifts plain text by the exact difference (computed from the element's own em and lh), so
+   Chrome's rounding lands on the pixel nearest Figma's baseline. Only plain text: block text, or flex/grid items
+   that hold nothing but text and draw no box (no background, border, shadow, press state, offset or transform).
+   Scoped to .stak-figma (the desktop app shells); the landing page is untouched. */
+@layer base {
+	.font-geist { --stak-fa: 1.005; --stak-fd: 0.295; }
+	.font-sora { --stak-fa: 0.97; --stak-fd: 0.29; }
+	:where(.stak-figma) :where(p, h1, h2, h3, h4, h5, h6):where(:not(:has(*))):where(:not(.absolute, .fixed, .sticky, [class*="top-"], [class*="inset-"], [class*="bg-"], [class*="border"], [class*="shadow"], [class*="stak-press"], [class*="translate"], [class*="text-box"], [style*="top"], [style*="background"], [style*="transform"])),
+	:where(.stak-figma) :where(.flex, .inline-flex, .grid) > :where(span, a, button, label):where(:not(:has(*))):where(:not(.absolute, .fixed, .sticky, [class*="top-"], [class*="inset-"], [class*="bg-"], [class*="border"], [class*="shadow"], [class*="stak-press"], [class*="translate"], [class*="text-box"], [style*="top"], [style*="background"], [style*="transform"])) {
+		position: relative;
+		/* Below 1440 the canvas zooms (CSS zoom 0.8889 at 1280x800) and Chrome rounds the zoomed font's ascent and descent
+		   to whole LAYOUT pixels, so the metric terms round in whole layout pixels too (1px / zoom; 1px at 1440 and above,
+		   where this computes exactly what it always did). The two rounding boundaries are guarded: the auto height carries
+		   Chrome's 1/64px layout excess under zoom (round(up) would add a whole step), and the leading term can come out a
+		   few 1e-4px below zero (round(down) would drop one).
+		   Past 2560 (zoom 1.5 / 2 / 3) Chrome rounds the zoomed font's metrics in device pixels too, so the step stays one
+		   device pixel (1px / zoom) at every zoom: the glyphs (what the person sees) land on the device pixel nearest the
+		   2560 layout's baseline times the zoom. The plain text's own box (a relative offset: nothing else moves) may then
+		   sit up to one device pixel from 2560 x zoom; a step of one 2560-layout pixel scaled the boxes instead and left
+		   the glyphs up to 2.5 device pixels off (review 2026-10-24). Up to 2560 this is the approved value. */
+		--stak-dpx: calc(1px / var(--stak-zoom, 1));
+		/* Figma's auto-height text boxes are n x line-height rounded UP to a whole pixel (a 15.43px line is a 16px box,
+		   two make 31), and its auto layout stacks those boxes; explicit heights still win. */
+		height: calc-size(auto, round(up, size - 0.05px, 1px));
+		top: calc(
+			var(--stak-fa, 1.005) * 1em + (1lh - (var(--stak-fa, 1.005) + var(--stak-fd, 0.295)) * 1em) / 2 -
+				round(nearest, var(--stak-fa, 1.005) * 1em, var(--stak-dpx)) -
+				round(
+					down,
+					(1lh - round(nearest, var(--stak-fa, 1.005) * 1em, var(--stak-dpx)) - round(nearest, var(--stak-fd, 0.295) * 1em, var(--stak-dpx))) / 2 + 0.01px,
+					var(--stak-dpx)
+				)
+		);
+	}
+}
+
+/* Figma's button stroke on the loading frames' button shells (DeckSkeleton 2:2473 / 2:2474, StockDetailSkeleton
+   2:2234 / 2:2235; the live buttons draw the same ring with StrokeRing in src/app/ui/Button.tsx): 0.361px OUTSIDE the
+   box, a vertical gradient rgba(101,158,173,.63) -> rgba(22,54,63,.43) (gradientTransform t = 0.0323 + 0.9677 * y/h), so
+   the top edge reads and the bottom edge all but vanishes. A border or outline snaps to a whole pixel and a box-shadow
+   cannot take a gradient, so the ring is an SVG drawn in a box 1px around the shell, its rect on the stroke's centre
+   line (1 - 0.18066). (2026-10-18: StrokeRing's one-pixel band was measured here too: closer on the whole-pixel stock
+   shell, farther on the deck's fractional-y shells, no net gain, so this ring stays.) */
+@layer components {
+	.stak-stroke {
+		position: relative;
+		overflow-clip-margin: 1px;
+	}
+	.stak-stroke::after {
+		content: "";
+		position: absolute;
+		inset: -1px;
+		pointer-events: none;
+		background: no-repeat
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3ClinearGradient id='s' x1='0' y1='-0.0297' x2='0' y2='0.99655'%3E%3Cstop stop-color='rgb(101,158,173)' stop-opacity='0.63'/%3E%3Cstop offset='1' stop-color='rgb(22,54,63)' stop-opacity='0.43'/%3E%3C/linearGradient%3E%3Crect style='x:0.81934px;y:0.81934px;width:calc(100%25 - 1.63868px);height:calc(100%25 - 1.63868px)' rx='6.18066' fill='none' stroke='url(%23s)' stroke-width='0.36132'/%3E%3C/svg%3E");
+	}
+}
+
+/* The one toast the desktop frames draw (2:3234 "Saved to My STAK"): a #242b3d 48% pill, radius 18, 16 x 11 padding,
+   Geist Medium 12/16 white. Sonner keeps placing and stacking the toasts; this is their whole look.
+   The toaster lives outside the canvas: past 2560 its lengths take the canvas zoom (--stak-zoom-up, 1 up to 2560) so
+   the toasts grow with the app; sonner measures their heights in the same unzoomed px it positions them in. */
+.stak-toast {
+	display: flex;
+	align-items: center;
+	gap: calc(9px * var(--stak-zoom-up, 1));
+	width: fit-content;
+	left: 0;
+	right: 0;
+	margin-inline: auto;
+	padding: calc(11px * var(--stak-zoom-up, 1)) calc(16px * var(--stak-zoom-up, 1));
+	border-radius: calc(18px * var(--stak-zoom-up, 1));
+	background: rgba(36, 43, 61, 0.48);
+	color: #fff;
+	font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+	font-size: calc(12px * var(--stak-zoom-up, 1));
+	font-weight: 500;
+	line-height: calc(16px * var(--stak-zoom-up, 1));
+}
+.stak-toast [data-icon] {
+	display: flex;
+	flex-shrink: 0;
+	zoom: var(--stak-zoom-up, 1);
+}
+/* sonner's phone rule (<= 600) spans the toaster 100% wide from its 16px left offset, which put the centred pill 16px
+   right of the window's centre, and stretches the toast to the window - 32: the toaster spans the window between its
+   two offsets instead, and the pill keeps 2:3234's own width (its content), centred */
+@media (max-width: 600px) {
+	.stak-toaster[data-sonner-toaster] {
+		width: auto;
+	}
+	.stak-toaster[data-sonner-toaster] .stak-toast {
+		width: fit-content;
+		max-width: 100%;
+	}
+}
+/* phone shell pages (__root.tsx adds .stak-toaster-shell): toasts start where the content does, under the 64 top bar
+   (+ a notch's inset) and its 16 gutter, so they never cover the menu button */
+@media (width < 640px) {
+	.stak-toaster-shell[data-sonner-toaster][data-y-position="top"] {
+		top: calc(80px + env(safe-area-inset-top, 0px));
+	}
+}
+/* grayscale text like the rest of the app (the toaster renders outside .stak-figma) */
+.stak-toast [data-title] {
+	opacity: 0.999;
+}
+
+/* Figma draws text with grayscale anti-aliasing; Chrome on Windows draws it with coloured sub-pixel (LCD) edges that
+   read heavier. A text element in its own (transparent) opacity group is drawn grayscale, like Figma. `:is()` gives
+   the rule one class of specificity: preflight's `button, input, textarea { opacity: 1 }` sits in this layer too and
+   kept every button label (Practice buy, Learn more, Sign in...) on LCD edges. */
+@layer base {
+	:is(.stak-figma, .stak-dialog) :where(p, span, h1, h2, h3, h4, h5, h6, a, button, label, input, textarea):where(:not(:has(*))) {
+		opacity: 0.999;
+	}
+}

@@ -1,0 +1,789 @@
+{
+  "type": "BlockStatement",
+  "body": [
+    {
+      "type": "VariableDeclaration",
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "id": {
+            "type": "Identifier",
+            "name": "body"
+          },
+          "init": {
+            "type": "ConditionalExpression",
+            "test": {
+              "type": "BinaryExpression",
+              "left": {
+                "type": "Identifier",
+                "name": "decided"
+              },
+              "operator": "===",
+              "right": {
+                "type": "NumericLiteral",
+                "value": 0
+              }
+            },
+            "consequent": {
+              "type": "MemberExpression",
+              "object": {
+                "type": "MemberExpression",
+                "object": {
+                  "type": "Identifier",
+                  "name": "homePromos"
+                },
+                "computed": false,
+                "property": {
+                  "type": "Identifier",
+                  "name": "deck"
+                }
+              },
+              "computed": false,
+              "property": {
+                "type": "Identifier",
+                "name": "body"
+              }
+            },
+            "alternate": {
+              "type": "ConditionalExpression",
+              "test": {
+                "type": "BinaryExpression",
+                "left": {
+                  "type": "Identifier",
+                  "name": "remaining"
+                },
+                "operator": "===",
+                "right": {
+                  "type": "NumericLiteral",
+                  "value": 0
+                }
+              },
+              "consequent": {
+                "type": "StringLiteral",
+                "value": "Today’s deck is done. Fresh picks tomorrow."
+              },
+              "alternate": {
+                "type": "TemplateLiteral",
+                "expressions": [
+                  {
+                    "type": "Identifier",
+                    "name": "remaining"
+                  },
+                  {
+                    "type": "ConditionalExpression",
+                    "test": {
+                      "type": "BinaryExpression",
+                      "left": {
+                        "type": "Identifier",
+                        "name": "remaining"
+                      },
+                      "operator": "===",
+                      "right": {
+                        "type": "NumericLiteral",
+                        "value": 1
+                      }
+                    },
+                    "consequent": {
+                      "type": "StringLiteral",
+                      "value": ""
+                    },
+                    "alternate": {
+                      "type": "StringLiteral",
+                      "value": "s"
+                    }
+                  }
+                ],
+                "quasis": [
+                  {
+                    "type": "TemplateElement",
+                    "value": {
+                      "raw": "",
+                      "cooked": ""
+                    },
+                    "tail": false
+                  },
+                  {
+                    "type": "TemplateElement",
+                    "value": {
+                      "raw": " card",
+                      "cooked": " card"
+                    },
+                    "tail": false
+                  },
+                  {
+                    "type": "TemplateElement",
+                    "value": {
+                      "raw": " left in today’s deck",
+                      "cooked": " left in today’s deck"
+                    },
+                    "tail": true
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "kind": "const"
+    },
+    {
+      "type": "ReturnStatement",
+      "argument": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "Identifier",
+          "name": "jsxs"
+        },
+        "arguments": [
+          {
+            "type": "Identifier",
+            "name": "Link"
+          },
+          {
+            "type": "ObjectExpression",
+            "properties": [
+              {
+                "type": "ObjectProperty",
+                "computed": false,
+                "method": false,
+                "key": "to",
+                "value": {
+                  "type": "StringLiteral",
+                  "value": "/discover"
+                }
+              },
+              {
+                "type": "ObjectProperty",
+                "computed": false,
+                "method": false,
+                "key": "viewTransition",
+                "value": {
+                  "type": "BooleanLiteral",
+                  "value": false
+                }
+              },
+              {
+                "type": "ObjectProperty",
+                "computed": false,
+                "method": false,
+                "key": "className",
+                "value": {
+                  "type": "CallExpression",
+                  "callee": {
+                    "type": "Identifier",
+                    "name": "cn"
+                  },
+                  "arguments": [
+                    {
+                      "type": "StringLiteral",
+                      "value": "relative block h-[119px] w-[48.588%] cursor-pointer overflow-clip rounded-[8.229px] bg-[#69b3ca]"
+                    },
+                    {
+                      "type": "Identifier",
+                      "name": "PROMO_CARD"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "ObjectProperty",
+                "computed": false,
+                "method": false,
+                "key": "children",
+                "value": {
+                  "type": "ArrayExpression",
+                  "elements": [
+                    {
+                      "type": "CallExpression",
+                      "callee": {
+                        "type": "Identifier",
+                        "name": "jsxs"
+                      },
+                      "arguments": [
+                        {
+                          "type": "StringLiteral",
+                          "value": "div"
+                        },
+                        {
+                          "type": "ObjectExpression",
+                          "properties": [
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "data-node-id",
+                              "value": {
+                                "type": "StringLiteral",
+                                "value": "2:481"
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "className",
+                              "value": {
+                                "type": "CallExpression",
+                                "callee": {
+                                  "type": "Identifier",
+                                  "name": "cn"
+                                },
+                                "arguments": [
+                                  {
+                                    "type": "StringLiteral",
+                                    "value": "absolute bottom-0 left-[54.742%] top-[1.343px] flex w-[37.316%] flex-col items-start justify-center gap-[10.286px]"
+                                  },
+                                  {
+                                    "type": "MemberExpression",
+                                    "object": {
+                                      "type": "Identifier",
+                                      "name": "DECK"
+                                    },
+                                    "computed": false,
+                                    "property": {
+                                      "type": "Identifier",
+                                      "name": "copy"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "children",
+                              "value": {
+                                "type": "ArrayExpression",
+                                "elements": [
+                                  {
+                                    "type": "CallExpression",
+                                    "callee": {
+                                      "type": "Identifier",
+                                      "name": "jsx"
+                                    },
+                                    "arguments": [
+                                      {
+                                        "type": "StringLiteral",
+                                        "value": "p"
+                                      },
+                                      {
+                                        "type": "ObjectExpression",
+                                        "properties": [
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "className",
+                                            "value": {
+                                              "type": "StringLiteral",
+                                              "value": "w-full font-geist text-[12.343px] font-light leading-[15.429px] text-black"
+                                            }
+                                          },
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "children",
+                                            "value": {
+                                              "type": "Identifier",
+                                              "name": "body"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "CallExpression",
+                                    "callee": {
+                                      "type": "Identifier",
+                                      "name": "jsxs"
+                                    },
+                                    "arguments": [
+                                      {
+                                        "type": "StringLiteral",
+                                        "value": "span"
+                                      },
+                                      {
+                                        "type": "ObjectExpression",
+                                        "properties": [
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "data-node-id",
+                                            "value": {
+                                              "type": "StringLiteral",
+                                              "value": "2:483"
+                                            }
+                                          },
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "className",
+                                            "value": {
+                                              "type": "StringLiteral",
+                                              "value": "relative flex h-[32.914px] w-[126.514px] shrink-0 items-center justify-center gap-[3.086px] py-[4.728px]"
+                                            }
+                                          },
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "children",
+                                            "value": {
+                                              "type": "ArrayExpression",
+                                              "elements": [
+                                                {
+                                                  "type": "CallExpression",
+                                                  "callee": {
+                                                    "type": "Identifier",
+                                                    "name": "jsx"
+                                                  },
+                                                  "arguments": [
+                                                    {
+                                                      "type": "Identifier",
+                                                      "name": "SubpixelRect"
+                                                    },
+                                                    {
+                                                      "type": "ObjectExpression",
+                                                      "properties": [
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "left",
+                                                          "value": {
+                                                            "type": "NumericLiteral",
+                                                            "value": 0
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "top",
+                                                          "value": {
+                                                            "type": "NumericLiteral",
+                                                            "value": 0
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "width",
+                                                          "value": {
+                                                            "type": "NumericLiteral",
+                                                            "value": 126.5143
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "height",
+                                                          "value": {
+                                                            "type": "NumericLiteral",
+                                                            "value": 32.9143
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "radius",
+                                                          "value": {
+                                                            "type": "NumericLiteral",
+                                                            "value": 15.4286
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "fill",
+                                                          "value": {
+                                                            "type": "StringLiteral",
+                                                            "value": "#0a1020"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "shift",
+                                                          "value": {
+                                                            "type": "ObjectExpression",
+                                                            "properties": [
+                                                              {
+                                                                "type": "ObjectProperty",
+                                                                "computed": false,
+                                                                "method": false,
+                                                                "key": "x",
+                                                                "value": {
+                                                                  "type": "NumericLiteral",
+                                                                  "value": 0.3906
+                                                                }
+                                                              },
+                                                              {
+                                                                "type": "ObjectProperty",
+                                                                "computed": false,
+                                                                "method": false,
+                                                                "key": "y",
+                                                                "value": {
+                                                                  "type": "NumericLiteral",
+                                                                  "value": 0.357
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "CallExpression",
+                                                  "callee": {
+                                                    "type": "Identifier",
+                                                    "name": "jsx"
+                                                  },
+                                                  "arguments": [
+                                                    {
+                                                      "type": "StringLiteral",
+                                                      "value": "span"
+                                                    },
+                                                    {
+                                                      "type": "ObjectExpression",
+                                                      "properties": [
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "data-node-id",
+                                                          "value": {
+                                                            "type": "StringLiteral",
+                                                            "value": "2:484"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "className",
+                                                          "value": {
+                                                            "type": "StringLiteral",
+                                                            "value": "stak-ink relative h-[15px] w-[62px] whitespace-nowrap text-left font-geist text-[11.82px] font-medium leading-[15px] text-white [--ink:#ffffff]"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "children",
+                                                          "value": {
+                                                            "type": "MemberExpression",
+                                                            "object": {
+                                                              "type": "MemberExpression",
+                                                              "object": {
+                                                                "type": "Identifier",
+                                                                "name": "homePromos"
+                                                              },
+                                                              "computed": false,
+                                                              "property": {
+                                                                "type": "Identifier",
+                                                                "name": "deck"
+                                                              }
+                                                            },
+                                                            "computed": false,
+                                                            "property": {
+                                                              "type": "Identifier",
+                                                              "name": "cta"
+                                                            }
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "type": "CallExpression",
+                                                  "callee": {
+                                                    "type": "Identifier",
+                                                    "name": "jsx"
+                                                  },
+                                                  "arguments": [
+                                                    {
+                                                      "type": "StringLiteral",
+                                                      "value": "span"
+                                                    },
+                                                    {
+                                                      "type": "ObjectExpression",
+                                                      "properties": [
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "data-node-id",
+                                                          "value": {
+                                                            "type": "StringLiteral",
+                                                            "value": "2:485"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "className",
+                                                          "value": {
+                                                            "type": "StringLiteral",
+                                                            "value": "relative size-[16.457px] shrink-0"
+                                                          }
+                                                        },
+                                                        {
+                                                          "type": "ObjectProperty",
+                                                          "computed": false,
+                                                          "method": false,
+                                                          "key": "children",
+                                                          "value": {
+                                                            "type": "CallExpression",
+                                                            "callee": {
+                                                              "type": "Identifier",
+                                                              "name": "jsx"
+                                                            },
+                                                            "arguments": [
+                                                              {
+                                                                "type": "Identifier",
+                                                                "name": "FigmaFile"
+                                                              },
+                                                              {
+                                                                "type": "ObjectExpression",
+                                                                "properties": [
+                                                                  {
+                                                                    "type": "ObjectProperty",
+                                                                    "computed": false,
+                                                                    "method": false,
+                                                                    "key": "src",
+                                                                    "value": {
+                                                                      "type": "MemberExpression",
+                                                                      "object": {
+                                                                        "type": "Identifier",
+                                                                        "name": "A"
+                                                                      },
+                                                                      "computed": false,
+                                                                      "property": {
+                                                                        "type": "Identifier",
+                                                                        "name": "arrowRight"
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "ObjectProperty",
+                                                                    "computed": false,
+                                                                    "method": false,
+                                                                    "key": "width",
+                                                                    "value": {
+                                                                      "type": "NumericLiteral",
+                                                                      "value": 16.4571
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "ObjectProperty",
+                                                                    "computed": false,
+                                                                    "method": false,
+                                                                    "key": "height",
+                                                                    "value": {
+                                                                      "type": "NumericLiteral",
+                                                                      "value": 16.4571
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "ObjectProperty",
+                                                                    "computed": false,
+                                                                    "method": false,
+                                                                    "key": "x",
+                                                                    "value": {
+                                                                      "type": "NumericLiteral",
+                                                                      "value": 0.962
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "ObjectProperty",
+                                                                    "computed": false,
+                                                                    "method": false,
+                                                                    "key": "y",
+                                                                    "value": {
+                                                                      "type": "NumericLiteral",
+                                                                      "value": 0.586
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "ObjectProperty",
+                                                                    "computed": false,
+                                                                    "method": false,
+                                                                    "key": "className",
+                                                                    "value": {
+                                                                      "type": "StringLiteral",
+                                                                      "value": "absolute"
+                                                                    }
+                                                                  },
+                                                                  {
+                                                                    "type": "ObjectProperty",
+                                                                    "computed": false,
+                                                                    "method": false,
+                                                                    "key": "style",
+                                                                    "value": {
+                                                                      "type": "ObjectExpression",
+                                                                      "properties": [
+                                                                        {
+                                                                          "type": "ObjectProperty",
+                                                                          "computed": false,
+                                                                          "method": false,
+                                                                          "key": "left",
+                                                                          "value": {
+                                                                            "type": "UnaryExpression",
+                                                                            "operator": "-",
+                                                                            "prefix": true,
+                                                                            "argument": {
+                                                                              "type": "NumericLiteral",
+                                                                              "value": 0.962
+                                                                            }
+                                                                          }
+                                                                        },
+                                                                        {
+                                                                          "type": "ObjectProperty",
+                                                                          "computed": false,
+                                                                          "method": false,
+                                                                          "key": "top",
+                                                                          "value": {
+                                                                            "type": "UnaryExpression",
+                                                                            "operator": "-",
+                                                                            "prefix": true,
+                                                                            "argument": {
+                                                                              "type": "NumericLiteral",
+                                                                              "value": 0.586
+                                                                            }
+                                                                          }
+                                                                        }
+                                                                      ]
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "CallExpression",
+                      "callee": {
+                        "type": "Identifier",
+                        "name": "jsx"
+                      },
+                      "arguments": [
+                        {
+                          "type": "StringLiteral",
+                          "value": "div"
+                        },
+                        {
+                          "type": "ObjectExpression",
+                          "properties": [
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "aria-hidden",
+                              "value": {
+                                "type": "StringLiteral",
+                                "value": "true"
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "className",
+                              "value": {
+                                "type": "CallExpression",
+                                "callee": {
+                                  "type": "Identifier",
+                                  "name": "cn"
+                                },
+                                "arguments": [
+                                  {
+                                    "type": "StringLiteral",
+                                    "value": "absolute left-[calc(8.34%-35.862px)] top-0 h-0 w-0"
+                                  },
+                                  {
+                                    "type": "MemberExpression",
+                                    "object": {
+                                      "type": "Identifier",
+                                      "name": "DECK"
+                                    },
+                                    "computed": false,
+                                    "property": {
+                                      "type": "Identifier",
+                                      "name": "art"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "children",
+                              "value": {
+                                "type": "CallExpression",
+                                "callee": {
+                                  "type": "Identifier",
+                                  "name": "jsx"
+                                },
+                                "arguments": [
+                                  {
+                                    "type": "Identifier",
+                                    "name": "DeckIllustration"
+                                  },
+                                  {
+                                    "type": "ObjectExpression",
+                                    "properties": []
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "directives": []
+}

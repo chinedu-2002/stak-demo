@@ -1,0 +1,942 @@
+[    2124ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[    2159ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[    2270ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[    2512ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[    2519ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[    2520ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[    3275ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[   19054ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   19224ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   19225ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   20175ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   20318ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   20319ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/signup color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/signup, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   20868ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   20915ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   20915ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=1&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=1&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   21536ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   21592ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   21592ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=2&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=2&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   22319ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   22386ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   22386ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=3&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=3&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   23187ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   23238ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   23239ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=4&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=4&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   23717ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   23780ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   23780ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=5&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=5&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   24223ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   24272ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   24273ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=7&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=7&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   24533ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   24592ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   24592ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=8&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=8&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   24903ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   24971ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   24971ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   25320ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   25370ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   25370ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/signup color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/signup, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   25710ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   25761ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   25761ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=1&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=1&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   26026ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   26149ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   26149ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=2&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=2&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   26675ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   26740ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   26740ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=3&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=3&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   27116ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   27183ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   27183ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=4&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=4&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   27544ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   27590ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   27591ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=5&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=5&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   27983ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   28106ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   28106ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=7&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=7&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   28308ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   28391ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   28391ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=8&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=8&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   28608ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   28715ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   28715ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   29002ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   29060ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   29060ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/signup color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/signup, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   29340ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   29401ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   29402ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=1&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=1&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   29613ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   29678ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   29678ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=2&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=2&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   30280ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   30401ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   30401ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=3&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=3&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   30660ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   30707ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   30707ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=4&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=4&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   31108ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   31167ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   31167ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=5&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=5&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   31508ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   31554ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   31554ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=7&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=7&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   31789ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   31832ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   31833ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=8&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=8&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   32083ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   32137ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   32137ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   32684ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   32738ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   32738ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/signup color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/signup, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   33140ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   33207ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   33207ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=1&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=1&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   33529ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   33575ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   33576ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=2&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=2&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   34171ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   34214ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   34215ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=3&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=3&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   34685ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   34731ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   34731ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=4&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=4&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   35132ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   35184ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   35184ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=5&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=5&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   35571ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   35623ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   35623ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=7&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=7&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   35878ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   35932ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   35932ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=8&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=8&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   36252ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   36306ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   36306ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   36615ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   36663ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   36663ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/signup color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/signup, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   37031ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   37096ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   37096ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=1&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=1&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   37366ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   37507ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   37507ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=2&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=2&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   38152ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   38230ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   38231ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=3&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=3&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   39052ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   39194ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   39194ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=4&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=4&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   39634ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   39728ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   39728ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=5&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=5&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   40269ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   40349ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   40350ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=7&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=7&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   40606ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   40669ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   40669ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=8&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=8&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  403765ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[  403798ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  403799ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/onboarding?step=8&preview=1&hold=1 color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/onboarding?step=8&preview=1&hold=1, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  775386ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_vercel/insights/script.js:0
+[  775389ms] [LOG] [Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information. @ http://localhost:3100/assets/index-C1Mkkkh3.js:3919
+[  926687ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_vercel/insights/script.js:0
+[  926689ms] [LOG] [Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information. @ http://localhost:3100/assets/index-C1Mkkkh3.js:3919
+[  975014ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_vercel/insights/script.js:0
+[  975015ms] [LOG] [Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information. @ http://localhost:3100/assets/index-C1Mkkkh3.js:3919
+[  975240ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1005245ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1035256ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1065268ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1078752ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_vercel/insights/script.js:0
+[ 1078754ms] [LOG] [Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information. @ http://localhost:3100/assets/index-C1Mkkkh3.js:3919
+[ 1078868ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1080002ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3100/_vercel/insights/script.js:0
+[ 1080009ms] [LOG] [Vercel Web Analytics] Failed to load script from /_vercel/insights/script.js. Be sure to enable Web Analytics for your project and deploy again. See https://vercel.com/docs/analytics/quickstart for more information. @ http://localhost:3100/assets/index-C1Mkkkh3.js:3919
+[ 1080105ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1110112ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1140128ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1170137ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1200164ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1203954ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[ 1204007ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1204007ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/home?nav=open color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/home?nav=open, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1204669ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1234676ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1264688ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1294704ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1300387ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[ 1300499ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1300499ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/home?nav=open color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/home?nav=open, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1300889ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1301316ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[ 1301414ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1301415ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/simulate?nav=open color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/simulate?nav=open, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1301686ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1331700ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1353099ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[ 1353165ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1353166ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/home?nav=open color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/home?nav=open, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1353420ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1353675ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[ 1353735ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1353735ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/simulate?nav=open color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/simulate?nav=open, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 1353918ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1383923ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1413940ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1443947ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1473954ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1503966ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1533972ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1563984ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1593986ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1623994ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1654008ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1684013ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1714023ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1744029ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1774044ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1804053ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1834058ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1864066ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1894083ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1924094ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1954107ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 1984124ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2014131ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2044143ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2074158ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2104173ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2134183ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2164214ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2194230ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2224260ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2254277ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2284288ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2314294ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2344311ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2374316ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2404323ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2434332ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2464338ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2494343ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2524370ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2554381ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2584386ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2614390ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2644400ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2674405ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2704415ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2734423ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2764438ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2794443ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2824454ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2854458ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2884474ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2914486ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2944488ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 2974494ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3004510ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3034522ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3064544ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3094551ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3124564ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3154571ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3184576ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3215645ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3245655ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3275659ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3305664ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3335669ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3365673ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3395684ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3425700ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3455715ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3485722ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3515739ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3545752ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3575768ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3605786ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3635817ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3665826ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3695829ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3725832ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3755841ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3785850ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3815853ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3845866ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3875883ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3905895ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3935901ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 3965919ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 4010572ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 4040588ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 4070592ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 4100606ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 4130617ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 4160633ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[ 4167478ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4168467ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4168477ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4168521ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4168525ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4168673ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4168673ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4169368ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4169492ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4169498ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4169522ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4169526ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4169609ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4169609ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4169893ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4170021ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4170028ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4170052ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4170055ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4170134ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4170135ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4170495ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4170625ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4170633ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4170657ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4170659ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4170741ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4170741ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4325981ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4326182ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4326192ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4326216ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4326224ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4326364ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4326364ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4326557ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4339580ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4339594ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4339634ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4339634ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/ color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4339758ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/welcome color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/welcome, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4339836ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[ 4339844ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands/popular:0
+[ 4339844ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief:0
+[ 4339844ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/stock/market-earnings?period=week:0
+[ 4339844ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/recommendations/freshness:0
+[ 4340848ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[ 4529142ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4529284ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4529291ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4529314ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4529317ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4529412ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4529412ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4529791ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4529994ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4530005ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4530041ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4530047ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4530731ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4530941ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4530953ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4530992ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4531001ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4531468ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 4532001ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4532188ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4532201ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4532237ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4532254ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4532407ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4532411ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4532868ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4533072ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4533083ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4533125ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4533130ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4533609ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4533787ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4533796ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4533828ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4533913ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 4534171ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4534388ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4534576ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4534586ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4534621ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4534628ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4534767ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4534767ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4535160ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4535340ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4535349ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4535379ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4535386ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4535899ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4536126ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4536137ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4536173ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4536182ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4536275ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 4536749ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4536973ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4536982ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4537025ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4537032ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4537205ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4537205ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4537655ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4537831ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4537840ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4537872ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4537874ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4538369ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4538565ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4538575ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4538608ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4538614ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4538745ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 4539258ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4539435ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4539444ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4539476ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4539479ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4539640ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4539640ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4539777ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4539927ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4540101ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4540110ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4540143ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4540147ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4540291ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[ 4540606ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4540789ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4540797ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4540827ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4540829ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4540873ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nike--600.png:0
+[ 4540873ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/spotify-technology--600.png:0
+[ 4540873ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/tesla--600.png:0
+[ 4540873ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/apple--600.png:0
+[ 4540877ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/meta-platforms--600.png:0
+[ 4540877ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/netflix--600.png:0
+[ 4540883ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/alphabet--600.png:0
+[ 4540883ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walt-disney--600.png:0
+[ 4540883ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/uber--600.png:0
+[ 4540883ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nvidia--600.png:0
+[ 4540883ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/amazon--600.png:0
+[ 4540887ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/starbucks--600.png:0
+[ 4540887ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/paypal--600.png:0
+[ 4540887ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/airbnb--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/shopify--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/mastercard--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coinbase--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/adobe--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/microsoft--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/robinhood--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/visa--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walmart--600.png:0
+[ 4540888ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/costco-wholesale--600.png:0
+[ 4540889ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coca-cola--600.png:0
+[ 4541314ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4541489ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4541499ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4541533ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4541566ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4541663ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[ 4542033ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4542198ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4542207ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4542240ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4542245ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4542282ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nike--600.png:0
+[ 4542292ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/spotify-technology--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/tesla--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/apple--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/meta-platforms--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/netflix--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/alphabet--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walt-disney--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/uber--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nvidia--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/amazon--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/starbucks--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/paypal--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/airbnb--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/shopify--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/mastercard--600.png:0
+[ 4542293ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coinbase--600.png:0
+[ 4542294ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/adobe--600.png:0
+[ 4542294ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/microsoft--600.png:0
+[ 4542294ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/robinhood--600.png:0
+[ 4542294ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/visa--600.png:0
+[ 4542294ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walmart--600.png:0
+[ 4542294ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/costco-wholesale--600.png:0
+[ 4542294ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coca-cola--600.png:0
+[ 4542663ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4542822ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4542831ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4542946ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Sora:wght@300;400;600;700&display=swap:0
+[ 4542950ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4543158ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4587606ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4587779ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4587789ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4587822ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4587827ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4587958ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4587958ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4588372ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4588560ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4588574ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4588620ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4588630ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4589099ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4589316ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4589326ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4589362ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4589378ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4589481ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 4589904ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4590112ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4590126ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4590166ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4590178ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4590306ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4590307ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4590718ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4590923ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4590932ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4590967ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4590974ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4591487ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4591685ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4591694ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4591737ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4591750ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4591838ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 4592273ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4592450ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4592459ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4592497ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4592504ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4592628ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4592631ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4593029ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4593223ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4593234ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4593271ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4593283ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4593791ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4593954ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4593965ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4594000ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4594006ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4594106ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 4594531ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4594703ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4594712ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4594747ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4594753ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4594897ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4594902ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4595318ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4595514ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4595524ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4595565ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4595583ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4596058ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4596261ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4596273ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4596313ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4596323ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4596413ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 4596907ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4597112ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4597122ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4597162ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4597175ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4597361ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 4597362ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4597526ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 4597699ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4598002ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4598015ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4598058ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4598101ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4598204ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[ 4598569ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4598801ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4598812ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4598853ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4598858ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4598902ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nike--600.png:0
+[ 4598908ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/spotify-technology--600.png:0
+[ 4598909ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/tesla--600.png:0
+[ 4598909ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/apple--600.png:0
+[ 4598909ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/meta-platforms--600.png:0
+[ 4598909ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/netflix--600.png:0
+[ 4598916ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/alphabet--600.png:0
+[ 4598916ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walt-disney--600.png:0
+[ 4598919ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/uber--600.png:0
+[ 4598919ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nvidia--600.png:0
+[ 4598919ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/amazon--600.png:0
+[ 4598919ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/starbucks--600.png:0
+[ 4598919ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/paypal--600.png:0
+[ 4598919ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/airbnb--600.png:0
+[ 4598919ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/shopify--600.png:0
+[ 4598919ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/mastercard--600.png:0
+[ 4598920ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coinbase--600.png:0
+[ 4598920ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/adobe--600.png:0
+[ 4598920ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/microsoft--600.png:0
+[ 4598920ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/robinhood--600.png:0
+[ 4598920ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/visa--600.png:0
+[ 4598920ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walmart--600.png:0
+[ 4598920ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/costco-wholesale--600.png:0
+[ 4598920ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coca-cola--600.png:0
+[ 4599724ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 4599953ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 4599964ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 4599994ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 4599996ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 4600044ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nike--600.png:0
+[ 4600044ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/spotify-technology--600.png:0
+[ 4600044ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/tesla--600.png:0
+[ 4600062ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/apple--600.png:0
+[ 4600062ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/meta-platforms--600.png:0
+[ 4600062ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/netflix--600.png:0
+[ 4600062ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/alphabet--600.png:0
+[ 4600062ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walt-disney--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/uber--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nvidia--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/amazon--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/starbucks--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/paypal--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/airbnb--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/shopify--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/mastercard--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coinbase--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/adobe--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/microsoft--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/robinhood--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/visa--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walmart--600.png:0
+[ 4600063ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/costco-wholesale--600.png:0
+[ 4600064ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coca-cola--600.png:0
+[ 5016443ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5017124ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5017137ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5017170ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5017171ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5017227ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nike--600.png:0
+[ 5017232ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/spotify-technology--600.png:0
+[ 5017232ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/tesla--600.png:0
+[ 5017240ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/apple--600.png:0
+[ 5017240ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/meta-platforms--600.png:0
+[ 5017240ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/netflix--600.png:0
+[ 5017240ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/alphabet--600.png:0
+[ 5017243ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walt-disney--600.png:0
+[ 5017243ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/uber--600.png:0
+[ 5017243ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nvidia--600.png:0
+[ 5017243ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/amazon--600.png:0
+[ 5017243ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/starbucks--600.png:0
+[ 5017243ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/paypal--600.png:0
+[ 5017243ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/airbnb--600.png:0
+[ 5017243ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/shopify--600.png:0
+[ 5017244ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/mastercard--600.png:0
+[ 5017244ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coinbase--600.png:0
+[ 5017244ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/adobe--600.png:0
+[ 5017245ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/microsoft--600.png:0
+[ 5017245ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/robinhood--600.png:0
+[ 5017245ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/visa--600.png:0
+[ 5017245ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walmart--600.png:0
+[ 5017245ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/costco-wholesale--600.png:0
+[ 5017245ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coca-cola--600.png:0
+[ 5017620ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5017823ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5017834ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5017867ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5017875ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5018036ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 5018037ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 5018447ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5018718ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5018729ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5018784ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5018787ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5019319ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5019505ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5019514ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5019546ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5019549ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5019645ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 5020069ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5020252ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5020261ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5020292ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5020296ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5020423ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 5020423ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 5020825ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5020993ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5021002ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5021045ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5021051ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5021546ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5021779ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5021788ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5021818ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5021823ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5021898ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 5022330ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5022499ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5022508ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5022541ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5022550ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5022684ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 5022687ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 5023085ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5023265ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5023275ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5023313ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5023322ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5023817ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5024006ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5024016ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5024048ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5024051ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5024147ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 5024571ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5024777ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5024787ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5024822ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5024828ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5024946ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 5024949ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 5025412ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5025603ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5025620ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5025675ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5025682ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5026173ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5026383ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5026392ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5026426ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5026430ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5026531ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/apple.com/w/400/h/400:0
+[ 5026941ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5027122ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5027132ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5027168ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5027186ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5027300ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/microsoft.com/w/400/h/400:0
+[ 5027300ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 5027474ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://cdn.brandfetch.io/nvidia.com/w/400/h/400:0
+[ 5027633ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5027844ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5027853ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5027884ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5028032ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[ 5028205ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5028356ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5028522ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5028531ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5028562ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5028565ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nike--600.png:0
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/spotify-technology--600.png:0
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/tesla--600.png:0
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/apple--600.png:0
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/meta-platforms--600.png:0
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/netflix--600.png:0
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/alphabet--600.png:0
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walt-disney--600.png:0
+[ 5028679ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/uber--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nvidia--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/amazon--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/starbucks--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/paypal--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/airbnb--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/shopify--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/mastercard--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coinbase--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/adobe--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/microsoft--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/robinhood--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/visa--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walmart--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/costco-wholesale--600.png:0
+[ 5028680ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coca-cola--600.png:0
+[ 5029052ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5029257ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5029268ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5029302ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5029335ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5029439ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[ 5029757ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5029971ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5029980ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5030017ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5030022ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5030066ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nike--600.png:0
+[ 5030066ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/spotify-technology--600.png:0
+[ 5030066ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/tesla--600.png:0
+[ 5030066ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/apple--600.png:0
+[ 5030066ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/meta-platforms--600.png:0
+[ 5030066ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/netflix--600.png:0
+[ 5030066ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/alphabet--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walt-disney--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/uber--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/nvidia--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/amazon--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/starbucks--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/paypal--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/airbnb--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/shopify--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/mastercard--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coinbase--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/adobe--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/microsoft--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/robinhood--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/visa--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/walmart--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/costco-wholesale--600.png:0
+[ 5030071ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://s3-symbol-logo.tradingview.com/coca-cola--600.png:0
+[ 5030415ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&display=swap:0
+[ 5030591ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5030601ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5030703ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Sora:wght@300;400;600;700&display=swap:0
+[ 5030712ms] [ERROR] Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5031104ms] [LOG] [Vercel Web Analytics] Failed to load script from https://va.vercel-scripts.com/v1/script.debug.js. Please check if any ad blockers are enabled and try again. @ http://localhost:3200/node_modules/.vite/deps/@vercel_analytics_react.js?v=a2803eaf:154
+[ 5231873ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[ 5231908ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[ 5232020ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[ 5232024ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5232025ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/welcome color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/welcome, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[ 5233029ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0

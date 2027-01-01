@@ -1,0 +1,1 @@
+import{u as a,a as r,r as n,j as o}from"./index-C1Mkkkh3.js";function c(){const{user:e,loading:t}=a(),s=r();return n.useEffect(()=>{t||s({to:e?"/home":"/welcome",replace:!0})},[e,t,s]),o.jsx("div",{className:"min-h-screen bg-[#0a1020]","aria-busy":"true"})}export{c as component};

@@ -1,0 +1,400 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { A } from "@/app/assets";
+import { col, DensityImg } from "@/app/FitCanvas";
+import { HOME } from "@/app/home/assets";
+import { DECK, MOOD, PROMO_CARD, PROMO_ROW, WHY } from "@/app/home/compact";
+import { DeckIllustration } from "@/app/home/DeckIllustration";
+import { HomeSkeleton } from "@/app/home/HomeSkeleton";
+import "@/app/home/ink.css";
+import { usePanelSeat } from "@/app/home/panelSeat";
+import { GlassFile, SubpixelRect } from "@/app/home/Subpixel";
+import { PageHeader } from "@/app/PageHeader";
+import { useAccountDisplay } from "@/app/useAccountDisplay";
+import { homePromos, marketMood } from "@/app/data/home";
+import { NotificationsPanel } from "@/app/notifications/NotificationsPanel";
+import { useProfileStats } from "@/app/profile/stats";
+import { FigmaFile } from "@/app/Sidebar";
+import { cn } from "@/lib/utils";
+
+type NotificationsVariant = "list" | "empty";
+/** The search without the panel's parameter (the bell closing a deep-linked panel; the panel itself does the same on Esc / a press outside). */
+const withoutNotifications = ({ notifications: _dropped, ...rest }: Record<string, unknown>) => rest;
+/**
+ * The screen map's forms are /home?firstRun=1, ?loading=1, ?notifications=1 and ?notifications=empty; onboarding's last
+ * step navigates with `firstRun: true`. Each value is kept as it came (1 stays the number 1, true stays true), so the
+ * router never re-serialises the URL on load (a second navigation, which used to rewrite ?notifications=1 to
+ * ?notifications=%221%22 and skip the view transition).
+ */
+type HomeSearch = { firstRun?: true | 1; notifications?: 1 | "empty"; loading?: true | 1 };
+
+export const Route = createFileRoute("/_app/home")({
+	validateSearch: (search: Record<string, unknown>): HomeSearch => ({
+		firstRun: search.firstRun === true ? true : search.firstRun === 1 || search.firstRun === "1" ? 1 : undefined,
+		loading: search.loading === true ? true : search.loading === 1 || search.loading === "1" ? 1 : undefined,
+		notifications:
+			search.notifications === 1 || search.notifications === "1" || search.notifications === true
+				? 1
+				: search.notifications === "empty"
+					? "empty"
+					: undefined,
+	}),
+	component: HomePage,
+});
+
+/**
+ * Figma 2:414 "Desktop Â· Home Â· Main" and 2:532 "Desktop Â· Home Â· first run" (no picks block).
+ * The first-run layout is automatic for a person with nothing saved and nothing decided today;
+ * `?firstRun=1` keeps forcing it for captures.
+ *
+ * Wiring (read 2026-10-11: the desktop frames carry no reactions; the phone page's Home Main 1:1054 / Home first run
+ * 1:915 do): the Market Mood card opens News (1:1059 -> 1:1186), "Why this matters" opens My STAK (1:1082 -> 1:3501),
+ * the deck card and the See Todays Pick pill open the Discover deck (1:1090 / 1:987 -> 1:1741). Every one is a
+ * NAVIGATE with no transition (instant), so these links skip the app's default route dissolve. Home is reached from
+ * every tab's "Tab Â· Home" (SWAP, instant: the sidebar) and, first run, from Sign in and the last onboarding step
+ * (PUSH LEFT 0.3 s, those groups' routes). No frame draws a hover or pressed state for the four cards (the same
+ * ruling as the bell, the wordmark, the sidebar and Discover's buttons), so they carry none; keyboard focus keeps the
+ * app's focus ring.
+ *
+ * Below 1024 the same pieces reflow (home/compact.ts: the stories cascade and the promo row stacks below 820, the
+ * phone header keeps the bell and drops the wordmark the top bar already shows; the notifications panel keeps Figma's
+ * seat beside the greeting only where it clears the greeting and the Market Mood card's heading, wide tablets, and is
+ * otherwise in flow under the header: home/panelSeat.ts); everything from 1024 up is exactly the approved layout.
+ */
+function HomePage() {
+	const { firstRun, notifications, loading } = Route.useSearch();
+	if (loading) return <HomeSkeleton />;
+	return <HomeLive firstRun={!!firstRun} notifications={notifications} />;
+}
+
+/** The texts that share the notifications panel's band at Figma's seat: the greeting (2:2640) and the card's header (2:449 / 2:450). */
+const PANEL_CLEAR_OF = 'h1, [data-node-id="2:449"], [data-node-id="2:450"]';
+
+function HomeLive({ firstRun, notifications }: { firstRun: boolean; notifications?: 1 | "empty" }) {
+	const fromSearch: NotificationsVariant | null = notifications === 1 ? "list" : notifications === "empty" ? "empty" : null;
+	const [panel, setPanel] = useState<NotificationsVariant | null>(fromSearch);
+	// the address decides while it carries the parameter (a deep link, Back / Forward across one); the panel drops it on
+	// its own dismissals (Esc, a press outside), and the bell below drops it when it closes the panel
+	useEffect(() => setPanel(fromSearch), [fromSearch]);
+	const navigate = useNavigate();
+	// The bell is the panel's only control (2:435; no desktop reaction, the phone's Notifications pages leave with an
+	// instant Back): open -> closed, closed -> the list. Closing a panel a link opened also takes `?notifications=` out
+	// of the address (replace, no transition), so a reload or Back does not bring the panel back. The bell decides from
+	// the state at the click, in one place: when the parameter drop ran first (a capture listener), the address sync
+	// above closed the panel before this toggle saw it, and the toggle opened it again.
+	const onBell = () => {
+		if (!panel) {
+			setPanel("list");
+			return;
+		}
+		setPanel(null);
+		if (fromSearch) navigate({ to: ".", search: (prev: Record<string, unknown>) => withoutNotifications(prev) as never, replace: true, resetScroll: false, viewTransition: false });
+	};
+	const stats = useProfileStats();
+	const isFirstRun = firstRun || stats.firstRun;
+	// below 1024 the panel's seat: Figma's (floating beside the greeting) where it clears the greeting and the Market Mood
+	// card's title and subtitle (2:449 / 2:450, the texts beside it in the frame), else in flow under the header
+	const root = useRef<HTMLDivElement>(null);
+	const seat = usePanelSeat(root, PANEL_CLEAR_OF);
+	return (
+		<div ref={root} className="relative flex w-full flex-col items-start gap-[29px]">
+			<PageHeader title={useAccountDisplay().greeting} onBell={onBell} />
+			{panel && <NotificationsPanel variant={panel} seat={seat} onClose={() => setPanel(null)} />}
+			<div className="flex flex-col items-center gap-[55px]" style={{ width: col(885) }}>
+				<div className="flex w-full flex-col items-end gap-[19px]">
+					<MarketMoodCard />
+					<div className={cn("flex w-full items-end justify-between", PROMO_ROW)}>
+						<WhyCard techShare={stats.techShare} />
+						<DeckPromoCard remaining={stats.remaining} decided={stats.deck.decided.size} />
+					</div>
+				</div>
+				{!isFirstRun && <SeePicks remaining={stats.remaining} />}
+			</div>
+		</div>
+	);
+}
+
+/**
+ * "Market Mood card" 2:446: 885 x 470, #171D2C, radius 16, clipped. The header "Frame 1618869229" sits at 28 / 26; its
+ * text column is 360 wide and the gauge "Group 314" ends 24.56 from the card's right edge (at 1440 the frame's fixed
+ * 407 gap puts it exactly there; on wider screens it stays in the corner with the card instead of drifting inwards).
+ * The three "Deck promo" stories are constrained CENTER / MIN: each keeps its offset from the card's centre line.
+ */
+function MarketMoodCard() {
+	const [left, mid, right] = marketMood.deck;
+	return (
+		<Link to="/news" viewTransition={false} className={cn("relative block h-[470px] w-full cursor-pointer overflow-clip rounded-[16px] bg-[#171d2c]", MOOD.card)}>
+			<div className="absolute left-[28px] right-[24.563px] top-[26px] flex items-start justify-between">
+				{/* in a card narrower than the 360 column plus the gauge (below 820) the column shrinks and the subtitle wraps */}
+				<div className="flex w-[360px] flex-col items-start gap-[4px]">
+					{/* Sora SemiBold 22 / Geist Regular 13, line height Auto (Figma's boxes: 28 and 17); light on dark, so drawn at
+					    Figma's stroke weight (stak-ink, ink.css) */}
+					<h2 data-node-id="2:449" className="stak-ink h-[28px] w-full font-sora text-[22px] font-semibold leading-[28px] text-[#f2f6fc] [--ink:#f2f6fc]">{marketMood.title}</h2>
+					<p data-node-id="2:450" className={cn("stak-ink h-[17px] w-full font-geist text-[13px] leading-[17px] text-[#819abb] [--ink:#819abb]", MOOD.subtitle)}>{marketMood.subtitle}</p>
+				</div>
+				{/* "Group 314" 2:451 (65.4371 x 33.1627): Figma's file drawn as its own vectors, so its fractional size is kept */}
+				<span className="relative h-[33.163px] w-[65.437px] shrink-0">
+					<FigmaFile src={A.gauge} width={65.4371} height={33.1627} className="absolute left-0 top-0" />
+				</span>
+			</div>
+
+			{/* Each story is placed by its frame origin and rotated about it, as Figma stores it (x / y / rotation), so no
+			    fractional centring offset moves the rasterised card: 2:454 at 141 / 130 turned -5 (clockwise), 2:459 at
+			    321 / 122, 2:464 at 507 / 140 turned +5 (anticlockwise). 141, 321 and 507 are taken from the card's centre (442.5).
+			    Every story's size is a fraction of a pixel (241.592 x 284.022, 251.066 x 295.16): Chrome snaps a box's
+			    painted background to whole pixels before the rotation (the turned cards came out 242 wide, their far edge
+			    0.4px past Figma's, measured 2026-10-18), so each fill is an SVG rect at Figma's exact size (SubpixelRect);
+			    the box itself only places and clips the copy. Below 820 the three cascade top to bottom (home/compact.ts). */}
+			<article className={cn("absolute left-[calc(50%-301.5px)] top-[130px] h-[284.022px] w-[241.592px] origin-top-left rotate-5 overflow-clip rounded-[6.927px] [overflow-clip-margin:1px]", MOOD.story1)}>
+				<SubpixelRect left={0} top={0} width={241.592} height={284.022} radius={6.927} fill="#f9f9f9" />
+				<StoryCopy story={left} />
+				<p className="absolute left-[15.74px] top-[192.54px] whitespace-nowrap font-geist text-[10px] font-medium leading-[13px] text-[rgba(14,22,43,0.55)]">
+					{left.source}
+				</p>
+			</article>
+
+			<article className={cn("absolute left-[calc(50%-121.5px)] top-[122px] h-[295.16px] w-[251.066px] overflow-clip rounded-[7.199px] [overflow-clip-margin:1px]", MOOD.story2)}>
+				<SubpixelRect left={0} top={0} width={251.066} height={295.16} radius={7.199} fill="#69b3ca" />
+				<div className="absolute left-[15.298px] top-[25.197px] flex w-[215.071px] flex-col items-start gap-[17.998px] text-[#0e162b]">
+					<p className="h-[42px] w-full font-sora text-[16.96px] font-medium leading-[21px]">{mid.title}</p>
+					{/* Figma draws a line's baseline at its box top plus the layout offset rounded to a whole pixel: 12, 28 and 44
+	to,
+	search,
+	viewTransition,
+	width,
+	className,
+	children,
+}: {
+	to: string;
+	search?: Record<string, unknown>;
+	viewTransition?: ViewTransition | false;
+	width?: number;
+	className?: string;
+	children: ReactNode;
+}) {
+	const pathname = useLocation({ select: (location) => location.pathname });
+	return (
+		<Link
+			to={to}
+			search={search as never}
+			viewTransition={viewTransition}
+			state={(previous) => ({ ...previous, authPreviousPath: pathname })}
+			className={cn(CONTROL, "flex shrink-0 rounded-[4px]", className)}
+		>
+			<span className={cn("whitespace-nowrap font-geist text-[12px] font-medium leading-[16px] text-[#a6e4f7]", AUTH_INK.accent)} style={{ width }}>
+				{children}
+			</span>
+		</Link>
+	);
+}
+
+/**
+ * "Remembered it?  Sign in": the 12px row of muted copy + accent link, 6 apart. `textWidth` / `linkWidth` are the
+ * frame's text boxes, so the centred row sits where the frame puts it. A link to a sibling auth screen dissolves
+ * (the prototype's Sign up <-> Sign in links); `onClick` makes it an action (Resend link).
+ * The row clips like its Figma frame; while its link shows the keyboard ring (2px, 2px out) the clip reaches 4px
+ * further so the ring is drawn whole.
+ */
+export function FootRow({
+	text,
+	linkLabel,
+	to,
+	onClick,
+	textWidth,
+	linkWidth,
+	viewTransition = DISSOLVE,
+}: {
+	text: string;
+	linkLabel: string;
+	to?: string;
+	onClick?: () => void;
+	textWidth?: number;
+	linkWidth?: number;
+	viewTransition?: ViewTransition | false;
+}) {
+	return (
+		<div className={cn("flex items-start gap-[6px] overflow-clip whitespace-nowrap", RING_ROOM)}>
+			<span className={cn("shrink-0 font-geist text-[12px] leading-[16px] text-[#819abb]", AUTH_INK.muted)} style={{ width: textWidth }}>
+				{text}
+			</span>
+			{to ? (
+				<TextLink to={to} width={linkWidth} viewTransition={viewTransition}>
+					{linkLabel}
+				</TextLink>
+			) : (
+				<button type="button" onClick={onClick} className={cn(CONTROL, "flex shrink-0 rounded-[4px]")}>
+					<span
+						className={cn("whitespace-nowrap text-left font-geist text-[12px] font-medium leading-[16px] text-[#a6e4f7]", AUTH_INK.accent)}
+						style={{ width: linkWidth }}
+					>
+						{linkLabel}
+					</span>
+				</button>
+			)}
+		</div>
+	);
+}
+
+/**
+ * 40px round back control (#192238) with the 22px chevron, history-based: the My STAK collection page uses it
+ * (Back returns to where the person came from, else `fallbackTo`).
+ */
+export function BackButton({
+	className,
+	style,
+	fallbackTo = "/splash",
+}: { className?: string; style?: CSSProperties; fallbackTo?: string }) {
+	const navigate = useNavigate();
+	return (
+		<button
+			type="button"
+			aria-label="Back"
+			style={style}
+			onClick={() => {
+				if (window.history.length > 1) window.history.back();
+				else navigate({ to: fallbackTo });
+			}}
+			className={cn(CONTROL, "flex size-[40px] items-center justify-center overflow-clip rounded-[20px] bg-[#192238]", className)}
+		>
+			<img alt="" src={AU.back} className="size-[22px]" width={22} height={22} />
+		</button>
+	);
+}
+
+/**
+ * The auth frames' "Back" (2:5707: 627/63, 40x40 r20 #192238, clipping, the 22px chevron frame centred): it goes where
+ * the prototype wires it, with the prototype's PUSH RIGHT 0.3 s, whatever page the person came from.
+ */
+export function AuthBackButton({ to, search, className, onBack, viewTransition = PUSH_BACK }: { to: string; search?: Record<string, unknown>; className?: string; onBack?: () => void; viewTransition?: ViewTransition | false }) {
+	const navigate = useNavigate();
+	const router = useRouter();
+	return (
+		<button
+			type="button"
+			aria-label="Back"
+			onClick={() => {
+				if (onBack) onBack();
+				else if (router.history.canGoBack() && router.history.location.state.authPreviousPath === to) {
+					if (viewTransition) backWithMotion(router, viewTransition);
+					else router.history.back();
+				} else navigate({ to, search: search as never, viewTransition, replace: true });
+			}}
+			className={cn(CONTROL, "flex size-[40px] items-center justify-center overflow-clip rounded-[20px] bg-[#192238]", className)}
+		>
+			<img alt="" src={AU.back} className="size-[22px]" width={22} height={22} />
+		</button>
+	);
+}
+
+// â”€â”€ Validation and error copy shared by the auth forms â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+export const PASSWORD_MIN = 8;
+
+export const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.trim());
+
+/** The rule the reset frame states: "At least 8 characters, with a number." */
+export function passwordProblem(p: string): string | null {
+	if (p.length < PASSWORD_MIN) return `Use at least ${PASSWORD_MIN} characters`;
+	if (!/\d/.test(p)) return "Add at least one number";
+	return null;
+}
+
+/** Firebase error codes in plain words; the fallback is the form's own sentence. */
+export function authErrorMessage(error: unknown, fallback: string): string {
+	const code = ((error as { code?: string })?.code ?? (error instanceof Error ? error.message : "")) as string;
+	if (code.includes("invalid-credential") || code.includes("user-not-found") || code.includes("wrong-password")) return "Wrong email or password";
+	if (code.includes("email-already-in-use")) return "That email is already registered";
+	if (code.includes("invalid-email")) return "That email address does not look right";
+	if (code.includes("weak-password")) return `Use at least ${PASSWORD_MIN} characters`;
+	if (code.includes("too-many-requests")) return "Too many attempts. Try again in a few minutes";
+	if (code.includes("network-request-failed")) return "No connection. Check your network and try again";
+1091:	   stay at scale 1 (Figma exact). Row 2 and Row 3 top positions also
+1092:	   adapt because Row 1's height changes with scale. */
+1097:		<section style={{ position: "absolute", left: 0, top: SEC.finalCta, width: CANVAS_WIDTH, height: 1430, background: SECTION_BG, overflow: "visible" }}>
+1152:	const [email, setEmail] = useState("");
+1154:		<section style={{ position: "absolute", left: 0, top: SEC.footer, width: CANVAS_WIDTH, height: 683, background: SECTION_BG, overflow: "visible", display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+1462:				<div style={{ width: 74, height: 15, transform: "scaleY(-1)" }} data-node-id="1:1045">
+1812:	const [menuOpen, setMenuOpen] = useState(menuOpenOnLoad);
+2253:	const [hover, setHover] = useState(false);
+2280:	const [openIdx, setOpenIdx] = useState<number | null>(figmaFaq ? 0 : null);
+2386:	const [email, setEmail] = useState("");
+2415:								<div style={{ width: 74, height: 15, transform: "scaleY(-1)" }}><img src={A.footerPlayText} alt="Google Play" style={{ width: "100%", height: "100%" }} /></div>
+2464:function MobileLanding({ scale, onSignup, onEmail, onSubscribe, onScrollTo }: { scale: number; onSignup: () => void; onEmail: () => void; onSubscribe: (email: string) => void; onScrollTo: (k: keyof typeof SEC) => void }) {
+2468:		<div className="landing-wrapper" style={{ width: "100%", height: H * scale, overflow: "hidden", display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
+2469:			<div className="landing-canvas" style={{ width: MOBILE_WIDTH, height: H, position: "relative", flexShrink: 0, background: SECTION_BG, transform: `scale(${scale})`, transformOrigin: "top center" }}>
+2519:			    the shared composition at 0.772 scale). Flattened 2x export; placement (62, 375). */}
+2556:			<div style={{ position: "absolute", left: "calc(50% + 0.5px)", top: 267, transform: "translateX(-50%) scaleY(-1)", width: 359, height: 115, overflow: "visible", pointerEvents: "none" }}>
+2753:	const [openIdx, setOpenIdx] = useState<number | null>(figmaFaq ? 0 : null);
+2848:	const [email, setEmail] = useState("");
+2876:								<div style={{ width: 74, height: 15, transform: "scaleY(-1)" }}><img src={A.footerPlayText} alt="Google Play" style={{ width: "100%", height: "100%" }} /></div>
+2909:function MobileLanding390({ scale, onSignup, onEmail, onSubscribe, onScrollTo }: { scale: number; onSignup: () => void; onEmail: () => void; onSubscribe: (email: string) => void; onScrollTo: (k: keyof typeof SEC) => void }) {
+2914:		<div className="landing-wrapper" style={{ width: "100%", height: H * scale, overflow: "hidden", display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
+2915:			<div className="landing-canvas" style={{ width: MOBILE390_WIDTH, height: H, position: "relative", flexShrink: 0, background: SECTION_BG, transform: `scale(${scale})`, transformOrigin: "top center" }}>
+2942:	const [vw, setVw] = useState(() => (typeof window !== "undefined" ? window.innerWidth : CANVAS_WIDTH));
+2955:		/* Measure the scroll container's clientWidth — NOT window.innerWidth — so the
+2956:		   canvas is sized to the area the user actually sees. innerWidth includes the
+2959:		   disappear and OS zoom changes, not just window resizes. */
+2960:		const compute = () => setVw(scrollRef.current ? scrollRef.current.clientWidth : window.innerWidth);
+2972:	// otherwise the wide desktop canvas (1400px). Each scales to fit its width.
+2975:	const scale = isPhone ? vw / MOBILE390_WIDTH : isMobile ? vw / MOBILE_WIDTH : vw / CANVAS_WIDTH;
+2985:		const top = w < 600 ? PHONE_SEC[key] * (w / MOBILE390_WIDTH) : w <= 1024 ? TABLET_SEC[key] * (w / MOBILE_WIDTH) : SEC[key] * (w / CANVAS_WIDTH);
+3031:				<MobileLanding390 scale={scale} onSignup={handleSignup} onEmail={handleEmail} onSubscribe={handleSubscribe} onScrollTo={scrollTo} />
+3033:				<MobileLanding scale={scale} onSignup={handleSignup} onEmail={handleEmail} onSubscribe={handleSubscribe} onScrollTo={scrollTo} />
+3035:			<div className="landing-wrapper" style={{ width: "100%", height: TOTAL_HEIGHT * scale, overflow: "hidden", display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
+3039:						width: CANVAS_WIDTH,
+3044:						transform: `scale(${scale})`,
+async (page) => {
+ await page.addInitScript(()=>{
+  if(window.__elementMotionInstrumented)return;
+  window.__elementMotionInstrumented=true;
+  window.__elementMotions=[];
+  const animate=Element.prototype.animate;
+  Element.prototype.animate=function(frames,options){window.__elementMotions.push({duration:options?.duration,easing:options?.easing});return animate.call(this,frames,options);};
+ });
+ await page.goto('http://localhost:3100/home');
+ const guestBefore=await page.evaluate(()=>localStorage.getItem('stak.guest.v2'));
+ await page.evaluate(()=>localStorage.removeItem('stak.guest.v2'));
+ const results=[];
+ const errors=[];
+ const onError=error=>errors.push(error.message);
+ page.on('pageerror',onError);
+ const check=(condition,message)=>{if(!condition)throw new Error(message);};
+ const settle=async()=>{await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await page.waitForFunction(()=>!window.__motion?.some(m=>!m.finished&&!m.error));};
+ const motion=()=>page.evaluate(()=>[...new Map((window.__motion??[]).map(m=>[m.started+JSON.stringify(m.types),{types:m.types,motion:m.motion,duration:m.duration,animation:m.animation,error:m.error}])).values()]);
+ const click=async(name,scope=page)=>{await scope.getByRole('button',{name,exact:true}).click();await settle();};
+ const test=async(name,run)=>{
+  try {await run();results.push({name,passed:true,url:page.url(),motion:await motion(),elementMotion:await page.evaluate(()=>window.__elementMotions??[])});}
+  catch(error){results.push({name,passed:false,error:String(error),url:page.url(),snapshot:await page.locator('body').ariaSnapshot(),motion:await motion()});}
+ };
+ await test('Simulate: Buy, browser Back, custom amount, confirmation and receipt',async()=>{
+  await page.goto('http://localhost:3100/simulate');
+  await click('1W',page.getByRole('group',{name:'Chart range'}));
+  await click('Buy PLTR');
+  await page.getByRole('dialog').waitFor();
+  await page.goBack();
+  await page.getByRole('dialog').waitFor({state:'hidden'});
+  check(new URL(page.url()).pathname==='/simulate','Browser Back left Simulate');
+  await click('Buy PLTR');
+  const ticket=page.getByRole('dialog');
+  await click('$10',ticket);
+  await click('Confirm practice buy',ticket);
+  await page.getByRole('dialog',{name:'Order filled',exact:true}).waitFor();await settle();
+  await click('Keep exploring',page.getByRole('dialog'));
+  await page.getByRole('dialog').waitFor({state:'hidden'});await settle();
+ });
+ await test('Portfolio: sort, sell sheet, partial sell and receipt navigation',async()=>{
+  await page.goto('http://localhost:3100/simulate/portfolio');
+  await click('Newest');
+  await click('Sell NVDA');
+  const ticket=page.getByRole('dialog',{name:'Sell NVDA?',exact:true});
+  await ticket.waitFor();
+  await click('Half',ticket);
+  await click('Sell',ticket);
+  await page.getByRole('dialog',{name:/^(Order filled|Position closed)$/}).waitFor();await settle();
+  await click('View portfolio',page.getByRole('dialog'));
+  await page.waitForURL('**/simulate/portfolio');await settle();
+ });
+ await test('Pick detail: range, sell sheet, Escape restores focus',async()=>{
+  await page.goto('http://localhost:3100/simulate/picks/NVDA');
+  await click('1W',page.getByRole('group',{name:'Chart range'}));
+  await click('Sell');

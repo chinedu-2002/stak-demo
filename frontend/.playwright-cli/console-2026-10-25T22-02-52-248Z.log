@@ -1,0 +1,175 @@
+[    2224ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[    2271ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[    2747ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[    2756ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[    2758ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[    2760ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[    3763ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[   97713ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[   97731ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[   97836ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[   97840ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   97840ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   97999ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[   98419ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[   98433ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[   98467ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   98467ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/forgot-password color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/forgot-password, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   98554ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[   99036ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[   99054ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[   99119ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   99119ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   99176ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[   99701ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[   99717ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[   99778ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[   99780ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   99780ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   99906ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[  100376ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  100395ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  100456ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  100804ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  100805ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/forgot-password color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/forgot-password, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  101050ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  101064ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  101127ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  101372ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  101372ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  101871ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  101896ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  101980ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  102148ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[  102353ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  102354ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  103078ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  103101ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  103178ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  103551ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  103551ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/forgot-password color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/forgot-password, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  104200ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  104393ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  104423ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  104524ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  104543ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  104544ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  105530ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  144030ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  144049ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  144112ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  144264ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[  144421ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  144421ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  144747ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  144763ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  144818ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  144819ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  144819ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/forgot-password color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/forgot-password, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  145386ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  145399ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  145469ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  145604ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  145605ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  146042ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  146056ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  146107ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  146233ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[  146411ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  146411ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  146671ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  146683ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  146728ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  146933ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  146933ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/forgot-password color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/forgot-password, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  147364ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  147379ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  147432ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  147573ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  147574ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  148041ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  148056ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  148122ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  148246ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3200/login:0
+[  148428ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  148428ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/login color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/login, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  148932ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  148951ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  149011ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  149319ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  149320ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/forgot-password color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/forgot-password, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  149858ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  149880ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  149978ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  150172ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  150172ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, r: } /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  151326ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  151345ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  151370ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  151370ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  151393ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  152404ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  194552ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  194583ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  194631ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  194632ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  194676ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  195687ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  272695ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  272725ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  272762ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  272762ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  272789ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  273797ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  793217ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3200/node_modules/.vite/deps/react-dom_client.js?v=608f3a7e:20102
+[  793270ms] [WARNING] [tanstack-router] These exports from "C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/frontend/src/routes/welcome.tsx" will not be code-split and will increase your bundle size:
+- LandingPage
+For the best optimization, these items should either have their export statements removed, or be imported from another location that is not a route file. @ http://localhost:3200/src/routes/welcome.tsx:17
+[  793353ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  793354ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3200/reset-password?mode=&oobCode=&continueUrl= color: rgb(120, 120, 120) color: inherit {o: http://localhost:3200/reset-password?mode=&oobCode=&continueUrl=, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[  793407ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0
+[  794415ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/brands:0

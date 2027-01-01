@@ -1,0 +1,365 @@
+{
+  "type": "BlockStatement",
+  "body": [
+    {
+      "type": "VariableDeclaration",
+      "declarations": [
+        {
+          "type": "VariableDeclarator",
+          "id": {
+            "type": "Identifier",
+            "name": "caption"
+          },
+          "init": {
+            "type": "ConditionalExpression",
+            "test": {
+              "type": "BinaryExpression",
+              "left": {
+                "type": "Identifier",
+                "name": "remaining"
+              },
+              "operator": ">",
+              "right": {
+                "type": "NumericLiteral",
+                "value": 0
+              }
+            },
+            "consequent": {
+              "type": "TemplateLiteral",
+              "expressions": [
+                {
+                  "type": "Identifier",
+                  "name": "remaining"
+                }
+              ],
+              "quasis": [
+                {
+                  "type": "TemplateElement",
+                  "value": {
+                    "raw": "You have about ",
+                    "cooked": "You have about "
+                  },
+                  "tail": false
+                },
+                {
+                  "type": "TemplateElement",
+                  "value": {
+                    "raw": " stock picks waiting for you",
+                    "cooked": " stock picks waiting for you"
+                  },
+                  "tail": true
+                }
+              ]
+            },
+            "alternate": {
+              "type": "StringLiteral",
+              "value": "You finished today’s deck. New picks arrive tomorrow"
+            }
+          }
+        }
+      ],
+      "kind": "const"
+    },
+    {
+      "type": "ReturnStatement",
+      "argument": {
+        "type": "CallExpression",
+        "callee": {
+          "type": "Identifier",
+          "name": "jsxs"
+        },
+        "arguments": [
+          {
+            "type": "StringLiteral",
+            "value": "div"
+          },
+          {
+            "type": "ObjectExpression",
+            "properties": [
+              {
+                "type": "ObjectProperty",
+                "computed": false,
+                "method": false,
+                "key": "data-node-id",
+                "value": {
+                  "type": "StringLiteral",
+                  "value": "2:515"
+                }
+              },
+              {
+                "type": "ObjectProperty",
+                "computed": false,
+                "method": false,
+                "key": "className",
+                "value": {
+                  "type": "StringLiteral",
+                  "value": "flex w-[270px] flex-col items-center gap-[23px]"
+                }
+              },
+              {
+                "type": "ObjectProperty",
+                "computed": false,
+                "method": false,
+                "key": "children",
+                "value": {
+                  "type": "ArrayExpression",
+                  "elements": [
+                    {
+                      "type": "CallExpression",
+                      "callee": {
+                        "type": "Identifier",
+                        "name": "jsxs"
+                      },
+                      "arguments": [
+                        {
+                          "type": "Identifier",
+                          "name": "Link"
+                        },
+                        {
+                          "type": "ObjectExpression",
+                          "properties": [
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "to",
+                              "value": {
+                                "type": "StringLiteral",
+                                "value": "/discover"
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "viewTransition",
+                              "value": {
+                                "type": "BooleanLiteral",
+                                "value": false
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "data-node-id",
+                              "value": {
+                                "type": "StringLiteral",
+                                "value": "2:516"
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "className",
+                              "value": {
+                                "type": "StringLiteral",
+                                "value": "relative block h-[51px] w-[136px] shrink-0 cursor-pointer rounded-[163.643px]"
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "children",
+                              "value": {
+                                "type": "ArrayExpression",
+                                "elements": [
+                                  {
+                                    "type": "CallExpression",
+                                    "callee": {
+                                      "type": "Identifier",
+                                      "name": "jsx"
+                                    },
+                                    "arguments": [
+                                      {
+                                        "type": "Identifier",
+                                        "name": "GlassFile"
+                                      },
+                                      {
+                                        "type": "ObjectExpression",
+                                        "properties": [
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "node",
+                                            "value": {
+                                              "type": "StringLiteral",
+                                              "value": "2:519"
+                                            }
+                                          },
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "src",
+                                            "value": {
+                                              "type": "MemberExpression",
+                                              "object": {
+                                                "type": "Identifier",
+                                                "name": "HOME"
+                                              },
+                                              "computed": false,
+                                              "property": {
+                                                "type": "Identifier",
+                                                "name": "picksGlass4x"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "CallExpression",
+                                    "callee": {
+                                      "type": "Identifier",
+                                      "name": "jsx"
+                                    },
+                                    "arguments": [
+                                      {
+                                        "type": "StringLiteral",
+                                        "value": "span"
+                                      },
+                                      {
+                                        "type": "ObjectExpression",
+                                        "properties": [
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "data-node-id",
+                                            "value": {
+                                              "type": "StringLiteral",
+                                              "value": "2:530"
+                                            }
+                                          },
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "className",
+                                            "value": {
+                                              "type": "StringLiteral",
+                                              "value": "stak-ink absolute left-[21.659px] h-[20.69px] w-[92px] whitespace-nowrap text-center font-geist text-[12px] font-medium leading-[20.69px] text-white [--ink:#ffffff]"
+                                            }
+                                          },
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "style",
+                                            "value": {
+                                              "type": "ObjectExpression",
+                                              "properties": [
+                                                {
+                                                  "type": "ObjectProperty",
+                                                  "computed": false,
+                                                  "method": false,
+                                                  "key": "top",
+                                                  "value": {
+                                                    "type": "Identifier",
+                                                    "name": "PICK_LABEL_TOP"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "type": "ObjectProperty",
+                                            "computed": false,
+                                            "method": false,
+                                            "key": "children",
+                                            "value": {
+                                              "type": "MemberExpression",
+                                              "object": {
+                                                "type": "MemberExpression",
+                                                "object": {
+                                                  "type": "Identifier",
+                                                  "name": "homePromos"
+                                                },
+                                                "computed": false,
+                                                "property": {
+                                                  "type": "Identifier",
+                                                  "name": "picks"
+                                                }
+                                              },
+                                              "computed": false,
+                                              "property": {
+                                                "type": "Identifier",
+                                                "name": "cta"
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "CallExpression",
+                      "callee": {
+                        "type": "Identifier",
+                        "name": "jsx"
+                      },
+                      "arguments": [
+                        {
+                          "type": "StringLiteral",
+                          "value": "p"
+                        },
+                        {
+                          "type": "ObjectExpression",
+                          "properties": [
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "data-node-id",
+                              "value": {
+                                "type": "StringLiteral",
+                                "value": "2:531"
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "className",
+                              "value": {
+                                "type": "StringLiteral",
+                                "value": "stak-ink w-full font-geist text-[13px] leading-[17px] text-[#819abb] [--ink:#819abb]"
+                              }
+                            },
+                            {
+                              "type": "ObjectProperty",
+                              "computed": false,
+                              "method": false,
+                              "key": "children",
+                              "value": {
+                                "type": "Identifier",
+                                "name": "caption"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "directives": []
+}

@@ -1,0 +1,236 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { A } from "@/app/assets";
+import { col, DensityImg } from "@/app/FitCanvas";
+import { HOME } from "@/app/home/assets";
+import { DECK, MOOD, PROMO_CARD, PROMO_ROW, WHY } from "@/app/home/compact";
+import { DeckIllustration } from "@/app/home/DeckIllustration";
+import { HomeSkeleton } from "@/app/home/HomeSkeleton";
+import "@/app/home/ink.css";
+import { usePanelSeat } from "@/app/home/panelSeat";
+import { GlassFile, SubpixelRect } from "@/app/home/Subpixel";
+import { PageHeader } from "@/app/PageHeader";
+import { useAccountDisplay } from "@/app/useAccountDisplay";
+import { homePromos, marketMood } from "@/app/data/home";
+import { NotificationsPanel } from "@/app/notifications/NotificationsPanel";
+import { useProfileStats } from "@/app/profile/stats";
+import { FigmaFile } from "@/app/Sidebar";
+import { cn } from "@/lib/utils";
+
+type NotificationsVariant = "list" | "empty";
+/** The search without the panel's parameter (the bell closing a deep-linked panel; the panel itself does the same on Esc / a press outside). */
+const withoutNotifications = ({ notifications: _dropped, ...rest }: Record<string, unknown>) => rest;
+/**
+ * The screen map's forms are /home?firstRun=1, ?loading=1, ?notifications=1 and ?notifications=empty; onboarding's last
+ * step navigates with `firstRun: true`. Each value is kept as it came (1 stays the number 1, true stays true), so the
+ * router never re-serialises the URL on load (a second navigation, which used to rewrite ?notifications=1 to
+ * ?notifications=%221%22 and skip the view transition).
+ */
+type HomeSearch = { firstRun?: true | 1; notifications?: 1 | "empty"; loading?: true | 1 };
+
+export const Route = createFileRoute("/_app/home")({
+	validateSearch: (search: Record<string, unknown>): HomeSearch => ({
+		firstRun: search.firstRun === true ? true : search.firstRun === 1 || search.firstRun === "1" ? 1 : undefined,
+		loading: search.loading === true ? true : search.loading === 1 || search.loading === "1" ? 1 : undefined,
+		notifications:
+			search.notifications === 1 || search.notifications === "1" || search.notifications === true
+				? 1
+				: search.notifications === "empty"
+					? "empty"
+					: undefined,
+	}),
+	component: HomePage,
+});
+
+/**
+ * Figma 2:414 "Desktop Â· Home Â· Main" and 2:532 "Desktop Â· Home Â· first run" (no picks block).
+ * The first-run layout is automatic for a person with nothing saved and nothing decided today;
+ * `?firstRun=1` keeps forcing it for captures.
+ *
+ * Wiring (read 2026-10-11: the desktop frames carry no reactions; the phone page's Home Main 1:1054 / Home first run
+ * 1:915 do): the Market Mood card opens News (1:1059 -> 1:1186), "Why this matters" opens My STAK (1:1082 -> 1:3501),
+ * the deck card and the See Todays Pick pill open the Discover deck (1:1090 / 1:987 -> 1:1741). Every one is a
+ * NAVIGATE with no transition (instant), so these links skip the app's default route dissolve. Home is reached from
+ * every tab's "Tab Â· Home" (SWAP, instant: the sidebar) and, first run, from Sign in and the last onboarding step
+ * (PUSH LEFT 0.3 s, those groups' routes). No frame draws a hover or pressed state for the four cards (the same
+ * ruling as the bell, the wordmark, the sidebar and Discover's buttons), so they carry none; keyboard focus keeps the
+ * app's focus ring.
+ *
+ * Below 1024 the same pieces reflow (home/compact.ts: the stories cascade and the promo row stacks below 820, the
+ * phone header keeps the bell and drops the wordmark the top bar already shows; the notifications panel keeps Figma's
+ * seat beside the greeting only where it clears the greeting and the Market Mood card's heading, wide tablets, and is
+ * otherwise in flow under the header: home/panelSeat.ts); everything from 1024 up is exactly the approved layout.
+ */
+function HomePage() {
+	const { firstRun, notifications, loading } = Route.useSearch();
+	if (loading) return <HomeSkeleton />;
+	return <HomeLive firstRun={!!firstRun} notifications={notifications} />;
+}
+
+/** The texts that share the notifications panel's band at Figma's seat: the greeting (2:2640) and the card's header (2:449 / 2:450). */
+const PANEL_CLEAR_OF = 'h1, [data-node-id="2:449"], [data-node-id="2:450"]';
+
+function HomeLive({ firstRun, notifications }: { firstRun: boolean; notifications?: 1 | "empty" }) {
+	const fromSearch: NotificationsVariant | null = notifications === 1 ? "list" : notifications === "empty" ? "empty" : null;
+	const [panel, setPanel] = useState<NotificationsVariant | null>(fromSearch);
+	// the address decides while it carries the parameter (a deep link, Back / Forward across one); the panel drops it on
+	// its own dismissals (Esc, a press outside), and the bell below drops it when it closes the panel
+	useEffect(() => setPanel(fromSearch), [fromSearch]);
+	const navigate = useNavigate();
+	// The bell is the panel's only control (2:435; no desktop reaction, the phone's Notifications pages leave with an
+	// instant Back): open -> closed, closed -> the list. Closing a panel a link opened also takes `?notifications=` out
+	// of the address (replace, no transition), so a reload or Back does not bring the panel back. The bell decides from
+	// the state at the click, in one place: when the parameter drop ran first (a capture listener), the address sync
+	// above closed the panel before this toggle saw it, and the toggle opened it again.
+	const onBell = () => {
+		if (!panel) {
+			setPanel("list");
+			return;
+		}
+		setPanel(null);
+		if (fromSearch) navigate({ to: ".", search: (prev: Record<string, unknown>) => withoutNotifications(prev) as never, replace: true, resetScroll: false, viewTransition: false });
+	};
+	const stats = useProfileStats();
+	const isFirstRun = firstRun || stats.firstRun;
+	// below 1024 the panel's seat: Figma's (floating beside the greeting) where it clears the greeting and the Market Mood
+	// card's title and subtitle (2:449 / 2:450, the texts beside it in the frame), else in flow under the header
+	const root = useRef<HTMLDivElement>(null);
+	const seat = usePanelSeat(root, PANEL_CLEAR_OF);
+	return (
+		<div ref={root} className="relative flex w-full flex-col items-start gap-[29px]">
+			<PageHeader title={useAccountDisplay().greeting} onBell={onBell} />
+			{panel && <NotificationsPanel variant={panel} seat={seat} onClose={() => setPanel(null)} />}
+			<div className="flex flex-col items-center gap-[55px]" style={{ width: col(885) }}>
+				<div className="flex w-full flex-col items-end gap-[19px]">
+					<MarketMoodCard />
+/** Home Â· Market Mood + promos (Figma 2:414 / 2:532, copy verbatim). */
+export const marketMood = {
+	title: "Market Mood",
+	subtitle: "High volatility, you should consider being cautious.",
+	deck: [
+		{
+			title: "Wall Street's fear gauge reads 32",
+			body: "The Fear & Greed Index is firmly in Fear territory. Money is rotating out of the ....",
+			source: "CNN Business Â· Markets",
+			/** a fearful, volatile tape hits the high-growth names first */
+			affects: ["ai-tech", "green-energy", "consumer"],
+		},
+		{
+			title: "Fed meeting notes drop Wednesday",
+			body: "Minutes from the last Fed meeting land July 8. A market this tense moves on every word....",
+			source: "Reuters Â· Fed calendar",
+			/** rate news moves the rate-sensitive collections */
+			affects: ["finance", "real-estate"],
+		},
+		{
+			title: "The OpenAI IPO is reportedly delayed",
+			body: "The year's most anticipated listing just slipped. Markets riding a wave of IPO excitement...",
+			source: "Bloomberg Â· Tech IPOs",
+			affects: ["ai-tech"],
+		},
+	],
+} as const;
+
+/** The industries today's three stories touch (the "affected industries" of the Why-this-matters card). */
+export const affectedCollections: ReadonlySet<string> = new Set(marketMood.deck.flatMap((story) => story.affects));
+
+export const homePromos = {
+	why: {
+		title: "Why this matters to you",
+		body: "Your STAK collections houses 80% of stocks from affected industries.",
+	},
+	deck: { body: "Take your first deck to build your taste", cta: "Go to Deck" },
+	picks: { cta: "See Todays Pick", caption: "You have about 12 stock picks waiting for you" },
+} as const;
+								<p className={cn("font-sora font-semibold text-white", FIGMA_W)} style={type(g.price)}>
+									{card.price}
+								</p>
+								<p data-change="" className={cn("font-geist font-medium", falling ? "text-[#e5484d]" : "text-[#2fd08a]")} style={type(g.change)}>
+									{card.change}
+								</p>
+							</div>
+						</div>
+					</div>
+					<div
+						className="flex w-full items-center overflow-clip bg-[rgba(105,179,202,0.1)]"
+						style={{ padding: `${g.tip.padY}px ${g.tip.padX}px`, borderRadius: g.tip.radius, gap: g.tip.gap }}
+					>
+						{/* 9% tracking; Figma's box leaves out the spacing after the last letter (18 wide on the front card) */}
+						<p className="w-[calc-size(fit-content,round(up,size_-_0.09em,1px))] whitespace-nowrap font-geist font-medium tracking-[0.09em] text-[#69b3ca]" style={type(g.tip.label)}>
+							TIP
+						</p>
+						<p className="line-clamp-2 min-w-px flex-1 font-geist text-[#c8d2e0]" style={type(g.tip.text)}>
+							{card.tip}
+						</p>
+					</div>
+				</div>
+			</div>
+			{!g.save.inImage && !ghost && save}
+		</article>
+	);
+}
+
+/**
+ * The frames beside the canon primary (`@/app/ui/Button`): Ghost is the primary's box without a fill
+ * ("Learn more" 2:3087, "Review saves in My STAK" 2:3448, "Unsave" / the ghost "Practice buy" of the stock rail
+ * 2:3553 â€¦), SheetBackButton is the sheets' "Back" row.
+ * Ghost (Figma 2026-10-18, 16 layers): h52 Â· r6 Â· fills hidden Â· the canon stroke Â· clips Â· auto layout padding 0, items
+ * 8 apart (2:3087 "Add to STAK", as the canon 2:8023) Â· Geist Medium 14/20.69 white in a hugging box centred Â· the
+ * canon's three drop shadows. With no fill Figma casts them from what the frame
+ * draws (the stroke and the label), as a filter does: a box-shadow would print a faint copy of the box 28px below it.
+ * Both are plain frames in Figma (no variants, no hover or pressed state), so neither answers the pointer; the cursor,
+ * the disabled look and the canvas's focus outline stay.
+ * The label is an element of its own: a button holding bare text matched the app's plain-text baseline rule itself and
+ * moved down a third of a pixel (Learn more painted from row 857 instead of Figma's 856.2).
+ * The stroke is GhostRing: with no fill, the ring is the button's whole edge, so each run sits in the pixel row Figma
+ * paints it in (the deck's 2:3087 at y 856.2: row 856), not where Chrome's rounding of the box would put it.
+ */
+export function GhostButton({ className, style, disabled, children, ...rest }: ComponentProps<"button">) {
+	return (
+		<button
+			type="button"
+			disabled={disabled}
+			className={cn(
+				CANON_BOX,
+				"flex h-[52px] w-full items-center justify-center overflow-clip whitespace-nowrap rounded-[6px] font-geist text-[14px] font-medium leading-[20.69px] text-white",
+				"[filter:var(--stak-ghost-glow)]",
+				className,
+			)}
+			style={{ "--stak-ghost-glow": GLOW_FILTER, ...style } as CSSProperties}
+			{...rest}
+		>
+			<span className={cn("inline-flex items-center gap-[8px]", LIGHT_INK, LABEL_ROW_BASELINE)}>{labelled(children, CANON_LABELS)}</span>
+			<GhostRing />
+		</button>
+	);
+}
+
+/** The Back row's corner radius (2:3420 / 2:4356 / 2:5598 "Frame 264": 5.781). */
+const BACK_RADIUS = 5.781;
+
+/**
+ * The sheet's "Back" row (2:3420 "Frame 264"): h51 Â· r5.781 Â· 0.361 outside stroke rgba(52,59,79,.33) Â· Sora 14.453
+ * #819abb in Figma's 18px auto-height text box, centred (y 16.5) Â· the five-layer glow.
+ * The stroke is BackRing: the 1px ring carrying the stroke's ink in the pixel rows Figma paints it in, whether the
+ * ticket puts the row on a half pixel (the Discover-entry tickets 2:3420 / 2:4356 at y 751.5: the top run in row 751)
+ * or a whole one (the My STAK-entry ticket 2:5598 at y 751: row 750); the bottom run is row 802 in both. Inside the
+ * button, so the stroke casts the row's drop shadows with the label, as Figma's no-fill frame does.
+ * Plain frame in Figma: no hover or pressed look; cursor, disabled look and focus ring stay. The label is Figma's
+ * whole-pixel box drawn at Figma's stroke weight (MUTED_INK).
+ */
+export function SheetBackButton({ className, style, children, ...rest }: ComponentProps<"button">) {
+	return (
+		<button
+			type="button"
+			className={cn(
+				"relative flex h-[51px] w-full cursor-pointer items-center justify-center whitespace-nowrap rounded-[5.781px] px-[14px] py-[7px] font-sora text-[14.453px] leading-[18px] text-[#819abb] disabled:cursor-default disabled:opacity-60",
+				className,
+			)}
+			style={{ filter: GHOST_FILTER, ...style }}
+			{...rest}
+		>
+			<span className={cn("inline-flex items-center", MUTED_INK, LABEL_ROW_BASELINE)}>{labelled(children)}</span>
+			<BackRing radius={BACK_RADIUS} />
+		</button>
+	);
+}

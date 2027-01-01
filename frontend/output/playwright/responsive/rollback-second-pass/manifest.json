@@ -1,0 +1,42 @@
+[
+  {
+    "file": "routes/feed.tsx",
+    "before_sha256": "f2bd06c7d1f78397eee2e902e92816ad11db74a112617254cf32f90efcc2ad26",
+    "restored_sha256": "196a3645ec650f6a33663ea73412998fd9f282009d2d50ee5b6f98200fb22499"
+  },
+  {
+    "file": "components/MarketBar.tsx",
+    "before_sha256": "407a380728200c6e54bfad58949de0f4e9f98a9b4ade866aa8e6b587876d4ddb",
+    "restored_sha256": "f993bf400815af4a8472935326e728752965babace678b8c8725791524147414"
+  },
+  {
+    "file": "routes/my-stak.tsx",
+    "before_sha256": "b4002cfb226035cc42eec92c156d21a15a178ef7d2e5ea453ae9f5238ed59cea",
+    "restored_sha256": "76e00d0181b29b9743b7d3df0aae31f12e58fe5a4307acb5394ece3fbc3b0d7a"
+  },
+  {
+    "file": "routes/profile.tsx",
+    "before_sha256": "397043dda6f464a1e236220c04151e98f3fa2c31769ade305fc8fe0980fd2f8f",
+    "restored_sha256": "c7cc99ea93f541d2a76a0c66bd84dafb781f8e8d74b516c76b774ce1b453dae1"
+  },
+  {
+    "file": "routes/profile_.personal-details.tsx",
+    "before_sha256": "e231a15dfa9fefbc4a0079c57b008e8a34f7b06773183164cb68944440c8c0a6",
+    "restored_sha256": "8a272c539c894d9bff606f8569025c8de10d8b572e9d9a034f3bfb73fe48d4e3"
+  },
+  {
+    "file": "routes/profile_.security.tsx",
+    "before_sha256": "209ab127488435b9d8774757a73880d8dd502529449220ad4a76be0e335e788d",
+    "restored_sha256": "d1ad05e50d5acb806450b5f7f60f3c75b920c349a1f2e77d45fee5a2221bd5e8"
+  },
+  {
+    "file": "routes/profile_.help-support.tsx",
+    "before_sha256": "db39f6a632c93f764d24e1518701037818b73c41d73bb3c40bc16b3296368b60",
+    "restored_sha256": "44c87aaf655e6c2118cdb422d06bb7ca61712127d11833688bd7563a8436c9ed"
+  },
+  {
+    "file": "components/StockCard.tsx",
+    "before_sha256": "df7f75c258bfca4c5b70f3314b57da09e682e42656795f784c23d667d3d66764",
+    "restored_sha256": "2b6715391dc5a289d1a1ff43679eb29f20a4fafb94cde4985afff994778bbc82"
+  }
+]

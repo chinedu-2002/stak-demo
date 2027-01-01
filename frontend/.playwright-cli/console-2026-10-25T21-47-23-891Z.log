@@ -1,0 +1,12 @@
+[     357ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/src/routes/onboarding.tsx?t=1792964834272:0
+[    1368ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/src/routes/onboarding.tsx?t=1792964844524:0
+[   17844ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/src/routes/onboarding.tsx?t=1792964860886:0
+[   26394ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/src/routes/onboarding.tsx?t=1792964869075:0
+[   78784ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3100/src/routes/onboarding.tsx?t=1792964869075:0
+[   82635ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3100/node_modules/.vite/deps/react-dom_client.js?v=7faf3118:20102
+[   83379ms] [LOG] %c[Vercel Web Analytics]%c Debug mode is enabled by default in development. No requests will be sent to the server. color: rgb(120, 120, 120) color: inherit @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   83383ms] [LOG] %c[Vercel Web Analytics]%c [view] http://localhost:3100/profile color: rgb(120, 120, 120) color: inherit {o: http://localhost:3100/profile, sv: 0.1.3, sdkn: @vercel/analytics/react, sdkv: 2.0.1, f: undefined} /_vercel/insights/view @ https://va.vercel-scripts.com/v1/script.debug.js:0
+[   85816ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[  115824ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[  145836ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0
+[  175852ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/daily-brief/market-status:0

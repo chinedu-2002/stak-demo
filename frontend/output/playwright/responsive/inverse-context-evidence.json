@@ -1,0 +1,584 @@
+[
+  {
+    "file": "src\\app\\simulate\\Leaderboard.tsx",
+    "line": 68,
+    "old": "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\PickDetail.tsx",
+    "line": 499,
+    "old": "w-full font-geist text-[12px] leading-[17px] text-[#c8d2e0]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\PickDetail.tsx",
+    "line": 510,
+    "old": "text-[14px] leading-[18px]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\Portfolio.tsx",
+    "line": 189,
+    "old": "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\Portfolio.tsx",
+    "line": 190,
+    "old": "font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\Portfolio.tsx",
+    "line": 218,
+    "old": "font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\Portfolio.tsx",
+    "line": 222,
+    "old": "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\Portfolio.tsx",
+    "line": 223,
+    "old": "font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\Portfolio.tsx",
+    "line": 233,
+    "old": "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\sheets.tsx",
+    "line": 132,
+    "old": "font-geist text-[10px] leading-[13px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\sheets.tsx",
+    "line": 135,
+    "old": "whitespace-nowrap font-geist text-[12px] font-medium leading-[16px]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\sheets.tsx",
+    "line": 145,
+    "old": "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\sheets.tsx",
+    "line": 174,
+    "old": "font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\sheets.tsx",
+    "line": 177,
+    "old": "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\sheets.tsx",
+    "line": 180,
+    "old": "font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\SimulateHome.tsx",
+    "line": 276,
+    "old": "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\SimulateHome.tsx",
+    "line": 277,
+    "old": "font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\SimulateHome.tsx",
+    "line": 280,
+    "old": "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\SimulateHome.tsx",
+    "line": 346,
+    "old": "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\ui.tsx",
+    "line": 94,
+    "old": "font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\simulate\\ui.tsx",
+    "line": 95,
+    "old": "font-geist text-[13px] leading-[17px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 188,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 235,
+    "old": "flex h-[22px] w-full items-center justify-between overflow-clip",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 236,
+    "old": "whitespace-nowrap font-geist text-[10px] leading-[13px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 239,
+    "old": "whitespace-nowrap font-geist text-[10px] font-medium leading-[13px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 264,
+    "old": "font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 292,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 349,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 351,
+    "old": "whitespace-nowrap font-geist text-[11px] font-medium leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 402,
+    "old": "h-[38px]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 428,
+    "old": "font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "line": 431,
+    "old": "font-geist text-[14px] font-medium leading-[18px] text-[#819abb]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\OrderFilledSheet.tsx",
+    "line": 49,
+    "old": "font-geist text-[10px] leading-[13px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\OrderFilledSheet.tsx",
+    "line": 51,
+    "old": "whitespace-nowrap font-geist text-[12px] font-medium leading-[16px]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\OrderFilledSheet.tsx",
+    "line": 54,
+    "old": "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\OrderFilledSheet.tsx",
+    "line": 63,
+    "old": "font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\OrderFilledSheet.tsx",
+    "line": 64,
+    "old": "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\OrderFilledSheet.tsx",
+    "line": 65,
+    "old": "font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\PracticeBuySheet.tsx",
+    "line": 255,
+    "old": "font-geist text-[10px] leading-[13px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\PracticeBuySheet.tsx",
+    "line": 257,
+    "old": "whitespace-nowrap font-geist text-[12px] font-medium leading-[16px]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\PracticeBuySheet.tsx",
+    "line": 259,
+    "old": "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\PracticeBuySheet.tsx",
+    "line": 329,
+    "old": "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 160,
+    "old": "flex h-[22px] w-full items-center justify-between overflow-clip",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 175,
+    "old": "flex h-[24px] w-full items-center justify-between overflow-clip",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 176,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 197,
+    "old": "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 205,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 235,
+    "old": "flex h-[22px] w-full items-center justify-between overflow-clip",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 236,
+    "old": "whitespace-nowrap font-geist text-[10px] leading-[13px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 239,
+    "old": "whitespace-nowrap font-geist text-[10px] font-medium leading-[13px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 275,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 276,
+    "old": "whitespace-nowrap font-geist text-[11px] font-medium leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 281,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 305,
+    "old": "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 333,
+    "old": "h-[38px]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 356,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 371,
+    "old": "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 372,
+    "old": "font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "line": 375,
+    "old": "font-geist text-[14px] font-medium leading-[18px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetailSkeleton.tsx",
+    "line": 88,
+    "old": "flex h-[22px] w-full items-center justify-between overflow-clip",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetailSkeleton.tsx",
+    "line": 103,
+    "old": "flex h-[24px] w-full items-center justify-between overflow-clip",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetailSkeleton.tsx",
+    "line": 149,
+    "old": "flex h-[22px] w-full items-center justify-between overflow-clip",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\app\\news\\NewsCard.tsx",
+    "line": 34,
+    "old": "whitespace-nowrap font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.$collection.tsx",
+    "line": 70,
+    "old": "font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.$collection.tsx",
+    "line": 94,
+    "old": "w-full font-geist text-[13px] leading-[17px] text-[#c8d2e0]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "line": 46,
+    "old": "font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "line": 47,
+    "old": "font-geist text-[13px] leading-[17px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "line": 171,
+    "old": "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-white",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "line": 174,
+    "old": "w-full font-geist text-[13px] leading-[19px] text-[#c8d2e0]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "line": 192,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-white",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "line": 266,
+    "old": "h-[20px]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "line": 286,
+    "old": "font-sora text-[14.026px] font-semibold leading-[18px] text-white",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "line": 287,
+    "old": "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "line": 67,
+    "old": "font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "line": 68,
+    "old": "font-geist text-[13px] leading-[17px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "line": 156,
+    "old": "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "line": 157,
+    "old": "font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "line": 173,
+    "old": "w-full font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "line": 174,
+    "old": "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "line": 176,
+    "old": "whitespace-nowrap font-geist text-[10px] leading-[13px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 135,
+    "old": "w-full font-geist text-[16px] leading-[21px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 149,
+    "old": "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 176,
+    "old": "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 215,
+    "old": "w-full font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 494,
+    "old": "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 497,
+    "old": "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 498,
+    "old": "font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 501,
+    "old": "whitespace-nowrap font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 598,
+    "old": "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 605,
+    "old": "font-geist text-[11px] leading-[14px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "line": 606,
+    "old": "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.profile.tsx",
+    "line": 196,
+    "old": "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.profile_.edit.tsx",
+    "line": 34,
+    "old": "whitespace-nowrap font-geist text-[11px] font-medium leading-[14px] text-[#819abb]",
+    "reason": "unique same-file transformed class + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.profile_.edit.tsx",
+    "line": 166,
+    "old": "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.profile_.taste-risk.tsx",
+    "line": 95,
+    "old": "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.profile_.taste-risk.tsx",
+    "line": 101,
+    "old": "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  },
+  {
+    "file": "src\\routes\\_app.profile_.taste-risk.tsx",
+    "line": 102,
+    "old": "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+    "reason": "aligned unchanged JSX line + exact production class"
+  }
+]

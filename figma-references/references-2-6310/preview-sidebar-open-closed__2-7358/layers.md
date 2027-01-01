@@ -1,0 +1,161 @@
+# _preview · sidebar open/closed · `2:7358`
+
+FRAME · 664×1104 · every layer below in Figma's Layers-panel order (top-most first). Positions are relative to this item's top-left; exact values for each layer are in `properties.json` (same ids).
+
+- **_preview · sidebar open/closed** `FRAME` `2:7358` · 664×1104 · at (0, 0) · auto-layout horizontal gap 40 pad 40/40/40/40 align min/min · clips
+  - **Desktop Sidebar · Nav (locked)** `INSTANCE` `2:7361` · 72×1024 · at (552, 40) · fill #080d1a · clips · instance of Desktop Sidebar · Nav (locked) / Active=Profile, State=Closed
+    - **Frame 1618869277** `FRAME` `I2:7361;2:7288` · 28×28 · at (574, 73)
+      - **Show · stroke 28** `FRAME` `I2:7361;2:7305` · 28×28 · at (574, 73)
+        - **Vector** `VECTOR` `I2:7361;2:7306` · 21×18.66 · at (577.5, 77.67) · stroke #ffffff 1.75 center
+    - **Frame 1618869266** `FRAME` `I2:7361;2:7285` · 72×73 · at (552, 964) · auto-layout vertical gap 25 pad 0/0/0/0 align min/center
+      - **Sidebar · Account row** `INSTANCE` `I2:7361;2:7287` · 40×48 · at (568, 989) · instance of Sidebar · Account row / State=Active, Size=Rail
+        - **profile active state** `FRAME` `I2:7361;2:7287;2:7384` · 40×48 · at (568, 989) · fill #141b2c · stroke #242f4b 1 inside · radius 10 · auto-layout horizontal gap 12 pad 0/6/0/6 align center/center · clips
+          - **Frame** `FRAME` `I2:7361;2:7287;2:7385` · 28×28 · at (574, 999) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+            - **H** `TEXT` `I2:7361;2:7287;2:7386` · 8×12 · at (584, 1007) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+      - **Vector 87** `VECTOR` `I2:7361;2:7286` · 72×0 · at (552, 964) · stroke #5f6471 54% 0.5 center
+    - **Nav · Simulate** `FRAME` `I2:7361;2:7279` · 40×40 · at (568, 324) · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+      - **chart-01** `FRAME` `I2:7361;2:7280` · 20×20 · at (578, 334)
+        - **Vector** `VECTOR` `I2:7361;2:7283` · 2.5×7.5 · at (592.583, 343.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7361;2:7282` · 2.5×13.333 · at (586.75, 337.333) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7361;2:7281` · 2.5×10 · at (580.917, 340.667) · stroke #aeaeae 1.25 center
+    - **Nav · My STAK** `FRAME` `I2:7361;2:7275` · 40×40 · at (568, 276) · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+      - **icon/bookmark** `FRAME` `I2:7361;2:7276` · 20×20 · at (578, 286)
+        - **Vector** `VECTOR` `I2:7361;2:7277` · 13.333×16.667 · at (581.333, 287.667) · stroke #aeaeae 1.25 center
+    - **Nav · Discover** `FRAME` `I2:7361;2:7270` · 40×40 · at (568, 228) · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+      - **pie-chart** `FRAME` `I2:7361;2:7271` · 20×20 · at (578, 238)
+        - **Vector** `VECTOR` `I2:7361;2:7273` · 8.333×8.333 · at (587.583, 240.083) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7361;2:7272` · 15×15 · at (580.083, 240.917) · stroke #aeaeae 1.25 center
+    - **Nav · News** `FRAME` `I2:7361;2:7261` · 40×40 · at (568, 180) · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+      - **news** `FRAME` `I2:7361;2:7262` · 20×20 · at (578, 190)
+        - **Vector** `VECTOR` `I2:7361;2:7268` · 9.167×0 · at (583.417, 204.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7361;2:7267` · 9.167×0 · at (583.417, 202.5) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7361;2:7266` · 3.75×0 · at (588.833, 199.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7361;2:7265` · 3.75×0 · at (588.833, 197.5) · stroke #aeaeae 1.25 center
+        - **Rectangle** `RECTANGLE` `I2:7361;2:7264` · 3.75×3.333 · at (583.417, 196.667) · stroke #aeaeae 1.25 inside · radius 0.667
+        - **Rectangle** `RECTANGLE` `I2:7361;2:7263` · 13.333×11.667 · at (581.333, 194.167) · stroke #aeaeae 1.25 inside · radius 1.667
+    - **Nav · Home** `FRAME` `I2:7361;2:7256` · 40×40 · at (568, 132) · fill #ffffff 6% · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+      - **home-04** `FRAME` `I2:7361;2:7257` · 24×24 · at (576, 140)
+        - **Vector** `VECTOR` `I2:7361;2:7259` · 8×0 · at (584, 157) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+        - **Vector** `VECTOR` `I2:7361;2:7258` · 18×19 · at (579, 142.5) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+  - **Desktop Sidebar · Nav (locked)** `INSTANCE` `2:7360` · 216×1024 · at (296, 40) · fill #080d1a · clips · instance of Desktop Sidebar · Nav (locked) / Active=Profile, State=Open
+    - **Frame 1618869277** `FRAME` `I2:7360;2:6981` · 159×28 · at (324, 73) · auto-layout horizontal gap 46 pad 0/0/0/0 align min/center
+      - **Hide · stroke 28** `FRAME` `I2:7360;2:6998` · 28×28 · at (457.038, 73)
+        - **Vector** `VECTOR` `I2:7360;2:6999` · 21×18.66 · at (460.538, 77.67) · stroke #ffffff 1.75 center
+      - **Group** `GROUP` `I2:7360;2:6982` · 87.038×21.117 · at (324, 76.441)
+        - **Group** `GROUP` `I2:7360;2:6993` · 62.337×11.949 · at (348.701, 81.039)
+          - **Vector** `VECTOR` `I2:7360;2:6997` · 13.438×11.949 · at (397.601, 81.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7360;2:6996` · 15.978×11.949 · at (377.565, 81.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7360;2:6995` · 13.306×11.949 · at (364.789, 81.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7360;2:6994` · 12.491×11.949 · at (348.701, 81.039) · fill #ffffff
+        - **Group** `GROUP` `I2:7360;2:6983` · 21.117×21.117 · at (324, 76.441)
+          - **Vector** `VECTOR` `I2:7360;2:6992` · 11.672×6.848 · at (331.335, 90.711) · fill #efefef
+          - **Vector** `VECTOR` `I2:7360;2:6991` · 14.544×7.303 · at (326.022, 88.254) · fill #efefef
+          - **Vector** `VECTOR` `I2:7360;2:6990` · 3.016×1.993 · at (336.326, 95.418) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7360;2:6989` · 11.074×6.036 · at (331.887, 90.721) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7360;2:6988` · 12.198×5.015 · at (328.368, 90.541) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7360;2:6987` · 12.295×4.207 · at (326.022, 89.011) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7360;2:6986` · 13.036×2.931 · at (324.819, 88.159) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7360;2:6985` · 13.773×5.245 · at (324.082, 85.846) · fill #efefef
+          - **Vector** `VECTOR` `I2:7360;2:6984` · 21.117×21.116 · at (324, 76.441) · fill #ffffff
+    - **Frame 1618869266** `FRAME` `I2:7360;2:6978` · 216×73 · at (296, 964) · auto-layout vertical gap 25 pad 0/0/0/0 align min/center
+      - **Sidebar · Account row** `INSTANCE` `I2:7360;2:6980` · 184×48 · at (312, 989) · instance of Sidebar · Account row / State=Active, Size=Full
+        - **profile active state** `FRAME` `I2:7360;2:6980;2:7364` · 184×48 · at (312, 989) · fill #141b2c · stroke #242f4b 1 inside · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+          - **settings** `FRAME` `I2:7360;2:6980;2:7370` · 17×17 · at (469, 1004.5) · clips
+            - **Vector** `VECTOR` `I2:7360;2:6980;2:7372` · 5.312×5.312 · at (474.844, 1010.34) · fill #cfd8ec
+            - **Vector** `VECTOR` `I2:7360;2:6980;2:7371` · 13.604×12.396 · at (470.698, 1006.8) · fill #cfd8ec
+          - **Frame** `FRAME` `I2:7360;2:6980;2:7367` · 92×29 · at (365, 998.5) · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+            - **@hamzdris@gmail.com** `TEXT` `I2:7360;2:6980;2:7369` · 92×11 · at (365, 1016.5) · "@hamzdris@gmail.com" Geist Regular 8.5/AUTO ls 0% #819abb
+            - **Hamza** `TEXT` `I2:7360;2:6980;2:7368` · 43×17 · at (365, 998.5) · "Hamza" Geist SemiBold 13/AUTO ls 0% #d9d9d9
+          - **Frame** `FRAME` `I2:7360;2:6980;2:7365` · 28×28 · at (325, 999) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+            - **H** `TEXT` `I2:7360;2:6980;2:7366` · 8×12 · at (335, 1007) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+      - **Vector 87** `VECTOR` `I2:7360;2:6979` · 216×0 · at (296, 964) · stroke #5f6471 54% 0.5 center
+    - **Nav · Simulate** `FRAME` `I2:7360;2:6972` · 184×40 · at (312, 324) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Simulate** `TEXT` `I2:7360;2:6977` · 54×17 · at (356, 335.5) · "Simulate" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **chart-01** `FRAME` `I2:7360;2:6973` · 20×20 · at (324, 334)
+        - **Vector** `VECTOR` `I2:7360;2:6976` · 2.5×7.5 · at (338.584, 343.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7360;2:6975` · 2.5×13.333 · at (332.75, 337.333) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7360;2:6974` · 2.5×10 · at (326.916, 340.667) · stroke #aeaeae 1.25 center
+    - **Nav · My STAK** `FRAME` `I2:7360;2:6968` · 184×40 · at (312, 276) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **My STAK** `TEXT` `I2:7360;2:6971` · 54×17 · at (356, 287.5) · "My STAK" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **icon/bookmark** `FRAME` `I2:7360;2:6969` · 20×20 · at (324, 286)
+        - **Vector** `VECTOR` `I2:7360;2:6970` · 13.333×16.667 · at (327.334, 287.667) · stroke #aeaeae 1.25 center
+    - **Nav · Discover** `FRAME` `I2:7360;2:6963` · 184×40 · at (312, 228) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Discover** `TEXT` `I2:7360;2:6967` · 53×17 · at (356, 239.5) · "Discover" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **pie-chart** `FRAME` `I2:7360;2:6964` · 20×20 · at (324, 238)
+        - **Vector** `VECTOR` `I2:7360;2:6966` · 8.333×8.333 · at (333.584, 240.083) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7360;2:6965` · 15×15 · at (326.084, 240.917) · stroke #aeaeae 1.25 center
+    - **Nav · News** `FRAME` `I2:7360;2:6954` · 184×40 · at (312, 180) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **News** `TEXT` `I2:7360;2:6962` · 35×17 · at (356, 191.5) · "News" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **news** `FRAME` `I2:7360;2:6955` · 20×20 · at (324, 190)
+        - **Vector** `VECTOR` `I2:7360;2:6961` · 9.167×0 · at (329.416, 204.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7360;2:6960` · 9.167×0 · at (329.416, 202.5) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7360;2:6959` · 3.75×0 · at (334.834, 199.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7360;2:6958` · 3.75×0 · at (334.834, 197.5) · stroke #aeaeae 1.25 center
+        - **Rectangle** `RECTANGLE` `I2:7360;2:6957` · 3.75×3.333 · at (329.416, 196.667) · stroke #aeaeae 1.25 inside · radius 0.667
+        - **Rectangle** `RECTANGLE` `I2:7360;2:6956` · 13.333×11.667 · at (327.334, 194.167) · stroke #aeaeae 1.25 inside · radius 1.667
+    - **Nav · Home** `FRAME` `I2:7360;2:6949` · 184×40 · at (312, 132) · fill #ffffff 6% · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Home** `TEXT` `I2:7360;2:6953` · 45×21 · at (360, 141.5) · "Home" Geist SemiBold 16/AUTO ls 0% #d9d9d9
+      - **home-04** `FRAME` `I2:7360;2:6950` · 24×24 · at (324, 140)
+        - **Vector** `VECTOR` `I2:7360;2:6952` · 8×0 · at (332, 157) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+        - **Vector** `VECTOR` `I2:7360;2:6951` · 18×19 · at (327, 142.5) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+  - **Desktop Sidebar · Nav (locked)** `INSTANCE` `2:7359` · 216×1024 · at (40, 40) · fill #080d1a · clips · instance of Desktop Sidebar · Nav (locked) / Active=Home, State=Open
+    - **Frame 1618869266** `FRAME` `I2:7359;2:6742` · 216×73 · at (40, 964) · auto-layout vertical gap 25 pad 0/0/0/0 align min/center
+      - **Sidebar · Account row** `INSTANCE` `I2:7359;2:6744` · 184×48 · at (56, 989) · instance of Sidebar · Account row / State=Inactive, Size=Full
+        - **profile inactive state** `FRAME` `I2:7359;2:6744;2:7374` · 184×48 · at (56, 989) · fill #141b2c · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+          - **settings** `FRAME` `I2:7359;2:6744;2:7380` · 17×17 · at (212, 1004.5) · clips
+            - **Vector** `VECTOR` `I2:7359;2:6744;2:7382` · 5.312×5.312 · at (217.844, 1010.34) · fill #cfd8ec
+            - **Vector** `VECTOR` `I2:7359;2:6744;2:7381` · 13.604×12.396 · at (213.698, 1006.8) · fill #cfd8ec
+          - **Frame** `FRAME` `I2:7359;2:6744;2:7377` · 92×29 · at (108, 998.5) · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+            - **@hamzdris@gmail.com** `TEXT` `I2:7359;2:6744;2:7379` · 92×11 · at (108, 1016.5) · "@hamzdris@gmail.com" Geist Regular 8.5/AUTO ls 0% #819abb
+            - **Hamza** `TEXT` `I2:7359;2:6744;2:7378` · 43×17 · at (108, 998.5) · "Hamza" Geist SemiBold 13/AUTO ls 0% #d9d9d9
+          - **Frame** `FRAME` `I2:7359;2:6744;2:7375` · 28×28 · at (68, 999) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+            - **H** `TEXT` `I2:7359;2:6744;2:7376` · 8×12 · at (78, 1007) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+      - **Vector 87** `VECTOR` `I2:7359;2:6743` · 216×0 · at (40, 964) · stroke #5f6471 54% 0.5 center
+    - **Nav · Simulate** `FRAME` `I2:7359;2:6736` · 184×40 · at (56, 324) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Simulate** `TEXT` `I2:7359;2:6741` · 54×17 · at (100, 335.5) · "Simulate" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **chart-01** `FRAME` `I2:7359;2:6737` · 20×20 · at (68, 334)
+        - **Vector** `VECTOR` `I2:7359;2:6740` · 2.5×7.5 · at (82.583, 343.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7359;2:6739` · 2.5×13.333 · at (76.75, 337.333) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7359;2:6738` · 2.5×10 · at (70.917, 340.667) · stroke #aeaeae 1.25 center
+    - **Nav · My STAK** `FRAME` `I2:7359;2:6732` · 184×40 · at (56, 276) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **My STAK** `TEXT` `I2:7359;2:6735` · 54×17 · at (100, 287.5) · "My STAK" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **icon/bookmark** `FRAME` `I2:7359;2:6733` · 20×20 · at (68, 286)
+        - **Vector** `VECTOR` `I2:7359;2:6734` · 13.333×16.667 · at (71.333, 287.667) · stroke #aeaeae 1.25 center
+    - **Nav · Discover** `FRAME` `I2:7359;2:6727` · 184×40 · at (56, 228) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Discover** `TEXT` `I2:7359;2:6731` · 53×17 · at (100, 239.5) · "Discover" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **pie-chart** `FRAME` `I2:7359;2:6728` · 20×20 · at (68, 238)
+        - **Vector** `VECTOR` `I2:7359;2:6730` · 8.333×8.333 · at (77.583, 240.083) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7359;2:6729` · 15×15 · at (70.083, 240.917) · stroke #aeaeae 1.25 center
+    - **Nav · News** `FRAME` `I2:7359;2:6718` · 184×40 · at (56, 180) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **News** `TEXT` `I2:7359;2:6726` · 35×17 · at (100, 191.5) · "News" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **news** `FRAME` `I2:7359;2:6719` · 20×20 · at (68, 190)
+        - **Vector** `VECTOR` `I2:7359;2:6725` · 9.167×0 · at (73.417, 204.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7359;2:6724` · 9.167×0 · at (73.417, 202.5) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7359;2:6723` · 3.75×0 · at (78.833, 199.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:7359;2:6722` · 3.75×0 · at (78.833, 197.5) · stroke #aeaeae 1.25 center
+        - **Rectangle** `RECTANGLE` `I2:7359;2:6721` · 3.75×3.333 · at (73.417, 196.667) · stroke #aeaeae 1.25 inside · radius 0.667
+        - **Rectangle** `RECTANGLE` `I2:7359;2:6720` · 13.333×11.667 · at (71.333, 194.167) · stroke #aeaeae 1.25 inside · radius 1.667
+    - **Nav · Home** `FRAME` `I2:7359;2:6713` · 184×40 · at (56, 132) · fill #ffffff 6% · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Home** `TEXT` `I2:7359;2:6717` · 45×21 · at (104, 141.5) · "Home" Geist SemiBold 16/AUTO ls 0% #d9d9d9
+      - **home-04** `FRAME` `I2:7359;2:6714` · 24×24 · at (68, 140)
+        - **Vector** `VECTOR` `I2:7359;2:6716` · 8×0 · at (76, 157) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+        - **Vector** `VECTOR` `I2:7359;2:6715` · 18×19 · at (71, 142.5) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+    - **Frame 1618869277** `FRAME` `I2:7359;2:6694` · 159×28 · at (68, 73) · auto-layout horizontal gap 46 pad 0/0/0/0 align min/center
+      - **Hide · stroke 28** `FRAME` `I2:7359;2:6711` · 28×28 · at (201.038, 73)
+        - **Vector** `VECTOR` `I2:7359;2:6712` · 21×18.66 · at (204.538, 77.67) · stroke #ffffff 1.75 center
+      - **Group** `GROUP` `I2:7359;2:6695` · 87.038×21.117 · at (68, 76.441)
+        - **Group** `GROUP` `I2:7359;2:6706` · 62.337×11.949 · at (92.701, 81.039)
+          - **Vector** `VECTOR` `I2:7359;2:6710` · 13.438×11.949 · at (141.601, 81.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7359;2:6709` · 15.978×11.949 · at (121.565, 81.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7359;2:6708` · 13.306×11.949 · at (108.789, 81.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7359;2:6707` · 12.491×11.949 · at (92.701, 81.039) · fill #ffffff
+        - **Group** `GROUP` `I2:7359;2:6696` · 21.117×21.117 · at (68, 76.441)
+          - **Vector** `VECTOR` `I2:7359;2:6705` · 11.672×6.848 · at (75.335, 90.711) · fill #efefef
+          - **Vector** `VECTOR` `I2:7359;2:6704` · 14.544×7.303 · at (70.022, 88.254) · fill #efefef
+          - **Vector** `VECTOR` `I2:7359;2:6703` · 3.016×1.993 · at (80.326, 95.418) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7359;2:6702` · 11.074×6.036 · at (75.887, 90.721) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7359;2:6701` · 12.198×5.015 · at (72.368, 90.541) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7359;2:6700` · 12.295×4.207 · at (70.022, 89.011) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7359;2:6699` · 13.036×2.931 · at (68.819, 88.159) · fill #ffffff
+          - **Vector** `VECTOR` `I2:7359;2:6698` · 13.773×5.245 · at (68.082, 85.846) · fill #efefef
+          - **Vector** `VECTOR` `I2:7359;2:6697` · 21.117×21.116 · at (68, 76.441) · fill #ffffff

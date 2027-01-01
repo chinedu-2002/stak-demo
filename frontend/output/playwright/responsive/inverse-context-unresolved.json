@@ -1,0 +1,227 @@
+[
+  {
+    "file": "src\\app\\simulate\\Leaderboard.tsx",
+    "unresolved": [
+      {
+        "line": 71,
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#819abb]",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\simulate\\PickDetail.tsx",
+    "unresolved": [
+      {
+        "line": 471,
+        "body": "h-auto min-h-[2.75rem]",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\simulate\\SimulateHome.tsx",
+    "unresolved": [
+      {
+        "line": 242,
+        "body": "whitespace-nowrap font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "sameFileCandidates": [
+          "whitespace-nowrap font-sora text-[24px] font-semibold leading-[30px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "line": 411,
+        "body": "whitespace-nowrap font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "sameFileCandidates": [
+          "whitespace-nowrap font-sora text-[24px] font-semibold leading-[30px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\simulate\\ui.tsx",
+    "unresolved": [
+      {
+        "line": 244,
+        "body": "whitespace-nowrap text-left font-sora text-[1rem] leading-normal text-white",
+        "sameFileCandidates": []
+      },
+      {
+        "line": 277,
+        "body": "whitespace-nowrap text-left font-sora text-[1rem] leading-normal text-white",
+        "sameFileCandidates": []
+      },
+      {
+        "line": 313,
+        "body": "whitespace-nowrap text-left font-sora text-[1rem] leading-normal text-[#819abb]",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "unresolved": [
+      {
+        "line": 291,
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "sameFileCandidates": [
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      },
+      {
+        "line": 316,
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "sameFileCandidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "line": 374,
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "sameFileCandidates": [
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "line": 427,
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "sameFileCandidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\PerformanceChart.tsx",
+    "unresolved": [
+      {
+        "line": 71,
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "unresolved": [
+      {
+        "line": 304,
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "sameFileCandidates": [
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetailSkeleton.tsx",
+    "unresolved": [
+      {
+        "line": 36,
+        "body": "h-auto min-h-[2.75rem]",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\mystak\\PerformanceCard.tsx",
+    "unresolved": [
+      {
+        "line": 84,
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-white",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\news\\NewsCard.tsx",
+    "unresolved": [
+      {
+        "line": 31,
+        "body": "${HUG_WIDTH} whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#5bd7e4]",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\profile\\ui.tsx",
+    "unresolved": [
+      {
+        "line": 126,
+        "body": "whitespace-nowrap text-left font-sora text-[1rem] leading-normal text-[#819abb]",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "unresolved": [
+      {
+        "line": 263,
+        "body": "text-[1rem] leading-normal",
+        "sameFileCandidates": [
+          "text-[14.584px] leading-[18px]",
+          "text-[16px] leading-[20px]"
+        ]
+      },
+      {
+        "line": 263,
+        "body": "text-[1rem] leading-normal",
+        "sameFileCandidates": [
+          "text-[14.584px] leading-[18px]",
+          "text-[16px] leading-[20px]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "unresolved": [
+      {
+        "line": 138,
+        "body": "${HUG_WIDTH} font-geist text-[.875rem] leading-normal text-[rgba(14,22,43,0.6)]",
+        "sameFileCandidates": []
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "unresolved": [
+      {
+        "line": 200,
+        "body": "${HUG_WIDTH} whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#819abb]",
+        "sameFileCandidates": []
+      },
+      {
+        "line": 214,
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "sameFileCandidates": [
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "line": 434,
+        "body": "${HUG_WIDTH} whitespace-nowrap font-geist text-[1.125rem] font-medium leading-normal text-white",
+        "sameFileCandidates": []
+      },
+      {
+        "line": 463,
+        "body": "${HUG_WIDTH} whitespace-nowrap font-geist text-[1.125rem] font-medium leading-normal text-white",
+        "sameFileCandidates": []
+      },
+      {
+        "line": 509,
+        "body": "whitespace-nowrap font-geist text-[1rem] font-medium leading-normal ${down ? \"text-[#ff5a6a]\" : \"text-[#2fd08a]\"}",
+        "sameFileCandidates": []
+      }
+    ]
+  }
+]

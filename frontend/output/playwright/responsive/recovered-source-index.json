@@ -1,0 +1,542 @@
+[
+  {
+    "url": "http://localhost:3100/src/lib/queryClient.ts",
+    "source": "queryClient.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\125-queryClient.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/context/AuthContext.tsx",
+    "source": "AuthContext.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\133-AuthContext.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/context/AccountContext.tsx",
+    "source": "AccountContext.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\134-AccountContext.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/__root.tsx?t=1792975696800",
+    "source": "__root.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\142-__root.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/reset-password.tsx?t=1792975840930",
+    "source": "reset-password.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\146-reset-password.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/splash.tsx?t=1792975840930",
+    "source": "splash.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\144-splash.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/signup.tsx?t=1792975840930",
+    "source": "signup.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\145-signup.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/onboarding.tsx?t=1792975954424",
+    "source": "onboarding.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\147-onboarding.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/login.tsx?t=1792975840930",
+    "source": "login.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\148-login.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/welcome.tsx",
+    "source": "welcome.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\143-welcome.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/check-email.tsx?t=1792975840930",
+    "source": "check-email.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\150-check-email.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.tsx?t=1792975794022",
+    "source": "_app.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\151-_app.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/forgot-password.tsx?t=1792975840930",
+    "source": "forgot-password.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\149-forgot-password.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/index.tsx",
+    "source": "index.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\152-index.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.profile.tsx?t=1792975981162",
+    "source": "_app.profile.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\153-_app.profile.tsx",
+    "native": 5
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.news.tsx?t=1792975981162",
+    "source": "_app.news.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\154-_app.news.tsx",
+    "native": 12
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.home.tsx?t=1792975915538",
+    "source": "_app.home.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\155-_app.home.tsx",
+    "native": 1
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.simulate.index.tsx?t=1792975981162",
+    "source": "_app.simulate.index.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\157-_app.simulate.index.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.my-stak.index.tsx?t=1792975981162",
+    "source": "_app.my-stak.index.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\158-_app.my-stak.index.tsx",
+    "native": 20
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.discover.tsx?t=1792975981162",
+    "source": "_app.discover.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\156-_app.discover.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.simulate.portfolio.tsx?t=1792975981162",
+    "source": "_app.simulate.portfolio.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\160-_app.simulate.portfolio.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.simulate.leaderboard.tsx?t=1792975981162",
+    "source": "_app.simulate.leaderboard.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\161-_app.simulate.leaderboard.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.profile_.taste-risk.tsx?t=1792975953113",
+    "source": "_app.profile_.taste-risk.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\162-_app.profile_.taste-risk.tsx",
+    "native": 6
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.profile_.edit.tsx?t=1792975953113",
+    "source": "_app.profile_.edit.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\163-_app.profile_.edit.tsx",
+    "native": 5
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.discover_.end.tsx?t=1792975696800",
+    "source": "_app.discover_.end.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\166-_app.discover_.end.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.news_.$id.tsx?t=1792975981162",
+    "source": "_app.news_.$id.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\165-_app.news_._id.tsx",
+    "native": 25
+  },
+  {
+    "url": "http://localhost:3100/src/lib/firebase.ts",
+    "source": "firebase.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\168-firebase.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.simulate.picks.$symbol.tsx?t=1792975981162",
+    "source": "_app.simulate.picks.$symbol.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\167-_app.simulate.picks._symbol.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.my-stak.$collection.tsx?t=1792975867064",
+    "source": "_app.my-stak.$collection.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\164-_app.my-stak._collection.tsx",
+    "native": 5
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/tierConfig.ts",
+    "source": "tierConfig.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\172-tierConfig.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/lib/utils.ts",
+    "source": "utils.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\173-utils.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/NotFound.tsx?t=1792975696800",
+    "source": "NotFound.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\176-NotFound.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/lib/api.ts",
+    "source": "api.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\171-api.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/titles.ts",
+    "source": "titles.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\177-titles.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/paths.ts",
+    "source": "paths.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\179-paths.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/components/ErrorBoundary.tsx",
+    "source": "ErrorBoundary.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\180-ErrorBoundary.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/FitCanvas.tsx?t=1792975696800",
+    "source": "FitCanvas.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\178-FitCanvas.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/index.ts",
+    "source": "index.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\184-index.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/mystak/data.ts",
+    "source": "data.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\182-data.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/marketSession.ts",
+    "source": "marketSession.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\189-marketSession.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/assets.ts",
+    "source": "assets.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\190-assets.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/ui/Button.tsx?t=1792886993677",
+    "source": "Button.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\191-Button.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/format.ts",
+    "source": "format.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\197-format.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/notifications.ts",
+    "source": "notifications.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\198-notifications.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/portfolio.ts",
+    "source": "portfolio.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\199-portfolio.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/showcase.ts",
+    "source": "showcase.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\201-showcase.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/quotes.ts",
+    "source": "quotes.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\200-quotes.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/catalog.ts",
+    "source": "catalog.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\195-catalog.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/taste.ts",
+    "source": "taste.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\203-taste.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/mystak/assets.ts",
+    "source": "assets.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\204-assets.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/store.ts",
+    "source": "store.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\202-store.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/deck.ts",
+    "source": "deck.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\196-deck.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/notifications/data.ts",
+    "source": "data.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\206-data.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/guest.ts",
+    "source": "guest.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\207-guest.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/demoQuotes.ts",
+    "source": "demoQuotes.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\208-demoQuotes.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/profile/data.ts",
+    "source": "data.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\210-data.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/displayCategories.ts",
+    "source": "displayCategories.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\209-displayCategories.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/swipeLimit.ts",
+    "source": "swipeLimit.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\211-swipeLimit.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/discover/data.ts",
+    "source": "data.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\212-data.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/motion.ts",
+    "source": "motion.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\225-motion.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/live/brands.ts",
+    "source": "brands.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\228-brands.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/stockTags.ts",
+    "source": "stockTags.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\229-stockTags.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/brands/index.ts",
+    "source": "index.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\231-index.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/brands/chunk-01.ts",
+    "source": "chunk-01.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\232-chunk-01.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/brands/chunk-02.ts",
+    "source": "chunk-02.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\233-chunk-02.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/brands/chunk-03.ts",
+    "source": "chunk-03.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\238-chunk-03.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/brands/chunk-04.ts",
+    "source": "chunk-04.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\240-chunk-04.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/brands/logoHelpers.ts",
+    "source": "logoHelpers.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\246-logoHelpers.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/shared/src/peerGroups.ts",
+    "source": "peerGroups.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\242-peerGroups.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/onboarding.tsx?t=1792975954424&tsr-split=component",
+    "source": "onboarding.tsx?tsr-split=component",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\285-onboarding.tsx_tsr-split_component",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/BrandCard.tsx?t=1792964787878",
+    "source": "BrandCard.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\286-BrandCard.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/OptionMatrix.tsx?t=1792964929350",
+    "source": "OptionMatrix.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\287-OptionMatrix.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/subpixel.tsx",
+    "source": "subpixel.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\288-subpixel.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/data.ts",
+    "source": "data.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\289-data.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/assets.ts",
+    "source": "assets.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\290-assets.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/Chrome.tsx?t=1792975696800",
+    "source": "Chrome.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\291-Chrome.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/ExampleCard.tsx?t=1792975696800",
+    "source": "ExampleCard.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\292-ExampleCard.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/app/onboarding/SwipeCards.tsx?t=1792975843676",
+    "source": "SwipeCards.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\293-SwipeCards.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/main.tsx?t=1792976013170",
+    "source": "main.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\590-main.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routeTree.gen.ts?t=1792976013170",
+    "source": "routeTree.gen.ts",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\591-routeTree.gen.ts",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.stocks.$symbol.tsx?t=1792976013170",
+    "source": "_app.stocks.$symbol.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\592-_app.stocks._symbol.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/frontend/src/app/onboarding/SwipeCards.tsx?t=1792976148150",
+    "source": "SwipeCards.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\608-SwipeCards.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/@fs/C:/Users/Emmanuel%20Enenta/Documents/GitHub/stak-demo/stak-demo-web/frontend/src/app/onboarding/SwipeCards.tsx?t=1792976148603",
+    "source": "SwipeCards.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\611-SwipeCards.tsx",
+    "native": 0
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.news.tsx?t=1792976164261",
+    "source": "_app.news.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\620-_app.news.tsx",
+    "native": 11
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.news_.$id.tsx?t=1792976164261",
+    "source": "_app.news_.$id.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\621-_app.news_._id.tsx",
+    "native": 23
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.profile_.edit.tsx?t=1792976164261",
+    "source": "_app.profile_.edit.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\622-_app.profile_.edit.tsx",
+    "native": 4
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.my-stak.index.tsx?t=1792976164262",
+    "source": "_app.my-stak.index.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\624-_app.my-stak.index.tsx",
+    "native": 17
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.profile_.taste-risk.tsx?t=1792976164262",
+    "source": "_app.profile_.taste-risk.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\625-_app.profile_.taste-risk.tsx",
+    "native": 5
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.profile.tsx?t=1792976164262",
+    "source": "_app.profile.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\626-_app.profile.tsx",
+    "native": 4
+  },
+  {
+    "url": "http://localhost:3100/src/routes/_app.my-stak.$collection.tsx?t=1792976164262",
+    "source": "_app.my-stak.$collection.tsx",
+    "file": "C:\\Users\\Emmanuel Enenta\\Documents\\GitHub\\stak-demo\\stak-demo-web\\frontend\\output\\playwright\\responsive\\recovered-source-versions\\627-_app.my-stak._collection.tsx",
+    "native": 4
+  }
+]

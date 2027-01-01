@@ -1,0 +1,45 @@
+# Sidebar · Account row · `2:7362`
+
+COMPONENT_SET · 560×88 · every layer below in Figma's Layers-panel order (top-most first). Positions are relative to this item's top-left; exact values for each layer are in `properties.json` (same ids).
+
+- **Sidebar · Account row** `COMPONENT_SET` `2:7362` · 560×88 · at (0, 0) · radius 5 · auto-layout horizontal gap 24 pad 20/20/20/20 align min/min · clips
+  - **State=Inactive, Size=Rail** `COMPONENT` `2:7393` · 40×48 · at (500, 20) · variant State=Inactive, Size=Rail
+    - **profile inactive state** `FRAME` `2:7394` · 40×48 · at (500, 20) · fill #141b2c · radius 10 · auto-layout horizontal gap 12 pad 0/6/0/6 align center/center · clips
+      - **settings** `FRAME` `2:7400` · 17×17 · at (552, 35.5) · HIDDEN · clips
+        - **Vector** `VECTOR` `2:7402` · 5.312×5.312 · at (557.844, 41.344) · fill #cfd8ec
+        - **Vector** `VECTOR` `2:7401` · 13.604×12.396 · at (553.698, 37.803) · fill #cfd8ec
+      - **Frame** `FRAME` `2:7397` · 92×29 · at (552, 29.5) · HIDDEN · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+        - **@hamzdris@gmail.com** `TEXT` `2:7399` · 92×11 · at (552, 47.5) · "@hamzdris@gmail.com" Geist Regular 8.5/AUTO ls 0% #819abb
+        - **Hamza** `TEXT` `2:7398` · 43×17 · at (552, 29.5) · "Hamza" Geist SemiBold 13/AUTO ls 0% #d9d9d9
+      - **Frame** `FRAME` `2:7395` · 28×28 · at (506, 30) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+        - **H** `TEXT` `2:7396` · 8×12 · at (516, 38) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+  - **State=Active, Size=Rail** `COMPONENT` `2:7383` · 40×48 · at (436, 20) · variant State=Active, Size=Rail
+    - **profile active state** `FRAME` `2:7384` · 40×48 · at (436, 20) · fill #141b2c · stroke #242f4b 1 inside · radius 10 · auto-layout horizontal gap 12 pad 0/6/0/6 align center/center · clips
+      - **settings** `FRAME` `2:7390` · 17×17 · at (489, 35.5) · HIDDEN · clips
+        - **Vector** `VECTOR` `2:7392` · 5.312×5.312 · at (494.844, 41.344) · fill #cfd8ec
+        - **Vector** `VECTOR` `2:7391` · 13.604×12.396 · at (490.698, 37.803) · fill #cfd8ec
+      - **Frame** `FRAME` `2:7387` · 92×29 · at (489, 29.5) · HIDDEN · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+        - **@hamzdris@gmail.com** `TEXT` `2:7389` · 92×11 · at (489, 47.5) · "@hamzdris@gmail.com" Geist Regular 8.5/AUTO ls 0% #819abb
+        - **Hamza** `TEXT` `2:7388` · 43×17 · at (489, 29.5) · "Hamza" Geist SemiBold 13/AUTO ls 0% #d9d9d9
+      - **Frame** `FRAME` `2:7385` · 28×28 · at (442, 30) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+        - **H** `TEXT` `2:7386` · 8×12 · at (452, 38) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+  - **State=Inactive, Size=Full** `COMPONENT` `2:7373` · 184×48 · at (228, 20) · variant State=Inactive, Size=Full
+    - **profile inactive state** `FRAME` `2:7374` · 184×48 · at (228, 20) · fill #141b2c · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **settings** `FRAME` `2:7380` · 17×17 · at (384, 35.5) · clips
+        - **Vector** `VECTOR` `2:7382` · 5.312×5.312 · at (389.844, 41.344) · fill #cfd8ec
+        - **Vector** `VECTOR` `2:7381` · 13.604×12.396 · at (385.698, 37.803) · fill #cfd8ec
+      - **Frame** `FRAME` `2:7377` · 92×29 · at (280, 29.5) · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+        - **@hamzdris@gmail.com** `TEXT` `2:7379` · 92×11 · at (280, 47.5) · "@hamzdris@gmail.com" Geist Regular 8.5/AUTO ls 0% #819abb
+        - **Hamza** `TEXT` `2:7378` · 43×17 · at (280, 29.5) · "Hamza" Geist SemiBold 13/AUTO ls 0% #d9d9d9
+      - **Frame** `FRAME` `2:7375` · 28×28 · at (240, 30) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+        - **H** `TEXT` `2:7376` · 8×12 · at (250, 38) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+  - **State=Active, Size=Full** `COMPONENT` `2:7363` · 184×48 · at (20, 20) · variant State=Active, Size=Full
+    - **profile active state** `FRAME` `2:7364` · 184×48 · at (20, 20) · fill #141b2c · stroke #242f4b 1 inside · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **settings** `FRAME` `2:7370` · 17×17 · at (177, 35.5) · clips
+        - **Vector** `VECTOR` `2:7372` · 5.312×5.312 · at (182.844, 41.344) · fill #cfd8ec
+        - **Vector** `VECTOR` `2:7371` · 13.604×12.396 · at (178.698, 37.803) · fill #cfd8ec
+      - **Frame** `FRAME` `2:7367` · 92×29 · at (73, 29.5) · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+        - **@hamzdris@gmail.com** `TEXT` `2:7369` · 92×11 · at (73, 47.5) · "@hamzdris@gmail.com" Geist Regular 8.5/AUTO ls 0% #819abb
+        - **Hamza** `TEXT` `2:7368` · 43×17 · at (73, 29.5) · "Hamza" Geist SemiBold 13/AUTO ls 0% #d9d9d9
+      - **Frame** `FRAME` `2:7365` · 28×28 · at (33, 30) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+        - **H** `TEXT` `2:7366` · 8×12 · at (43, 38) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7

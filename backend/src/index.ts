@@ -30,6 +30,7 @@ const allowedOrigins = [
 	"http://localhost:3001",
 	"http://localhost:3002",
 	"http://localhost:3003",
+	"http://localhost:3100",
 	"https://stak-demo.vercel.app",
 	"https://thestak.org",
 	"https://www.thestak.org",
@@ -96,6 +97,10 @@ app.get("/api/health", (_req, res) => {
 
 app.listen(PORT, () => {
 	console.log(`Backend running on port ${PORT}`);
+	if (process.env.DISABLE_SCHEDULED_JOBS === "true") {
+		console.log("Scheduled jobs disabled");
+		return;
+	}
 
 	// Run IPO sync every 2 days at 2 AM UTC
 	cron.schedule("0 2 */2 * *", async () => {

@@ -1,0 +1,36 @@
+async (page) => {
+ const results=[];
+ const errors=[];
+ const onError=error=>errors.push(error.message);
+ page.on('pageerror',onError);
+ const check=(condition,message)=>{if(!condition)throw new Error(message);};
+ await page.goto('http://localhost:3100/forgot-password');
+ await page.getByRole('button',{name:'Send reset link',exact:true}).click();
+ check(await page.getByText('Enter the email you signed up with',{exact:true}).isVisible(),'Recovery validation failed');
+ await page.getByRole('button',{name:'Back',exact:true}).click();
+ await page.getByRole('heading',{name:'Welcome back',exact:true}).waitFor();
+ results.push('Forgot password validation and Back');
+ await page.goto('http://localhost:3100/reset-password');
+ await page.getByRole('heading',{name:'Invalid link',exact:true}).waitFor();
+ await page.getByRole('link',{name:'Request a new link',exact:true}).click();
+ await page.getByRole('heading',{name:'Forgot your password?',exact:true}).waitFor();
+ results.push('Expired/missing reset link returns to recovery');
+ await page.goto('http://localhost:3100/check-email');
+ await page.getByRole('button',{name:'Resend link',exact:true}).click();
+ await page.getByRole('heading',{name:'Forgot your password?',exact:true}).waitFor();
+ results.push('Demo address cannot receive an unintended reset email');
+ await page.goto('http://localhost:3100/simulate?modal=buy-failed&symbol=NVDA');
+ await page.getByRole('dialog',{name:'Couldn’t place that trade',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Try again',exact:true}).click();
+ await page.getByRole('dialog',{name:'Add NVDA to your portfolio?',exact:true}).waitFor();
+ await page.keyboard.press('Escape');
+ await page.getByRole('dialog').waitFor({state:'hidden'});
+ results.push('Trade failure retries to a ticket; Escape dismisses');
+ await page.goto('http://localhost:3100/splash');
+ const splashStart=Date.now();
+ await page.getByRole('heading',{name:'Create your account',exact:true}).waitFor();
+ check(Date.now()-splashStart>=1200,'Splash delay skipped');
+ results.push({journey:'Splash automatic arrival',elapsed:Date.now()-splashStart,motion:await page.evaluate(()=>window.__motion)});
+ page.off('pageerror',onError);
+ return {results,errors};
+}

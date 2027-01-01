@@ -1,0 +1,114 @@
+# Frame 267 · `2:8226`
+
+FRAME · 1718×1076 · every layer below in Figma's Layers-panel order (top-most first). Positions are relative to this item's top-left; exact values for each layer are in `properties.json` (same ids).
+
+- **Frame 267** `FRAME` `2:8226` · 1718×1076 · at (0, 0) · auto-layout horizontal gap 103 pad 0/0/0/0 align min/min
+  - **Frame 233** `FRAME` `2:8303` · 306×450 · at (1412, 0) · auto-layout vertical gap 20 pad 0/0/0/0 align min/min
+    - **FAQ 9** `INSTANCE` `2:8308` · 306×67 · at (1412, 383) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · instance of FAQ 9 / Property 1=Frame 206
+      - **Vector 42** `VECTOR` `I2:8308;810:6532` · 306×0 · at (1412, 450) · stroke #656060 0.5 center
+      - **Frame 197** `FRAME` `I2:8308;810:6528` · 306×50 · at (1412, 383) · auto-layout vertical gap 10 pad 0/0/0/0 align min/max
+        - **Frame 196** `FRAME` `I2:8308;810:6529` · 306×50 · at (1412, 383) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+          - **Vector** `VECTOR` `I2:8308;810:6531` · 18×18 · at (1700, 399) · fill #ffffff
+          - **Do I need investing experience to use STAK?** `TEXT` `I2:8308;810:6530` · 268×50 · at (1412, 383) · "Do I need investing experience to use STAK?" Sora SemiBold 16/25 ls 0% #ffffff
+    - **FAQ 8** `INSTANCE` `2:8307` · 306×42 · at (1412, 321) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · instance of FAQ 8 / Property 1=Frame 206
+      - **Vector 42** `VECTOR` `I2:8307;810:6514` · 306×0 · at (1412, 363) · stroke #656060 0.5 center
+      - **Frame 197** `FRAME` `I2:8307;810:6510` · 306×25 · at (1412, 321) · auto-layout vertical gap 10 pad 0/0/0/0 align min/max
+        - **Frame 196** `FRAME` `I2:8307;810:6511` · 306×25 · at (1412, 321) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+          - **Vector** `VECTOR` `I2:8307;810:6513` · 18×18 · at (1700, 324.5) · fill #ffffff
+          - **What is "STAKing" a stock?** `TEXT` `I2:8307;810:6512` · 268×25 · at (1412, 321) · "What is "STAKing" a stock?" Sora SemiBold 16/25 ls 0% #ffffff
+    - **FAQ 7** `INSTANCE` `2:8306` · 306×42 · at (1412, 259) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · instance of FAQ 7 / Property 1=Frame 206
+      - **Vector 42** `VECTOR` `I2:8306;810:6496` · 306×0 · at (1412, 301) · stroke #656060 0.5 center
+      - **Frame 197** `FRAME` `I2:8306;810:6492` · 306×25 · at (1412, 259) · auto-layout vertical gap 10 pad 0/0/0/0 align min/max
+        - **Frame 196** `FRAME` `I2:8306;810:6493` · 306×25 · at (1412, 259) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+          - **Vector** `VECTOR` `I2:8306;810:6495` · 18×18 · at (1700, 262.5) · fill #ffffff
+          - **Is STAK available to students?** `TEXT` `I2:8306;810:6494` · 268×25 · at (1412, 259) · "Is STAK available to students?" Sora SemiBold 16/25 ls 0% #ffffff
+    - **FAQ 6** `INSTANCE` `2:8305` · 306×67 · at (1412, 172) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · instance of FAQ 6 / Property 1=Frame 206
+      - **Vector 42** `VECTOR` `I2:8305;810:6478` · 306×0 · at (1412, 239) · stroke #656060 0.5 center
+      - **Frame 197** `FRAME` `I2:8305;810:6474` · 306×50 · at (1412, 172) · auto-layout vertical gap 10 pad 0/0/0/0 align min/max
+        - **Frame 196** `FRAME` `I2:8305;810:6475` · 306×50 · at (1412, 172) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+          - **Vector** `VECTOR` `I2:8305;810:6477` · 18×18 · at (1700, 188) · fill #ffffff
+          - **How does STAK know what stocks to show me?** `TEXT` `I2:8305;810:6476` · 268×50 · at (1412, 172) · "How does STAK know what stocks to show me? " Sora SemiBold 16/25 ls 0% #ffffff
+    - **FAQ 2** `INSTANCE` `2:8304` · 306×152 · at (1412, 0) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · instance of FAQ 1 / Property 1=Frame 198
+      - **Vector 42** `VECTOR` `I2:8304;809:6320` · 306×0 · at (1412, 152) · stroke #656060 0.5 center
+      - **Frame 197** `FRAME` `I2:8304;809:6314` · 306×135 · at (1412, 0) · auto-layout vertical gap 10 pad 0/0/0/0 align min/min
+        - **STAK is an investing app built for beginners. It lets you discover, learn about, and practice investing in stocks through a swipe-based interface — no jargon, no pressure, no finance degree needed.** `TEXT` `I2:8304;809:6319` · 306×100 · at (1412, 35) · "STAK is an investing app built for beginners. It lets you discover, learn about,…" Sora Light 12/25 ls 0% #ffffff 70%
+        - **Frame 196** `FRAME` `I2:8304;809:6315` · 306×25 · at (1412, 0) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+          - **Frame 203** `FRAME` `I2:8304;809:6317` · 18×1.5 · at (1700, 11.75) · auto-layout vertical gap 10 pad 0/0/0/0 align center/max
+            - **Vector** `VECTOR` `I2:8304;809:6318` · 18×1.5 · at (1700, 11.75) · fill #ffffff
+          - **What is STAK** `TEXT` `I2:8304;809:6316` · 108×25 · at (1412, 0) · "What is STAK" Sora SemiBold 16/25 ls 0% #ffffff
+  - **Frame 225** `FRAME` `2:8227` · 1309×1076 · at (0, 0) · auto-layout vertical gap 29 pad 0/0/0/0 align min/min
+    - **FAQ 9** `COMPONENT_SET` `2:8288` · 1309×192 · at (0, 884) · stroke #8a38f5 1 inside · radius 5 · clips
+      - **Property 1=Frame 206** `COMPONENT` `2:8297` · 306×67 · at (20, 904) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 206
+        - **Vector 42** `VECTOR` `2:8302` · 306×0 · at (20, 971) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8298` · 306×50 · at (20, 904) · auto-layout vertical gap 10 pad 0/0/0/0 align min/max
+          - **Frame 196** `FRAME` `2:8299` · 306×50 · at (20, 904) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Vector** `VECTOR` `2:8301` · 18×18 · at (308, 920) · fill #ffffff
+            - **Do I need investing experience to use STAK?** `TEXT` `2:8300` · 268×50 · at (20, 904) · "Do I need investing experience to use STAK?" Sora SemiBold 16/25 ls 0% #ffffff
+      - **Property 1=Frame 198** `COMPONENT` `2:8289` · 306×152 · at (983, 904) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 198
+        - **Vector 42** `VECTOR` `2:8296` · 306×0 · at (983, 1056) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8290` · 306×135 · at (983, 904) · auto-layout vertical gap 10 pad 0/0/0/0 align min/min
+          - **None at all. STAK is built specifically for people who are new to investing. Everything is explained in plain English.** `TEXT` `2:8295` · 306×75 · at (983, 964) · "None at all. STAK is built specifically for people who are new to investing. Eve…" Sora Light 12/25 ls 0% #ffffff 70%
+          - **Frame 196** `FRAME` `2:8291` · 306×50 · at (983, 904) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Frame 203** `FRAME` `2:8293` · 18×1.5 · at (1271, 928.25) · auto-layout vertical gap 10 pad 0/0/0/0 align center/max
+              - **Vector** `VECTOR` `2:8294` · 18×1.5 · at (1271, 928.25) · fill #ffffff
+            - **Do I need investing experience to use STAK?** `TEXT` `2:8292` · 257×50 · at (983, 904) · "Do I need investing experience  ⏎ to use STAK?" Sora SemiBold 16/25 ls 0% #ffffff
+    - **FAQ 8** `COMPONENT_SET` `2:8273` · 1309×192 · at (0, 663) · stroke #8a38f5 1 inside · radius 5 · clips
+      - **Property 1=Frame 206** `COMPONENT` `2:8282` · 306×42 · at (20, 683) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 206
+        - **Vector 42** `VECTOR` `2:8287` · 306×0 · at (20, 725) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8283` · 306×25 · at (20, 683) · auto-layout vertical gap 10 pad 0/0/0/0 align min/max
+          - **Frame 196** `FRAME` `2:8284` · 306×25 · at (20, 683) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Vector** `VECTOR` `2:8286` · 18×18 · at (308, 686.5) · fill #ffffff
+            - **What is "STAKing" a stock?** `TEXT` `2:8285` · 268×25 · at (20, 683) · "What is "STAKing" a stock?" Sora SemiBold 16/25 ls 0% #ffffff
+      - **Property 1=Frame 198** `COMPONENT` `2:8274` · 306×127 · at (983, 683) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 198
+        - **Vector 42** `VECTOR` `2:8281` · 306×0 · at (983, 810) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8275` · 306×110 · at (983, 683) · auto-layout vertical gap 10 pad 0/0/0/0 align min/min
+          - **When you swipe right on a stock, you STAK it — saving it to your personal list to track, practice with, or eventually invest in.** `TEXT` `2:8280` · 306×75 · at (983, 718) · "When you swipe right on a stock, you STAK it — saving it to your personal list t…" Sora Light 12/25 ls 0% #ffffff 70%
+          - **Frame 196** `FRAME` `2:8276` · 306×25 · at (983, 683) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Frame 203** `FRAME` `2:8278` · 18×1.5 · at (1271, 694.75) · auto-layout vertical gap 10 pad 0/0/0/0 align center/max
+              - **Vector** `VECTOR` `2:8279` · 18×1.5 · at (1271, 694.75) · fill #ffffff
+            - **What is "STAKing" a stock?** `TEXT` `2:8277` · 221×25 · at (983, 683) · "What is "STAKing" a stock?" Sora SemiBold 16/25 ls 0% #ffffff
+    - **FAQ 7** `COMPONENT_SET` `2:8258` · 1309×192 · at (0, 442) · stroke #8a38f5 1 inside · radius 5 · clips
+      - **Property 1=Frame 206** `COMPONENT` `2:8267` · 306×42 · at (20, 462) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 206
+        - **Vector 42** `VECTOR` `2:8272` · 306×0 · at (20, 504) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8268` · 306×25 · at (20, 462) · auto-layout vertical gap 10 pad 0/0/0/0 align min/max
+          - **Frame 196** `FRAME` `2:8269` · 306×25 · at (20, 462) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Vector** `VECTOR` `2:8271` · 18×18 · at (308, 465.5) · fill #ffffff
+            - **Is STAK available to students?** `TEXT` `2:8270` · 268×25 · at (20, 462) · "Is STAK available to students?" Sora SemiBold 16/25 ls 0% #ffffff
+      - **Property 1=Frame 198** `COMPONENT` `2:8259` · 306×127 · at (983, 462) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 198
+        - **Vector 42** `VECTOR` `2:8266` · 306×0 · at (983, 589) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8260` · 306×110 · at (983, 462) · auto-layout vertical gap 10 pad 0/0/0/0 align min/min
+          - **Yes. STAK is already active on the Fisk University campus in Nashville and is growing across college communities.** `TEXT` `2:8265` · 306×75 · at (983, 497) · "Yes. STAK is already active on the Fisk University campus in Nashville and is gr…" Sora Light 12/25 ls 0% #ffffff 70%
+          - **Frame 196** `FRAME` `2:8261` · 306×25 · at (983, 462) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Frame 203** `FRAME` `2:8263` · 18×1.5 · at (1271, 473.75) · auto-layout vertical gap 10 pad 0/0/0/0 align center/max
+              - **Vector** `VECTOR` `2:8264` · 18×1.5 · at (1271, 473.75) · fill #ffffff
+            - **Is STAK available to students?** `TEXT` `2:8262` · 244×25 · at (983, 462) · "Is STAK available to students?" Sora SemiBold 16/25 ls 0% #ffffff
+    - **FAQ 6** `COMPONENT_SET` `2:8243` · 1309×192 · at (0, 221) · stroke #8a38f5 1 inside · radius 5 · clips
+      - **Property 1=Frame 206** `COMPONENT` `2:8252` · 306×67 · at (20, 241) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 206
+        - **Vector 42** `VECTOR` `2:8257` · 306×0 · at (20, 308) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8253` · 306×50 · at (20, 241) · auto-layout vertical gap 10 pad 0/0/0/0 align min/max
+          - **Frame 196** `FRAME` `2:8254` · 306×50 · at (20, 241) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Vector** `VECTOR` `2:8256` · 18×18 · at (308, 257) · fill #ffffff
+            - **How does STAK know what stocks to show me?** `TEXT` `2:8255` · 268×50 · at (20, 241) · "How does STAK know what stocks to show me? " Sora SemiBold 16/25 ls 0% #ffffff
+      - **Property 1=Frame 198** `COMPONENT` `2:8244` · 306×152 · at (983, 241) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 198
+        - **Vector 42** `VECTOR` `2:8251` · 306×0 · at (983, 393) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8245` · 306×135 · at (983, 241) · auto-layout vertical gap 10 pad 0/0/0/0 align min/min
+          - **You take a quick risk quiz when you sign up. STAK uses your answers to match you with stocks that fit your goals and personality.** `TEXT` `2:8250` · 306×75 · at (983, 301) · "You take a quick risk quiz when you sign up. STAK uses your answers to match you…" Sora Light 12/25 ls 0% #ffffff 70%
+          - **Frame 196** `FRAME` `2:8246` · 306×50 · at (983, 241) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Frame 203** `FRAME` `2:8248` · 18×1.5 · at (1271, 265.25) · auto-layout vertical gap 10 pad 0/0/0/0 align center/max
+              - **Vector** `VECTOR` `2:8249` · 18×1.5 · at (1271, 265.25) · fill #ffffff
+            - **How does STAK know what stocks to show me?** `TEXT` `2:8247` · 226×50 · at (983, 241) · "How does STAK know what  ⏎ stocks to show me? " Sora SemiBold 16/25 ls 0% #ffffff
+    - **FAQ 1** `COMPONENT_SET` `2:8228` · 1309×192 · at (0, 0) · stroke #8a38f5 1 inside · radius 5 · clips
+      - **Property 1=Frame 206** `COMPONENT` `2:8237` · 306×42 · at (20, 20) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 206
+        - **Vector 42** `VECTOR` `2:8242` · 306×0 · at (20, 62) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8238` · 306×25 · at (20, 20) · auto-layout vertical gap 10 pad 0/0/0/0 align min/min
+          - **Frame 196** `FRAME` `2:8239` · 306×25 · at (20, 20) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Vector** `VECTOR` `2:8241` · 18×18 · at (308, 23.5) · fill #ffffff
+            - **What is STAK** `TEXT` `2:8240` · 108×25 · at (20, 20) · "What is STAK" Sora SemiBold 16/25 ls 0% #ffffff
+      - **Property 1=Frame 198** `COMPONENT` `2:8229` · 306×152 · at (983, 20) · auto-layout vertical gap 17 pad 0/0/0/0 align min/min · variant Property 1=Frame 198
+        - **Vector 42** `VECTOR` `2:8236` · 306×0 · at (983, 172) · stroke #656060 0.5 center
+        - **Frame 197** `FRAME` `2:8230` · 306×135 · at (983, 20) · auto-layout vertical gap 10 pad 0/0/0/0 align min/min
+          - **STAK is an investing app built for beginners. It lets you discover, learn about, and practice investing in stocks through a swipe-based interface — no jargon, no pressure, no finance degree needed.** `TEXT` `2:8235` · 306×100 · at (983, 55) · "STAK is an investing app built for beginners. It lets you discover, learn about,…" Sora Light 12/25 ls 0% #ffffff 70%
+          - **Frame 196** `FRAME` `2:8231` · 306×25 · at (983, 20) · auto-layout horizontal gap 84 pad 0/0/0/0 align space_between/center
+            - **Frame 203** `FRAME` `2:8233` · 18×1.5 · at (1271, 31.75) · auto-layout vertical gap 10 pad 0/0/0/0 align center/max
+              - **Vector** `VECTOR` `2:8234` · 18×1.5 · at (1271, 31.75) · fill #ffffff
+            - **What is STAK** `TEXT` `2:8232` · 108×25 · at (983, 20) · "What is STAK" Sora SemiBold 16/25 ls 0% #ffffff

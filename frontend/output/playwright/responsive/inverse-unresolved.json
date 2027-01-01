@@ -1,0 +1,1029 @@
+[
+  {
+    "file": "src\\app\\simulate\\Leaderboard.tsx",
+    "unresolved": [
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[13px] font-medium leading-[17px] text-[#819abb]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\simulate\\PickDetail.tsx",
+    "unresolved": [
+      {
+        "body": "h-auto min-h-[2.75rem]",
+        "candidates": [
+          "h-[16px]",
+          "h-[20px]",
+          "h-[21px]",
+          "h-[38px]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#c8d2e0]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[19px] text-[#c8d2e0]"
+        ]
+      },
+      {
+        "body": "text-[1rem] leading-normal",
+        "candidates": [
+          "text-[14.584px] leading-[18px]",
+          "text-[14px] leading-[18px]",
+          "text-[16px] leading-[20px]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\simulate\\Portfolio.tsx",
+    "unresolved": [
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+          "w-full font-geist text-[16px] leading-[21px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\simulate\\sheets.tsx",
+    "unresolved": [
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[1rem] font-medium leading-normal",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[12px] font-medium leading-[16px]",
+          "whitespace-nowrap font-geist text-[14px] font-medium leading-[18px]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#c8d2e0]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[19px] text-[#c8d2e0]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\simulate\\SimulateHome.tsx",
+    "unresolved": [
+      {
+        "body": "whitespace-nowrap font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[24px] font-semibold leading-[30px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[24px] font-semibold leading-[30px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\simulate\\ui.tsx",
+    "unresolved": [
+      {
+        "body": "font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+          "font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap text-left font-sora text-[1rem] leading-normal text-white",
+        "candidates": [
+          "whitespace-nowrap text-left font-sora text-[12px] leading-[15px] text-white",
+          "whitespace-nowrap text-left font-sora text-[14px] leading-[20.69px] text-white"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap text-left font-sora text-[1rem] leading-normal text-white",
+        "candidates": [
+          "whitespace-nowrap text-left font-sora text-[12px] leading-[15px] text-white",
+          "whitespace-nowrap text-left font-sora text-[14px] leading-[20.69px] text-white"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap text-left font-sora text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap text-left font-sora text-[12px] leading-[15px] text-[#819abb]",
+          "whitespace-nowrap text-left font-sora text-[14px] leading-[18px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\ExampleDetail.tsx",
+    "unresolved": [
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "candidates": [
+          "flex h-[20px] w-full items-center justify-between overflow-clip",
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] font-medium leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] font-medium leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "candidates": [
+          "flex h-[20px] w-full items-center justify-between overflow-clip",
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] font-medium leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] font-medium leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "h-auto min-h-[2.75rem]",
+        "candidates": [
+          "h-[16px]",
+          "h-[20px]",
+          "h-[21px]",
+          "h-[38px]"
+        ]
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[13px] font-medium leading-[17px] text-[#819abb]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\OrderFilledSheet.tsx",
+    "unresolved": [
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[1rem] font-medium leading-normal",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[12px] font-medium leading-[16px]",
+          "whitespace-nowrap font-geist text-[14px] font-medium leading-[18px]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#c8d2e0]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[19px] text-[#c8d2e0]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\PerformanceChart.tsx",
+    "unresolved": [
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\PracticeBuySheet.tsx",
+    "unresolved": [
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[1rem] font-medium leading-normal",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[12px] font-medium leading-[16px]",
+          "whitespace-nowrap font-geist text-[14px] font-medium leading-[18px]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#c8d2e0]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[19px] text-[#c8d2e0]"
+        ]
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetail.tsx",
+    "unresolved": [
+      {
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "candidates": [
+          "flex h-[20px] w-full items-center justify-between overflow-clip",
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      },
+      {
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "candidates": [
+          "flex h-[20px] w-full items-center justify-between overflow-clip",
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "candidates": [
+          "flex h-[20px] w-full items-center justify-between overflow-clip",
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] font-medium leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] font-medium leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] font-medium leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] font-medium leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "h-auto min-h-[2.75rem]",
+        "candidates": [
+          "h-[16px]",
+          "h-[20px]",
+          "h-[21px]",
+          "h-[38px]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[13px] font-medium leading-[17px] text-[#819abb]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\stocks\\StockDetailSkeleton.tsx",
+    "unresolved": [
+      {
+        "body": "h-auto min-h-[2.75rem]",
+        "candidates": [
+          "h-[16px]",
+          "h-[20px]",
+          "h-[21px]",
+          "h-[38px]"
+        ]
+      },
+      {
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "candidates": [
+          "flex h-[20px] w-full items-center justify-between overflow-clip",
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      },
+      {
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "candidates": [
+          "flex h-[20px] w-full items-center justify-between overflow-clip",
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      },
+      {
+        "body": "flex h-auto min-h-[2.75rem] w-full items-center justify-between overflow-clip",
+        "candidates": [
+          "flex h-[20px] w-full items-center justify-between overflow-clip",
+          "flex h-[22px] w-full items-center justify-between overflow-clip",
+          "flex h-[24px] w-full items-center justify-between overflow-clip"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\mystak\\PerformanceCard.tsx",
+    "unresolved": [
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-white",
+        "candidates": [
+          "font-sora text-[11.49px] font-semibold leading-[14px] text-white",
+          "font-sora text-[14.026px] font-semibold leading-[18px] text-white"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\news\\NewsCard.tsx",
+    "unresolved": [
+      {
+        "body": "${HUG_WIDTH} whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#5bd7e4]",
+        "candidates": []
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\app\\profile\\ui.tsx",
+    "unresolved": [
+      {
+        "body": "whitespace-nowrap text-left font-sora text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap text-left font-sora text-[12px] leading-[15px] text-[#819abb]",
+          "whitespace-nowrap text-left font-sora text-[14px] leading-[18px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.$collection.tsx",
+    "unresolved": [
+      {
+        "body": "font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+          "font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#c8d2e0]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[19px] text-[#c8d2e0]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.my-stak.index.tsx",
+    "unresolved": [
+      {
+        "body": "font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+          "font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-white",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-white",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-white"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#c8d2e0]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[19px] text-[#c8d2e0]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-white",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-white",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-white"
+        ]
+      },
+      {
+        "body": "text-[1rem] leading-normal",
+        "candidates": [
+          "text-[14.584px] leading-[18px]",
+          "text-[14px] leading-[18px]",
+          "text-[16px] leading-[20px]"
+        ]
+      },
+      {
+        "body": "text-[1rem] leading-normal",
+        "candidates": [
+          "text-[14.584px] leading-[18px]",
+          "text-[14px] leading-[18px]",
+          "text-[16px] leading-[20px]"
+        ]
+      },
+      {
+        "body": "h-auto min-h-[2.75rem]",
+        "candidates": [
+          "h-[16px]",
+          "h-[20px]",
+          "h-[21px]",
+          "h-[38px]"
+        ]
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-white",
+        "candidates": [
+          "font-sora text-[11.49px] font-semibold leading-[14px] text-white",
+          "font-sora text-[14.026px] font-semibold leading-[18px] text-white"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.news.tsx",
+    "unresolved": [
+      {
+        "body": "font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+          "font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "${HUG_WIDTH} font-geist text-[.875rem] leading-normal text-[rgba(14,22,43,0.6)]",
+        "candidates": []
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "w-full font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "w-full font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+          "w-full font-geist text-[16px] leading-[21px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.news_.$id.tsx",
+    "unresolved": [
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+          "w-full font-geist text-[16px] leading-[21px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+          "w-full font-geist text-[16px] leading-[21px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "${HUG_WIDTH} whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#819abb]",
+        "candidates": []
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "w-full font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "w-full font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "${HUG_WIDTH} whitespace-nowrap font-geist text-[1.125rem] font-medium leading-normal text-white",
+        "candidates": []
+      },
+      {
+        "body": "${HUG_WIDTH} whitespace-nowrap font-geist text-[1.125rem] font-medium leading-normal text-white",
+        "candidates": []
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "font-geist text-[13px] leading-[17px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-sora text-[1.5rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "whitespace-nowrap font-sora text-[24px] font-semibold leading-[30px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[26px] font-semibold leading-[33px] text-[#f2f6fc]",
+          "whitespace-nowrap font-sora text-[28px] font-semibold leading-[35px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "whitespace-nowrap font-geist text-[1rem] font-medium leading-normal ${down ? \"text-[#ff5a6a]\" : \"text-[#2fd08a]\"}",
+        "candidates": []
+      },
+      {
+        "body": "font-sora text-[1rem] font-semibold leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-sora text-[14px] font-semibold leading-[18px] text-[#f2f6fc]",
+          "font-sora text-[15px] font-semibold leading-[19px] text-[#f2f6fc]"
+        ]
+      },
+      {
+        "body": "font-geist text-[.875rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "font-geist text-[10.909px] leading-[14px] text-[#819abb]",
+          "font-geist text-[10px] leading-[13px] text-[#819abb]",
+          "font-geist text-[11px] leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "font-geist text-[1rem] font-medium leading-normal text-[#f2f6fc]",
+        "candidates": [
+          "font-geist text-[12px] font-medium leading-[16px] text-[#f2f6fc]",
+          "font-geist text-[13px] font-medium leading-[17px] text-[#f2f6fc]",
+          "font-geist text-[14px] font-medium leading-[18px] text-[#f2f6fc]",
+          "font-geist text-[15px] font-medium leading-[20px] text-[#f2f6fc]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.profile.tsx",
+    "unresolved": [
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#c8d2e0]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[12px] leading-[18px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#c8d2e0]",
+          "w-full font-geist text-[13px] leading-[19px] text-[#c8d2e0]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.profile_.edit.tsx",
+    "unresolved": [
+      {
+        "body": "whitespace-nowrap font-geist text-[.875rem] font-medium leading-normal text-[#819abb]",
+        "candidates": [
+          "whitespace-nowrap font-geist text-[10px] font-medium leading-[13px] text-[#819abb]",
+          "whitespace-nowrap font-geist text-[11px] font-medium leading-[14px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+          "w-full font-geist text-[16px] leading-[21px] text-[#819abb]"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "src\\routes\\_app.profile_.taste-risk.tsx",
+    "unresolved": [
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+          "w-full font-geist text-[16px] leading-[21px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+          "w-full font-geist text-[16px] leading-[21px] text-[#819abb]"
+        ]
+      },
+      {
+        "body": "w-full font-geist text-[1rem] leading-normal text-[#819abb]",
+        "candidates": [
+          "w-full font-geist text-[12px] leading-[16px] text-[#819abb]",
+          "w-full font-geist text-[13px] leading-[17px] text-[#819abb]",
+          "w-full font-geist text-[16px] leading-[21px] text-[#819abb]"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,3967 @@
+{
+  "page": {
+    "id": "0:1",
+    "name": "mobile updated"
+  },
+  "frames": [
+    {
+      "id": "1:180",
+      "name": "Onboarding · 01 Welcome",
+      "visible": true
+    },
+    {
+      "id": "1:233",
+      "name": "Onboarding · 02 Brand picks",
+      "visible": true
+    },
+    {
+      "id": "1:345",
+      "name": "Onboarding · 03 Swipe tutorial",
+      "visible": true
+    },
+    {
+      "id": "1:499",
+      "name": "Onboarding · 04 Goal · matrix",
+      "visible": true
+    },
+    {
+      "id": "1:570",
+      "name": "Onboarding · 05 Risk matrix · sub law",
+      "visible": true
+    },
+    {
+      "id": "1:635",
+      "name": "Onboarding · 06 Preparing deck",
+      "visible": true
+    },
+    {
+      "id": "1:688",
+      "name": "Onboarding · 07 Taste reveal · sub law",
+      "visible": true
+    },
+    {
+      "id": "1:750",
+      "name": "Onboarding · 08 Profile setup · sub law",
+      "visible": true
+    },
+    {
+      "id": "1:787",
+      "name": "Auth · Sign up",
+      "visible": true
+    },
+    {
+      "id": "1:836",
+      "name": "Auth · Sign in",
+      "visible": true
+    },
+    {
+      "id": "1:883",
+      "name": "Onboarding · 00 Splash",
+      "visible": true
+    },
+    {
+      "id": "1:915",
+      "name": "Home first run",
+      "visible": true
+    },
+    {
+      "id": "1:1054",
+      "name": "Home Main",
+      "visible": true
+    },
+    {
+      "id": "1:1186",
+      "name": "News listing tab",
+      "visible": true
+    },
+    {
+      "id": "1:1319",
+      "name": "News detail page unsaved",
+      "visible": true
+    },
+    {
+      "id": "1:1451",
+      "name": "News detail · Save success",
+      "visible": true
+    },
+    {
+      "id": "1:1603",
+      "name": "News detail page saved",
+      "visible": true
+    },
+    {
+      "id": "1:1741",
+      "name": "first run ",
+      "visible": true
+    },
+    {
+      "id": "1:1910",
+      "name": "first run SAVED TO STAK",
+      "visible": true
+    },
+    {
+      "id": "1:2084",
+      "name": "first run ADD TO PORTFOLIO",
+      "visible": true
+    },
+    {
+      "id": "1:2313",
+      "name": "Discover locked · end of deck",
+      "visible": false
+    },
+    {
+      "id": "1:2367",
+      "name": "Discover · Stock detail (locked era) · retiring",
+      "visible": false
+    },
+    {
+      "id": "1:2444",
+      "name": "Discover · End of deck",
+      "visible": true
+    },
+    {
+      "id": "1:2496",
+      "name": "Stock Detail · Unsaved · folded (entry: Discover)",
+      "visible": true
+    },
+    {
+      "id": "1:2685",
+      "name": "Stock Detail · Unsaved · open (entry: Discover)",
+      "visible": true
+    },
+    {
+      "id": "1:2875",
+      "name": "first run ADD SUCCESS",
+      "visible": true
+    },
+    {
+      "id": "1:3095",
+      "name": "Stock Detail · Save success · folded (entry: Discover)",
+      "visible": true
+    },
+    {
+      "id": "1:3299",
+      "name": "Stock Detail · Save success · open (entry: Discover)",
+      "visible": true
+    },
+    {
+      "id": "1:3501",
+      "name": "My STAK Overview · corrected",
+      "visible": true
+    },
+    {
+      "id": "1:3680",
+      "name": "Collection · Cards A · corrected",
+      "visible": true
+    },
+    {
+      "id": "1:3764",
+      "name": "Practice buy sheet · over folded",
+      "visible": true
+    },
+    {
+      "id": "1:3805",
+      "name": "Practice buy sheet · over open",
+      "visible": true
+    },
+    {
+      "id": "1:3846",
+      "name": "Stock Detail · Saved · folded (entry: My STAK)",
+      "visible": true
+    },
+    {
+      "id": "1:4035",
+      "name": "Stock Detail · Saved · open (entry: My STAK)",
+      "visible": true
+    },
+    {
+      "id": "1:4216",
+      "name": "Practice buy success · over folded",
+      "visible": true
+    },
+    {
+      "id": "1:4249",
+      "name": "Practice buy success · over open",
+      "visible": true
+    },
+    {
+      "id": "1:4283",
+      "name": "Simulate home · paper",
+      "visible": true
+    },
+    {
+      "id": "1:4510",
+      "name": "Final · Leaderboard · % return",
+      "visible": true
+    },
+    {
+      "id": "1:4609",
+      "name": "Final · Add confirm · paper",
+      "visible": true
+    },
+    {
+      "id": "1:4876",
+      "name": "Final · Portfolio · paper",
+      "visible": true
+    },
+    {
+      "id": "1:5003",
+      "name": "Pick detail · paper",
+      "visible": true
+    },
+    {
+      "id": "1:5070",
+      "name": "Final · Sell confirm · paper",
+      "visible": true
+    },
+    {
+      "id": "1:5242",
+      "name": "Final · Sell success · paper",
+      "visible": true
+    },
+    {
+      "id": "1:5406",
+      "name": "Final · Add success · paper",
+      "visible": true
+    },
+    {
+      "id": "1:5665",
+      "name": "Profile · hub ",
+      "visible": true
+    },
+    {
+      "id": "1:5732",
+      "name": "Profile · Taste & risk",
+      "visible": true
+    },
+    {
+      "id": "1:5782",
+      "name": "Profile · Edit",
+      "visible": true
+    },
+    {
+      "id": "1:5830",
+      "name": "Auth · Forgot password",
+      "visible": true
+    },
+    {
+      "id": "1:5862",
+      "name": "Auth · Check your email",
+      "visible": true
+    },
+    {
+      "id": "1:5892",
+      "name": "Auth · Set a new password",
+      "visible": true
+    },
+    {
+      "id": "1:5927",
+      "name": "Notifications · List",
+      "visible": true
+    },
+    {
+      "id": "1:5977",
+      "name": "Notifications · Empty",
+      "visible": true
+    },
+    {
+      "id": "1:6002",
+      "name": "My STAK · Empty",
+      "visible": true
+    },
+    {
+      "id": "1:6036",
+      "name": "Practice buy · Failed",
+      "visible": true
+    },
+    {
+      "id": "1:6057",
+      "name": "Home · Loading",
+      "visible": true
+    },
+    {
+      "id": "1:6189",
+      "name": "Deck · Loading",
+      "visible": true
+    },
+    {
+      "id": "1:6360",
+      "name": "Stock detail · Loading",
+      "visible": true
+    },
+    {
+      "id": "1:6543",
+      "name": "Simulate · Empty",
+      "visible": true
+    }
+  ],
+  "flowStartingPoints": [
+    {
+      "nodeId": "1:883",
+      "name": "STAK · Onboarding & Auth 1"
+    },
+    {
+      "nodeId": "1:1054",
+      "name": "Flow 1"
+    }
+  ],
+  "reactions": [
+    {
+      "id": "1:230",
+      "name": "Frame 267",
+      "frameId": "1:180",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:233",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:249",
+      "name": "Back",
+      "frameId": "1:233",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:180",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:340",
+      "name": "Frame 267",
+      "frameId": "1:233",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:345",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:342",
+      "name": "Frame 264",
+      "frameId": "1:233",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:180",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:361",
+      "name": "Back",
+      "frameId": "1:345",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:233",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:495",
+      "name": "Frame 267",
+      "frameId": "1:345",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:499",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:497",
+      "name": "Frame 264",
+      "frameId": "1:345",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:233",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:515",
+      "name": "Back",
+      "frameId": "1:499",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:345",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:566",
+      "name": "Frame 266",
+      "frameId": "1:499",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:570",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:568",
+      "name": "Frame 264",
+      "frameId": "1:499",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:345",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:586",
+      "name": "Back",
+      "frameId": "1:570",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:499",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:631",
+      "name": "Frame 267",
+      "frameId": "1:570",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:635",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:633",
+      "name": "Frame 264",
+      "frameId": "1:570",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:499",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:635",
+      "name": "Onboarding · 06 Preparing deck",
+      "frameId": "1:635",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "AFTER_TIMEOUT",
+            "timeout": 1.7999999523162842
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:688",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:704",
+      "name": "Back",
+      "frameId": "1:688",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:570",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:748",
+      "name": "Frame 264",
+      "frameId": "1:688",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:570",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:785",
+      "name": "Frame 267",
+      "frameId": "1:750",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:915",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:794",
+      "name": "Social · Continue with Google",
+      "frameId": "1:787",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:180",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:797",
+      "name": "Social · Continue with Apple",
+      "frameId": "1:787",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:180",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:826",
+      "name": "Back",
+      "frameId": "1:787",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:180",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:830",
+      "name": "Frame 267",
+      "frameId": "1:787",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:180",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:834",
+      "name": "Sign in",
+      "frameId": "1:787",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:836",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:853",
+      "name": "Back",
+      "frameId": "1:836",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:787",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "RIGHT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:861",
+      "name": "Social · Continue with Google",
+      "frameId": "1:836",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:915",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:864",
+      "name": "Social · Continue with Apple",
+      "frameId": "1:836",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:915",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:878",
+      "name": "Frame 267",
+      "frameId": "1:836",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:915",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:882",
+      "name": "Create account",
+      "frameId": "1:836",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:787",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:883",
+      "name": "Onboarding · 00 Splash",
+      "frameId": "1:883",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "AFTER_TIMEOUT",
+            "timeout": 1.2000000476837158
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:787",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:920",
+      "name": "Deck promo",
+      "frameId": "1:915",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1185",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:987",
+      "name": "Container",
+      "frameId": "1:915",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1059",
+      "name": "Deck promo",
+      "frameId": "1:1054",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1082",
+      "name": "Deck promo",
+      "frameId": "1:1054",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1090",
+      "name": "Deck promo",
+      "frameId": "1:1054",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1129",
+      "name": "Tab · News",
+      "frameId": "1:1054",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1130",
+      "name": "Tab · Discover",
+      "frameId": "1:1054",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1131",
+      "name": "Tab · Watchlist",
+      "frameId": "1:1054",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1132",
+      "name": "Tab · Simulate",
+      "frameId": "1:1054",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1220",
+      "name": "Story tile",
+      "frameId": "1:1186",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1319",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1290",
+      "name": "Tab · Home",
+      "frameId": "1:1186",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1054",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1292",
+      "name": "Tab · Discover",
+      "frameId": "1:1186",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1293",
+      "name": "Tab · Watchlist",
+      "frameId": "1:1186",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1294",
+      "name": "Tab · Simulate",
+      "frameId": "1:1186",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1326",
+      "name": "icon/bookmark",
+      "frameId": "1:1319",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1603",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1337",
+      "name": "Frame 1618869118",
+      "frameId": "1:1319",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1451",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "SMART_ANIMATE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1445",
+      "name": "Back",
+      "frameId": "1:1319",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1599",
+      "name": "Frame 267",
+      "frameId": "1:1451",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1601",
+      "name": "Frame 264",
+      "frameId": "1:1451",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1603",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1735",
+      "name": "Back",
+      "frameId": "1:1603",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1854",
+      "name": "Frame 1618869088",
+      "frameId": "1:1741",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:2496",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1873",
+      "name": "Save",
+      "frameId": "1:1741",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1910",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1897",
+      "name": "Frame 1618869118",
+      "frameId": "1:1741",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:2084",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1899",
+      "name": "Frame 1618869120",
+      "frameId": "1:1741",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:2496",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1903",
+      "name": "Tab · Home",
+      "frameId": "1:1741",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1054",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1904",
+      "name": "Tab · News",
+      "frameId": "1:1741",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1908",
+      "name": "Tab · Watchlist",
+      "frameId": "1:1741",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:1909",
+      "name": "Tab · Simulate",
+      "frameId": "1:1741",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2023",
+      "name": "Frame 1618869088",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:2496",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2042",
+      "name": "Save",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1910",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2066",
+      "name": "Frame 1618869118",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:2084",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2068",
+      "name": "Frame 1618869120",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:2496",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2072",
+      "name": "Tab · Home",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1054",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2073",
+      "name": "Tab · News",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2074",
+      "name": "Tab · Discover",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2077",
+      "name": "Tab · Watchlist",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2078",
+      "name": "Tab · Simulate",
+      "frameId": "1:1910",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2309",
+      "name": "Frame 267",
+      "frameId": "1:2084",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:2875",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "SMART_ANIMATE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2311",
+      "name": "Frame 264",
+      "frameId": "1:2084",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2461",
+      "name": "Tab · Home",
+      "frameId": "1:2444",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1054",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2462",
+      "name": "Tab · News",
+      "frameId": "1:2444",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2463",
+      "name": "Tab · Discover",
+      "frameId": "1:2444",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2466",
+      "name": "Tab · Watchlist",
+      "frameId": "1:2444",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2467",
+      "name": "Tab · Simulate",
+      "frameId": "1:2444",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2489",
+      "name": "Practice buy your saves",
+      "frameId": "1:2444",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2491",
+      "name": "Review saves in My STAK",
+      "frameId": "1:2444",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2493",
+      "name": "Swipe today’s deck again",
+      "frameId": "1:2444",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2659",
+      "name": "Save",
+      "frameId": "1:2496",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3095",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "SMART_ANIMATE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2661",
+      "name": "Practice buy",
+      "frameId": "1:2496",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2840",
+      "name": "Save",
+      "frameId": "1:2685",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3299",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "SMART_ANIMATE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2846",
+      "name": "Tab · Home",
+      "frameId": "1:2685",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1054",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2847",
+      "name": "Tab · News",
+      "frameId": "1:2685",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2848",
+      "name": "Tab · Discover",
+      "frameId": "1:2685",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2851",
+      "name": "Tab · Watchlist",
+      "frameId": "1:2685",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:2852",
+      "name": "Tab · Simulate",
+      "frameId": "1:2685",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3091",
+      "name": "Frame 267",
+      "frameId": "1:2875",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3093",
+      "name": "Frame 264",
+      "frameId": "1:2875",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3295",
+      "name": "Frame 267",
+      "frameId": "1:3095",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3297",
+      "name": "Frame 264",
+      "frameId": "1:3095",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3496",
+      "name": "Frame 267",
+      "frameId": "1:3299",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3498",
+      "name": "Frame 264",
+      "frameId": "1:3299",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3509",
+      "name": "cc",
+      "frameId": "1:3501",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3680",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3657",
+      "name": "Tab · Home",
+      "frameId": "1:3501",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1054",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3658",
+      "name": "Tab · News",
+      "frameId": "1:3501",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3659",
+      "name": "Tab · Discover",
+      "frameId": "1:3501",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3661",
+      "name": "Tab · Simulate",
+      "frameId": "1:3501",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3697",
+      "name": "Back",
+      "frameId": "1:3680",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3723",
+      "name": "Stock card",
+      "frameId": "1:3680",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3846",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3801",
+      "name": "Frame 267",
+      "frameId": "1:3764",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4216",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "SMART_ANIMATE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3803",
+      "name": "Frame 264",
+      "frameId": "1:3764",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3846",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3842",
+      "name": "Frame 267",
+      "frameId": "1:3805",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4249",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "SMART_ANIMATE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:3844",
+      "name": "Frame 264",
+      "frameId": "1:3805",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4035",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4009",
+      "name": "Practice buy",
+      "frameId": "1:3846",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3764",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4029",
+      "name": "Back",
+      "frameId": "1:3846",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3680",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4190",
+      "name": "Practice buy",
+      "frameId": "1:4035",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3805",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4245",
+      "name": "Frame 267",
+      "frameId": "1:4216",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4247",
+      "name": "Frame 264",
+      "frameId": "1:4216",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3846",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4278",
+      "name": "Frame 267",
+      "frameId": "1:4249",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4280",
+      "name": "Frame 264",
+      "frameId": "1:4249",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3846",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4319",
+      "name": "Add",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4609",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4329",
+      "name": "link",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4338",
+      "name": "BEST PICK",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4375",
+      "name": "Pick",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4402",
+      "name": "link",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4876",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4477",
+      "name": "link",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4510",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4482",
+      "name": "Tab · Home",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1054",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4483",
+      "name": "Tab · News",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4484",
+      "name": "Tab · Discover",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4485",
+      "name": "Tab · Watchlist",
+      "frameId": "1:4283",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4526",
+      "name": "Back",
+      "frameId": "1:4510",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4872",
+      "name": "Frame 267",
+      "frameId": "1:4609",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5406",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "SMART_ANIMATE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4874",
+      "name": "Frame 264",
+      "frameId": "1:4609",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4902",
+      "name": "Sell",
+      "frameId": "1:4876",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4913",
+      "name": "Sell",
+      "frameId": "1:4876",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4925",
+      "name": "Sell",
+      "frameId": "1:4876",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4937",
+      "name": "Sell",
+      "frameId": "1:4876",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4949",
+      "name": "Sell",
+      "frameId": "1:4876",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4961",
+      "name": "Sell",
+      "frameId": "1:4876",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:4997",
+      "name": "Back",
+      "frameId": "1:4876",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5019",
+      "name": "Back",
+      "frameId": "1:5003",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4876",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5066",
+      "name": "Frame 267",
+      "frameId": "1:5003",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5070",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5068",
+      "name": "Frame 264",
+      "frameId": "1:5003",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4876",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5238",
+      "name": "Frame 268",
+      "frameId": "1:5070",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5242",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "SMART_ANIMATE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.3499999940395355
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5240",
+      "name": "Frame 264",
+      "frameId": "1:5070",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:5003",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5402",
+      "name": "Frame 268",
+      "frameId": "1:5242",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5404",
+      "name": "Frame 264",
+      "frameId": "1:5242",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4876",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5660",
+      "name": "Frame 267",
+      "frameId": "1:5406",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4876",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "PUSH",
+                "direction": "LEFT",
+                "matchLayers": false,
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5662",
+      "name": "Frame 264",
+      "frameId": "1:5406",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:4283",
+              "navigation": "NAVIGATE",
+              "transition": {
+                "type": "DISSOLVE",
+                "easing": {
+                  "type": "EASE_OUT"
+                },
+                "duration": 0.30000001192092896
+              },
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5727",
+      "name": "Back",
+      "frameId": "1:5665",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "BACK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5778",
+      "name": "Back",
+      "frameId": "1:5732",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "BACK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5822",
+      "name": "Back",
+      "frameId": "1:5782",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "BACK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5973",
+      "name": "Back",
+      "frameId": "1:5927",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "BACK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:5997",
+      "name": "Back",
+      "frameId": "1:5977",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "BACK"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:6580",
+      "name": "Tab · Home",
+      "frameId": "1:6543",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1054",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:6581",
+      "name": "Tab · News",
+      "frameId": "1:6543",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1186",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:6582",
+      "name": "Tab · Discover",
+      "frameId": "1:6543",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:1741",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1:6583",
+      "name": "Tab · Watchlist",
+      "frameId": "1:6543",
+      "visible": true,
+      "reactions": [
+        {
+          "trigger": {
+            "type": "ON_CLICK"
+          },
+          "actions": [
+            {
+              "type": "NODE",
+              "destinationId": "1:3501",
+              "navigation": "SWAP",
+              "transition": null,
+              "resetVideoPosition": false,
+              "resetScrollPosition": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

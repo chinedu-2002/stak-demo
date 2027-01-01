@@ -1,0 +1,5976 @@
+{
+ "id": "2:8226",
+ "parent": "2:7403",
+ "stackIndex": 5,
+ "depth": 1,
+ "type": "FRAME",
+ "name": "Frame 267",
+ "x": 80,
+ "y": 3752.3521,
+ "width": 1718,
+ "height": 1076,
+ "boundsInSection": [
+  80,
+  3752.3516,
+  1718,
+  1076
+ ],
+ "clipsContent": false,
+ "autoLayout": {
+  "mode": "HORIZONTAL",
+  "layoutWrap": "NO_WRAP",
+  "primaryAxisSizingMode": "AUTO",
+  "counterAxisSizingMode": "AUTO",
+  "primaryAxisAlignItems": "MIN",
+  "counterAxisAlignItems": "MIN",
+  "counterAxisAlignContent": "AUTO",
+  "itemSpacing": 103,
+  "padding[top,right,bottom,left]": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "layoutChild": {
+  "layoutSizingHorizontal": "HUG",
+  "layoutSizingVertical": "HUG"
+ },
+ "constraints": "MIN/MIN",
+ "positionInItem": [
+  0,
+  0.0
+ ],
+ "children": [
+  {
+   "id": "2:8303",
+   "parent": "2:8226",
+   "stackIndex": 1,
+   "depth": 2,
+   "type": "FRAME",
+   "name": "Frame 233",
+   "x": 1412,
+   "y": 0,
+   "width": 306,
+   "height": 450.0002,
+   "boundsInSection": [
+    1492,
+    3752.3516,
+    306,
+    450.0002
+   ],
+   "renderBoundsInSection": [
+    1491.964,
+    3752.3516,
+    306.036,
+    450.25
+   ],
+   "clipsContent": false,
+   "autoLayout": {
+    "mode": "VERTICAL",
+    "layoutWrap": "NO_WRAP",
+    "primaryAxisSizingMode": "AUTO",
+    "counterAxisSizingMode": "FIXED",
+    "primaryAxisAlignItems": "MIN",
+    "counterAxisAlignItems": "MIN",
+    "counterAxisAlignContent": "AUTO",
+    "itemSpacing": 20,
+    "padding[top,right,bottom,left]": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "layoutChild": {
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG"
+   },
+   "constraints": "MIN/MIN",
+   "positionInItem": [
+    1412,
+    0.0
+   ],
+   "children": [
+    {
+     "id": "2:8308",
+     "parent": "2:8303",
+     "stackIndex": 4,
+     "depth": 3,
+     "type": "INSTANCE",
+     "name": "FAQ 9",
+     "x": 0,
+     "y": 383.0001,
+     "width": 306,
+     "height": 67,
+     "boundsInSection": [
+      1492,
+      4135.3516,
+      306,
+      67
+     ],
+     "renderBoundsInSection": [
+      1492,
+      4135.3516,
+      306,
+      67.25
+     ],
+     "clipsContent": false,
+     "autoLayout": {
+      "mode": "VERTICAL",
+      "layoutWrap": "NO_WRAP",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "primaryAxisAlignItems": "MIN",
+      "counterAxisAlignItems": "MIN",
+      "counterAxisAlignContent": "AUTO",
+      "itemSpacing": 17,
+      "padding[top,right,bottom,left]": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "main": "Property 1=Frame 206",
+      "mainId": "2:397",
+      "set": "FAQ 9",
+      "remote": true,
+      "props": {
+       "Property 1": "Frame 206"
+      }
+     },
+     "prototypeReactions": [
+      {
+       "action": {
+        "type": "NODE",
+        "destinationId": "2:389",
+        "navigation": "CHANGE_TO",
+        "transition": {
+         "type": "SMART_ANIMATE",
+         "easing": {
+          "type": "SLOW"
+         },
+         "duration": 1.2501
+        },
+        "resetVideoPosition": false
+       },
+       "actions": [
+        {
+         "type": "NODE",
+         "destinationId": "2:389",
+         "navigation": "CHANGE_TO",
+         "transition": {
+          "type": "SMART_ANIMATE",
+          "easing": {
+           "type": "SLOW"
+          },
+          "duration": 1.2501
+         },
+         "resetVideoPosition": false
+        }
+       ],
+       "trigger": {
+        "type": "ON_CLICK"
+       }
+      },
+      {
+       "action": {
+        "type": "NODE",
+        "destinationId": "2:8289",
+        "navigation": "CHANGE_TO",
+        "transition": {
+         "type": "SMART_ANIMATE",
+         "easing": {
+          "type": "SLOW"
+         },
+         "duration": 1.2501
+        },
+        "resetVideoPosition": false
+       },
+       "actions": [
+        {
+         "type": "NODE",
+         "destinationId": "2:8289",
+         "navigation": "CHANGE_TO",
+         "transition": {
+          "type": "SMART_ANIMATE",
+          "easing": {
+           "type": "SLOW"
+          },
+          "duration": 1.2501
+         },
+         "resetVideoPosition": false
+        }
+       ],
+       "trigger": {
+        "type": "ON_CLICK"
+       }
+      }
+     ],
+     "positionInItem": [
+      1412,
+      383.0
+     ],
+     "children": [
+      {
+       "id": "I2:8308;810:6532",
+       "parent": "2:8308",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "VECTOR",
+       "name": "Vector 42",
+       "x": 0,
+       "y": 67,
+       "width": 306,
+       "height": 0,
+       "boundsInSection": [
+        1492,
+        4202.3515,
+        306,
+        0
+       ],
+       "renderBoundsInSection": [
+        1492,
+        4202.1016,
+        306,
+        0.5
+       ],
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": "#656060"
+        }
+       ],
+       "strokeWeight": 0.5,
+       "strokeAlign": "CENTER",
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        449.9999
+       ]
+      },
+      {
+       "id": "I2:8308;810:6528",
+       "parent": "2:8308",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 197",
+       "x": 0,
+       "y": 0,
+       "width": 306,
+       "height": 50,
+       "boundsInSection": [
+        1492,
+        4135.3516,
+        306,
+        50
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MAX",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 10,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        383.0
+       ],
+       "children": [
+        {
+         "id": "I2:8308;810:6529",
+         "parent": "I2:8308;810:6528",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 196",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 50,
+         "boundsInSection": [
+          1492,
+          4135.3516,
+          306,
+          50
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "HORIZONTAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "AUTO",
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "counterAxisAlignItems": "CENTER",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 84,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutAlign": "STRETCH",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          1412,
+          383.0
+         ],
+         "children": [
+          {
+           "id": "I2:8308;810:6531",
+           "parent": "I2:8308;810:6529",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "VECTOR",
+           "name": "Vector",
+           "x": 288,
+           "y": 16,
+           "width": 18,
+           "height": 18,
+           "boundsInSection": [
+            1780,
+            4151.3516,
+            18,
+            18
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            1700,
+            399.0
+           ]
+          },
+          {
+           "id": "I2:8308;810:6530",
+           "parent": "I2:8308;810:6529",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "Do I need investing experience to use STAK?",
+           "x": 0,
+           "y": 0,
+           "width": 268,
+           "height": 50,
+           "boundsInSection": [
+            1492,
+            4135.3516,
+            268,
+            50
+           ],
+           "renderBoundsInSection": [
+            1492.144,
+            4141.208,
+            252.1215,
+            37.4473
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "Do I need investing experience to use STAK?",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "SemiBold",
+            "size": 16,
+            "weight": 600,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            1412,
+            383.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8307",
+     "parent": "2:8303",
+     "stackIndex": 3,
+     "depth": 3,
+     "type": "INSTANCE",
+     "name": "FAQ 8",
+     "x": 0,
+     "y": 321.0001,
+     "width": 306,
+     "height": 42,
+     "boundsInSection": [
+      1492,
+      4073.3516,
+      306,
+      42
+     ],
+     "renderBoundsInSection": [
+      1492,
+      4073.3516,
+      306,
+      42.25
+     ],
+     "clipsContent": false,
+     "autoLayout": {
+      "mode": "VERTICAL",
+      "layoutWrap": "NO_WRAP",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "primaryAxisAlignItems": "MIN",
+      "counterAxisAlignItems": "MIN",
+      "counterAxisAlignContent": "AUTO",
+      "itemSpacing": 17,
+      "padding[top,right,bottom,left]": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "main": "Property 1=Frame 206",
+      "mainId": "2:382",
+      "set": "FAQ 8",
+      "remote": true,
+      "props": {
+       "Property 1": "Frame 206"
+      }
+     },
+     "prototypeReactions": [
+      {
+       "action": {
+        "type": "NODE",
+        "destinationId": "2:374",
+        "navigation": "CHANGE_TO",
+        "transition": {
+         "type": "SMART_ANIMATE",
+         "easing": {
+          "type": "SLOW"
+         },
+         "duration": 1.2501
+        },
+        "resetVideoPosition": false
+       },
+       "actions": [
+        {
+         "type": "NODE",
+         "destinationId": "2:374",
+         "navigation": "CHANGE_TO",
+         "transition": {
+          "type": "SMART_ANIMATE",
+          "easing": {
+           "type": "SLOW"
+          },
+          "duration": 1.2501
+         },
+         "resetVideoPosition": false
+        }
+       ],
+       "trigger": {
+        "type": "ON_CLICK"
+       }
+      },
+      {
+       "action": {
+        "type": "NODE",
+        "destinationId": "2:8274",
+        "navigation": "CHANGE_TO",
+        "transition": {
+         "type": "SMART_ANIMATE",
+         "easing": {
+          "type": "SLOW"
+         },
+         "duration": 1.2501
+        },
+        "resetVideoPosition": false
+       },
+       "actions": [
+        {
+         "type": "NODE",
+         "destinationId": "2:8274",
+         "navigation": "CHANGE_TO",
+         "transition": {
+          "type": "SMART_ANIMATE",
+          "easing": {
+           "type": "SLOW"
+          },
+          "duration": 1.2501
+         },
+         "resetVideoPosition": false
+        }
+       ],
+       "trigger": {
+        "type": "ON_CLICK"
+       }
+      }
+     ],
+     "positionInItem": [
+      1412,
+      321.0
+     ],
+     "children": [
+      {
+       "id": "I2:8307;810:6514",
+       "parent": "2:8307",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "VECTOR",
+       "name": "Vector 42",
+       "x": 0,
+       "y": 42,
+       "width": 306,
+       "height": 0,
+       "boundsInSection": [
+        1492,
+        4115.3515,
+        306,
+        0
+       ],
+       "renderBoundsInSection": [
+        1492,
+        4115.1016,
+        306,
+        0.5
+       ],
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": "#656060"
+        }
+       ],
+       "strokeWeight": 0.5,
+       "strokeAlign": "CENTER",
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        362.9999
+       ]
+      },
+      {
+       "id": "I2:8307;810:6510",
+       "parent": "2:8307",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 197",
+       "x": 0,
+       "y": 0,
+       "width": 306,
+       "height": 25,
+       "boundsInSection": [
+        1492,
+        4073.3516,
+        306,
+        25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MAX",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 10,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        321.0
+       ],
+       "children": [
+        {
+         "id": "I2:8307;810:6511",
+         "parent": "I2:8307;810:6510",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 196",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 25,
+         "boundsInSection": [
+          1492,
+          4073.3516,
+          306,
+          25
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "HORIZONTAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "AUTO",
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "counterAxisAlignItems": "CENTER",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 84,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutAlign": "STRETCH",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          1412,
+          321.0
+         ],
+         "children": [
+          {
+           "id": "I2:8307;810:6513",
+           "parent": "I2:8307;810:6511",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "VECTOR",
+           "name": "Vector",
+           "x": 288,
+           "y": 3.5,
+           "width": 18,
+           "height": 18,
+           "boundsInSection": [
+            1780,
+            4076.8516,
+            18,
+            18
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            1700,
+            324.5
+           ]
+          },
+          {
+           "id": "I2:8307;810:6512",
+           "parent": "I2:8307;810:6511",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "What is \"STAKing\" a stock?",
+           "x": 0,
+           "y": 0,
+           "width": 268,
+           "height": 25,
+           "boundsInSection": [
+            1492,
+            4073.3516,
+            268,
+            25
+           ],
+           "renderBoundsInSection": [
+            1492.384,
+            4079.208,
+            219.0614,
+            15.5674
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "What is \"STAKing\" a stock?",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "SemiBold",
+            "size": 16,
+            "weight": 600,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            1412,
+            321.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8306",
+     "parent": "2:8303",
+     "stackIndex": 2,
+     "depth": 3,
+     "type": "INSTANCE",
+     "name": "FAQ 7",
+     "x": 0,
+     "y": 259.0001,
+     "width": 306,
+     "height": 42,
+     "boundsInSection": [
+      1492,
+      4011.3516,
+      306,
+      42
+     ],
+     "renderBoundsInSection": [
+      1492,
+      4011.3516,
+      306,
+      42.25
+     ],
+     "clipsContent": false,
+     "autoLayout": {
+      "mode": "VERTICAL",
+      "layoutWrap": "NO_WRAP",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "primaryAxisAlignItems": "MIN",
+      "counterAxisAlignItems": "MIN",
+      "counterAxisAlignContent": "AUTO",
+      "itemSpacing": 17,
+      "padding[top,right,bottom,left]": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "main": "Property 1=Frame 206",
+      "mainId": "2:367",
+      "set": "FAQ 7",
+      "remote": true,
+      "props": {
+       "Property 1": "Frame 206"
+      }
+     },
+     "prototypeReactions": [
+      {
+       "action": {
+        "type": "NODE",
+        "destinationId": "2:359",
+        "navigation": "CHANGE_TO",
+        "transition": {
+         "type": "SMART_ANIMATE",
+         "easing": {
+          "type": "SLOW"
+         },
+         "duration": 1.2501
+        },
+        "resetVideoPosition": false
+       },
+       "actions": [
+        {
+         "type": "NODE",
+         "destinationId": "2:359",
+         "navigation": "CHANGE_TO",
+         "transition": {
+          "type": "SMART_ANIMATE",
+          "easing": {
+           "type": "SLOW"
+          },
+          "duration": 1.2501
+         },
+         "resetVideoPosition": false
+        }
+       ],
+       "trigger": {
+        "type": "ON_CLICK"
+       }
+      },
+      {
+       "action": {
+        "type": "NODE",
+        "destinationId": "2:8259",
+        "navigation": "CHANGE_TO",
+        "transition": {
+         "type": "SMART_ANIMATE",
+         "easing": {
+          "type": "SLOW"
+         },
+         "duration": 1.2501
+        },
+        "resetVideoPosition": false
+       },
+       "actions": [
+        {
+         "type": "NODE",
+         "destinationId": "2:8259",
+         "navigation": "CHANGE_TO",
+         "transition": {
+          "type": "SMART_ANIMATE",
+          "easing": {
+           "type": "SLOW"
+          },
+          "duration": 1.2501
+         },
+         "resetVideoPosition": false
+        }
+       ],
+       "trigger": {
+        "type": "ON_CLICK"
+       }
+      }
+     ],
+     "positionInItem": [
+      1412,
+      259.0
+     ],
+     "children": [
+      {
+       "id": "I2:8306;810:6496",
+       "parent": "2:8306",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "VECTOR",
+       "name": "Vector 42",
+       "x": 0,
+       "y": 42,
+       "width": 306,
+       "height": 0,
+       "boundsInSection": [
+        1492,
+        4053.3515,
+        306,
+        0
+       ],
+       "renderBoundsInSection": [
+        1492,
+        4053.1016,
+        306,
+        0.5
+       ],
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": "#656060"
+        }
+       ],
+       "strokeWeight": 0.5,
+       "strokeAlign": "CENTER",
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        300.9999
+       ]
+      },
+      {
+       "id": "I2:8306;810:6492",
+       "parent": "2:8306",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 197",
+       "x": 0,
+       "y": 0,
+       "width": 306,
+       "height": 25,
+       "boundsInSection": [
+        1492,
+        4011.3516,
+        306,
+        25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MAX",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 10,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        259.0
+       ],
+       "children": [
+        {
+         "id": "I2:8306;810:6493",
+         "parent": "I2:8306;810:6492",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 196",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 25,
+         "boundsInSection": [
+          1492,
+          4011.3516,
+          306,
+          25
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "HORIZONTAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "AUTO",
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "counterAxisAlignItems": "CENTER",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 84,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutAlign": "STRETCH",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          1412,
+          259.0
+         ],
+         "children": [
+          {
+           "id": "I2:8306;810:6495",
+           "parent": "I2:8306;810:6493",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "VECTOR",
+           "name": "Vector",
+           "x": 288,
+           "y": 3.5,
+           "width": 18,
+           "height": 18,
+           "boundsInSection": [
+            1780,
+            4014.8516,
+            18,
+            18
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            1700,
+            262.5
+           ]
+          },
+          {
+           "id": "I2:8306;810:6494",
+           "parent": "I2:8306;810:6493",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "Is STAK available to students?",
+           "x": 0,
+           "y": 0,
+           "width": 268,
+           "height": 25,
+           "boundsInSection": [
+            1492,
+            4011.3516,
+            268,
+            25
+           ],
+           "renderBoundsInSection": [
+            1493.472,
+            4017.208,
+            241.6296,
+            12.4473
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "Is STAK available to students?",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "SemiBold",
+            "size": 16,
+            "weight": 600,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            1412,
+            259.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8305",
+     "parent": "2:8303",
+     "stackIndex": 1,
+     "depth": 3,
+     "type": "INSTANCE",
+     "name": "FAQ 6",
+     "x": 0,
+     "y": 172,
+     "width": 306,
+     "height": 67,
+     "boundsInSection": [
+      1492,
+      3924.3516,
+      306,
+      67
+     ],
+     "renderBoundsInSection": [
+      1492,
+      3924.3516,
+      306,
+      67.25
+     ],
+     "clipsContent": false,
+     "autoLayout": {
+      "mode": "VERTICAL",
+      "layoutWrap": "NO_WRAP",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "primaryAxisAlignItems": "MIN",
+      "counterAxisAlignItems": "MIN",
+      "counterAxisAlignContent": "AUTO",
+      "itemSpacing": 17,
+      "padding[top,right,bottom,left]": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "main": "Property 1=Frame 206",
+      "mainId": "2:352",
+      "set": "FAQ 6",
+      "remote": true,
+      "props": {
+       "Property 1": "Frame 206"
+      }
+     },
+     "prototypeReactions": [
+      {
+       "action": {
+        "type": "NODE",
+        "destinationId": "2:344",
+        "navigation": "CHANGE_TO",
+        "transition": {
+         "type": "SMART_ANIMATE",
+         "easing": {
+          "type": "SLOW"
+         },
+         "duration": 1.2501
+        },
+        "resetVideoPosition": false
+       },
+       "actions": [
+        {
+         "type": "NODE",
+         "destinationId": "2:344",
+         "navigation": "CHANGE_TO",
+         "transition": {
+          "type": "SMART_ANIMATE",
+          "easing": {
+           "type": "SLOW"
+          },
+          "duration": 1.2501
+         },
+         "resetVideoPosition": false
+        }
+       ],
+       "trigger": {
+        "type": "ON_CLICK"
+       }
+      },
+      {
+       "action": {
+        "type": "NODE",
+        "destinationId": "2:8244",
+        "navigation": "CHANGE_TO",
+        "transition": {
+         "type": "SMART_ANIMATE",
+         "easing": {
+          "type": "SLOW"
+         },
+         "duration": 1.2501
+        },
+        "resetVideoPosition": false
+       },
+       "actions": [
+        {
+         "type": "NODE",
+         "destinationId": "2:8244",
+         "navigation": "CHANGE_TO",
+         "transition": {
+          "type": "SMART_ANIMATE",
+          "easing": {
+           "type": "SLOW"
+          },
+          "duration": 1.2501
+         },
+         "resetVideoPosition": false
+        }
+       ],
+       "trigger": {
+        "type": "ON_CLICK"
+       }
+      }
+     ],
+     "positionInItem": [
+      1412,
+      172.0
+     ],
+     "children": [
+      {
+       "id": "I2:8305;810:6478",
+       "parent": "2:8305",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "VECTOR",
+       "name": "Vector 42",
+       "x": 0,
+       "y": 67,
+       "width": 306,
+       "height": 0,
+       "boundsInSection": [
+        1492,
+        3991.3515,
+        306,
+        0
+       ],
+       "renderBoundsInSection": [
+        1492,
+        3991.1016,
+        306,
+        0.5
+       ],
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": "#656060"
+        }
+       ],
+       "strokeWeight": 0.5,
+       "strokeAlign": "CENTER",
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        238.9999
+       ]
+      },
+      {
+       "id": "I2:8305;810:6474",
+       "parent": "2:8305",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 197",
+       "x": 0,
+       "y": 0,
+       "width": 306,
+       "height": 50,
+       "boundsInSection": [
+        1492,
+        3924.3516,
+        306,
+        50
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MAX",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 10,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        172.0
+       ],
+       "children": [
+        {
+         "id": "I2:8305;810:6475",
+         "parent": "I2:8305;810:6474",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 196",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 50,
+         "boundsInSection": [
+          1492,
+          3924.3516,
+          306,
+          50
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "HORIZONTAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "AUTO",
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "counterAxisAlignItems": "CENTER",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 84,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutAlign": "STRETCH",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          1412,
+          172.0
+         ],
+         "children": [
+          {
+           "id": "I2:8305;810:6477",
+           "parent": "I2:8305;810:6475",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "VECTOR",
+           "name": "Vector",
+           "x": 288,
+           "y": 16,
+           "width": 18,
+           "height": 18,
+           "boundsInSection": [
+            1780,
+            3940.3516,
+            18,
+            18
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            1700,
+            188.0
+           ]
+          },
+          {
+           "id": "I2:8305;810:6476",
+           "parent": "I2:8305;810:6475",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "How does STAK know what stocks to show me?",
+           "x": 0,
+           "y": 0,
+           "width": 268,
+           "height": 50,
+           "boundsInSection": [
+            1492,
+            3924.3516,
+            268,
+            50
+           ],
+           "renderBoundsInSection": [
+            1492.544,
+            3930.3359,
+            220.8378,
+            37.3193
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "How does STAK know what stocks to show me? ",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "SemiBold",
+            "size": 16,
+            "weight": 600,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            1412,
+            172.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8304",
+     "parent": "2:8303",
+     "stackIndex": 0,
+     "depth": 3,
+     "type": "INSTANCE",
+     "name": "FAQ 2",
+     "x": 0,
+     "y": 0,
+     "width": 306,
+     "height": 152,
+     "boundsInSection": [
+      1492,
+      3752.3516,
+      306,
+      152
+     ],
+     "renderBoundsInSection": [
+      1491.964,
+      3752.3516,
+      306.036,
+      152.25
+     ],
+     "clipsContent": false,
+     "autoLayout": {
+      "mode": "VERTICAL",
+      "layoutWrap": "NO_WRAP",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "FIXED",
+      "primaryAxisAlignItems": "MIN",
+      "counterAxisAlignItems": "MIN",
+      "counterAxisAlignContent": "AUTO",
+      "itemSpacing": 17,
+      "padding[top,right,bottom,left]": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "HUG"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "main": "Property 1=Frame 198",
+      "mainId": "2:329",
+      "set": "FAQ 1",
+      "remote": true,
+      "props": {
+       "Property 1": "Frame 198"
+      }
+     },
+     "positionInItem": [
+      1412,
+      0.0
+     ],
+     "children": [
+      {
+       "id": "I2:8304;809:6320",
+       "parent": "2:8304",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "VECTOR",
+       "name": "Vector 42",
+       "x": 0,
+       "y": 152,
+       "width": 306,
+       "height": 0,
+       "boundsInSection": [
+        1492,
+        3904.3515,
+        306,
+        0
+       ],
+       "renderBoundsInSection": [
+        1492,
+        3904.1016,
+        306,
+        0.5
+       ],
+       "strokes": [
+        {
+         "type": "SOLID",
+         "color": "#656060"
+        }
+       ],
+       "strokeWeight": 0.5,
+       "strokeAlign": "CENTER",
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        1412,
+        151.9999
+       ]
+      },
+      {
+       "id": "I2:8304;809:6314",
+       "parent": "2:8304",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 197",
+       "x": 0,
+       "y": 0,
+       "width": 306,
+       "height": 135,
+       "boundsInSection": [
+        1492,
+        3752.3516,
+        306,
+        135
+       ],
+       "renderBoundsInSection": [
+        1491.964,
+        3752.3516,
+        306.036,
+        135
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 10,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "MIN/MIN",
+       "prototypeReactions": [
+        {
+         "action": {
+          "type": "NODE",
+          "destinationId": "2:337",
+          "navigation": "CHANGE_TO",
+          "transition": {
+           "type": "SMART_ANIMATE",
+           "easing": {
+            "type": "EASE_IN"
+           },
+           "duration": 0.3
+          },
+          "resetVideoPosition": false
+         },
+         "actions": [
+          {
+           "type": "NODE",
+           "destinationId": "2:337",
+           "navigation": "CHANGE_TO",
+           "transition": {
+            "type": "SMART_ANIMATE",
+            "easing": {
+             "type": "EASE_IN"
+            },
+            "duration": 0.3
+           },
+           "resetVideoPosition": false
+          }
+         ],
+         "trigger": {
+          "type": "ON_CLICK"
+         }
+        }
+       ],
+       "positionInItem": [
+        1412,
+        0.0
+       ],
+       "children": [
+        {
+         "id": "I2:8304;809:6319",
+         "parent": "I2:8304;809:6314",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "TEXT",
+         "name": "STAK is an investing app built for beginners. It lets you discover, learn about, and practice investing in stocks through a swipe-based interface — no jargon, no pressure, no finance degree needed.",
+         "x": 0,
+         "y": 35,
+         "width": 306,
+         "height": 100,
+         "boundsInSection": [
+          1492,
+          3787.3516,
+          306,
+          100
+         ],
+         "renderBoundsInSection": [
+          1491.964,
+          3795.3633,
+          302.8729,
+          86.4727
+         ],
+         "fills": [
+          {
+           "type": "SOLID",
+           "opacity": 0.7,
+           "color": "#ffffff"
+          }
+         ],
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "text": {
+          "chars": "STAK is an investing app built for beginners. It lets you discover, learn about, and practice investing in stocks through a swipe-based interface — no jargon, no pressure, no finance degree needed.",
+          "alignH": "LEFT",
+          "alignV": "TOP",
+          "autoResize": "HEIGHT",
+          "font": "Sora",
+          "style": "Light",
+          "size": 12,
+          "weight": 300,
+          "lh": 25,
+          "ls": "0%",
+          "fill": [
+           {
+            "type": "SOLID",
+            "opacity": 0.7,
+            "color": "#ffffff"
+           }
+          ]
+         },
+         "positionInItem": [
+          1412,
+          35.0
+         ]
+        },
+        {
+         "id": "I2:8304;809:6315",
+         "parent": "I2:8304;809:6314",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 196",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 25,
+         "boundsInSection": [
+          1492,
+          3752.3516,
+          306,
+          25
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "HORIZONTAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "AUTO",
+          "primaryAxisAlignItems": "SPACE_BETWEEN",
+          "counterAxisAlignItems": "CENTER",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 84,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          1412,
+          0.0
+         ],
+         "children": [
+          {
+           "id": "I2:8304;809:6317",
+           "parent": "I2:8304;809:6315",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 203",
+           "x": 288,
+           "y": 11.75,
+           "width": 18,
+           "height": 1.5,
+           "boundsInSection": [
+            1780,
+            3764.1016,
+            18,
+            1.5
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "VERTICAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisSizingMode": "FIXED",
+            "primaryAxisAlignItems": "CENTER",
+            "counterAxisAlignItems": "MAX",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 10,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            1700,
+            11.75
+           ],
+           "children": [
+            {
+             "id": "I2:8304;809:6318",
+             "parent": "I2:8304;809:6317",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "VECTOR",
+             "name": "Vector",
+             "x": 0,
+             "y": 0,
+             "width": 18,
+             "height": 1.5,
+             "boundsInSection": [
+              1780,
+              3764.1016,
+              18,
+              1.5
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              1700,
+              11.75
+             ]
+            }
+           ]
+          },
+          {
+           "id": "I2:8304;809:6316",
+           "parent": "I2:8304;809:6315",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "What is STAK",
+           "x": 0,
+           "y": 0,
+           "width": 108,
+           "height": 25,
+           "boundsInSection": [
+            1492,
+            3752.3516,
+            108,
+            25
+           ],
+           "renderBoundsInSection": [
+            1492.384,
+            3758.208,
+            107.5639,
+            12.4473
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "What is STAK",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "WIDTH_AND_HEIGHT",
+            "font": "Sora",
+            "style": "SemiBold",
+            "size": 16,
+            "weight": 600,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            1412,
+            0.0
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2:8227",
+   "parent": "2:8226",
+   "stackIndex": 0,
+   "depth": 2,
+   "type": "FRAME",
+   "name": "Frame 225",
+   "x": 0,
+   "y": 0,
+   "width": 1309,
+   "height": 1076,
+   "boundsInSection": [
+    80,
+    3752.3516,
+    1309,
+    1076
+   ],
+   "clipsContent": false,
+   "autoLayout": {
+    "mode": "VERTICAL",
+    "layoutWrap": "NO_WRAP",
+    "primaryAxisSizingMode": "AUTO",
+    "counterAxisSizingMode": "FIXED",
+    "primaryAxisAlignItems": "MIN",
+    "counterAxisAlignItems": "MIN",
+    "counterAxisAlignContent": "AUTO",
+    "itemSpacing": 29,
+    "padding[top,right,bottom,left]": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "layoutChild": {
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG"
+   },
+   "constraints": "MIN/MIN",
+   "positionInItem": [
+    0,
+    0.0
+   ],
+   "children": [
+    {
+     "id": "2:8288",
+     "parent": "2:8227",
+     "stackIndex": 4,
+     "depth": 3,
+     "type": "COMPONENT_SET",
+     "name": "FAQ 9",
+     "x": 0,
+     "y": 884,
+     "width": 1309,
+     "height": 192,
+     "boundsInSection": [
+      80,
+      4636.3516,
+      1309,
+      192
+     ],
+     "clipsContent": true,
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": "#8a38f5"
+      }
+     ],
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "dashPattern": [
+      10,
+      5
+     ],
+     "cornerRadius": 5,
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "FIXED"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "key": "1d0ca0ef07f2bbfe54535351524e79b73e588437",
+      "defs": {
+       "Property 1": {
+        "type": "VARIANT",
+        "default": "Frame 206",
+        "options": [
+         "Frame 198",
+         "Frame 206"
+        ]
+       }
+      }
+     },
+     "positionInItem": [
+      0,
+      884.0
+     ],
+     "children": [
+      {
+       "id": "2:8297",
+       "parent": "2:8288",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 206",
+       "x": 20,
+       "y": 20,
+       "width": 306,
+       "height": 67,
+       "boundsInSection": [
+        100,
+        4656.3516,
+        306,
+        67
+       ],
+       "renderBoundsInSection": [
+        100,
+        4656.3516,
+        306,
+        67.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "STRETCH/MIN",
+       "component": {
+        "key": "ccb799df7db9a0213af6a8722a4770e353200f25",
+        "variant": {
+         "Property 1": "Frame 206"
+        }
+       },
+       "prototypeReactions": [
+        {
+         "action": {
+          "type": "NODE",
+          "destinationId": "2:8289",
+          "navigation": "CHANGE_TO",
+          "transition": {
+           "type": "SMART_ANIMATE",
+           "easing": {
+            "type": "SLOW"
+           },
+           "duration": 1.2501
+          },
+          "resetVideoPosition": false
+         },
+         "actions": [
+          {
+           "type": "NODE",
+           "destinationId": "2:8289",
+           "navigation": "CHANGE_TO",
+           "transition": {
+            "type": "SMART_ANIMATE",
+            "easing": {
+             "type": "SLOW"
+            },
+            "duration": 1.2501
+           },
+           "resetVideoPosition": false
+          }
+         ],
+         "trigger": {
+          "type": "ON_CLICK"
+         }
+        }
+       ],
+       "positionInItem": [
+        20,
+        904.0
+       ],
+       "children": [
+        {
+         "id": "2:8302",
+         "parent": "2:8297",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 67,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          100,
+          4723.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          100,
+          4723.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          970.9999
+         ]
+        },
+        {
+         "id": "2:8298",
+         "parent": "2:8297",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 50,
+         "boundsInSection": [
+          100,
+          4656.3516,
+          306,
+          50
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MAX",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          904.0
+         ],
+         "children": [
+          {
+           "id": "2:8299",
+           "parent": "2:8298",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 50,
+           "boundsInSection": [
+            100,
+            4656.3516,
+            306,
+            50
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutAlign": "STRETCH",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            20,
+            904.0
+           ],
+           "children": [
+            {
+             "id": "2:8301",
+             "parent": "2:8299",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "VECTOR",
+             "name": "Vector",
+             "x": 288,
+             "y": 16,
+             "width": 18,
+             "height": 18,
+             "boundsInSection": [
+              388,
+              4672.3516,
+              18,
+              18
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              308,
+              920.0
+             ]
+            },
+            {
+             "id": "2:8300",
+             "parent": "2:8299",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "Do I need investing experience to use STAK?",
+             "x": 0,
+             "y": 0,
+             "width": 268,
+             "height": 50,
+             "boundsInSection": [
+              100,
+              4656.3516,
+              268,
+              50
+             ],
+             "renderBoundsInSection": [
+              100.144,
+              4662.2075,
+              252.1215,
+              37.4482
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "Do I need investing experience to use STAK?",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              20,
+              904.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2:8289",
+       "parent": "2:8288",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 198",
+       "x": 983,
+       "y": 20,
+       "width": 306,
+       "height": 152,
+       "boundsInSection": [
+        1063,
+        4656.3516,
+        306,
+        152
+       ],
+       "renderBoundsInSection": [
+        1063,
+        4656.3516,
+        306,
+        152.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "CENTER/MIN",
+       "component": {
+        "key": "3e661d42650ef1f919106ff30bf12f099e8f65d7",
+        "variant": {
+         "Property 1": "Frame 198"
+        }
+       },
+       "positionInItem": [
+        983,
+        904.0
+       ],
+       "children": [
+        {
+         "id": "2:8296",
+         "parent": "2:8289",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 152,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          1063,
+          4808.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          1063,
+          4808.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          983,
+          1055.9999
+         ]
+        },
+        {
+         "id": "2:8290",
+         "parent": "2:8289",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 135,
+         "boundsInSection": [
+          1063,
+          4656.3516,
+          306,
+          135
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MIN",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutAlign": "STRETCH",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "prototypeReactions": [
+          {
+           "action": {
+            "type": "NODE",
+            "destinationId": "2:8297",
+            "navigation": "CHANGE_TO",
+            "transition": {
+             "type": "SMART_ANIMATE",
+             "easing": {
+              "type": "EASE_IN"
+             },
+             "duration": 0.3
+            },
+            "resetVideoPosition": false
+           },
+           "actions": [
+            {
+             "type": "NODE",
+             "destinationId": "2:8297",
+             "navigation": "CHANGE_TO",
+             "transition": {
+              "type": "SMART_ANIMATE",
+              "easing": {
+               "type": "EASE_IN"
+              },
+              "duration": 0.3
+             },
+             "resetVideoPosition": false
+            }
+           ],
+           "trigger": {
+            "type": "ON_CLICK"
+           }
+          }
+         ],
+         "positionInItem": [
+          983,
+          904.0
+         ],
+         "children": [
+          {
+           "id": "2:8295",
+           "parent": "2:8290",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "None at all. STAK is built specifically for people who are new to investing. Everything is explained in plain English.",
+           "x": 0,
+           "y": 60,
+           "width": 306,
+           "height": 75,
+           "boundsInSection": [
+            1063,
+            4716.3516,
+            306,
+            75
+           ],
+           "renderBoundsInSection": [
+            1063.372,
+            4724.3638,
+            292.3517,
+            61.4717
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "opacity": 0.7,
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "None at all. STAK is built specifically for people who are new to investing. Everything is explained in plain English.",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "Light",
+            "size": 12,
+            "weight": 300,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "opacity": 0.7,
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            983,
+            964.0
+           ]
+          },
+          {
+           "id": "2:8291",
+           "parent": "2:8290",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 50,
+           "boundsInSection": [
+            1063,
+            4656.3516,
+            306,
+            50
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            983,
+            904.0
+           ],
+           "children": [
+            {
+             "id": "2:8293",
+             "parent": "2:8291",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "FRAME",
+             "name": "Frame 203",
+             "x": 288,
+             "y": 24.25,
+             "width": 18,
+             "height": 1.5,
+             "boundsInSection": [
+              1351,
+              4680.6016,
+              18,
+              1.5
+             ],
+             "clipsContent": false,
+             "autoLayout": {
+              "mode": "VERTICAL",
+              "layoutWrap": "NO_WRAP",
+              "primaryAxisSizingMode": "AUTO",
+              "counterAxisSizingMode": "FIXED",
+              "primaryAxisAlignItems": "CENTER",
+              "counterAxisAlignItems": "MAX",
+              "counterAxisAlignContent": "AUTO",
+              "itemSpacing": 10,
+              "padding[top,right,bottom,left]": [
+               0,
+               0,
+               0,
+               0
+              ]
+             },
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              1271,
+              928.25
+             ],
+             "children": [
+              {
+               "id": "2:8294",
+               "parent": "2:8293",
+               "stackIndex": 0,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 0,
+               "y": 0,
+               "width": 18,
+               "height": 1.5,
+               "boundsInSection": [
+                1351,
+                4680.6016,
+                18,
+                1.5
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "MIN/MIN",
+               "positionInItem": [
+                1271,
+                928.25
+               ]
+              }
+             ]
+            },
+            {
+             "id": "2:8292",
+             "parent": "2:8291",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "Do I need investing experience to use STAK?",
+             "x": 0,
+             "y": 0,
+             "width": 257,
+             "height": 50,
+             "boundsInSection": [
+              1063,
+              4656.3516,
+              257,
+              50
+             ],
+             "renderBoundsInSection": [
+              1063.144,
+              4662.2075,
+              252.1215,
+              37.4482
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "Do I need investing experience \nto use STAK?",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              983,
+              904.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8273",
+     "parent": "2:8227",
+     "stackIndex": 3,
+     "depth": 3,
+     "type": "COMPONENT_SET",
+     "name": "FAQ 8",
+     "x": 0,
+     "y": 663,
+     "width": 1309,
+     "height": 192,
+     "boundsInSection": [
+      80,
+      4415.3516,
+      1309,
+      192
+     ],
+     "clipsContent": true,
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": "#8a38f5"
+      }
+     ],
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "dashPattern": [
+      10,
+      5
+     ],
+     "cornerRadius": 5,
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "FIXED"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "key": "37fb90ede999fc3a962fdc6115ce47be60121f4b",
+      "defs": {
+       "Property 1": {
+        "type": "VARIANT",
+        "default": "Frame 206",
+        "options": [
+         "Frame 198",
+         "Frame 206"
+        ]
+       }
+      }
+     },
+     "positionInItem": [
+      0,
+      663.0
+     ],
+     "children": [
+      {
+       "id": "2:8282",
+       "parent": "2:8273",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 206",
+       "x": 20,
+       "y": 20,
+       "width": 306,
+       "height": 42,
+       "boundsInSection": [
+        100,
+        4435.3516,
+        306,
+        42
+       ],
+       "renderBoundsInSection": [
+        100,
+        4435.3516,
+        306,
+        42.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "STRETCH/MIN",
+       "component": {
+        "key": "59f5e499b0347952aac7a3bdaae3fd077157ac11",
+        "variant": {
+         "Property 1": "Frame 206"
+        }
+       },
+       "prototypeReactions": [
+        {
+         "action": {
+          "type": "NODE",
+          "destinationId": "2:8274",
+          "navigation": "CHANGE_TO",
+          "transition": {
+           "type": "SMART_ANIMATE",
+           "easing": {
+            "type": "SLOW"
+           },
+           "duration": 1.2501
+          },
+          "resetVideoPosition": false
+         },
+         "actions": [
+          {
+           "type": "NODE",
+           "destinationId": "2:8274",
+           "navigation": "CHANGE_TO",
+           "transition": {
+            "type": "SMART_ANIMATE",
+            "easing": {
+             "type": "SLOW"
+            },
+            "duration": 1.2501
+           },
+           "resetVideoPosition": false
+          }
+         ],
+         "trigger": {
+          "type": "ON_CLICK"
+         }
+        }
+       ],
+       "positionInItem": [
+        20,
+        683.0
+       ],
+       "children": [
+        {
+         "id": "2:8287",
+         "parent": "2:8282",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 42,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          100,
+          4477.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          100,
+          4477.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          724.9999
+         ]
+        },
+        {
+         "id": "2:8283",
+         "parent": "2:8282",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 25,
+         "boundsInSection": [
+          100,
+          4435.3516,
+          306,
+          25
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MAX",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          683.0
+         ],
+         "children": [
+          {
+           "id": "2:8284",
+           "parent": "2:8283",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 25,
+           "boundsInSection": [
+            100,
+            4435.3516,
+            306,
+            25
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutAlign": "STRETCH",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            20,
+            683.0
+           ],
+           "children": [
+            {
+             "id": "2:8286",
+             "parent": "2:8284",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "VECTOR",
+             "name": "Vector",
+             "x": 288,
+             "y": 3.5,
+             "width": 18,
+             "height": 18,
+             "boundsInSection": [
+              388,
+              4438.8516,
+              18,
+              18
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              308,
+              686.5
+             ]
+            },
+            {
+             "id": "2:8285",
+             "parent": "2:8284",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "What is \"STAKing\" a stock?",
+             "x": 0,
+             "y": 0,
+             "width": 268,
+             "height": 25,
+             "boundsInSection": [
+              100,
+              4435.3516,
+              268,
+              25
+             ],
+             "renderBoundsInSection": [
+              100.384,
+              4441.208,
+              219.0614,
+              15.5674
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "What is \"STAKing\" a stock?",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              20,
+              683.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2:8274",
+       "parent": "2:8273",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 198",
+       "x": 983,
+       "y": 20,
+       "width": 306,
+       "height": 127,
+       "boundsInSection": [
+        1063,
+        4435.3516,
+        306,
+        127
+       ],
+       "renderBoundsInSection": [
+        1063,
+        4435.3516,
+        306,
+        127.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "CENTER/MIN",
+       "component": {
+        "key": "b06bdc7ffec79eed6744586bf5c50bf99d5fd198",
+        "variant": {
+         "Property 1": "Frame 198"
+        }
+       },
+       "positionInItem": [
+        983,
+        683.0
+       ],
+       "children": [
+        {
+         "id": "2:8281",
+         "parent": "2:8274",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 127,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          1063,
+          4562.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          1063,
+          4562.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          983,
+          809.9999
+         ]
+        },
+        {
+         "id": "2:8275",
+         "parent": "2:8274",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 110,
+         "boundsInSection": [
+          1063,
+          4435.3516,
+          306,
+          110
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MIN",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutAlign": "STRETCH",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "prototypeReactions": [
+          {
+           "action": {
+            "type": "NODE",
+            "destinationId": "2:8282",
+            "navigation": "CHANGE_TO",
+            "transition": {
+             "type": "SMART_ANIMATE",
+             "easing": {
+              "type": "EASE_IN"
+             },
+             "duration": 0.3
+            },
+            "resetVideoPosition": false
+           },
+           "actions": [
+            {
+             "type": "NODE",
+             "destinationId": "2:8282",
+             "navigation": "CHANGE_TO",
+             "transition": {
+              "type": "SMART_ANIMATE",
+              "easing": {
+               "type": "EASE_IN"
+              },
+              "duration": 0.3
+             },
+             "resetVideoPosition": false
+            }
+           ],
+           "trigger": {
+            "type": "ON_CLICK"
+           }
+          }
+         ],
+         "positionInItem": [
+          983,
+          683.0
+         ],
+         "children": [
+          {
+           "id": "2:8280",
+           "parent": "2:8275",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "When you swipe right on a stock, you STAK it — saving it to your personal list to track, practice with, or eventually invest in.",
+           "x": 0,
+           "y": 35,
+           "width": 306,
+           "height": 75,
+           "boundsInSection": [
+            1063,
+            4470.3516,
+            306,
+            75
+           ],
+           "renderBoundsInSection": [
+            1063.372,
+            4478.3633,
+            279.9877,
+            61.4604
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "opacity": 0.7,
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "When you swipe right on a stock, you STAK it — saving it to your personal list to track, practice with, or eventually invest in.",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "Light",
+            "size": 12,
+            "weight": 300,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "opacity": 0.7,
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            983,
+            718.0
+           ]
+          },
+          {
+           "id": "2:8276",
+           "parent": "2:8275",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 25,
+           "boundsInSection": [
+            1063,
+            4435.3516,
+            306,
+            25
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            983,
+            683.0
+           ],
+           "children": [
+            {
+             "id": "2:8278",
+             "parent": "2:8276",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "FRAME",
+             "name": "Frame 203",
+             "x": 288,
+             "y": 11.75,
+             "width": 18,
+             "height": 1.5,
+             "boundsInSection": [
+              1351,
+              4447.1016,
+              18,
+              1.5
+             ],
+             "clipsContent": false,
+             "autoLayout": {
+              "mode": "VERTICAL",
+              "layoutWrap": "NO_WRAP",
+              "primaryAxisSizingMode": "AUTO",
+              "counterAxisSizingMode": "FIXED",
+              "primaryAxisAlignItems": "CENTER",
+              "counterAxisAlignItems": "MAX",
+              "counterAxisAlignContent": "AUTO",
+              "itemSpacing": 10,
+              "padding[top,right,bottom,left]": [
+               0,
+               0,
+               0,
+               0
+              ]
+             },
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              1271,
+              694.75
+             ],
+             "children": [
+              {
+               "id": "2:8279",
+               "parent": "2:8278",
+               "stackIndex": 0,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 0,
+               "y": 0,
+               "width": 18,
+               "height": 1.5,
+               "boundsInSection": [
+                1351,
+                4447.1016,
+                18,
+                1.5
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "MIN/MIN",
+               "positionInItem": [
+                1271,
+                694.75
+               ]
+              }
+             ]
+            },
+            {
+             "id": "2:8277",
+             "parent": "2:8276",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "What is \"STAKing\" a stock?",
+             "x": 0,
+             "y": 0,
+             "width": 221,
+             "height": 25,
+             "boundsInSection": [
+              1063,
+              4435.3516,
+              221,
+              25
+             ],
+             "renderBoundsInSection": [
+              1063.384,
+              4441.208,
+              219.0614,
+              15.5674
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "What is \"STAKing\" a stock?",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              983,
+              683.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8258",
+     "parent": "2:8227",
+     "stackIndex": 2,
+     "depth": 3,
+     "type": "COMPONENT_SET",
+     "name": "FAQ 7",
+     "x": 0,
+     "y": 442,
+     "width": 1309,
+     "height": 192,
+     "boundsInSection": [
+      80,
+      4194.3516,
+      1309,
+      192
+     ],
+     "clipsContent": true,
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": "#8a38f5"
+      }
+     ],
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "dashPattern": [
+      10,
+      5
+     ],
+     "cornerRadius": 5,
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "FIXED"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "key": "cc5aa43bfa5d07174a7d09a0c5cc6e3b0cc255c0",
+      "defs": {
+       "Property 1": {
+        "type": "VARIANT",
+        "default": "Frame 206",
+        "options": [
+         "Frame 198",
+         "Frame 206"
+        ]
+       }
+      }
+     },
+     "positionInItem": [
+      0,
+      442.0
+     ],
+     "children": [
+      {
+       "id": "2:8267",
+       "parent": "2:8258",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 206",
+       "x": 20,
+       "y": 20,
+       "width": 306,
+       "height": 42,
+       "boundsInSection": [
+        100,
+        4214.3516,
+        306,
+        42
+       ],
+       "renderBoundsInSection": [
+        100,
+        4214.3516,
+        306,
+        42.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "STRETCH/MIN",
+       "component": {
+        "key": "30303f9488a7871dc04e6f0c85c1cd7fcfb512f2",
+        "variant": {
+         "Property 1": "Frame 206"
+        }
+       },
+       "prototypeReactions": [
+        {
+         "action": {
+          "type": "NODE",
+          "destinationId": "2:8259",
+          "navigation": "CHANGE_TO",
+          "transition": {
+           "type": "SMART_ANIMATE",
+           "easing": {
+            "type": "SLOW"
+           },
+           "duration": 1.2501
+          },
+          "resetVideoPosition": false
+         },
+         "actions": [
+          {
+           "type": "NODE",
+           "destinationId": "2:8259",
+           "navigation": "CHANGE_TO",
+           "transition": {
+            "type": "SMART_ANIMATE",
+            "easing": {
+             "type": "SLOW"
+            },
+            "duration": 1.2501
+           },
+           "resetVideoPosition": false
+          }
+         ],
+         "trigger": {
+          "type": "ON_CLICK"
+         }
+        }
+       ],
+       "positionInItem": [
+        20,
+        462.0
+       ],
+       "children": [
+        {
+         "id": "2:8272",
+         "parent": "2:8267",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 42,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          100,
+          4256.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          100,
+          4256.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          503.9999
+         ]
+        },
+        {
+         "id": "2:8268",
+         "parent": "2:8267",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 25,
+         "boundsInSection": [
+          100,
+          4214.3516,
+          306,
+          25
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MAX",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          462.0
+         ],
+         "children": [
+          {
+           "id": "2:8269",
+           "parent": "2:8268",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 25,
+           "boundsInSection": [
+            100,
+            4214.3516,
+            306,
+            25
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutAlign": "STRETCH",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            20,
+            462.0
+           ],
+           "children": [
+            {
+             "id": "2:8271",
+             "parent": "2:8269",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "VECTOR",
+             "name": "Vector",
+             "x": 288,
+             "y": 3.5,
+             "width": 18,
+             "height": 18,
+             "boundsInSection": [
+              388,
+              4217.8516,
+              18,
+              18
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              308,
+              465.5
+             ]
+            },
+            {
+             "id": "2:8270",
+             "parent": "2:8269",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "Is STAK available to students?",
+             "x": 0,
+             "y": 0,
+             "width": 268,
+             "height": 25,
+             "boundsInSection": [
+              100,
+              4214.3516,
+              268,
+              25
+             ],
+             "renderBoundsInSection": [
+              101.472,
+              4220.208,
+              241.6296,
+              12.4473
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "Is STAK available to students?",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              20,
+              462.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2:8259",
+       "parent": "2:8258",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 198",
+       "x": 983,
+       "y": 20,
+       "width": 306,
+       "height": 127,
+       "boundsInSection": [
+        1063,
+        4214.3516,
+        306,
+        127
+       ],
+       "renderBoundsInSection": [
+        1063,
+        4214.3516,
+        306,
+        127.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "CENTER/MIN",
+       "component": {
+        "key": "f5f13f3577301f8f4eb8d62361d394d25273e459",
+        "variant": {
+         "Property 1": "Frame 198"
+        }
+       },
+       "positionInItem": [
+        983,
+        462.0
+       ],
+       "children": [
+        {
+         "id": "2:8266",
+         "parent": "2:8259",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 127,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          1063,
+          4341.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          1063,
+          4341.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          983,
+          588.9999
+         ]
+        },
+        {
+         "id": "2:8260",
+         "parent": "2:8259",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 110,
+         "boundsInSection": [
+          1063,
+          4214.3516,
+          306,
+          110
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MIN",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutAlign": "STRETCH",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "prototypeReactions": [
+          {
+           "action": {
+            "type": "NODE",
+            "destinationId": "2:8267",
+            "navigation": "CHANGE_TO",
+            "transition": {
+             "type": "SMART_ANIMATE",
+             "easing": {
+              "type": "EASE_IN"
+             },
+             "duration": 0.3
+            },
+            "resetVideoPosition": false
+           },
+           "actions": [
+            {
+             "type": "NODE",
+             "destinationId": "2:8267",
+             "navigation": "CHANGE_TO",
+             "transition": {
+              "type": "SMART_ANIMATE",
+              "easing": {
+               "type": "EASE_IN"
+              },
+              "duration": 0.3
+             },
+             "resetVideoPosition": false
+            }
+           ],
+           "trigger": {
+            "type": "ON_CLICK"
+           }
+          }
+         ],
+         "positionInItem": [
+          983,
+          462.0
+         ],
+         "children": [
+          {
+           "id": "2:8265",
+           "parent": "2:8260",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "Yes. STAK is already active on the Fisk University campus in Nashville and is growing across college communities.",
+           "x": 0,
+           "y": 35,
+           "width": 306,
+           "height": 75,
+           "boundsInSection": [
+            1063,
+            4249.3516,
+            306,
+            75
+           ],
+           "renderBoundsInSection": [
+            1063.252,
+            4257.3633,
+            299.074,
+            59.1924
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "opacity": 0.7,
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "Yes. STAK is already active on the Fisk University campus in Nashville and is growing across college communities.",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "Light",
+            "size": 12,
+            "weight": 300,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "opacity": 0.7,
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            983,
+            497.0
+           ]
+          },
+          {
+           "id": "2:8261",
+           "parent": "2:8260",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 25,
+           "boundsInSection": [
+            1063,
+            4214.3516,
+            306,
+            25
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            983,
+            462.0
+           ],
+           "children": [
+            {
+             "id": "2:8263",
+             "parent": "2:8261",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "FRAME",
+             "name": "Frame 203",
+             "x": 288,
+             "y": 11.75,
+             "width": 18,
+             "height": 1.5,
+             "boundsInSection": [
+              1351,
+              4226.1016,
+              18,
+              1.5
+             ],
+             "clipsContent": false,
+             "autoLayout": {
+              "mode": "VERTICAL",
+              "layoutWrap": "NO_WRAP",
+              "primaryAxisSizingMode": "AUTO",
+              "counterAxisSizingMode": "FIXED",
+              "primaryAxisAlignItems": "CENTER",
+              "counterAxisAlignItems": "MAX",
+              "counterAxisAlignContent": "AUTO",
+              "itemSpacing": 10,
+              "padding[top,right,bottom,left]": [
+               0,
+               0,
+               0,
+               0
+              ]
+             },
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              1271,
+              473.75
+             ],
+             "children": [
+              {
+               "id": "2:8264",
+               "parent": "2:8263",
+               "stackIndex": 0,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 0,
+               "y": 0,
+               "width": 18,
+               "height": 1.5,
+               "boundsInSection": [
+                1351,
+                4226.1016,
+                18,
+                1.5
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "MIN/MIN",
+               "positionInItem": [
+                1271,
+                473.75
+               ]
+              }
+             ]
+            },
+            {
+             "id": "2:8262",
+             "parent": "2:8261",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "Is STAK available to students?",
+             "x": 0,
+             "y": 0,
+             "width": 244,
+             "height": 25,
+             "boundsInSection": [
+              1063,
+              4214.3516,
+              244,
+              25
+             ],
+             "renderBoundsInSection": [
+              1064.472,
+              4220.208,
+              241.6296,
+              12.4473
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "Is STAK available to students?",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              983,
+              462.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8243",
+     "parent": "2:8227",
+     "stackIndex": 1,
+     "depth": 3,
+     "type": "COMPONENT_SET",
+     "name": "FAQ 6",
+     "x": 0,
+     "y": 221,
+     "width": 1309,
+     "height": 192,
+     "boundsInSection": [
+      80,
+      3973.3516,
+      1309,
+      192
+     ],
+     "clipsContent": true,
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": "#8a38f5"
+      }
+     ],
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "dashPattern": [
+      10,
+      5
+     ],
+     "cornerRadius": 5,
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "FIXED"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "key": "513e8b3562b11ce98bfaa8e31049978b7b48444e",
+      "defs": {
+       "Property 1": {
+        "type": "VARIANT",
+        "default": "Frame 206",
+        "options": [
+         "Frame 198",
+         "Frame 206"
+        ]
+       }
+      }
+     },
+     "positionInItem": [
+      0,
+      221.0
+     ],
+     "children": [
+      {
+       "id": "2:8252",
+       "parent": "2:8243",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 206",
+       "x": 20,
+       "y": 20,
+       "width": 306,
+       "height": 67,
+       "boundsInSection": [
+        100,
+        3993.3516,
+        306,
+        67
+       ],
+       "renderBoundsInSection": [
+        100,
+        3993.3516,
+        306,
+        67.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "STRETCH/MIN",
+       "component": {
+        "key": "da6aa5765878eeadf992fc23f5aef4a48a1244cf",
+        "variant": {
+         "Property 1": "Frame 206"
+        }
+       },
+       "prototypeReactions": [
+        {
+         "action": {
+          "type": "NODE",
+          "destinationId": "2:8244",
+          "navigation": "CHANGE_TO",
+          "transition": {
+           "type": "SMART_ANIMATE",
+           "easing": {
+            "type": "SLOW"
+           },
+           "duration": 1.2501
+          },
+          "resetVideoPosition": false
+         },
+         "actions": [
+          {
+           "type": "NODE",
+           "destinationId": "2:8244",
+           "navigation": "CHANGE_TO",
+           "transition": {
+            "type": "SMART_ANIMATE",
+            "easing": {
+             "type": "SLOW"
+            },
+            "duration": 1.2501
+           },
+           "resetVideoPosition": false
+          }
+         ],
+         "trigger": {
+          "type": "ON_CLICK"
+         }
+        }
+       ],
+       "positionInItem": [
+        20,
+        241.0
+       ],
+       "children": [
+        {
+         "id": "2:8257",
+         "parent": "2:8252",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 67,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          100,
+          4060.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          100,
+          4060.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          307.9999
+         ]
+        },
+        {
+         "id": "2:8253",
+         "parent": "2:8252",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 50,
+         "boundsInSection": [
+          100,
+          3993.3516,
+          306,
+          50
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MAX",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          241.0
+         ],
+         "children": [
+          {
+           "id": "2:8254",
+           "parent": "2:8253",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 50,
+           "boundsInSection": [
+            100,
+            3993.3516,
+            306,
+            50
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutAlign": "STRETCH",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            20,
+            241.0
+           ],
+           "children": [
+            {
+             "id": "2:8256",
+             "parent": "2:8254",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "VECTOR",
+             "name": "Vector",
+             "x": 288,
+             "y": 16,
+             "width": 18,
+             "height": 18,
+             "boundsInSection": [
+              388,
+              4009.3516,
+              18,
+              18
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              308,
+              257.0
+             ]
+            },
+            {
+             "id": "2:8255",
+             "parent": "2:8254",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "How does STAK know what stocks to show me?",
+             "x": 0,
+             "y": 0,
+             "width": 268,
+             "height": 50,
+             "boundsInSection": [
+              100,
+              3993.3516,
+              268,
+              50
+             ],
+             "renderBoundsInSection": [
+              100.544,
+              3999.3359,
+              220.8377,
+              37.3193
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "How does STAK know what stocks to show me? ",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              20,
+              241.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2:8244",
+       "parent": "2:8243",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 198",
+       "x": 983,
+       "y": 20,
+       "width": 306,
+       "height": 152,
+       "boundsInSection": [
+        1063,
+        3993.3516,
+        306,
+        152
+       ],
+       "renderBoundsInSection": [
+        1063,
+        3993.3516,
+        306,
+        152.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "CENTER/MIN",
+       "component": {
+        "key": "8ee84455bb916c92e02b7f8bf95c2eebe2b6b824",
+        "variant": {
+         "Property 1": "Frame 198"
+        }
+       },
+       "positionInItem": [
+        983,
+        241.0
+       ],
+       "children": [
+        {
+         "id": "2:8251",
+         "parent": "2:8244",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 152,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          1063,
+          4145.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          1063,
+          4145.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          983,
+          392.9999
+         ]
+        },
+        {
+         "id": "2:8245",
+         "parent": "2:8244",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 135,
+         "boundsInSection": [
+          1063,
+          3993.3516,
+          306,
+          135
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MIN",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutAlign": "STRETCH",
+          "layoutSizingHorizontal": "FILL",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "prototypeReactions": [
+          {
+           "action": {
+            "type": "NODE",
+            "destinationId": "2:8252",
+            "navigation": "CHANGE_TO",
+            "transition": {
+             "type": "SMART_ANIMATE",
+             "easing": {
+              "type": "EASE_IN"
+             },
+             "duration": 0.3
+            },
+            "resetVideoPosition": false
+           },
+           "actions": [
+            {
+             "type": "NODE",
+             "destinationId": "2:8252",
+             "navigation": "CHANGE_TO",
+             "transition": {
+              "type": "SMART_ANIMATE",
+              "easing": {
+               "type": "EASE_IN"
+              },
+              "duration": 0.3
+             },
+             "resetVideoPosition": false
+            }
+           ],
+           "trigger": {
+            "type": "ON_CLICK"
+           }
+          }
+         ],
+         "positionInItem": [
+          983,
+          241.0
+         ],
+         "children": [
+          {
+           "id": "2:8250",
+           "parent": "2:8245",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "You take a quick risk quiz when you sign up. STAK uses your answers to match you with stocks that fit your goals and personality.",
+           "x": 0,
+           "y": 60,
+           "width": 306,
+           "height": 75,
+           "boundsInSection": [
+            1063,
+            4053.3516,
+            306,
+            75
+           ],
+           "renderBoundsInSection": [
+            1063.252,
+            4061.3633,
+            303.6732,
+            61.4727
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "opacity": 0.7,
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "You take a quick risk quiz when you sign up. STAK uses your answers to match you with stocks that fit your goals and personality.",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "Light",
+            "size": 12,
+            "weight": 300,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "opacity": 0.7,
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            983,
+            301.0
+           ]
+          },
+          {
+           "id": "2:8246",
+           "parent": "2:8245",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 50,
+           "boundsInSection": [
+            1063,
+            3993.3516,
+            306,
+            50
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            983,
+            241.0
+           ],
+           "children": [
+            {
+             "id": "2:8248",
+             "parent": "2:8246",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "FRAME",
+             "name": "Frame 203",
+             "x": 288,
+             "y": 24.25,
+             "width": 18,
+             "height": 1.5,
+             "boundsInSection": [
+              1351,
+              4017.6016,
+              18,
+              1.5
+             ],
+             "clipsContent": false,
+             "autoLayout": {
+              "mode": "VERTICAL",
+              "layoutWrap": "NO_WRAP",
+              "primaryAxisSizingMode": "AUTO",
+              "counterAxisSizingMode": "FIXED",
+              "primaryAxisAlignItems": "CENTER",
+              "counterAxisAlignItems": "MAX",
+              "counterAxisAlignContent": "AUTO",
+              "itemSpacing": 10,
+              "padding[top,right,bottom,left]": [
+               0,
+               0,
+               0,
+               0
+              ]
+             },
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              1271,
+              265.25
+             ],
+             "children": [
+              {
+               "id": "2:8249",
+               "parent": "2:8248",
+               "stackIndex": 0,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 0,
+               "y": 0,
+               "width": 18,
+               "height": 1.5,
+               "boundsInSection": [
+                1351,
+                4017.6016,
+                18,
+                1.5
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "MIN/MIN",
+               "positionInItem": [
+                1271,
+                265.25
+               ]
+              }
+             ]
+            },
+            {
+             "id": "2:8247",
+             "parent": "2:8246",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "How does STAK know what stocks to show me?",
+             "x": 0,
+             "y": 0,
+             "width": 226,
+             "height": 50,
+             "boundsInSection": [
+              1063,
+              3993.3516,
+              226,
+              50
+             ],
+             "renderBoundsInSection": [
+              1063.544,
+              3999.3359,
+              220.8378,
+              37.3193
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "How does STAK know what \nstocks to show me? ",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              983,
+              241.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8228",
+     "parent": "2:8227",
+     "stackIndex": 0,
+     "depth": 3,
+     "type": "COMPONENT_SET",
+     "name": "FAQ 1",
+     "x": 0,
+     "y": 0,
+     "width": 1309,
+     "height": 192,
+     "boundsInSection": [
+      80,
+      3752.3516,
+      1309,
+      192
+     ],
+     "clipsContent": true,
+     "strokes": [
+      {
+       "type": "SOLID",
+       "color": "#8a38f5"
+      }
+     ],
+     "strokeWeight": 1,
+     "strokeAlign": "INSIDE",
+     "dashPattern": [
+      10,
+      5
+     ],
+     "cornerRadius": 5,
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "FIXED"
+     },
+     "constraints": "MIN/MIN",
+     "component": {
+      "key": "e5b2f22bc8c465f2de3d4569a5b316ac549abe84",
+      "defs": {
+       "Property 1": {
+        "type": "VARIANT",
+        "default": "Frame 206",
+        "options": [
+         "Frame 198",
+         "Frame 206"
+        ]
+       }
+      }
+     },
+     "positionInItem": [
+      0,
+      0.0
+     ],
+     "children": [
+      {
+       "id": "2:8237",
+       "parent": "2:8228",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 206",
+       "x": 20,
+       "y": 20,
+       "width": 306,
+       "height": 42,
+       "boundsInSection": [
+        100,
+        3772.3516,
+        306,
+        42
+       ],
+       "renderBoundsInSection": [
+        100,
+        3772.3516,
+        306,
+        42.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "STRETCH/MIN",
+       "component": {
+        "key": "0d5b04b86696a2008ce7dcbdaf3a0045e00cc691",
+        "variant": {
+         "Property 1": "Frame 206"
+        }
+       },
+       "prototypeReactions": [
+        {
+         "action": {
+          "type": "NODE",
+          "destinationId": "2:8229",
+          "navigation": "CHANGE_TO",
+          "transition": {
+           "type": "SMART_ANIMATE",
+           "easing": {
+            "type": "SLOW"
+           },
+           "duration": 1.2501
+          },
+          "resetVideoPosition": false
+         },
+         "actions": [
+          {
+           "type": "NODE",
+           "destinationId": "2:8229",
+           "navigation": "CHANGE_TO",
+           "transition": {
+            "type": "SMART_ANIMATE",
+            "easing": {
+             "type": "SLOW"
+            },
+            "duration": 1.2501
+           },
+           "resetVideoPosition": false
+          }
+         ],
+         "trigger": {
+          "type": "ON_CLICK"
+         }
+        }
+       ],
+       "positionInItem": [
+        20,
+        20.0
+       ],
+       "children": [
+        {
+         "id": "2:8242",
+         "parent": "2:8237",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 42.0001,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          100,
+          3814.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          100,
+          3814.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          61.9999
+         ]
+        },
+        {
+         "id": "2:8238",
+         "parent": "2:8237",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 25,
+         "boundsInSection": [
+          100,
+          3772.3516,
+          306,
+          25
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "FIXED",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MIN",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          20,
+          20.0
+         ],
+         "children": [
+          {
+           "id": "2:8239",
+           "parent": "2:8238",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 25,
+           "boundsInSection": [
+            100,
+            3772.3516,
+            306,
+            25
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutAlign": "STRETCH",
+            "layoutSizingHorizontal": "FILL",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            20,
+            20.0
+           ],
+           "children": [
+            {
+             "id": "2:8241",
+             "parent": "2:8239",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "VECTOR",
+             "name": "Vector",
+             "x": 288,
+             "y": 3.5,
+             "width": 18,
+             "height": 18,
+             "boundsInSection": [
+              388,
+              3775.8516,
+              18,
+              18
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              308,
+              23.5
+             ]
+            },
+            {
+             "id": "2:8240",
+             "parent": "2:8239",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "What is STAK",
+             "x": 0,
+             "y": 0,
+             "width": 108,
+             "height": 25,
+             "boundsInSection": [
+              100,
+              3772.3516,
+              108,
+              25
+             ],
+             "renderBoundsInSection": [
+              100.384,
+              3778.208,
+              107.5639,
+              12.4473
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "What is STAK",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              20,
+              20.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2:8229",
+       "parent": "2:8228",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "COMPONENT",
+       "name": "Property 1=Frame 198",
+       "x": 983,
+       "y": 20,
+       "width": 306,
+       "height": 152,
+       "boundsInSection": [
+        1063,
+        3772.3516,
+        306,
+        152
+       ],
+       "renderBoundsInSection": [
+        1062.964,
+        3772.3516,
+        306.036,
+        152.25
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 17,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "CENTER/MIN",
+       "component": {
+        "key": "6dcf58767beb22456453b8eedb0c319d34e29f01",
+        "variant": {
+         "Property 1": "Frame 198"
+        }
+       },
+       "positionInItem": [
+        983,
+        20.0
+       ],
+       "children": [
+        {
+         "id": "2:8236",
+         "parent": "2:8229",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector 42",
+         "x": 0,
+         "y": 152,
+         "width": 306,
+         "height": 0,
+         "boundsInSection": [
+          1063,
+          3924.3515,
+          306,
+          0
+         ],
+         "renderBoundsInSection": [
+          1063,
+          3924.1016,
+          306,
+          0.5
+         ],
+         "strokes": [
+          {
+           "type": "SOLID",
+           "color": "#656060"
+          }
+         ],
+         "strokeWeight": 0.5,
+         "strokeAlign": "CENTER",
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          983,
+          171.9999
+         ]
+        },
+        {
+         "id": "2:8230",
+         "parent": "2:8229",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 197",
+         "x": 0,
+         "y": 0,
+         "width": 306,
+         "height": 135,
+         "boundsInSection": [
+          1063,
+          3772.3516,
+          306,
+          135
+         ],
+         "renderBoundsInSection": [
+          1062.964,
+          3772.3516,
+          306.036,
+          135
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "VERTICAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "AUTO",
+          "counterAxisSizingMode": "AUTO",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "MIN",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 10,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "HUG",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "prototypeReactions": [
+          {
+           "action": {
+            "type": "NODE",
+            "destinationId": "2:8237",
+            "navigation": "CHANGE_TO",
+            "transition": {
+             "type": "SMART_ANIMATE",
+             "easing": {
+              "type": "EASE_IN"
+             },
+             "duration": 0.3
+            },
+            "resetVideoPosition": false
+           },
+           "actions": [
+            {
+             "type": "NODE",
+             "destinationId": "2:8237",
+             "navigation": "CHANGE_TO",
+             "transition": {
+              "type": "SMART_ANIMATE",
+              "easing": {
+               "type": "EASE_IN"
+              },
+              "duration": 0.3
+             },
+             "resetVideoPosition": false
+            }
+           ],
+           "trigger": {
+            "type": "ON_CLICK"
+           }
+          }
+         ],
+         "positionInItem": [
+          983,
+          20.0
+         ],
+         "children": [
+          {
+           "id": "2:8235",
+           "parent": "2:8230",
+           "stackIndex": 1,
+           "depth": 6,
+           "type": "TEXT",
+           "name": "STAK is an investing app built for beginners. It lets you discover, learn about, and practice investing in stocks through a swipe-based interface — no jargon, no pressure, no finance degree needed.",
+           "x": 0,
+           "y": 35,
+           "width": 306,
+           "height": 100,
+           "boundsInSection": [
+            1063,
+            3807.3516,
+            306,
+            100
+           ],
+           "renderBoundsInSection": [
+            1062.964,
+            3815.3633,
+            302.8729,
+            86.4727
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "opacity": 0.7,
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "text": {
+            "chars": "STAK is an investing app built for beginners. It lets you discover, learn about, and practice investing in stocks through a swipe-based interface — no jargon, no pressure, no finance degree needed.",
+            "alignH": "LEFT",
+            "alignV": "TOP",
+            "autoResize": "HEIGHT",
+            "font": "Sora",
+            "style": "Light",
+            "size": 12,
+            "weight": 300,
+            "lh": 25,
+            "ls": "0%",
+            "fill": [
+             {
+              "type": "SOLID",
+              "opacity": 0.7,
+              "color": "#ffffff"
+             }
+            ]
+           },
+           "positionInItem": [
+            983,
+            55.0
+           ]
+          },
+          {
+           "id": "2:8231",
+           "parent": "2:8230",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 196",
+           "x": 0,
+           "y": 0,
+           "width": 306,
+           "height": 25,
+           "boundsInSection": [
+            1063,
+            3772.3516,
+            306,
+            25
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "FIXED",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "SPACE_BETWEEN",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 84,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            983,
+            20.0
+           ],
+           "children": [
+            {
+             "id": "2:8233",
+             "parent": "2:8231",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "FRAME",
+             "name": "Frame 203",
+             "x": 288,
+             "y": 11.75,
+             "width": 18,
+             "height": 1.5,
+             "boundsInSection": [
+              1351,
+              3784.1016,
+              18,
+              1.5
+             ],
+             "clipsContent": false,
+             "autoLayout": {
+              "mode": "VERTICAL",
+              "layoutWrap": "NO_WRAP",
+              "primaryAxisSizingMode": "AUTO",
+              "counterAxisSizingMode": "FIXED",
+              "primaryAxisAlignItems": "CENTER",
+              "counterAxisAlignItems": "MAX",
+              "counterAxisAlignContent": "AUTO",
+              "itemSpacing": 10,
+              "padding[top,right,bottom,left]": [
+               0,
+               0,
+               0,
+               0
+              ]
+             },
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "positionInItem": [
+              1271,
+              31.75
+             ],
+             "children": [
+              {
+               "id": "2:8234",
+               "parent": "2:8233",
+               "stackIndex": 0,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 0,
+               "y": 0,
+               "width": 18,
+               "height": 1.5,
+               "boundsInSection": [
+                1351,
+                3784.1016,
+                18,
+                1.5
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "MIN/MIN",
+               "positionInItem": [
+                1271,
+                31.75
+               ]
+              }
+             ]
+            },
+            {
+             "id": "2:8232",
+             "parent": "2:8231",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "What is STAK",
+             "x": 0,
+             "y": 0,
+             "width": 108,
+             "height": 25,
+             "boundsInSection": [
+              1063,
+              3772.3516,
+              108,
+              25
+             ],
+             "renderBoundsInSection": [
+              1063.384,
+              3778.208,
+              107.5639,
+              12.4473
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "What is STAK",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "SemiBold",
+              "size": 16,
+              "weight": 600,
+              "lh": 25,
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              983,
+              20.0
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

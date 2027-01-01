@@ -1,0 +1,242 @@
+# EXAMPLE · Desktop · Buy ticket (centered modal) · `2:6486`
+
+FRAME · 1440×1128 · every layer below in Figma's Layers-panel order (top-most first). Positions are relative to this item's top-left; exact values for each layer are in `properties.json` (same ids).
+
+- **EXAMPLE · Desktop · Buy ticket (centered modal)** `FRAME` `2:6486` · 1440×1128 · at (0, 0) · fill #0a1020 · clips
+  - **✕** `TEXT` `2:6663` · 13×18 · at (1034, 358) · "✕" Geist Medium 14/AUTO ls 0% #819abb
+  - **Sheet** `FRAME` `2:6627` · 480×449 · at (588, 340) · fill #181f30 · radius 20 · auto-layout vertical gap 14 pad 10/20/30/20 align min/min · absolute · clips
+    - **Frame 1618869123** `FRAME` `2:6658` · 440×119 · at (608, 640) · auto-layout vertical gap 16 pad 0/0/0/0 align min/min
+      - **Frame 264** `FRAME` `2:6661` · 440×51 · at (608, 708) · stroke #343b4f 33% 0.361 outside · radius 5.781 · shadow 0 2.89 blur 6.504 spread 0 #52aac71a; shadow 0 12.285 blur 12.285 spread 0 #52aac717; shadow 0 28.183 blur 16.62 spread 0 #52aac70d; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 7.226 pad 7.226/14.453/7.226/14.453 align center/center
+        - **Back** `TEXT` `2:6662` · 36×18 · at (810, 724.5) · "Back" Sora Regular 14.453/AUTO ls 0% #819abb
+      - **Frame 267** `FRAME` `2:6659` · 440×52 · at (608, 640) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 7.226 pad 7.226/14.453/7.226/14.453 align center/center
+        - **Confirm practice buy** `TEXT` `2:6660` · 137×21 · at (759.5, 655.5) · "Confirm practice buy" Geist Medium 14/20.6905 ls 0 #ffffff
+    - **Practice ticket** `FRAME` `2:6639` · 440×91 · at (608, 535) · auto-layout vertical gap 12 pad 0/0/0/0 align min/min · clips
+      - **Shares line** `FRAME` `2:6654` · 440×19 · at (608, 607) · auto-layout horizontal gap 6 pad 0/0/0/0 align center/baseline · clips
+        - **shares of AAPL** `TEXT` `2:6657` · 85×16 · at (838.5, 610) · "shares of AAPL" Geist Regular 12/AUTO ls 0% #819abb
+        - **0.1076** `TEXT` `2:6656` · 53×19 · at (779.5, 607) · "0.1076" Sora SemiBold 15/AUTO ls 0% #f2f6fc
+        - **You get** `TEXT` `2:6655` · 41×16 · at (732.5, 610) · "You get" Geist Regular 12/AUTO ls 0% #819abb
+      - **Quick amounts** `FRAME` `2:6643` · 440×32 · at (608, 563) · auto-layout horizontal gap 8 pad 0/0/0/0 align min/min · clips
+        - **Chip · Custom** `FRAME` `2:6652` · 81.6×32 · at (966.4, 563) · fill #0b1430 · stroke #ffffff 12% 1 inside · radius 10 · auto-layout horizontal gap 0 pad 8/0/8/0 align center/center · clips
+          - **Custom** `TEXT` `2:6653` · 44×16 · at (985.2, 571) · "Custom" Geist Medium 12/AUTO ls 0% #dce7f7
+        - **Chip · $100** `FRAME` `2:6650` · 81.6×32 · at (876.8, 563) · fill #0b1430 · stroke #ffffff 12% 1 inside · radius 10 · auto-layout horizontal gap 0 pad 8/0/8/0 align center/center · clips
+          - **$100** `TEXT` `2:6651` · 29×16 · at (903.1, 571) · "$100" Geist Medium 12/AUTO ls 0% #dce7f7
+        - **Chip · $50** `FRAME` `2:6648` · 81.6×32 · at (787.2, 563) · fill #0b1430 · stroke #ffffff 12% 1 inside · radius 10 · auto-layout horizontal gap 0 pad 8/0/8/0 align center/center · clips
+          - **$50** `TEXT` `2:6649` · 24×16 · at (816, 571) · "$50" Geist Medium 12/AUTO ls 0% #dce7f7
+        - **Chip · $25 · selected** `FRAME` `2:6646` · 81.6×32 · at (697.6, 563) · fill #0f2a38 · stroke #5da8bf 1 inside · radius 10 · auto-layout horizontal gap 0 pad 8/0/8/0 align center/center · clips
+          - **$25** `TEXT` `2:6647` · 23×16 · at (726.9, 571) · "$25" Geist Medium 12/AUTO ls 0% #a6e4f7
+        - **Chip · $10** `FRAME` `2:6644` · 81.6×32 · at (608, 563) · fill #0b1430 · stroke #ffffff 12% 1 inside · radius 10 · auto-layout horizontal gap 0 pad 8/0/8/0 align center/center · clips
+          - **$10** `TEXT` `2:6645` · 21×16 · at (638.3, 571) · "$10" Geist Medium 12/AUTO ls 0% #dce7f7
+      - **Cash available** `FRAME` `2:6640` · 146×16 · at (608, 535) · auto-layout horizontal gap 6 pad 0/0/0/0 align min/center · clips
+        - **$8,800.00** `TEXT` `2:6642` · 60×16 · at (694, 535) · "$8,800.00" Geist Medium 12/AUTO ls 0% #f2f6fc
+        - **Cash available** `TEXT` `2:6641` · 80×16 · at (608, 535) · "Cash available" Geist Regular 12/AUTO ls 0% #819abb
+    - **Your paper stake starts at today’s price and tracks the real move live, in either direction.** `TEXT` `2:6638` · 440×36 · at (608, 485) · "Your paper stake starts at today’s price and tracks the real move live, in eithe…" Geist Regular 12/18 ls 0% #c8d2e0
+    - **stock** `FRAME` `2:6631` · 440×62 · at (608, 409) · fill #69b3ca 10% · radius 5.78 · auto-layout horizontal gap 11 pad 12/14/12/14 align min/center · clips
+      - **▲ 0.8%** `TEXT` `2:6637` · 41×16 · at (993, 432) · "▲ 0.8%" Geist Medium 12/AUTO ls 0% #2fd08a
+      - **c** `FRAME` `2:6634` · 311×32 · at (671, 424) · auto-layout vertical gap 2 pad 0/0/0/0 align min/min · clips
+        - **$232.40 today** `TEXT` `2:6636` · 68×13 · at (671, 443) · "$232.40 today" Geist Regular 10/AUTO ls 0% #819abb
+        - **Apple Inc** `TEXT` `2:6635` · 58×17 · at (671, 424) · "Apple Inc" Geist Medium 13/AUTO ls 0% #ffffff
+      - **B** `FRAME` `2:6632` · 38×38 · at (622, 421) · fill #242b3d · radius 19 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+        - **A** `TEXT` `2:6633` · 12×19 · at (635, 430.5) · "A" Sora SemiBold 15/AUTO ls 0% #9eadc7
+    - **Buy AAPL?** `TEXT` `2:6630` · 98×23 · at (608, 372) · "Buy AAPL?" Sora SemiBold 18/AUTO ls 0% #ffffff
+    - **hw** `FRAME` `2:6628` · 440×8 · at (608, 350) · auto-layout horizontal gap 0 pad 0/0/4/0 align center/min · clips
+      - **Rectangle** `RECTANGLE` `2:6629` · 40×4 · at (808, 350) · fill #2a3346 · radius 2
+  - **Scrim** `RECTANGLE` `2:6626` · 1224×1128 · at (216, 0) · fill #02050e 66%
+  - **Action rail** `FRAME` `2:6564` · 360×746 · at (1040, 88) · auto-layout vertical gap 14 pad 0/0/0/0 align min/min · clips
+    - **Compare teaser** `FRAME` `2:6621` · 360×52 · at (1040, 782) · fill #0e1a36 · radius 16 · auto-layout horizontal gap 0 pad 14/16/14/16 align space_between/center · clips
+      - **›** `TEXT` `2:6625` · 5×18 · at (1379, 799) · "›" Geist Medium 14/AUTO ls 0% #819abb
+      - **Frame** `FRAME` `2:6622` · 137×34 · at (1056, 791) · auto-layout vertical gap 2 pad 0/0/0/0 align min/min · clips
+        - **vs MSFT · GOOGL** `TEXT` `2:6624` · 89×14 · at (1056, 811) · "vs MSFT · GOOGL" Geist Regular 11/AUTO ls 0% #819abb
+        - **Compare and learn** `TEXT` `2:6623` · 137×18 · at (1056, 791) · "Compare and learn" Sora SemiBold 14/AUTO ls 0% #f2f6fc
+    - **Analyst view** `FRAME` `2:6571` · 360×504 · at (1040, 264) · fill #0e1a36 · radius 16 · auto-layout vertical gap 12 pad 14/16/14/16 align min/min · clips
+      - **Barclays** `FRAME` `2:6616` · 328×38 · at (1056, 716) · fill #12203e · radius 10 · auto-layout horizontal gap 0 pad 9/12/9/12 align space_between/center · clips
+        - **Frame** `FRAME` `2:6618` · 65×16 · at (1307, 727) · auto-layout horizontal gap 10 pad 0/0/0/0 align min/center · clips
+          - **$230** `TEXT` `2:6620` · 31×16 · at (1341, 727) · "$230" Geist Medium 12/AUTO ls 0% #f2f6fc
+          - **Hold** `TEXT` `2:6619` · 24×14 · at (1307, 728) · "Hold" Geist Medium 11/AUTO ls 0% #819abb
+        - **Barclays** `TEXT` `2:6617` · 49×16 · at (1068, 727) · "Barclays" Geist Medium 12/AUTO ls 0% #f2f6fc
+      - **UBS** `FRAME` `2:6611` · 328×38 · at (1056, 666) · fill #12203e · radius 10 · auto-layout horizontal gap 0 pad 9/12/9/12 align space_between/center · clips
+        - **Frame** `FRAME` `2:6613` · 65×16 · at (1307, 677) · auto-layout horizontal gap 10 pad 0/0/0/0 align min/center · clips
+          - **$236** `TEXT` `2:6615` · 31×16 · at (1341, 677) · "$236" Geist Medium 12/AUTO ls 0% #f2f6fc
+          - **Hold** `TEXT` `2:6614` · 24×14 · at (1307, 678) · "Hold" Geist Medium 11/AUTO ls 0% #819abb
+        - **UBS** `TEXT` `2:6612` · 25×16 · at (1068, 677) · "UBS" Geist Medium 12/AUTO ls 0% #f2f6fc
+      - **Goldman Sachs** `FRAME` `2:6606` · 328×34 · at (1056, 620) · fill #12203e · radius 10 · auto-layout horizontal gap 0 pad 9/12/9/12 align space_between/center · clips
+        - **Frame** `FRAME` `2:6608` · 61×16 · at (1311, 629) · auto-layout horizontal gap 10 pad 0/0/0/0 align min/center · clips
+          - **$256** `TEXT` `2:6610` · 31×16 · at (1341, 629) · "$256" Geist Medium 12/AUTO ls 0% #f2f6fc
+          - **Buy** `TEXT` `2:6609` · 20×14 · at (1311, 630) · "Buy" Geist Medium 11/AUTO ls 0% #2fd08a
+        - **Goldman Sachs** `TEXT` `2:6607` · 89×16 · at (1068, 629) · "Goldman Sachs" Geist Medium 12/AUTO ls 0% #f2f6fc
+      - **Wedbush** `FRAME` `2:6601` · 328×38 · at (1056, 570) · fill #12203e · radius 10 · auto-layout horizontal gap 0 pad 9/12/9/12 align space_between/center · clips
+        - **Frame** `FRAME` `2:6603` · 61×16 · at (1311, 581) · auto-layout horizontal gap 10 pad 0/0/0/0 align min/center · clips
+          - **$285** `TEXT` `2:6605` · 31×16 · at (1341, 581) · "$285" Geist Medium 12/AUTO ls 0% #f2f6fc
+          - **Buy** `TEXT` `2:6604` · 20×14 · at (1311, 582) · "Buy" Geist Medium 11/AUTO ls 0% #2fd08a
+        - **Wedbush** `TEXT` `2:6602` · 53×16 · at (1068, 581) · "Wedbush" Geist Medium 12/AUTO ls 0% #f2f6fc
+      - **Morgan Stanley** `FRAME` `2:6596` · 328×38 · at (1056, 520) · fill #12203e · radius 10 · auto-layout horizontal gap 0 pad 9/12/9/12 align space_between/center · clips
+        - **Frame** `FRAME` `2:6598` · 61×16 · at (1311, 531) · auto-layout horizontal gap 10 pad 0/0/0/0 align min/center · clips
+          - **$260** `TEXT` `2:6600` · 31×16 · at (1341, 531) · "$260" Geist Medium 12/AUTO ls 0% #f2f6fc
+          - **Buy** `TEXT` `2:6599` · 20×14 · at (1311, 532) · "Buy" Geist Medium 11/AUTO ls 0% #2fd08a
+        - **Morgan Stanley** `TEXT` `2:6597` · 89×16 · at (1068, 531) · "Morgan Stanley" Geist Medium 12/AUTO ls 0% #f2f6fc
+      - **RECENT ACTIONS** `TEXT` `2:6595` · 95×13 · at (1056, 495) · "RECENT ACTIONS" Geist Medium 10/AUTO ls 8% #819abb
+      - **Counts** `FRAME` `2:6591` · 328×16 · at (1056, 467) · auto-layout horizontal gap 0 pad 0/0/0/0 align space_between/min · clips
+        - **Sell 2** `TEXT` `2:6594` · 30×14 · at (1354, 467) · "Sell 2" Geist Medium 11/AUTO ls 0% #819abb
+        - **Hold 12** `TEXT` `2:6593` · 38×14 · at (1210.5, 467) · "Hold 12" Geist Medium 11/AUTO ls 0% #819abb
+        - **● Buy 28** `TEXT` `2:6592` · 49×14 · at (1056, 467) · "● Buy 28" Geist Medium 11/AUTO ls 0% #2fd08a
+      - **Consensus bar** `FRAME` `2:6589` · 328×8 · at (1056, 447) · fill #12203e · radius 4 · clips
+        - **Rectangle** `RECTANGLE` `2:6590` · 212×8 · at (1056, 447) · fill #2fd08a · radius 4
+      - **WALL ST. CONSENSUS · 42 ANALYSTS** `TEXT` `2:6588` · 202×13 · at (1056, 422) · "WALL ST. CONSENSUS · 42 ANALYSTS" Geist Medium 10/AUTO ls 8% #819abb
+      - **↑ 6.7% upside** `TEXT` `2:6587` · 72×14 · at (1056, 396) · "↑ 6.7% upside" Geist Medium 11/AUTO ls 0% #2fd08a
+      - **Frame** `FRAME` `2:6577` · 328×30 · at (1056, 354) · auto-layout horizontal gap 0 pad 0/0/0/0 align space_between/min · clips
+        - **Frame** `FRAME` `2:6584` · 32×30 · at (1352, 354) · auto-layout vertical gap 1 pad 0/0/0/0 align min/max · clips
+          - **$300** `TEXT` `2:6586` · 32×16 · at (1352, 368) · "$300" Geist Medium 12/AUTO ls 0% #f2f6fc
+          - **High** `TEXT` `2:6585` · 21×13 · at (1363, 354) · "High" Geist Regular 10/AUTO ls 0% #819abb
+        - **Frame** `FRAME` `2:6581` · 31×30 · at (1202.5, 354) · auto-layout vertical gap 1 pad 0/0/0/0 align min/center · clips
+          - **$248** `TEXT` `2:6583` · 31×16 · at (1202.5, 368) · "$248" Geist Medium 12/AUTO ls 0% #f2f6fc
+          - **Avg** `TEXT` `2:6582` · 18×13 · at (1209, 354) · "Avg" Geist Regular 10/AUTO ls 0% #819abb
+        - **Frame** `FRAME` `2:6578` · 28×30 · at (1056, 354) · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+          - **$180** `TEXT` `2:6580` · 28×16 · at (1056, 368) · "$180" Geist Medium 12/AUTO ls 0% #f2f6fc
+          - **Low** `TEXT` `2:6579` · 20×13 · at (1056, 354) · "Low" Geist Regular 10/AUTO ls 0% #819abb
+      - **Range track** `FRAME` `2:6574` · 328×8 · at (1056, 334) · fill #12203e · radius 4 · clips
+        - **Ellipse** `ELLIPSE` `2:6576` · 14×14 · at (1229, 331) · fill #a6e4f7
+        - **Rectangle** `RECTANGLE` `2:6575` · 180×8 · at (1056, 334) · fill #5da8bf 55% · radius 4
+      - **PRICE TARGET RANGE** `TEXT` `2:6573` · 117×13 · at (1056, 309) · "PRICE TARGET RANGE" Geist Regular 10/AUTO ls 8% #819abb
+      - **Analyst view** `TEXT` `2:6572` · 98×19 · at (1056, 278) · "Analyst view" Sora SemiBold 15/AUTO ls 0% #f2f6fc
+    - **CTA card** `FRAME` `2:6565` · 360×162 · at (1040, 88) · fill #0e1a36 · radius 16 · auto-layout vertical gap 10 pad 16/16/16/16 align min/min · clips
+      - **Cash available $8,800.00** `TEXT` `2:6570` · 132×14 · at (1056, 220) · "Cash available  $8,800.00" Geist Regular 11/AUTO ls 0% #819abb
+      - **Save** `FRAME` `2:6568` · 328×44 · at (1056, 166) · stroke #ffffff 14% 1 inside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+        - **Save** `TEXT` `2:6569` · 32×16 · at (1204, 180) · "Save" Sora Regular 13/AUTO ls 0% #819abb
+      - **Practice buy** `FRAME` `2:6566` · 328×52 · at (1056, 104) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+        - **Practice buy** `TEXT` `2:6567` · 82×21 · at (1179, 119.5) · "Practice buy" Geist Medium 14/20.6905 ls 0% #ffffff
+  - **Content column** `FRAME` `2:6490` · 744×980 · at (256, 88) · auto-layout vertical gap 14 pad 0/0/0/0 align min/min · clips
+    - **News signal** `FRAME` `2:6541` · 744×239 · at (256, 829) · fill #0e1a36 · radius 16 · auto-layout vertical gap 12 pad 14/16/14/16 align min/min · clips
+      - **Frame 3** `FRAME` `2:6551` · 422×102 · at (272, 952) · auto-layout horizontal gap 12 pad 0/0/0/0 align min/min
+        - **Article** `FRAME` `2:6558` · 205×102 · at (489, 952) · fill #12203e · radius 12 · auto-layout vertical gap 8 pad 12/12/12/12 align min/min · clips
+          - **The rally leaves Apple about 4 percent shy of the market-cap crown** `TEXT` `2:6563` · 173×48 · at (501, 994) · "The rally leaves Apple about 4 percent shy of the market-cap crown" Geist Regular 12/AUTO ls 0% #f2f6fc
+          - **Frame** `FRAME` `2:6559` · 181×22 · at (501, 964) · auto-layout horizontal gap 0 pad 0/0/0/0 align space_between/center · clips
+            - **Tone · bullish (neutral chip)** `FRAME` `2:6561` · 51×19 · at (631, 965.5) · fill #ffffff 8% · radius 999 · auto-layout horizontal gap 0 pad 3/8/3/8 align min/min · clips
+              - **Neutral** `TEXT` `2:6562` · 35×13 · at (639, 968.5) · "Neutral" Geist Medium 10/AUTO ls 0% #819abb
+            - **CNN · 1h ago** `TEXT` `2:6560` · 58×13 · at (501, 968.5) · "CNN · 1h ago" Geist Regular 10/AUTO ls 0% #819abb
+        - **Article** `FRAME` `2:6552` · 205×102 · at (272, 952) · fill #12203e · radius 12 · auto-layout vertical gap 8 pad 12/12/12/12 align min/min · clips
+          - **The rally leaves Apple about 4 percent shy of the market-cap crown** `TEXT` `2:6557` · 173×48 · at (284, 994) · "The rally leaves Apple about 4 percent shy of the market-cap crown" Geist Regular 12/AUTO ls 0% #f2f6fc
+          - **Frame** `FRAME` `2:6553` · 181×22 · at (284, 964) · auto-layout horizontal gap 0 pad 0/0/0/0 align space_between/center · clips
+            - **Tone · bullish (neutral chip)** `FRAME` `2:6555` · 51×19 · at (414, 965.5) · fill #ffffff 8% · radius 999 · auto-layout horizontal gap 0 pad 3/8/3/8 align min/min · clips
+              - **Neutral** `TEXT` `2:6556` · 35×13 · at (422, 968.5) · "Neutral" Geist Medium 10/AUTO ls 0% #819abb
+            - **Yahoo · 13h ago** `TEXT` `2:6554` · 70×13 · at (284, 968.5) · "Yahoo · 13h ago" Geist Regular 10/AUTO ls 0% #819abb
+      - **Frame 4** `FRAME` `2:6546` · 44×8 · at (547, 930) · auto-layout horizontal gap 4 pad 0/0/0/0 align min/center · absolute
+        - **Rectangle 4** `RECTANGLE` `2:6550` · 8×8 · at (583, 930) · stroke #ffffff 1 inside · radius 200
+        - **Rectangle 3** `RECTANGLE` `2:6549` · 8×8 · at (571, 930) · stroke #ffffff 1 inside · radius 200
+        - **Rectangle 1** `RECTANGLE` `2:6548` · 8×8 · at (559, 930) · fill #d9d9d9 · radius 200
+        - **Rectangle 2** `RECTANGLE` `2:6547` · 8×8 · at (547, 930) · stroke #ffffff 1 inside · radius 200
+      - **Q3 earnings land July 30.** `TEXT` `2:6545` · 326×14 · at (272, 926) · "Q3 earnings land July 30." Geist Regular 11/AUTO ls 0% #819abb
+      - **Foldable iPhone reports point to a premium fall lineup.** `TEXT` `2:6544` · 326×14 · at (272, 900) · "Foldable iPhone reports point to a premium fall lineup." Geist Regular 11/AUTO ls 0% #819abb
+      - **▲ +0.8% at yesterday’s close** `TEXT` `2:6543` · 149×14 · at (272, 874) · "▲ +0.8% at yesterday’s close" Geist Medium 11/AUTO ls 0% #2fd08a
+      - **News signal** `TEXT` `2:6542` · 94×19 · at (272, 843) · "News signal" Sora SemiBold 15/AUTO ls 0% #f2f6fc
+    - **Numbers that matter** `FRAME` `2:6524` · 744×159 · at (256, 656) · fill #0e1a36 · radius 16 · auto-layout vertical gap 12 pad 14/16/14/16 align min/min · clips
+      - **Tap a stat for sector and peer benchmarks** `TEXT` `2:6540` · 194×13 · at (272, 788) · "Tap a stat for sector and peer benchmarks" Geist Regular 10/AUTO ls 0% #819abb
+      - **Benchmarks: P/E sector 28.0x · peers 33.5x. Growth sector 9.0% · peers 7.4%. Margin sector 11.0% · peers 21.2%.** `TEXT` `2:6539` · 326×26 · at (272, 788) · HIDDEN · "Benchmarks: P/E sector 28.0x · peers 33.5x. Growth sector 9.0% · peers 7.4%. Mar…" Geist Regular 10/AUTO ls 0% #819abb
+      - **Stat grid** `FRAME` `2:6526` · 712×75 · at (272, 701) · auto-layout horizontal gap 8 pad 0/0/0/0 align min/min · clips
+        - **Stat · Profit margin** `FRAME` `2:6535` · 232×75 · at (752, 701) · fill #12203e · stroke #212d4b 1 inside · radius 12 · auto-layout vertical gap 4 pad 10/10/10/10 align min/min · clips
+          - **Excellent** `TEXT` `2:6538` · 44×13 · at (762, 753) · "Excellent" Geist Medium 10/AUTO ls 0% #2fd08a
+          - **24.3%** `TEXT` `2:6537` · 53×21 · at (762, 728) · "24.3%" Sora SemiBold 17/AUTO ls 0% #f2f6fc
+          - **Profit margin** `TEXT` `2:6536` · 60×13 · at (762, 711) · "Profit margin" Geist Regular 10/AUTO ls 0% #819abb
+        - **Stat · Revenue growth** `FRAME` `2:6531` · 232×75 · at (512, 701) · fill #12203e · radius 12 · auto-layout vertical gap 4 pad 10/10/10/10 align min/min · clips
+          - **Slower** `TEXT` `2:6534` · 33×13 · at (522, 753) · "Slower" Geist Medium 10/AUTO ls 0% #819abb
+          - **6.1%** `TEXT` `2:6533` · 39×21 · at (522, 728) · "6.1%" Sora SemiBold 17/AUTO ls 0% #f2f6fc
+          - **Revenue growth** `TEXT` `2:6532` · 75×13 · at (522, 711) · "Revenue growth" Geist Regular 10/AUTO ls 0% #819abb
+        - **Stat · P/E ratio** `FRAME` `2:6527` · 232×75 · at (272, 701) · fill #12203e · radius 12 · auto-layout vertical gap 4 pad 10/10/10/10 align min/min · clips
+          - **In line** `TEXT` `2:6530` · 29×13 · at (282, 753) · "In line" Geist Medium 10/AUTO ls 0% #819abb
+          - **31.2** `TEXT` `2:6529` · 34×21 · at (282, 728) · "31.2" Sora SemiBold 17/AUTO ls 0% #f2f6fc
+          - **P/E ratio** `TEXT` `2:6528` · 40×13 · at (282, 711) · "P/E ratio" Geist Regular 10/AUTO ls 0% #819abb
+      - **Numbers that matter** `TEXT` `2:6525` · 162×19 · at (272, 670) · "Numbers that matter" Sora SemiBold 15/AUTO ls 0% #f2f6fc
+    - **Risk fit** `FRAME` `2:6513` · 744×124 · at (256, 518) · fill #0e1a36 · radius 16 · auto-layout vertical gap 12 pad 14/16/14/16 align min/min · clips
+      - **Low volatility. Fits the steady side of your profile.** `TEXT` `2:6523` · 244×14 · at (272, 614) · "Low volatility. Fits the steady side of your profile." Geist Regular 11/AUTO ls 0% #819abb
+      - **Frame** `FRAME` `2:6520` · 712×14 · at (272, 588) · auto-layout horizontal gap 0 pad 0/0/0/0 align space_between/min · clips
+        - **High** `TEXT` `2:6522` · 21×13 · at (963, 588) · "High" Geist Regular 10/AUTO ls 0% #819abb
+        - **Low** `TEXT` `2:6521` · 20×13 · at (272, 588) · "Low" Geist Regular 10/AUTO ls 0% #819abb
+      - **Volatility track** `FRAME` `2:6518` · 712×8 · at (272, 568) · fill #12203e · radius 4 · clips
+        - **Marker** `ELLIPSE` `2:6519` · 14×14 · at (360, 565) · fill #a6e4f7
+      - **Frame** `FRAME` `2:6514` · 712×24 · at (272, 532) · auto-layout horizontal gap 0 pad 0/0/0/0 align space_between/center · clips
+        - **Badge · Matches you** `FRAME` `2:6516` · 86×22 · at (898, 533) · fill #5da8bf 12% · radius 999 · auto-layout horizontal gap 0 pad 4/10/4/10 align min/min · clips
+          - **Matches you** `TEXT` `2:6517` · 66×14 · at (908, 537) · "Matches you" Geist Medium 11/AUTO ls 0% #a6e4f7
+        - **Risk fit** `TEXT` `2:6515` · 54×19 · at (272, 534.5) · "Risk fit" Sora SemiBold 15/AUTO ls 0% #f2f6fc
+    - **Since you saved** `FRAME` `2:6506` · 744×84 · at (256, 420) · fill #0e1a36 · radius 16 · auto-layout vertical gap 12 pad 14/16/14/16 align min/min · clips
+      - **Saved 5 weeks ago. AAPL is up 4.6% since, moving roughly with the market. Steady giants tend to.** `TEXT` `2:6512` · 326×28 · at (272, 462) · "Saved 5 weeks ago. AAPL is up 4.6% since, moving roughly with the market. Steady…" Geist Regular 11/AUTO ls 0% #819abb
+      - **Frame** `FRAME` `2:6507` · 160×16 · at (272, 434) · auto-layout horizontal gap 8 pad 0/0/0/0 align min/center · clips
+        - **+4.6%** `TEXT` `2:6511` · 34×16 · at (398, 434) · "+4.6%" Geist Medium 12/AUTO ls 0% #2fd08a
+        - **SINCE YOU SAVED** `TEXT` `2:6510` · 98×13 · at (292, 435.5) · "SINCE YOU SAVED" Geist Medium 10/AUTO ls 8% #819abb
+        - **icon/bookmark** `FRAME` `2:6508` · 12×12 · at (272, 436)
+          - **Vector** `VECTOR` `2:6509` · 8×10 · at (274, 437) · fill #d9d9d9 · stroke #aeaeae 1 center
+    - **Performance chart** `FRAME` `2:6495` · 744×220 · at (256, 186) · fill #0e1a36 · radius 16 · clips
+      - **Frame** `FRAME` `2:6497` · 159×22 · at (276, 202) · auto-layout horizontal gap 8 pad 0/0/0/0 align min/min · clips
+        - **Frame** `FRAME` `2:6504` · 31×22 · at (404, 202) · radius 8 · auto-layout horizontal gap 0 pad 4/10/4/10 align min/min · clips
+          - **1Y** `TEXT` `2:6505` · 11×14 · at (414, 206) · "1Y" Geist Medium 11/AUTO ls 0% #819abb
+        - **Frame** `FRAME` `2:6502` · 35×22 · at (361, 202) · fill #12203e · radius 8 · auto-layout horizontal gap 0 pad 4/10/4/10 align min/min · clips
+          - **1M** `TEXT` `2:6503` · 15×14 · at (371, 206) · "1M" Geist Medium 11/AUTO ls 0% #f2f6fc
+        - **Frame** `FRAME` `2:6500` · 36×22 · at (317, 202) · radius 8 · auto-layout horizontal gap 0 pad 4/10/4/10 align min/min · clips
+          - **1W** `TEXT` `2:6501` · 16×14 · at (327, 206) · "1W" Geist Medium 11/AUTO ls 0% #819abb
+        - **Frame** `FRAME` `2:6498` · 33×22 · at (276, 202) · radius 8 · auto-layout horizontal gap 0 pad 4/10/4/10 align min/min · clips
+          - **1D** `TEXT` `2:6499` · 13×14 · at (286, 206) · "1D" Geist Medium 11/AUTO ls 0% #819abb
+      - **Vector** `VECTOR` `2:6496` · 692×122 · at (256, 186) · stroke #5da8bf 2.5 center
+    - **Frame** `FRAME` `2:6491` · 144×84 · at (256, 88) · auto-layout vertical gap 4 pad 0/0/0/0 align min/min · clips
+      - **▲ 0.8% today** `TEXT` `2:6494` · 83×17 · at (256, 155) · "▲ 0.8% today" Geist Medium 13/AUTO ls 0% #2fd08a
+      - **$232.40** `TEXT` `2:6493` · 144×43 · at (256, 108) · "$232.40" Sora SemiBold 34/AUTO ls 0% #f2f6fc
+      - **AAPL · Apple Inc** `TEXT` `2:6492` · 91×16 · at (256, 88) · "AAPL · Apple Inc" Geist Regular 12/AUTO ls 0% #819abb
+  - **Top bar** `FRAME` `2:6488` · 1224×64 · at (216, 0) · clips
+    - **Discover / AAPL** `TEXT` `2:6489` · 104×17 · at (256, 24) · "Discover  /  AAPL" Geist Regular 13/AUTO ls 0% #819abb
+  - **Desktop Sidebar · Nav (locked)** `INSTANCE` `2:6487` · 216×1128 · at (0, 0) · fill #080d1a · clips · instance of Desktop Sidebar · Nav (locked) / Active=Home, State=Open
+    - **Frame 1618869266** `FRAME` `I2:6487;2:6742` · 216×73 · at (0, 1028) · auto-layout vertical gap 25 pad 0/0/0/0 align min/center
+      - **Sidebar · Account row** `INSTANCE` `I2:6487;2:6744` · 184×48 · at (16, 1053) · instance of Sidebar · Account row / State=Inactive, Size=Full
+        - **profile inactive state** `FRAME` `I2:6487;2:6744;2:7374` · 184×48 · at (16, 1053) · fill #141b2c · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+          - **settings** `FRAME` `I2:6487;2:6744;2:7380` · 17×17 · at (172, 1068.5) · clips
+            - **Vector** `VECTOR` `I2:6487;2:6744;2:7382` · 5.312×5.312 · at (177.844, 1074.34) · fill #cfd8ec
+            - **Vector** `VECTOR` `I2:6487;2:6744;2:7381` · 13.604×12.396 · at (173.698, 1070.8) · fill #cfd8ec
+          - **Frame** `FRAME` `I2:6487;2:6744;2:7377` · 92×29 · at (68, 1062.5) · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+            - **@hamzdris@gmail.com** `TEXT` `I2:6487;2:6744;2:7379` · 92×11 · at (68, 1080.5) · "@hamzdris@gmail.com" Geist Regular 8.5/AUTO ls 0% #819abb
+            - **Hamza** `TEXT` `I2:6487;2:6744;2:7378` · 43×17 · at (68, 1062.5) · "Hamza" Geist SemiBold 13/AUTO ls 0% #d9d9d9
+          - **Frame** `FRAME` `I2:6487;2:6744;2:7375` · 28×28 · at (28, 1063) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+            - **H** `TEXT` `I2:6487;2:6744;2:7376` · 8×12 · at (38, 1071) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+      - **Vector 87** `VECTOR` `I2:6487;2:6743` · 216×0 · at (0, 1028) · stroke #5f6471 54% 0.5 center
+    - **Nav · Simulate** `FRAME` `I2:6487;2:6736` · 184×40 · at (16, 284) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Simulate** `TEXT` `I2:6487;2:6741` · 54×17 · at (60, 295.5) · "Simulate" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **chart-01** `FRAME` `I2:6487;2:6737` · 20×20 · at (28, 294)
+        - **Vector** `VECTOR` `I2:6487;2:6740` · 2.5×7.5 · at (42.584, 303.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:6487;2:6739` · 2.5×13.333 · at (36.75, 297.333) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:6487;2:6738` · 2.5×10 · at (30.916, 300.667) · stroke #aeaeae 1.25 center
+    - **Nav · My STAK** `FRAME` `I2:6487;2:6732` · 184×40 · at (16, 236) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **My STAK** `TEXT` `I2:6487;2:6735` · 54×17 · at (60, 247.5) · "My STAK" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **icon/bookmark** `FRAME` `I2:6487;2:6733` · 20×20 · at (28, 246)
+        - **Vector** `VECTOR` `I2:6487;2:6734` · 13.333×16.667 · at (31.334, 247.667) · stroke #aeaeae 1.25 center
+    - **Nav · Discover** `FRAME` `I2:6487;2:6727` · 184×40 · at (16, 188) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Discover** `TEXT` `I2:6487;2:6731` · 53×17 · at (60, 199.5) · "Discover" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **pie-chart** `FRAME` `I2:6487;2:6728` · 20×20 · at (28, 198)
+        - **Vector** `VECTOR` `I2:6487;2:6730` · 8.333×8.333 · at (37.584, 200.083) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:6487;2:6729` · 15×15 · at (30.084, 200.917) · stroke #aeaeae 1.25 center
+    - **Nav · News** `FRAME` `I2:6487;2:6718` · 184×40 · at (16, 140) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **News** `TEXT` `I2:6487;2:6726` · 35×17 · at (60, 151.5) · "News" Geist Medium 13/AUTO ls 0% #aeaeae
+      - **news** `FRAME` `I2:6487;2:6719` · 20×20 · at (28, 150)
+        - **Vector** `VECTOR` `I2:6487;2:6725` · 9.167×0 · at (33.416, 164.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:6487;2:6724` · 9.167×0 · at (33.416, 162.5) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:6487;2:6723` · 3.75×0 · at (38.834, 159.167) · stroke #aeaeae 1.25 center
+        - **Vector** `VECTOR` `I2:6487;2:6722` · 3.75×0 · at (38.834, 157.5) · stroke #aeaeae 1.25 center
+        - **Rectangle** `RECTANGLE` `I2:6487;2:6721` · 3.75×3.333 · at (33.416, 156.667) · stroke #aeaeae 1.25 inside · radius 0.667
+        - **Rectangle** `RECTANGLE` `I2:6487;2:6720` · 13.333×11.667 · at (31.334, 154.167) · stroke #aeaeae 1.25 inside · radius 1.667
+    - **Nav · Home** `FRAME` `I2:6487;2:6713` · 184×40 · at (16, 92) · fill #ffffff 6% · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+      - **Home** `TEXT` `I2:6487;2:6717` · 45×21 · at (64, 101.5) · "Home" Geist SemiBold 16/AUTO ls 0% #d9d9d9
+      - **home-04** `FRAME` `I2:6487;2:6714` · 24×24 · at (28, 100)
+        - **Vector** `VECTOR` `I2:6487;2:6716` · 8×0 · at (36, 117) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+        - **Vector** `VECTOR` `I2:6487;2:6715` · 18×19 · at (31, 102.5) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+    - **Frame 1618869277** `FRAME` `I2:6487;2:6694` · 159×28 · at (28, 33) · auto-layout horizontal gap 46 pad 0/0/0/0 align min/center
+      - **Hide · stroke 28** `FRAME` `I2:6487;2:6711` · 28×28 · at (161.038, 33)
+        - **Vector** `VECTOR` `I2:6487;2:6712` · 21×18.66 · at (164.538, 37.67) · stroke #ffffff 1.75 center
+      - **Group** `GROUP` `I2:6487;2:6695` · 87.038×21.117 · at (28, 36.441)
+        - **Group** `GROUP` `I2:6487;2:6706` · 62.337×11.949 · at (52.701, 41.039)
+          - **Vector** `VECTOR` `I2:6487;2:6710` · 13.438×11.949 · at (101.601, 41.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:6487;2:6709` · 15.978×11.949 · at (81.565, 41.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:6487;2:6708` · 13.306×11.949 · at (68.789, 41.039) · fill #ffffff
+          - **Vector** `VECTOR` `I2:6487;2:6707` · 12.491×11.949 · at (52.701, 41.039) · fill #ffffff
+        - **Group** `GROUP` `I2:6487;2:6696` · 21.117×21.117 · at (28, 36.441)
+          - **Vector** `VECTOR` `I2:6487;2:6705` · 11.672×6.848 · at (35.335, 50.711) · fill #efefef
+          - **Vector** `VECTOR` `I2:6487;2:6704` · 14.544×7.303 · at (30.021, 48.254) · fill #efefef
+          - **Vector** `VECTOR` `I2:6487;2:6703` · 3.016×1.993 · at (40.326, 55.418) · fill #ffffff
+          - **Vector** `VECTOR` `I2:6487;2:6702` · 11.074×6.036 · at (35.887, 50.721) · fill #ffffff
+          - **Vector** `VECTOR` `I2:6487;2:6701` · 12.198×5.015 · at (32.368, 50.541) · fill #ffffff
+          - **Vector** `VECTOR` `I2:6487;2:6700` · 12.295×4.207 · at (30.021, 49.011) · fill #ffffff
+          - **Vector** `VECTOR` `I2:6487;2:6699` · 13.036×2.931 · at (28.819, 48.159) · fill #ffffff
+          - **Vector** `VECTOR` `I2:6487;2:6698` · 13.773×5.245 · at (28.082, 45.846) · fill #efefef
+          - **Vector** `VECTOR` `I2:6487;2:6697` · 21.117×21.116 · at (28, 36.441) · fill #ffffff

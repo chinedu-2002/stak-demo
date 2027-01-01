@@ -1,0 +1,675 @@
+{
+  "page": {
+    "id": "1:2",
+    "name": "Web updated"
+  },
+  "flowStartingPoints": [
+    {
+      "nodeId": "2:8318",
+      "name": "Flow 1"
+    }
+  ],
+  "sections": [
+    {
+      "id": "2:1829",
+      "name": "10 · Desktop · States · empty, error, loading",
+      "nodeCount": 825,
+      "frames": [
+        {
+          "id": "2:1830",
+          "name": "Desktop · My STAK · Empty",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1863",
+          "name": "Desktop · Practice buy · Failed",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1991",
+          "name": "Desktop · Home · Loading",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:2113",
+          "name": "Desktop · Stock detail · Loading",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:2255",
+          "name": "Desktop · Simulate · Empty",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:2305",
+          "name": "Desktop · Deck · Loading",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": []
+    },
+    {
+      "id": "2:1256",
+      "name": "09 · Auth recovery & Simulate flows",
+      "nodeCount": 816,
+      "frames": [
+        {
+          "id": "2:1257",
+          "name": "Desktop · Auth · Forgot password",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1283",
+          "name": "Desktop · Auth · Set a new password",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1311",
+          "name": "Desktop · Simulate · Add confirm",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1458",
+          "name": "Desktop · Simulate · Sell confirm",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1566",
+          "name": "Desktop · Auth · Check your email",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1589",
+          "name": "Desktop · Simulate · Add success",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1730",
+          "name": "Desktop · Simulate · Sell success",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": [
+        {
+          "id": "2:1726",
+          "name": "Frame 267",
+          "type": "FRAME",
+          "visible": true,
+          "path": [
+            {
+              "id": "2:1589",
+              "name": "Desktop · Simulate · Add success"
+            },
+            {
+              "id": "2:1698",
+              "name": "Frame 1618869194"
+            },
+            {
+              "id": "2:1699",
+              "name": "Sheet"
+            },
+            {
+              "id": "2:1725",
+              "name": "Frame 1618869123"
+            }
+          ],
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": null,
+                "navigation": "NAVIGATE",
+                "transition": {
+                  "type": "PUSH",
+                  "direction": "LEFT",
+                  "matchLayers": false,
+                  "easing": {
+                    "type": "EASE_OUT"
+                  },
+                  "duration": 0.30000001192092896
+                },
+                "resetVideoPosition": false,
+                "resetScrollPosition": true
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": null,
+                  "navigation": "NAVIGATE",
+                  "transition": {
+                    "type": "PUSH",
+                    "direction": "LEFT",
+                    "matchLayers": false,
+                    "easing": {
+                      "type": "EASE_OUT"
+                    },
+                    "duration": 0.30000001192092896
+                  },
+                  "resetVideoPosition": false,
+                  "resetScrollPosition": true
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2:1728",
+          "name": "Frame 264",
+          "type": "FRAME",
+          "visible": true,
+          "path": [
+            {
+              "id": "2:1589",
+              "name": "Desktop · Simulate · Add success"
+            },
+            {
+              "id": "2:1698",
+              "name": "Frame 1618869194"
+            },
+            {
+              "id": "2:1699",
+              "name": "Sheet"
+            },
+            {
+              "id": "2:1725",
+              "name": "Frame 1618869123"
+            }
+          ],
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": null,
+                "navigation": "NAVIGATE",
+                "transition": {
+                  "type": "DISSOLVE",
+                  "easing": {
+                    "type": "EASE_OUT"
+                  },
+                  "duration": 0.30000001192092896
+                },
+                "resetVideoPosition": false,
+                "resetScrollPosition": true
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": null,
+                  "navigation": "NAVIGATE",
+                  "transition": {
+                    "type": "DISSOLVE",
+                    "easing": {
+                      "type": "EASE_OUT"
+                    },
+                    "duration": 0.30000001192092896
+                  },
+                  "resetVideoPosition": false,
+                  "resetScrollPosition": true
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2:1825",
+          "name": "Frame 268",
+          "type": "FRAME",
+          "visible": true,
+          "path": [
+            {
+              "id": "2:1730",
+              "name": "Desktop · Simulate · Sell success"
+            },
+            {
+              "id": "2:1800",
+              "name": "Frame 1618869194"
+            },
+            {
+              "id": "2:1801",
+              "name": "Sheet"
+            },
+            {
+              "id": "2:1824",
+              "name": "Frame 1618869123"
+            }
+          ],
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": null,
+                "navigation": "NAVIGATE",
+                "transition": {
+                  "type": "PUSH",
+                  "direction": "LEFT",
+                  "matchLayers": false,
+                  "easing": {
+                    "type": "EASE_OUT"
+                  },
+                  "duration": 0.30000001192092896
+                },
+                "resetVideoPosition": false,
+                "resetScrollPosition": true
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": null,
+                  "navigation": "NAVIGATE",
+                  "transition": {
+                    "type": "PUSH",
+                    "direction": "LEFT",
+                    "matchLayers": false,
+                    "easing": {
+                      "type": "EASE_OUT"
+                    },
+                    "duration": 0.30000001192092896
+                  },
+                  "resetVideoPosition": false,
+                  "resetScrollPosition": true
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2:1827",
+          "name": "Frame 264",
+          "type": "FRAME",
+          "visible": true,
+          "path": [
+            {
+              "id": "2:1730",
+              "name": "Desktop · Simulate · Sell success"
+            },
+            {
+              "id": "2:1800",
+              "name": "Frame 1618869194"
+            },
+            {
+              "id": "2:1801",
+              "name": "Sheet"
+            },
+            {
+              "id": "2:1824",
+              "name": "Frame 1618869123"
+            }
+          ],
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": null,
+                "navigation": "NAVIGATE",
+                "transition": {
+                  "type": "DISSOLVE",
+                  "easing": {
+                    "type": "EASE_OUT"
+                  },
+                  "duration": 0.30000001192092896
+                },
+                "resetVideoPosition": false,
+                "resetScrollPosition": true
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": null,
+                  "navigation": "NAVIGATE",
+                  "transition": {
+                    "type": "DISSOLVE",
+                    "easing": {
+                      "type": "EASE_OUT"
+                    },
+                    "duration": 0.30000001192092896
+                  },
+                  "resetVideoPosition": false,
+                  "resetScrollPosition": true
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2:2475",
+      "name": "08 · Profile & Notifications",
+      "nodeCount": 767,
+      "frames": [
+        {
+          "id": "2:2476",
+          "name": "Desktop · Profile",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:2555",
+          "name": "Desktop · Edit profile",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:2611",
+          "name": "Desktop · Notifications · Panel",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:2760",
+          "name": "Desktop · Taste & risk",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:2819",
+          "name": "Desktop · Notifications · Empty",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": []
+    },
+    {
+      "id": "2:633",
+      "name": "07 · Simulate (desktop)",
+      "nodeCount": 984,
+      "frames": [
+        {
+          "id": "2:634",
+          "name": "Desktop · Simulate home",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:743",
+          "name": "Desktop · Portfolio",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:850",
+          "name": "Desktop · Pick detail",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:920",
+          "name": "Desktop · Leaderboard",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:970",
+          "name": "Desktop · Simulate home",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:1116",
+          "name": "Desktop · Portfolio",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": []
+    },
+    {
+      "id": "2:4666",
+      "name": "06 · My STAK (desktop)",
+      "nodeCount": 1298,
+      "frames": [
+        {
+          "id": "2:4667",
+          "name": "Desktop · My STAK Overview · synced",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:4830",
+          "name": "Desktop · Collection · AI & Tech",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:4970",
+          "name": "Desktop · Stock detail · Saved · open (entry: My STAK)",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:5130",
+          "name": "Desktop · Stock detail · Saved · folded (entry: My STAK)",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:5247",
+          "name": "Desktop · Stock detail · Saved · folded (entry: My STAK)",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:5402",
+          "name": "Desktop · Stock detail · Unsaved · ticket open (entry: My STAK)",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": []
+    },
+    {
+      "id": "2:2943",
+      "name": "04 · Discover & Stock Detail (desktop)",
+      "nodeCount": 2014,
+      "frames": [
+        {
+          "id": "2:2944",
+          "name": "Desktop · Discover deck",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:3089",
+          "name": "Desktop · Discover deck · saved",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:3239",
+          "name": "Desktop · Deck · Practice buy confirm",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:3422",
+          "name": "Desktop · End of deck",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:3457",
+          "name": "Desktop · Stock detail · Unsaved · folded",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:3573",
+          "name": "Desktop · Stock detail · Unsaved · open",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:3732",
+          "name": "Desktop · Stock detail · Saved · open",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:3891",
+          "name": "Desktop · Stock detail · Saved · folded",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:4007",
+          "name": "Desktop · Stock detail · Saved · ticket open",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:4161",
+          "name": "Desktop · Stock detail · Unsaved · ticket open",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": []
+    },
+    {
+      "id": "2:4358",
+      "name": "03 · News (desktop)",
+      "nodeCount": 503,
+      "frames": [
+        {
+          "id": "2:4359",
+          "name": "Desktop · News listing",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:4453",
+          "name": "Desktop · News detail · Unsaved",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:4555",
+          "name": "Desktop · News detail · Saved",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": []
+    },
+    {
+      "id": "2:413",
+      "name": "02 · Home (desktop)",
+      "nodeCount": 339,
+      "frames": [
+        {
+          "id": "2:414",
+          "name": "Desktop · Home · Main",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:532",
+          "name": "Desktop · Home · first run",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": []
+    },
+    {
+      "id": "2:5600",
+      "name": "01 · Onboarding & Auth (desktop)",
+      "nodeCount": 709,
+      "frames": [
+        {
+          "id": "2:5601",
+          "name": "Desktop · Splash",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:5619",
+          "name": "Desktop · Sign up",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:5664",
+          "name": "Desktop · Sign in",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:5710",
+          "name": "Desktop · Onboarding · 01 Welcome",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:5752",
+          "name": "Desktop · Onboarding · 02 Brand picks",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:5865",
+          "name": "Desktop · Onboarding · 03 Swipe tutorial",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:6023",
+          "name": "Desktop · Onboarding · 04 Goal matrix",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:6095",
+          "name": "Desktop · Onboarding · 05 Risk matrix",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:6165",
+          "name": "Desktop · Onboarding · 06 Preparing deck",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:6202",
+          "name": "Desktop · Onboarding · 07 Taste reveal",
+          "type": "FRAME",
+          "visible": true
+        },
+        {
+          "id": "2:6271",
+          "name": "Desktop · Onboarding · 08 Profile setup",
+          "type": "FRAME",
+          "visible": true
+        }
+      ],
+      "reactions": []
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "results": [
+    {
+      "name": "Simulate: Buy, browser Back, custom amount, confirmation and receipt",
+      "passed": true,
+      "url": "http://localhost:3100/simulate",
+      "motion": [
+        {
+          "types": [],
+          "motion": "smart",
+          "duration": "0.35s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        },
+        {
+          "types": [],
+          "motion": "smart",
+          "duration": "0.35s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        },
+        {
+          "types": [],
+          "motion": "dissolve",
+          "duration": "0.3s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        },
+        {
+          "types": [],
+          "motion": "dissolve",
+          "duration": "0.3s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        }
+      ],
+      "elementMotion": []
+    },
+    {
+      "name": "Portfolio: sort, sell sheet, partial sell and receipt navigation",
+      "passed": true,
+      "url": "http://localhost:3100/simulate/portfolio",
+      "motion": [
+        {
+          "types": [],
+          "motion": "smart",
+          "duration": "0.35s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        },
+        {
+          "types": [],
+          "motion": "dissolve",
+          "duration": "0.3s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        }
+      ],
+      "elementMotion": []
+    },
+    {
+      "name": "Pick detail: range, sell sheet, Escape restores focus",
+      "passed": true,
+      "url": "http://localhost:3100/simulate/picks/NVDA",
+      "motion": [],
+      "elementMotion": []
+    },
+    {
+      "name": "Home to News article: Add to STAK and saved-stock destination",
+      "passed": true,
+      "url": "http://localhost:3100/stocks/AAPL?from=my-stak",
+      "motion": [
+        {
+          "types": [
+            "stak-news-push"
+          ],
+          "motion": null,
+          "duration": "0.3s",
+          "animation": "stak-news-push-out"
+        }
+      ],
+      "elementMotion": [
+        {
+          "duration": 350,
+          "easing": "cubic-bezier(0, 0, 0.58, 1)"
+        },
+        {
+          "duration": 350,
+          "easing": "cubic-bezier(0, 0, 0.58, 1)"
+        },
+        {
+          "duration": 350,
+          "easing": "cubic-bezier(0, 0, 0.58, 1)"
+        },
+        {
+          "duration": 350,
+          "easing": "cubic-bezier(0, 0, 0.58, 1)"
+        },
+        {
+          "duration": 350,
+          "easing": "cubic-bezier(0, 0, 0.58, 1)"
+        },
+        {
+          "duration": 350,
+          "easing": "cubic-bezier(0, 0, 0.58, 1)"
+        }
+      ]
+    },
+    {
+      "name": "Discover: Save, advance and Learn more",
+      "passed": true,
+      "url": "http://localhost:3100/stocks/PATH",
+      "motion": [],
+      "elementMotion": []
+    },
+    {
+      "name": "Stock: Save/Unsave morph, range, stat benchmark, buy and receipt",
+      "passed": true,
+      "url": "http://localhost:3100/stocks/NVDA",
+      "motion": [
+        {
+          "types": [
+            "stak-stock-save"
+          ],
+          "motion": null,
+          "duration": "0.35s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        },
+        {
+          "types": [
+            "stak-stock-smart"
+          ],
+          "motion": null,
+          "duration": "0.35s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        },
+        {
+          "types": [
+            "stak-stock-dissolve"
+          ],
+          "motion": null,
+          "duration": "0.3s",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter"
+        }
+      ],
+      "elementMotion": []
+    },
+    {
+      "name": "My STAK: performance range, collection, stock detail and Back",
+      "passed": true,
+      "url": "http://localhost:3100/my-stak/ai-tech",
+      "motion": [],
+      "elementMotion": []
+    },
+    {
+      "name": "Notifications: mark read, Escape, focus return and row destination",
+      "passed": true,
+      "url": "http://localhost:3100/news",
+      "motion": [],
+      "elementMotion": []
+    },
+    {
+      "name": "Profile edit: save name and return",
+      "passed": true,
+      "url": "http://localhost:3100/profile",
+      "motion": [],
+      "elementMotion": []
+    }
+  ],
+  "errors": []
+}

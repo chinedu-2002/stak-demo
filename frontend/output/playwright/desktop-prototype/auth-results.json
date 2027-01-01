@@ -1,0 +1,551 @@
+{
+  "results": [
+    {
+      "journey": "Auth validation, password toggle, sibling link and Back",
+      "motion": [
+        {
+          "types": [
+            "stak-auth-dissolve"
+          ],
+          "motion": null,
+          "started": 632.5,
+          "duration": "0.35s",
+          "easing": "ease-out",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-auth-dissolve"
+          ],
+          "motion": null,
+          "started": 632.5,
+          "duration": "0.35s",
+          "easing": "ease-out",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-auth-dissolve"
+          ],
+          "motion": null,
+          "started": 632.5,
+          "duration": "0.35s",
+          "easing": "ease-out",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-auth-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 1091.800000000745,
+          "duration": "0.3s",
+          "easing": "ease-out",
+          "animation": "stak-auth-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-auth-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 1091.800000000745,
+          "duration": "0.3s",
+          "easing": "ease-out",
+          "animation": "stak-auth-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-auth-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 1091.800000000745,
+          "duration": "0.3s",
+          "easing": "ease-out",
+          "animation": "stak-auth-out-right",
+          "finished": true
+        }
+      ]
+    },
+    {
+      "journey": "All eight onboarding steps, selection, practice Save, Back skips preparing and profile continuation",
+      "preparingElapsed": 2398,
+      "motion": [
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 380.5,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 380.6000000014901,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 380.6000000014901,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 756.2000000029802,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 756.2000000029802,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 756.2000000029802,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 1115.5,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 1115.5,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 1115.5,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 1679.5,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 1679.5,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 1679.5,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 2492.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 2492.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 2492.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 3117.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 3117.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 3117.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 3687.7000000029802,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 3687.7000000029802,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 3687.7000000029802,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-dissolve"
+          ],
+          "motion": null,
+          "started": 5508.300000000745,
+          "duration": "0.35s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-dissolve"
+          ],
+          "motion": null,
+          "started": 5508.400000002235,
+          "duration": "0.35s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-dissolve"
+          ],
+          "motion": null,
+          "started": 5508.400000002235,
+          "duration": "0.35s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 6187.400000002235,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 6187.400000002235,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 6187.400000002235,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 6604.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 6604.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 6604.10000000149,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-dissolve"
+          ],
+          "motion": null,
+          "started": 8426.10000000149,
+          "duration": "0.35s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-dissolve"
+          ],
+          "motion": null,
+          "started": 8426.10000000149,
+          "duration": "0.35s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-dissolve"
+          ],
+          "motion": null,
+          "started": 8426.10000000149,
+          "duration": "0.35s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "-ua-view-transition-fade-out, -ua-mix-blend-mode-plus-lighter",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 9086.70000000298,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left"
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 9086.70000000298,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left"
+        },
+        {
+          "types": [
+            "stak-onb-push-forward"
+          ],
+          "motion": null,
+          "started": 9086.70000000298,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-left"
+        }
+      ]
+    },
+    {
+      "journey": "Profile goal edit saves and returns",
+      "motion": [
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 923.6999999992549,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 923.6999999992549,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-onb-push-back"
+          ],
+          "motion": "onb-pop",
+          "started": 923.6999999992549,
+          "duration": "0.3s",
+          "easing": "cubic-bezier(0, 0, 0.58, 1)",
+          "animation": "stak-onb-out-right",
+          "finished": true
+        }
+      ]
+    },
+    {
+      "journey": "Reduced motion auth navigation",
+      "motion": [
+        {
+          "types": [
+            "stak-auth-dissolve"
+          ],
+          "motion": null,
+          "started": 502.6000000014901,
+          "duration": "0s",
+          "easing": "ease",
+          "animation": "none",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-auth-dissolve"
+          ],
+          "motion": null,
+          "started": 502.6000000014901,
+          "duration": "0s",
+          "easing": "ease",
+          "animation": "none",
+          "finished": true
+        },
+        {
+          "types": [
+            "stak-auth-dissolve"
+          ],
+          "motion": null,
+          "started": 502.6000000014901,
+          "duration": "0s",
+          "easing": "ease",
+          "animation": "none",
+          "finished": true
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

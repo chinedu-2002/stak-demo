@@ -1,0 +1,332 @@
+# 01 · Prototype · sidebar open / close · `2:8317`
+
+SECTION · 3080×1224 · every layer below in Figma's Layers-panel order (top-most first). Positions are relative to this item's top-left; exact values for each layer are in `properties.json` (same ids).
+
+- **01 · Prototype · sidebar open / close** `SECTION` `2:8317` · 3080×1224 · at (0, 0) · fill #444444 · stroke #ffffff 10% 1 inside · radius 2
+  - **Demo · Home · nav closed** `FRAME` `2:8435` · 1440×1024 · at (1580, 140) · fill #0a1020 · clips
+    - **Frame 1618869231** `FRAME` `2:8437` · 1294×834 · at (1676, 228) · auto-layout vertical gap 29 pad 0/0/0/0 align min/min
+      - **Frame 1618869173** `FRAME` `2:8465` · 885×714 · at (1676, 348) · auto-layout vertical gap 55 pad 0/0/0/0 align min/center
+        - **Frame 1618869171** `FRAME` `2:8536` · 270×51 · at (1983.5, 1011) · auto-layout vertical gap 23 pad 0/0/0/0 align min/center
+          - **Container** `FRAME` `2:8537` · 136×51 · at (2050.5, 1011) · fill #ffffff 1% · stroke linear gradient #ffffff66@0 > #ffffff52@1 50% 0.941 inside · radius 163.643 · clips
+            - **Container** `FRAME` `2:8539` · 136×78 · at (2050.66, 998)
+              - **Icon and Label** `FRAME` `2:8549` · 125×78 · at (2055.66, 998) · fill #000000 10% · radius 43.262 · auto-layout horizontal gap 9.405 pad 7.524/33.857/5.643/33.857 align center/center
+                - **Icon and Label** `FRAME` `2:8550` · 45.143×9 · at (2095.59, 1033.44) · auto-layout vertical gap 8.039 pad 0/0/0/0 align center/center
+                  - **Search Glyph** `TEXT` `2:8551` · 92×9 · at (2072.16, 1033.44) · "See Todays Pick" Geist Medium 12/20.6905 ls 0 #ffffff
+              - **Container** `GROUP` `2:8540` · 136×78 · at (2050.66, 998)
+                - **Rounded Background** `RECTANGLE` `2:8548` · 136×78 · at (2050.66, 998) · stroke #ffffff 20% 0.941 center · radius 39.5 · glass 29
+                - **Rounded Background** `RECTANGLE` `2:8547` · 136×78 · at (2050.66, 998) · stroke linear gradient #ffffffcc@0 > #ffffff0d@0.35 > #ffffff0d@0.766 > #ffffffcc@1 0.941 center · radius 39.5 · layer blur 2.821
+                - **Rounded Background** `RECTANGLE` `2:8546` · 136×78 · at (2050.66, 998) · stroke linear gradient #000000cc@0 > #00000033@0.5 > #000000cc@1 50% 0.941 inside · radius 39.5 · layer blur 7.524
+                - **Container** `GROUP` `2:8543` · 136×67.714 · at (2050.66, 1003.64)
+                  - **Ellipse 7** `VECTOR` `2:8545` · 110.228×128.143 · at (2037.77, 972.922) · fill #000000 10% · background blur 7.524
+                  - **Rounded Background** `RECTANGLE` `2:8544` · 136×67.714 · at (2050.66, 1003.64) · fill #d9d9d9 · radius 39.5 · layer blur 5.643
+                - **Rounded Background** `RECTANGLE` `2:8542` · 136×78 · at (2050.66, 998) · fill #545454 10% · radius 39.5 · background blur 84.643
+                - **Rounded Background** `RECTANGLE` `2:8541` · 136×78 · at (2050.66, 998) · fill #d9d9d9 50% · radius 39.5
+            - **Rounded Background** `RECTANGLE` `2:8538` · 136×51 · at (2050.66, 1011) · fill #ffffff 1% · texture 30.095; background blur 3.762
+        - **Frame 1618869172** `FRAME` `2:8466` · 885×608 · at (1676, 348) · auto-layout vertical gap 19 pad 0/0/0/0 align min/max
+          - **Frame 1618869170** `FRAME` `2:8491` · 885×119 · at (1676, 837) · auto-layout horizontal gap 47 pad 0/0/0/0 align space_between/max
+            - **Deck promo** `FRAME` `2:8501` · 430×119 · at (2131, 837) · fill #69b3ca · radius 8.229 · clips
+              - **Illustration** `GROUP` `2:8508` · 142.529×176.618 · at (2166.86, 832.611)
+                - **Shadow** `VECTOR` `2:8535` · 78.1×83.328 · at (2200.16, 832.611) · fill linear gradient #b1b9cf00@0 > #83c3e691@0.316 > #addef2ac@0.567 > #ace0f5a6@0.834 > #87bad400@1 80% · radius 0.745
+                - **Coins** `GROUP` `2:8523` · 66.371×85.715 · at (2207.2, 842.777)
+                  - **Image** `RECTANGLE` `2:8534` · 26.573×26.573 · at (2207.2, 893.328) · fill image empty (fill)
+                  - **Frame 117** `FRAME` `2:8533` · 23.882×23.882 · at (2237.36, 904.609)
+                  - **Image** `RECTANGLE` `2:8532` · 28.255×28.255 · at (2212.26, 868.053) · fill image empty (fill)
+                  - **Logo** `FRAME` `2:8530` · 24.91×24.91 · at (2227.42, 842.777)
+                    - **Image** `RECTANGLE` `2:8531` · 24.91×24.91 · at (2227.42, 842.777) · fill image empty (fill)
+                  - **Logo** `GROUP` `2:8527` · 23.958×23.958 · at (2232.48, 885.746)
+                    - **Logo** `GROUP` `2:8528` · 23.958×23.958 · at (2232.48, 885.746)
+                      - **Image** `RECTANGLE` `2:8529` · 23.958×23.958 · at (2232.48, 885.746) · fill image empty (fill)
+                  - **Logo** `GROUP` `2:8524` · 25.564×25.564 · at (2237.53, 862.998) · rotated 49.532°
+                    - **Logo** `GROUP` `2:8525` · 25.564×25.564 · at (2237.53, 862.998) · rotated 49.532°
+                      - **Image** `RECTANGLE` `2:8526` · 25.564×25.564 · at (2237.53, 862.998) · rotated 49.532° · fill image empty (fill)
+                - **Box** `GROUP` `2:8509` · 142.529×133.836 · at (2166.86, 875.393)
+                  - **Shape** `VECTOR` `2:8522` · 69.92×37.649 · at (2239.47, 909.008) · fill #19264b
+                  - **Image** `RECTANGLE` `2:8521` · 25.41×25.41 · at (2252.92, 902.285) · fill image empty (fill)
+                  - **Shape** `VECTOR` `2:8520` · 72.609×38.994 · at (2166.86, 907.664) · fill #1a274e
+                  - **Shape** `VECTOR` `2:8519` · 22.858×18.825 · at (2216.61, 927.833) · fill #182442
+                  - **Shape** `VECTOR` `2:8518` · 53.784×38.994 · at (2239.47, 888.839) · rotated -180° · fill #0e1730
+                  - **Shape** `VECTOR` `2:8517` · 53.784×38.994 · at (2185.69, 888.839) · fill #0d152b
+                  - **Shape** `VECTOR` `2:8516` · 53.784×86.056 · at (2185.69, 907.664) · rotated -180° · fill #172447
+                  - **Shape** `VECTOR` `2:8515` · 53.784×84.71 · at (2239.47, 909.008) · fill #111c3a
+                  - **Shape** `VECTOR` `2:8514` · 67.23×33.615 · at (2239.47, 875.393) · fill #19264b
+                  - **Shape** `VECTOR` `2:8513` · 71.264×32.271 · at (2168.21, 875.393) · fill #19264b
+                  - **Shape** `VECTOR` `2:8512` · 114.835×28.386 · at (2182.73, 970.086) · fill #13214e
+                  - **Shape** `VECTOR` `2:8511` · 127.738×39.999 · at (2176.27, 963.635) · fill #202e59
+                  - **Shape** `VECTOR` `2:8510` · 114.835×28.386 · at (2182.73, 980.843) · fill #11275d · layer blur 22.052
+              - **Promo copy** `FRAME` `2:8502` · 160.457×74.2 · at (2366.39, 860.071) · auto-layout vertical gap 10.286 pad 0/0/0/0 align min/min
+                - **Go to Deck button** `FRAME` `2:8504` · 126.514×32.914 · at (2366.39, 901.357) · fill #0a1020 · radius 15.429 · auto-layout horizontal gap 3.086 pad 4.728/0/4.728/0 align center/center
+                  - **arrow-right** `FRAME` `2:8506` · 16.457×16.457 · at (2453.96, 909.586) · clips
+                    - **Icon** `VECTOR` `2:8507` · 9.6×9.6 · at (2457.39, 913.015) · stroke #ffffff 1.371 center
+                  - **Text** `TEXT` `2:8505` · 62×15 · at (2388.88, 910.314) · "Go to Deck" Geist Medium 11.82/AUTO ls 0% #ffffff
+                - **Promo text** `TEXT` `2:8503` · 160.457×31 · at (2366.39, 860.071) · "Take your first deck to build your taste" Geist Light 12.343/15.4286 ls 0% #000000
+            - **Deck promo** `FRAME` `2:8492` · 430×119 · at (1676, 837) · fill #171d2c · radius 8.229 · clips
+              - **Frame 1618869278** `FRAME` `2:8493` · 341×108 · at (1720, 842) · auto-layout horizontal gap 20 pad 0/0/0/0 align min/center
+                - **Frame 1618869061** `FRAME` `2:8496` · 203.657×53.171 · at (1848, 869.414) · auto-layout vertical gap 6.171 pad 0/0/0/0 align min/min
+                  - **Promo copy** `FRAME` `2:8499` · 203.657×31 · at (1848, 891.586) · auto-layout vertical gap 10.286 pad 0/0/0/0 align min/min
+                    - **Promo text** `TEXT` `2:8500` · 203.657×31 · at (1848, 891.586) · "Your STAK collections houses 80% of stocks from affected industries." Geist Light 12.343/15.4286 ls 0% #ffffff
+                  - **Promo copy** `FRAME` `2:8497` · 203.657×16 · at (1848, 869.414) · auto-layout vertical gap 10.286 pad 0/0/0/0 align min/min
+                    - **Promo text** `TEXT` `2:8498` · 172×16 · at (1848, 869.414) · "Why this matters to you" Sora Regular 14.4/15.4286 ls 0% #ffffff
+                - **Frame 1618869067** `FRAME` `2:8494` · 108×108 · at (1720, 842)
+                  - **STAK_icon_caution_lighter_v3_bright 1** `RECTANGLE` `2:8495` · 108×108 · at (1720, 842) · fill image 595b83df3c (fill)
+          - **Market Mood card** `FRAME` `2:8467` · 885×470 · at (1676, 348) · fill #171d2c · radius 16 · clips
+            - **Frame 1618869060** `FRAME` `2:8490` · 900×103 · at (1669, 715) · glass 4 · clips
+            - **Deck promo** `FRAME` `2:8485` · 241.592×284.022 · at (2183, 466.944) · rotated 5° · fill #f9f9f9 · radius 6.927 · clips
+              - **Bloomberg · Tech IPOs** `TEXT` `2:8489` · 105×13 · at (2220.99, 687.583) · "Bloomberg · Tech IPOs" Geist Medium 10/AUTO ls 0% #0e162b 55%
+              - **Frame 1618869059** `FRAME` `2:8486` · 206.955×102.24 · at (2199.78, 492.833) · auto-layout vertical gap 12.24 pad 0/0/0/0 align center/min
+                - **The year's most anticipated listing just slipped. Markets riding a wave of IPO excitement...** `TEXT` `2:8488` · 193.1×48 · at (2204.51, 548.073) · "The year's most anticipated listing just slipped. Markets riding a wave of IPO e…" Geist Light 12.24/AUTO ls 0% #0e162b
+                - **The OpenAI IPO is reportedly delayed** `TEXT` `2:8487` · 206.955×42 · at (2199.78, 492.833) · "The OpenAI IPO is reportedly delayed" Sora Medium 16.32/AUTO ls 0% #0e162b
+            - **Deck promo** `FRAME` `2:8480` · 251.066×295.16 · at (1997, 470) · fill #69b3ca · radius 7.199 · clips
+              - **Reuters · Fed calendar** `TEXT` `2:8484` · 105×13 · at (2012, 691) · "Reuters · Fed calendar" Geist Medium 10/AUTO ls 0% #0e162b 55%
+              - **Frame 1618869059** `FRAME` `2:8481` · 215.071×107.998 · at (2012.3, 495.196) · auto-layout vertical gap 17.998 pad 0/0/0/0 align center/min
+                - **Minutes from the last Fed meeting land July 8. A market this tense moves on every word....** `TEXT` `2:8483` · 200.673×48 · at (2012.3, 555.193) · "Minutes from the last Fed meeting land July 8. A market this tense moves on ever…" Geist Regular 12.598/AUTO ls 0% #0e162b
+                - **Fed meeting notes drop Wednesday** `TEXT` `2:8482` · 215.071×42 · at (2012.3, 495.196) · "Fed meeting notes drop Wednesday" Sora Medium 16.96/AUTO ls 0% #0e162b
+            - **Deck promo** `FRAME` `2:8475` · 241.592×284.022 · at (1792.25, 478) · rotated -5° · fill #f9f9f9 · radius 6.927 · clips
+              - **CNN Business · Markets** `TEXT` `2:8479` · 113×13 · at (1814.77, 671.175) · "CNN Business · Markets" Geist Medium 10/AUTO ls 0% #0e162b 55%
+              - **Frame 1618869059** `FRAME` `2:8476` · 206.955×102.24 · at (1820.64, 503.437) · auto-layout vertical gap 12.24 pad 0/0/0/0 align center/min
+                - **The Fear & Greed Index is firmly in Fear territory. Money is rotating out of the ....** `TEXT` `2:8478` · 193.1×48 · at (1820.64, 557.47) · "The Fear & Greed Index is firmly in Fear territory. Money is rotating out of the…" Geist Light 12.24/AUTO ls 0% #0e162b
+                - **Wall Street's fear gauge reads 32** `TEXT` `2:8477` · 206.955×42 · at (1825.89, 503.437) · "Wall Street's fear gauge reads 32" Sora Medium 16.32/AUTO ls 0% #0e162b
+            - **Frame 1618869229** `FRAME` `2:8468` · 832.437×49 · at (1704, 374) · auto-layout horizontal gap 407 pad 0/0/0/0 align min/min
+              - **Group 314** `GROUP` `2:8472` · 65.437×33.163 · at (2471, 374)
+                - **Vector** `VECTOR` `2:8474` · 3.635×28.72 · at (2500.61, 391.195) · rotated -63.739° · fill #ffffff
+                - **Vector** `VECTOR` `2:8473` · 65.437×32.816 · at (2471, 374)
+              - **Frame 1618869228** `FRAME` `2:8469` · 360×49 · at (1704, 374) · auto-layout vertical gap 4 pad 0/0/0/0 align min/min
+                - **High volatility, you should consider being cautious.** `TEXT` `2:8471` · 360×17 · at (1704, 406) · "High volatility, you should consider being cautious." Geist Regular 13/AUTO ls 0% #819abb
+                - **Market Mood** `TEXT` `2:8470` · 360×28 · at (1704, 374) · "Market Mood" Sora SemiBold 22/AUTO ls 0% #f2f6fc
+      - **Frame 1618869230** `FRAME` `2:8438` · 1294×91 · at (1676, 228) · auto-layout vertical gap 18 pad 0/0/0/0 align min/min
+        - **Good Morning, Hamza** `TEXT` `2:8464` · 1294×33 · at (1676, 286) · "Good Morning, Hamza" Sora SemiBold 26/AUTO ls 0% #f2f6fc
+        - **Wordmark row** `FRAME` `2:8439` · 1294×40 · at (1676, 228) · auto-layout horizontal gap 0 pad 0/0/0/0 align space_between/center · clips
+          - **Frame 1618869050** `FRAME` `2:8456` · 35×35 · at (2935, 230.5) · auto-layout horizontal gap 4 pad 0/0/0/0 align min/center
+            - **Frame 1618868933** `FRAME` `2:8457` · 35×35 · at (2935, 230.5) · auto-layout horizontal gap 6.562 pad 0/0/0/0 align min/center
+              - **Group 1000002536** `GROUP` `2:8458` · 35×35 · at (2935, 230.5)
+                - **Ellipse 467** `ELLIPSE` `2:8463` · 5.833×5.833 · at (2958.33, 239.25) · fill #ff8030
+                - **Group 1000002393** `GROUP` `2:8459` · 35×35 · at (2935, 230.5)
+                  - **ion:notifications-outline** `FRAME` `2:8461` · 16.193×16.193 · at (2944.4, 239.904) · absolute · clips
+                    - **Vector** `VECTOR` `2:8462` · 11.142×13.156 · at (2946.93, 241.423) · stroke #aeaeae 1.012 center
+                  - **Ellipse 448** `ELLIPSE` `2:8460` · 35×35 · at (2935, 230.5) · fill #192238
+          - **Group** `GROUP` `2:8440` · 130.962×31.774 · at (1676, 232.113)
+            - **Group** `GROUP` `2:8451` · 93.795×17.979 · at (1713.17, 239.031)
+              - **Vector** `VECTOR` `2:8455` · 20.219×17.978 · at (1786.74, 239.031) · fill #ffffff
+              - **Vector** `VECTOR` `2:8454` · 24.042×17.978 · at (1756.6, 239.031) · fill #ffffff
+              - **Vector** `VECTOR` `2:8453` · 20.021×17.978 · at (1737.37, 239.031) · fill #ffffff
+              - **Vector** `VECTOR` `2:8452` · 18.795×17.978 · at (1713.17, 239.032) · fill #ffffff
+            - **Group** `GROUP` `2:8441` · 31.774×31.774 · at (1676, 232.113)
+              - **Vector** `VECTOR` `2:8450` · 17.563×10.303 · at (1687.04, 253.584) · fill #efefef
+              - **Vector** `VECTOR` `2:8449` · 21.883×10.989 · at (1679.04, 249.886) · fill #efefef
+              - **Vector** `VECTOR` `2:8448` · 4.538×2.999 · at (1694.55, 260.666) · fill #ffffff
+              - **Vector** `VECTOR` `2:8447` · 16.663×9.083 · at (1687.87, 253.599) · fill #ffffff
+              - **Vector** `VECTOR` `2:8446` · 18.353×7.546 · at (1682.57, 253.328) · fill #ffffff
+              - **Vector** `VECTOR` `2:8445` · 18.5×6.331 · at (1679.04, 251.025) · fill #ffffff
+              - **Vector** `VECTOR` `2:8444` · 19.614×4.41 · at (1677.23, 249.745) · fill #ffffff
+              - **Vector** `VECTOR` `2:8443` · 20.724×7.891 · at (1676.12, 246.264) · fill #efefef
+              - **Vector** `VECTOR` `2:8442` · 31.774×31.773 · at (1676, 232.113) · fill #ffffff
+    - **Desktop Sidebar · Nav (locked)** `INSTANCE` `2:8436` · 72×1024 · at (1580, 140) · fill #080d1a · clips · instance of Desktop Sidebar · Nav (locked) / Active=Home, State=Closed
+      - **Frame 1618869266** `FRAME` `I2:8436;2:7049` · 72×73 · at (1580, 1064) · auto-layout vertical gap 25 pad 0/0/0/0 align min/center
+        - **Sidebar · Account row** `INSTANCE` `I2:8436;2:7051` · 40×48 · at (1596, 1089) · instance of Sidebar · Account row / State=Inactive, Size=Rail
+          - **profile inactive state** `FRAME` `I2:8436;2:7051;2:7394` · 40×48 · at (1596, 1089) · fill #141b2c · radius 10 · auto-layout horizontal gap 12 pad 0/6/0/6 align center/center · clips
+            - **Frame** `FRAME` `I2:8436;2:7051;2:7395` · 28×28 · at (1602, 1099) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+              - **H** `TEXT` `I2:8436;2:7051;2:7396` · 8×12 · at (1612, 1107) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+        - **Vector 87** `VECTOR` `I2:8436;2:7050` · 72×0 · at (1580, 1064) · stroke #5f6471 54% 0.5 center
+      - **Nav · Simulate** `FRAME` `I2:8436;2:7043` · 40×40 · at (1596, 424) · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+        - **chart-01** `FRAME` `I2:8436;2:7044` · 20×20 · at (1606, 434)
+          - **Vector** `VECTOR` `I2:8436;2:7047` · 2.5×7.5 · at (1620.58, 443.167) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8436;2:7046` · 2.5×13.333 · at (1614.75, 437.333) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8436;2:7045` · 2.5×10 · at (1608.92, 440.667) · stroke #aeaeae 1.25 center
+      - **Nav · My STAK** `FRAME` `I2:8436;2:7039` · 40×40 · at (1596, 376) · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+        - **icon/bookmark** `FRAME` `I2:8436;2:7040` · 20×20 · at (1606, 386)
+          - **Vector** `VECTOR` `I2:8436;2:7041` · 13.333×16.667 · at (1609.33, 387.667) · stroke #aeaeae 1.25 center
+      - **Nav · Discover** `FRAME` `I2:8436;2:7034` · 40×40 · at (1596, 328) · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+        - **pie-chart** `FRAME` `I2:8436;2:7035` · 20×20 · at (1606, 338)
+          - **Vector** `VECTOR` `I2:8436;2:7037` · 8.333×8.333 · at (1615.58, 340.083) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8436;2:7036` · 15×15 · at (1608.08, 340.917) · stroke #aeaeae 1.25 center
+      - **Nav · News** `FRAME` `I2:8436;2:7025` · 40×40 · at (1596, 280) · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+        - **news** `FRAME` `I2:8436;2:7026` · 20×20 · at (1606, 290)
+          - **Vector** `VECTOR` `I2:8436;2:7032` · 9.167×0 · at (1611.42, 304.167) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8436;2:7031` · 9.167×0 · at (1611.42, 302.5) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8436;2:7030` · 3.75×0 · at (1616.83, 299.167) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8436;2:7029` · 3.75×0 · at (1616.83, 297.5) · stroke #aeaeae 1.25 center
+          - **Rectangle** `RECTANGLE` `I2:8436;2:7028` · 3.75×3.333 · at (1611.42, 296.667) · stroke #aeaeae 1.25 inside · radius 0.667
+          - **Rectangle** `RECTANGLE` `I2:8436;2:7027` · 13.333×11.667 · at (1609.33, 294.167) · stroke #aeaeae 1.25 inside · radius 1.667
+      - **Nav · Home** `FRAME` `I2:8436;2:7020` · 40×40 · at (1596, 232) · fill #ffffff 6% · radius 10 · auto-layout horizontal gap 12 pad 0/8/0/8 align center/center · clips
+        - **home-04** `FRAME` `I2:8436;2:7021` · 24×24 · at (1604, 240)
+          - **Vector** `VECTOR` `I2:8436;2:7023` · 8×0 · at (1612, 257) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+          - **Vector** `VECTOR` `I2:8436;2:7022` · 18×19 · at (1607, 242.5) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+      - **Frame 1618869277** `FRAME` `I2:8436;2:7001` · 28×28 · at (1602, 173)
+        - **Show · stroke 28** `FRAME` `I2:8436;2:7018` · 28×28 · at (1602, 173)
+          - **Vector** `VECTOR` `I2:8436;2:7019` · 21×18.66 · at (1605.5, 177.67) · stroke #ffffff 1.75 center
+  - **Demo · Home · nav open** `FRAME` `2:8318` · 1440×1024 · at (60, 140) · fill #0a1020 · clips
+    - **Frame 1618869231** `FRAME` `2:8320` · 1134×834 · at (316, 228) · auto-layout vertical gap 29 pad 0/0/0/0 align min/min
+      - **Frame 1618869173** `FRAME` `2:8348` · 885×714 · at (316, 348) · auto-layout vertical gap 55 pad 0/0/0/0 align min/center
+        - **Frame 1618869171** `FRAME` `2:8419` · 270×51 · at (623.5, 1011) · auto-layout vertical gap 23 pad 0/0/0/0 align min/center
+          - **Container** `FRAME` `2:8420` · 136×51 · at (690.5, 1011) · fill #ffffff 1% · stroke linear gradient #ffffff66@0 > #ffffff52@1 50% 0.941 inside · radius 163.643 · clips
+            - **Container** `FRAME` `2:8422` · 136×78 · at (690.659, 998)
+              - **Icon and Label** `FRAME` `2:8432` · 125×78 · at (695.659, 998) · fill #000000 10% · radius 43.262 · auto-layout horizontal gap 9.405 pad 7.524/33.857/5.643/33.857 align center/center
+                - **Icon and Label** `FRAME` `2:8433` · 45.143×9 · at (735.588, 1033.44) · auto-layout vertical gap 8.039 pad 0/0/0/0 align center/center
+                  - **Search Glyph** `TEXT` `2:8434` · 92×9 · at (712.159, 1033.44) · "See Todays Pick" Geist Medium 12/20.6905 ls 0 #ffffff
+              - **Container** `GROUP` `2:8423` · 136×78 · at (690.659, 998)
+                - **Rounded Background** `RECTANGLE` `2:8431` · 136×78 · at (690.659, 998) · stroke #ffffff 20% 0.941 center · radius 39.5 · glass 29
+                - **Rounded Background** `RECTANGLE` `2:8430` · 136×78 · at (690.659, 998) · stroke linear gradient #ffffffcc@0 > #ffffff0d@0.35 > #ffffff0d@0.766 > #ffffffcc@1 0.941 center · radius 39.5 · layer blur 2.821
+                - **Rounded Background** `RECTANGLE` `2:8429` · 136×78 · at (690.659, 998) · stroke linear gradient #000000cc@0 > #00000033@0.5 > #000000cc@1 50% 0.941 inside · radius 39.5 · layer blur 7.524
+                - **Container** `GROUP` `2:8426` · 136×67.714 · at (690.659, 1003.64)
+                  - **Ellipse 7** `VECTOR` `2:8428` · 110.228×128.143 · at (677.765, 972.922) · fill #000000 10% · background blur 7.524
+                  - **Rounded Background** `RECTANGLE` `2:8427` · 136×67.714 · at (690.659, 1003.64) · fill #d9d9d9 · radius 39.5 · layer blur 5.643
+                - **Rounded Background** `RECTANGLE` `2:8425` · 136×78 · at (690.659, 998) · fill #545454 10% · radius 39.5 · background blur 84.643
+                - **Rounded Background** `RECTANGLE` `2:8424` · 136×78 · at (690.659, 998) · fill #d9d9d9 50% · radius 39.5
+            - **Rounded Background** `RECTANGLE` `2:8421` · 136×51 · at (690.659, 1011) · fill #ffffff 1% · texture 30.095; background blur 3.762
+        - **Frame 1618869172** `FRAME` `2:8349` · 885×608 · at (316, 348) · auto-layout vertical gap 19 pad 0/0/0/0 align min/max
+          - **Frame 1618869170** `FRAME` `2:8374` · 885×119 · at (316, 837) · auto-layout horizontal gap 47 pad 0/0/0/0 align space_between/max
+            - **Deck promo** `FRAME` `2:8384` · 430×119 · at (771, 837) · fill #69b3ca · radius 8.229 · clips
+              - **Illustration** `GROUP` `2:8391` · 142.529×176.618 · at (806.862, 832.611)
+                - **Shadow** `VECTOR` `2:8418` · 78.1×83.328 · at (840.162, 832.611) · fill linear gradient #b1b9cf00@0 > #83c3e691@0.316 > #addef2ac@0.567 > #ace0f5a6@0.834 > #87bad400@1 80% · radius 0.745
+                - **Coins** `GROUP` `2:8406` · 66.371×85.715 · at (847.2, 842.777)
+                  - **Image** `RECTANGLE` `2:8417` · 26.573×26.573 · at (847.2, 893.328) · fill image empty (fill)
+                  - **Frame 117** `FRAME` `2:8416` · 23.882×23.882 · at (877.357, 904.609)
+                  - **Image** `RECTANGLE` `2:8415` · 28.255×28.255 · at (852.255, 868.053) · fill image empty (fill)
+                  - **Logo** `FRAME` `2:8413` · 24.91×24.91 · at (867.421, 842.777)
+                    - **Image** `RECTANGLE` `2:8414` · 24.91×24.91 · at (867.421, 842.777) · fill image empty (fill)
+                  - **Logo** `GROUP` `2:8410` · 23.958×23.958 · at (872.476, 885.746)
+                    - **Logo** `GROUP` `2:8411` · 23.958×23.958 · at (872.476, 885.746)
+                      - **Image** `RECTANGLE` `2:8412` · 23.958×23.958 · at (872.476, 885.746) · fill image empty (fill)
+                  - **Logo** `GROUP` `2:8407` · 25.564×25.564 · at (877.531, 862.998) · rotated 49.532°
+                    - **Logo** `GROUP` `2:8408` · 25.564×25.564 · at (877.531, 862.998) · rotated 49.532°
+                      - **Image** `RECTANGLE` `2:8409` · 25.564×25.564 · at (877.531, 862.998) · rotated 49.532° · fill image empty (fill)
+                - **Box** `GROUP` `2:8392` · 142.529×133.836 · at (806.862, 875.393)
+                  - **Shape** `VECTOR` `2:8405` · 69.92×37.649 · at (879.471, 909.008) · fill #19264b
+                  - **Image** `RECTANGLE` `2:8404` · 25.41×25.41 · at (892.918, 902.285) · fill image empty (fill)
+                  - **Shape** `VECTOR` `2:8403` · 72.609×38.994 · at (806.862, 907.664) · fill #1a274e
+                  - **Shape** `VECTOR` `2:8402` · 22.858×18.825 · at (856.613, 927.833) · fill #182442
+                  - **Shape** `VECTOR` `2:8401` · 53.784×38.994 · at (879.472, 888.839) · rotated -180° · fill #0e1730
+                  - **Shape** `VECTOR` `2:8400` · 53.784×38.994 · at (825.687, 888.839) · fill #0d152b
+                  - **Shape** `VECTOR` `2:8399` · 53.784×86.056 · at (825.687, 907.664) · rotated -180° · fill #172447
+                  - **Shape** `VECTOR` `2:8398` · 53.784×84.71 · at (879.471, 909.008) · fill #111c3a
+                  - **Shape** `VECTOR` `2:8397` · 67.23×33.615 · at (879.471, 875.393) · fill #19264b
+                  - **Shape** `VECTOR` `2:8396` · 71.264×32.271 · at (808.207, 875.393) · fill #19264b
+                  - **Shape** `VECTOR` `2:8395` · 114.835×28.386 · at (822.726, 970.086) · fill #13214e
+                  - **Shape** `VECTOR` `2:8394` · 127.738×39.999 · at (816.274, 963.635) · fill #202e59
+                  - **Shape** `VECTOR` `2:8393` · 114.835×28.386 · at (822.726, 980.843) · fill #11275d · layer blur 22.052
+              - **Promo copy** `FRAME` `2:8385` · 160.457×74.2 · at (1006.39, 860.071) · auto-layout vertical gap 10.286 pad 0/0/0/0 align min/min
+                - **Go to Deck button** `FRAME` `2:8387` · 126.514×32.914 · at (1006.39, 901.357) · fill #0a1020 · radius 15.429 · auto-layout horizontal gap 3.086 pad 4.728/0/4.728/0 align center/center
+                  - **arrow-right** `FRAME` `2:8389` · 16.457×16.457 · at (1093.96, 909.586) · clips
+                    - **Icon** `VECTOR` `2:8390` · 9.6×9.6 · at (1097.39, 913.015) · stroke #ffffff 1.371 center
+                  - **Text** `TEXT` `2:8388` · 62×15 · at (1028.88, 910.314) · "Go to Deck" Geist Medium 11.82/AUTO ls 0% #ffffff
+                - **Promo text** `TEXT` `2:8386` · 160.457×31 · at (1006.39, 860.071) · "Take your first deck to build your taste" Geist Light 12.343/15.4286 ls 0% #000000
+            - **Deck promo** `FRAME` `2:8375` · 430×119 · at (316, 837) · fill #171d2c · radius 8.229 · clips
+              - **Frame 1618869278** `FRAME` `2:8376` · 341×108 · at (360, 842) · auto-layout horizontal gap 20 pad 0/0/0/0 align min/center
+                - **Frame 1618869061** `FRAME` `2:8379` · 203.657×53.171 · at (488, 869.414) · auto-layout vertical gap 6.171 pad 0/0/0/0 align min/min
+                  - **Promo copy** `FRAME` `2:8382` · 203.657×31 · at (488, 891.586) · auto-layout vertical gap 10.286 pad 0/0/0/0 align min/min
+                    - **Promo text** `TEXT` `2:8383` · 203.657×31 · at (488, 891.586) · "Your STAK collections houses 80% of stocks from affected industries." Geist Light 12.343/15.4286 ls 0% #ffffff
+                  - **Promo copy** `FRAME` `2:8380` · 203.657×16 · at (488, 869.414) · auto-layout vertical gap 10.286 pad 0/0/0/0 align min/min
+                    - **Promo text** `TEXT` `2:8381` · 172×16 · at (488, 869.414) · "Why this matters to you" Sora Regular 14.4/15.4286 ls 0% #ffffff
+                - **Frame 1618869067** `FRAME` `2:8377` · 108×108 · at (360, 842)
+                  - **STAK_icon_caution_lighter_v3_bright 1** `RECTANGLE` `2:8378` · 108×108 · at (360, 842) · fill image 595b83df3c (fill)
+          - **Market Mood card** `FRAME` `2:8350` · 885×470 · at (316, 348) · fill #171d2c · radius 16 · clips
+            - **Frame 1618869060** `FRAME` `2:8373` · 900×103 · at (309, 715) · glass 4 · clips
+            - **Deck promo** `FRAME` `2:8368` · 241.592×284.022 · at (823, 466.944) · rotated 5° · fill #f9f9f9 · radius 6.927 · clips
+              - **Bloomberg · Tech IPOs** `TEXT` `2:8372` · 105×13 · at (860.993, 687.583) · "Bloomberg · Tech IPOs" Geist Medium 10/AUTO ls 0% #0e162b 55%
+              - **Frame 1618869059** `FRAME` `2:8369` · 206.955×102.24 · at (839.778, 492.833) · auto-layout vertical gap 12.24 pad 0/0/0/0 align center/min
+                - **The year's most anticipated listing just slipped. Markets riding a wave of IPO excitement...** `TEXT` `2:8371` · 193.1×48 · at (844.505, 548.073) · "The year's most anticipated listing just slipped. Markets riding a wave of IPO e…" Geist Light 12.24/AUTO ls 0% #0e162b
+                - **The OpenAI IPO is reportedly delayed** `TEXT` `2:8370` · 206.955×42 · at (839.778, 492.833) · "The OpenAI IPO is reportedly delayed" Sora Medium 16.32/AUTO ls 0% #0e162b
+            - **Deck promo** `FRAME` `2:8363` · 251.066×295.16 · at (637, 470) · fill #69b3ca · radius 7.199 · clips
+              - **Reuters · Fed calendar** `TEXT` `2:8367` · 105×13 · at (652, 691) · "Reuters · Fed calendar" Geist Medium 10/AUTO ls 0% #0e162b 55%
+              - **Frame 1618869059** `FRAME` `2:8364` · 215.071×107.998 · at (652.298, 495.196) · auto-layout vertical gap 17.998 pad 0/0/0/0 align center/min
+                - **Minutes from the last Fed meeting land July 8. A market this tense moves on every word....** `TEXT` `2:8366` · 200.673×48 · at (652.298, 555.193) · "Minutes from the last Fed meeting land July 8. A market this tense moves on ever…" Geist Regular 12.598/AUTO ls 0% #0e162b
+                - **Fed meeting notes drop Wednesday** `TEXT` `2:8365` · 215.071×42 · at (652.298, 495.196) · "Fed meeting notes drop Wednesday" Sora Medium 16.96/AUTO ls 0% #0e162b
+            - **Deck promo** `FRAME` `2:8358` · 241.592×284.022 · at (432.246, 478) · rotated -5° · fill #f9f9f9 · radius 6.927 · clips
+              - **CNN Business · Markets** `TEXT` `2:8362` · 113×13 · at (454.768, 671.175) · "CNN Business · Markets" Geist Medium 10/AUTO ls 0% #0e162b 55%
+              - **Frame 1618869059** `FRAME` `2:8359` · 206.955×102.24 · at (460.641, 503.437) · auto-layout vertical gap 12.24 pad 0/0/0/0 align center/min
+                - **The Fear & Greed Index is firmly in Fear territory. Money is rotating out of the ....** `TEXT` `2:8361` · 193.1×48 · at (460.641, 557.47) · "The Fear & Greed Index is firmly in Fear territory. Money is rotating out of the…" Geist Light 12.24/AUTO ls 0% #0e162b
+                - **Wall Street's fear gauge reads 32** `TEXT` `2:8360` · 206.955×42 · at (465.891, 503.437) · "Wall Street's fear gauge reads 32" Sora Medium 16.32/AUTO ls 0% #0e162b
+            - **Frame 1618869229** `FRAME` `2:8351` · 832.437×49 · at (344, 374) · auto-layout horizontal gap 407 pad 0/0/0/0 align min/min
+              - **Group 314** `GROUP` `2:8355` · 65.437×33.163 · at (1111, 374)
+                - **Vector** `VECTOR` `2:8357` · 3.635×28.72 · at (1140.62, 391.195) · rotated -63.739° · fill #ffffff
+                - **Vector** `VECTOR` `2:8356` · 65.437×32.816 · at (1111, 374)
+              - **Frame 1618869228** `FRAME` `2:8352` · 360×49 · at (344, 374) · auto-layout vertical gap 4 pad 0/0/0/0 align min/min
+                - **High volatility, you should consider being cautious.** `TEXT` `2:8354` · 360×17 · at (344, 406) · "High volatility, you should consider being cautious." Geist Regular 13/AUTO ls 0% #819abb
+                - **Market Mood** `TEXT` `2:8353` · 360×28 · at (344, 374) · "Market Mood" Sora SemiBold 22/AUTO ls 0% #f2f6fc
+      - **Frame 1618869230** `FRAME` `2:8321` · 1134×91 · at (316, 228) · auto-layout vertical gap 18 pad 0/0/0/0 align min/min
+        - **Good Morning, Hamza** `TEXT` `2:8347` · 1134×33 · at (316, 286) · "Good Morning, Hamza" Sora SemiBold 26/AUTO ls 0% #f2f6fc
+        - **Wordmark row** `FRAME` `2:8322` · 1134×40 · at (316, 228) · auto-layout horizontal gap 0 pad 0/0/0/0 align space_between/center · clips
+          - **Frame 1618869050** `FRAME` `2:8339` · 35×35 · at (1415, 230.5) · auto-layout horizontal gap 4 pad 0/0/0/0 align min/center
+            - **Frame 1618868933** `FRAME` `2:8340` · 35×35 · at (1415, 230.5) · auto-layout horizontal gap 6.562 pad 0/0/0/0 align min/center
+              - **Group 1000002536** `GROUP` `2:8341` · 35×35 · at (1415, 230.5)
+                - **Ellipse 467** `ELLIPSE` `2:8346` · 5.833×5.833 · at (1438.33, 239.25) · fill #ff8030
+                - **Group 1000002393** `GROUP` `2:8342` · 35×35 · at (1415, 230.5)
+                  - **ion:notifications-outline** `FRAME` `2:8344` · 16.193×16.193 · at (1424.4, 239.904) · absolute · clips
+                    - **Vector** `VECTOR` `2:8345` · 11.142×13.156 · at (1426.93, 241.423) · stroke #aeaeae 1.012 center
+                  - **Ellipse 448** `ELLIPSE` `2:8343` · 35×35 · at (1415, 230.5) · fill #192238
+          - **Group** `GROUP` `2:8323` · 130.962×31.774 · at (316, 232.113)
+            - **Group** `GROUP` `2:8334` · 93.796×17.979 · at (353.166, 239.031)
+              - **Vector** `VECTOR` `2:8338` · 20.219×17.978 · at (426.743, 239.031) · fill #ffffff
+              - **Vector** `VECTOR` `2:8337` · 24.042×17.978 · at (396.596, 239.031) · fill #ffffff
+              - **Vector** `VECTOR` `2:8336` · 20.021×17.978 · at (377.372, 239.031) · fill #ffffff
+              - **Vector** `VECTOR` `2:8335` · 18.795×17.978 · at (353.166, 239.032) · fill #ffffff
+            - **Group** `GROUP` `2:8324` · 31.774×31.774 · at (316, 232.113)
+              - **Vector** `VECTOR` `2:8333` · 17.563×10.303 · at (327.036, 253.584) · fill #efefef
+              - **Vector** `VECTOR` `2:8332` · 21.883×10.989 · at (319.041, 249.886) · fill #efefef
+              - **Vector** `VECTOR` `2:8331` · 4.538×2.999 · at (334.547, 260.666) · fill #ffffff
+              - **Vector** `VECTOR` `2:8330` · 16.663×9.083 · at (327.868, 253.599) · fill #ffffff
+              - **Vector** `VECTOR` `2:8329` · 18.353×7.546 · at (322.572, 253.328) · fill #ffffff
+              - **Vector** `VECTOR` `2:8328` · 18.5×6.331 · at (319.041, 251.025) · fill #ffffff
+              - **Vector** `VECTOR` `2:8327` · 19.614×4.41 · at (317.233, 249.745) · fill #ffffff
+              - **Vector** `VECTOR` `2:8326` · 20.724×7.891 · at (316.124, 246.264) · fill #efefef
+              - **Vector** `VECTOR` `2:8325` · 31.774×31.773 · at (316, 232.113) · fill #ffffff
+    - **Desktop Sidebar · Nav (locked)** `INSTANCE` `2:8319` · 216×1024 · at (60, 140) · fill #080d1a · clips · instance of Desktop Sidebar · Nav (locked) / Active=Home, State=Open
+      - **Frame 1618869266** `FRAME` `I2:8319;2:6742` · 216×73 · at (60, 1064) · auto-layout vertical gap 25 pad 0/0/0/0 align min/center
+        - **Sidebar · Account row** `INSTANCE` `I2:8319;2:6744` · 184×48 · at (76, 1089) · instance of Sidebar · Account row / State=Inactive, Size=Full
+          - **profile inactive state** `FRAME` `I2:8319;2:6744;2:7374` · 184×48 · at (76, 1089) · fill #141b2c · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+            - **settings** `FRAME` `I2:8319;2:6744;2:7380` · 17×17 · at (232, 1104.5) · clips
+              - **Vector** `VECTOR` `I2:8319;2:6744;2:7382` · 5.312×5.312 · at (237.844, 1110.34) · fill #cfd8ec
+              - **Vector** `VECTOR` `I2:8319;2:6744;2:7381` · 13.604×12.396 · at (233.698, 1106.8) · fill #cfd8ec
+            - **Frame** `FRAME` `I2:8319;2:6744;2:7377` · 92×29 · at (128, 1098.5) · auto-layout vertical gap 1 pad 0/0/0/0 align min/min · clips
+              - **@hamzdris@gmail.com** `TEXT` `I2:8319;2:6744;2:7379` · 92×11 · at (128, 1116.5) · "@hamzdris@gmail.com" Geist Regular 8.5/AUTO ls 0% #819abb
+              - **Hamza** `TEXT` `I2:8319;2:6744;2:7378` · 43×17 · at (128, 1098.5) · "Hamza" Geist SemiBold 13/AUTO ls 0% #d9d9d9
+            - **Frame** `FRAME` `I2:8319;2:6744;2:7375` · 28×28 · at (88, 1099) · fill #242b3d · stroke #242f4b 0.778 outside · radius 14 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+              - **H** `TEXT` `I2:8319;2:6744;2:7376` · 8×12 · at (98, 1107) · "H" Sora SemiBold 9.625/AUTO ls 0% #9eadc7
+        - **Vector 87** `VECTOR` `I2:8319;2:6743` · 216×0 · at (60, 1064) · stroke #5f6471 54% 0.5 center
+      - **Nav · Simulate** `FRAME` `I2:8319;2:6736` · 184×40 · at (76, 424) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+        - **Simulate** `TEXT` `I2:8319;2:6741` · 54×17 · at (120, 435.5) · "Simulate" Geist Medium 13/AUTO ls 0% #aeaeae
+        - **chart-01** `FRAME` `I2:8319;2:6737` · 20×20 · at (88, 434)
+          - **Vector** `VECTOR` `I2:8319;2:6740` · 2.5×7.5 · at (102.583, 443.167) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8319;2:6739` · 2.5×13.333 · at (96.75, 437.333) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8319;2:6738` · 2.5×10 · at (90.917, 440.667) · stroke #aeaeae 1.25 center
+      - **Nav · My STAK** `FRAME` `I2:8319;2:6732` · 184×40 · at (76, 376) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+        - **My STAK** `TEXT` `I2:8319;2:6735` · 54×17 · at (120, 387.5) · "My STAK" Geist Medium 13/AUTO ls 0% #aeaeae
+        - **icon/bookmark** `FRAME` `I2:8319;2:6733` · 20×20 · at (88, 386)
+          - **Vector** `VECTOR` `I2:8319;2:6734` · 13.333×16.667 · at (91.333, 387.667) · stroke #aeaeae 1.25 center
+      - **Nav · Discover** `FRAME` `I2:8319;2:6727` · 184×40 · at (76, 328) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+        - **Discover** `TEXT` `I2:8319;2:6731` · 53×17 · at (120, 339.5) · "Discover" Geist Medium 13/AUTO ls 0% #aeaeae
+        - **pie-chart** `FRAME` `I2:8319;2:6728` · 20×20 · at (88, 338)
+          - **Vector** `VECTOR` `I2:8319;2:6730` · 8.333×8.333 · at (97.583, 340.083) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8319;2:6729` · 15×15 · at (90.083, 340.917) · stroke #aeaeae 1.25 center
+      - **Nav · News** `FRAME` `I2:8319;2:6718` · 184×40 · at (76, 280) · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+        - **News** `TEXT` `I2:8319;2:6726` · 35×17 · at (120, 291.5) · "News" Geist Medium 13/AUTO ls 0% #aeaeae
+        - **news** `FRAME` `I2:8319;2:6719` · 20×20 · at (88, 290)
+          - **Vector** `VECTOR` `I2:8319;2:6725` · 9.167×0 · at (93.417, 304.167) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8319;2:6724` · 9.167×0 · at (93.417, 302.5) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8319;2:6723` · 3.75×0 · at (98.833, 299.167) · stroke #aeaeae 1.25 center
+          - **Vector** `VECTOR` `I2:8319;2:6722` · 3.75×0 · at (98.833, 297.5) · stroke #aeaeae 1.25 center
+          - **Rectangle** `RECTANGLE` `I2:8319;2:6721` · 3.75×3.333 · at (93.417, 296.667) · stroke #aeaeae 1.25 inside · radius 0.667
+          - **Rectangle** `RECTANGLE` `I2:8319;2:6720` · 13.333×11.667 · at (91.333, 294.167) · stroke #aeaeae 1.25 inside · radius 1.667
+      - **Nav · Home** `FRAME` `I2:8319;2:6713` · 184×40 · at (76, 232) · fill #ffffff 6% · radius 10 · auto-layout horizontal gap 12 pad 0/12/0/12 align min/center · clips
+        - **Home** `TEXT` `I2:8319;2:6717` · 45×21 · at (124, 241.5) · "Home" Geist SemiBold 16/AUTO ls 0% #d9d9d9
+        - **home-04** `FRAME` `I2:8319;2:6714` · 24×24 · at (88, 240)
+          - **Vector** `VECTOR` `I2:8319;2:6716` · 8×0 · at (96, 257) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+          - **Vector** `VECTOR` `I2:8319;2:6715` · 18×19 · at (91, 242.5) · fill #d9d9d9 · stroke #d9d9d9 1.5 center
+      - **Frame 1618869277** `FRAME` `I2:8319;2:6694` · 159×28 · at (88, 173) · auto-layout horizontal gap 46 pad 0/0/0/0 align min/center
+        - **Hide · stroke 28** `FRAME` `I2:8319;2:6711` · 28×28 · at (221.038, 173)
+          - **Vector** `VECTOR` `I2:8319;2:6712` · 21×18.66 · at (224.538, 177.67) · stroke #ffffff 1.75 center
+        - **Group** `GROUP` `I2:8319;2:6695` · 87.038×21.117 · at (88, 176.441)
+          - **Group** `GROUP` `I2:8319;2:6706` · 62.337×11.949 · at (112.701, 181.039)
+            - **Vector** `VECTOR` `I2:8319;2:6710` · 13.438×11.949 · at (161.601, 181.039) · fill #ffffff
+            - **Vector** `VECTOR` `I2:8319;2:6709` · 15.978×11.949 · at (141.565, 181.039) · fill #ffffff
+            - **Vector** `VECTOR` `I2:8319;2:6708` · 13.306×11.949 · at (128.789, 181.039) · fill #ffffff
+            - **Vector** `VECTOR` `I2:8319;2:6707` · 12.491×11.949 · at (112.701, 181.039) · fill #ffffff
+          - **Group** `GROUP` `I2:8319;2:6696` · 21.117×21.117 · at (88, 176.441)
+            - **Vector** `VECTOR` `I2:8319;2:6705` · 11.672×6.848 · at (95.335, 190.711) · fill #efefef
+            - **Vector** `VECTOR` `I2:8319;2:6704` · 14.544×7.303 · at (90.022, 188.254) · fill #efefef
+            - **Vector** `VECTOR` `I2:8319;2:6703` · 3.016×1.993 · at (100.326, 195.418) · fill #ffffff
+            - **Vector** `VECTOR` `I2:8319;2:6702` · 11.074×6.036 · at (95.888, 190.721) · fill #ffffff
+            - **Vector** `VECTOR` `I2:8319;2:6701` · 12.198×5.015 · at (92.367, 190.541) · fill #ffffff
+            - **Vector** `VECTOR` `I2:8319;2:6700` · 12.295×4.207 · at (90.022, 189.011) · fill #ffffff
+            - **Vector** `VECTOR` `I2:8319;2:6699` · 13.036×2.931 · at (88.819, 188.159) · fill #ffffff
+            - **Vector** `VECTOR` `I2:8319;2:6698` · 13.773×5.245 · at (88.082, 185.846) · fill #efefef
+            - **Vector** `VECTOR` `I2:8319;2:6697` · 21.117×21.116 · at (88, 176.441) · fill #ffffff

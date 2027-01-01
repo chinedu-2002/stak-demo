@@ -1,0 +1,55 @@
+# Button audit · all dialects vs reference · `2:7307`
+
+FRAME · 565×1243 · every layer below in Figma's Layers-panel order (top-most first). Positions are relative to this item's top-left; exact values for each layer are in `properties.json` (same ids).
+
+- **Button audit · all dialects vs reference** `FRAME` `2:7307` · 565×1243 · at (0, 0) · fill #0a1020 · radius 20 · auto-layout vertical gap 22 pad 34/34/34/34 align min/min · clips
+  - **Frame** `FRAME` `2:7354` · 195×74 · at (34, 1135) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Continue** `FRAME` `2:7356` · 195×52 · at (34, 1157) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+      - **Continue** `TEXT` `2:7357` · 60×21 · at (101.5, 1172.5) · "Continue" Geist Medium 14/20.6905 ls 0% #ffffff
+    - **416 · EXAMPLE onboarding · canonized** `TEXT` `2:7355` · 195×14 · at (34, 1135) · "416 · EXAMPLE onboarding · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7350` · 350×74 · at (34, 1039) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Frame 267** `FRAME` `2:7352` · 350×52 · at (34, 1061) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 7.226 pad 7.226/14.453/7.226/14.453 align center/center
+      - **Confirm practice buy** `TEXT` `2:7353` · 137×21 · at (140.5, 1076.5) · "Confirm practice buy" Geist Medium 14/20.6905 ls 0 #ffffff
+    - **350 · EXAMPLE ticket · canonized** `TEXT` `2:7351` · 170×14 · at (34, 1039) · "350 · EXAMPLE ticket · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7346` · 190×74 · at (34, 943) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Practice buy** `FRAME` `2:7348` · 190×52 · at (34, 965) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+      - **Practice buy** `TEXT` `2:7349` · 82×21 · at (88, 980.5) · "Practice buy" Geist Medium 14/20.6905 ls 0% #ffffff
+    - **190 · EXAMPLE frame · canonized** `TEXT` `2:7347` · 168×14 · at (34, 943) · "190 · EXAMPLE frame · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7342` · 376×74 · at (34, 847) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Allow and continue** `FRAME` `2:7344` · 376×52 · at (34, 869) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+      - **Allow and continue** `TEXT` `2:7345` · 125×21 · at (159.5, 884.5) · "Allow and continue" Geist Medium 14/20.6905 ls 0% #ffffff
+    - **376 · Permissions · canonized** `TEXT` `2:7343` · 148×14 · at (34, 847) · "376 · Permissions · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7337` · 182×74 · at (34, 751) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Add to STAK** `FRAME` `2:7339` · 182×52 · at (34, 773) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 8 pad 0/0/0/0 align center/center · clips
+      - **Add to STAK** `TEXT` `2:7341` · 81×21 · at (94.8, 788.5) · "Add to STAK" Geist Medium 14/20.6905 ls 0% #ffffff
+      - **Vector** `VECTOR` `2:7340` · 12.6×12.6 · at (74.2, 792.7) · fill #ffffff
+    - **360 · News Add to STAK · canonized** `TEXT` `2:7338` · 182×14 · at (34, 751) · "360 · News Add to STAK · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7333` · 300×74 · at (34, 655) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Practice buy your saves** `FRAME` `2:7335` · 300×52 · at (34, 677) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+      - **Practice buy your saves** `TEXT` `2:7336` · 156×21 · at (106, 692.5) · "Practice buy your saves" Geist Medium 14/20.6905 ls 0% #ffffff
+    - **300 · End of deck · canonized** `TEXT` `2:7334` · 149×14 · at (34, 655) · "300 · End of deck · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7329` · 176×74 · at (34, 559) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Frame 267** `FRAME` `2:7331` · 176×52 · at (34, 581) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 7.226 pad 7.226/14.453/7.226/14.453 align center/center
+      - **Confirm practice buy** `TEXT` `2:7332` · 137×21 · at (53.5, 596.5) · "Confirm practice buy" Geist Medium 14/20.6905 ls 0 #ffffff
+    - **440 · SD ticket confirm · canonized** `TEXT` `2:7330` · 176×14 · at (34, 559) · "440 · SD ticket confirm · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7325` · 206×74 · at (34, 463) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Sell** `FRAME` `2:7327` · 206×52 · at (34, 485) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+      - **Sell** `TEXT` `2:7328` · 26×21 · at (124, 500.5) · "Sell" Geist Medium 14/20.6905 ls 0% #ffffff
+    - **320 · Pick detail · deck saved · canonized** `TEXT` `2:7326` · 206×14 · at (34, 463) · "320 · Pick detail · deck saved · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7321` · 166×74 · at (34, 367) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Frame 267** `FRAME` `2:7323` · 166×52 · at (34, 389) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 7.226 pad 7.226/14.453/7.226/14.453 align center/center
+      - **Confirm practice buy** `TEXT` `2:7324` · 137×21 · at (48.5, 404.5) · "Confirm practice buy" Geist Medium 14/20.6905 ls 0 #ffffff
+    - **440 · modal confirms · canonized** `TEXT` `2:7322` · 166×14 · at (34, 367) · "440 · modal confirms · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7317` · 328×74 · at (34, 271) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Practice buy** `FRAME` `2:7319` · 328×52 · at (34, 293) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+      - **Practice buy** `TEXT` `2:7320` · 82×21 · at (157, 308.5) · "Practice buy" Geist Medium 14/20.6905 ls 0% #ffffff
+    - **328 · Stock Detail commits · canonized** `TEXT` `2:7318` · 195×14 · at (34, 271) · "328 · Stock Detail commits · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7313` · 179×74 · at (34, 175) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Create account** `FRAME` `2:7315` · 179×52 · at (34, 197) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 0 pad 0/0/0/0 align center/center · clips
+      - **Create account** `TEXT` `2:7316` · 101×21 · at (73, 212.5) · "Create account" Geist Medium 14/20.6905 ls 0% #ffffff
+    - **440 · onboarding family · canonized** `TEXT` `2:7314` · 179×14 · at (34, 175) · "440 · onboarding family · canonized" Geist Regular 11/AUTO ls 0% #819abb
+  - **Frame** `FRAME` `2:7309` · 342×74 · at (34, 79) · auto-layout vertical gap 8 pad 0/0/0/0 align min/min · clips
+    - **Add to STAK** `FRAME` `2:7311` · 342×52 · at (34, 101) · fill #2c9dbc + linear gradient #a6e4f7@0 > #5da8bf@0.476 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 6 · shadow 0 28.183 blur 16.62 spread 0 #52aac708; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 8 pad 0/0/0/0 align center/center · clips
+      - **Practice buy** `TEXT` `2:7312` · 82×21 · at (164, 116.5) · "Practice buy" Geist Medium 14/20.6905 ls 0% #ffffff
+    - **CANON · r6 · h52 · width contextual · Geist Medium · hairline + glow** `TEXT` `2:7310` · 342×14 · at (34, 79) · "CANON · r6 · h52 · width contextual · Geist Medium · hairline + glow" Geist Medium 11/AUTO ls 0% #5bd7e4
+  - **Button audit · canon applied · 129 buttons · one dialect** `TEXT` `2:7308` · 497×23 · at (34, 34) · "Button audit · canon applied · 129 buttons · one dialect" Sora SemiBold 18/AUTO ls 0% #f2f6fc

@@ -1,0 +1,61 @@
+﻿### Result
+{"checked":18,"results":[{"route":"/home","oldW":1536,"newW":1920,"scale":1.25,"before":113,"after":113,"mismatches":[{"key":"canvas.0.1.1.0.1.0.1.0.0","before":{"key":"canvas.0.1.1.0.1.0.1.0.0","tag":"DIV","cls":"absolute left-[calc(50%-171px)] top-[calc(50%-54.5px)] flex h-[108px] w-[341px] items-center gap-[20px] max-[1024px]:left-[max(0px,calc(50%-171px))] max-[1024px]:max-w-full max-[390px]:left-[3px] max-[390px]:right-[8px] max-[390px]:w-auto","text":"","x":318.1875,"y":702,"w":341,"h":108,"font":"16px","color":"rgb(242, 246, 252)","bg":"rgba(0, 0, 0, 0)"},"after":{"key":"canvas.0.1.1.0.1.0.1.0.0","tag":"DIV","cls":"absolute left-[calc(50%-171px)] top-[calc(50%-54.5px)] flex h-[108px] w-[341px] items-center gap-[20px] max-[1800px]:left-[max(0px,calc(50%-171px))] max-[1800px]:max-w-full max-[390px]:left-[3px] max-[390px]:right-[8px] max-[390px]:w-auto","text":"","x":397.75,"y":877.5,"w":426.25,"h":135,"font":"16px","color":"rgb(242, 246, 252)","bg":"rgba(0, 0, 0, 0)"}}],"geometry":[],"mismatchCount":1,"geometryCount":0},{"route":"/discover","oldW":1536,"newW":1920,"scale":1.25,"before":132,"after":132,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/my-stak","oldW":1536,"newW":1920,"scale":1.25,"before":195,"after":195,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/news","oldW":1536,"newW":1920,"scale":1.25,"before":125,"after":125,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/profile","oldW":1536,"newW":1920,"scale":1.25,"before":96,"after":96,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/simulate","oldW":1536,"newW":1920,"scale":1.25,"before":153,"after":153,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/home","oldW":2048,"newW":2560,"scale":1.25,"before":111,"after":113,"mismatches":[{"key":"canvas.0.1.1.0.1.0.1.0.0","before":{"key":"canvas.0.1.1.0.1.0.1.0.0","tag":"DIV","cls":"absolute left-[calc(50%-171px)] top-[calc(50%-54.5px)] flex h-[108px] w-[341px] items-center gap-[20px] max-[1024px]:left-[max(0px,calc(50%-171px))] max-[1024px]:max-w-full max-[390px]:left-[3px] max-[390px]:right-[8px] max-[390px]:w-auto","text":"","x":415.265625,"y":702,"w":341,"h":108,"font":"16px","color":"rgb(242, 246, 252)","bg":"rgba(0, 0, 0, 0)"},"after":{"key":"canvas.0.1.1.0.1.0.1.0.0","tag":"DIV","cls":"absolute left-[calc(50%-171px)] top-[calc(50%-54.5px)] flex h-[108px] w-[341px] items-center gap-[20px] max-[1800px]:left-[max(0px,calc(50%-171px))] max-[1800px]:max-w-full max-[390px]:left-[3px] max-[390px]:right-[8px] max-[390px]:w-auto","text":"","x":519.078125,"y":877.5,"w":426.25,"h":135,"font":"16px","color":"rgb(242, 246, 252)","bg":"rgba(0, 0, 0, 0)"}}],"geometry":[],"mismatchCount":1,"geometryCount":0},{"route":"/discover","oldW":2048,"newW":2560,"scale":1.25,"before":132,"after":132,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/my-stak","oldW":2048,"newW":2560,"scale":1.25,"before":195,"after":195,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/news","oldW":2048,"newW":2560,"scale":1.25,"before":125,"after":125,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/profile","oldW":2048,"newW":2560,"scale":1.25,"before":96,"after":96,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/simulate","oldW":2048,"newW":2560,"scale":1.25,"before":153,"after":153,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/home","oldW":2048,"newW":3840,"scale":1.875,"before":107,"after":113,"mismatches":[{"key":"canvas.0.1.1.0.1.0.1.0.0","before":{"key":"canvas.0.1.1.0.1.0.1.0.0","tag":"DIV","cls":"absolute left-[calc(50%-171px)] top-[calc(50%-54.5px)] flex h-[108px] w-[341px] items-center gap-[20px] max-[1024px]:left-[max(0px,calc(50%-171px))] max-[1024px]:max-w-full max-[390px]:left-[3px] max-[390px]:right-[8px] max-[390px]:w-auto","text":"","x":415.265625,"y":702,"w":341,"h":108,"font":"16px","color":"rgb(242, 246, 252)","bg":"rgba(0, 0, 0, 0)"},"after":{"key":"canvas.0.1.1.0.1.0.1.0.0","tag":"DIV","cls":"absolute left-[calc(50%-171px)] top-[calc(50%-54.5px)] flex h-[108px] w-[341px] items-center gap-[20px] max-[1800px]:left-[max(0px,calc(50%-171px))] max-[1800px]:max-w-full max-[390px]:left-[3px] max-[390px]:right-[8px] max-[390px]:w-auto","text":"","x":778.625,"y":1316.25,"w":639.375,"h":202.5,"font":"16px","color":"rgb(242, 246, 252)","bg":"rgba(0, 0, 0, 0)"}}],"geometry":[],"mismatchCount":1,"geometryCount":0},{"route":"/discover","oldW":2048,"newW":3840,"scale":1.875,"before":132,"after":132,"mismatches":[],"geometry":[{"key":"canvas.0.1.1.0.2.0.0.0.0.1.0.0.1.0","text":"Two billion devices, and every one of them keeps paying Apple.","cls":"w-full font-geist text-white line-clamp-2","diffs":{"x":0.26906585693359375,"y":2.8523521423339844,"w":0.01378631591796875,"h":0.001186370849609375},"before":[804.5158081054688,464.5552062988281,302.92669677734375,69.99972534179688],"after":[1508.7362060546875,868.1886596679688,568.0013427734375,131.25067138671875]}],"mismatchCount":0,"geometryCount":1},{"route":"/my-stak","oldW":2048,"newW":3840,"scale":1.875,"before":195,"after":195,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/news","oldW":2048,"newW":3840,"scale":1.875,"before":125,"after":125,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/profile","oldW":2048,"newW":3840,"scale":1.875,"before":96,"after":96,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0},{"route":"/simulate","oldW":2048,"newW":3840,"scale":1.875,"before":153,"after":153,"mismatches":[],"geometry":[],"mismatchCount":0,"geometryCount":0}]}
+### Ran Playwright code
+```js
+await (async (page) => {
+  const old = await page.context().newPage();
+  const base='C:/Users/Emmanuel Enenta/Documents/GitHub/stak-demo/output/recovery/pre-netflix-assets/';
+  await old.route('**/*',async route=>{
+    const request=route.request(),url=new URL(request.url());
+    if(request.isNavigationRequest()&&url.origin==='http://localhost:3100')return route.fulfill({contentType:'text/html',body:'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/index-B_ndb2xe.css"></head><body><div id="app"></div><script type="module" src="/assets/index-C1Mkkkh3.js"></script></body></html>'});
+    if(url.pathname.startsWith('/assets/'))return route.fulfill({path:base+url.pathname.split('/').pop()});
+    return route.continue();
+  });
+  const measure=()=>{
+    const root=document.querySelector('.stak-canvas'),out=[];
+    const visit=(el,path)=>{
+      if(el.closest('svg,script,style'))return;
+      const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+      if(r.width&&r.height&&s.display!=='none'&&s.visibility!=='hidden')out.push({key:path,tag:el.tagName,cls:el.getAttribute('class'),text:el.children.length?'':el.textContent?.trim(),x:r.x,y:r.y,w:r.width,h:r.height,font:s.fontSize,color:s.color,bg:s.backgroundColor});
+      Array.from(el.children).forEach((child,i)=>visit(child,path+'.'+i));
+    };
+    visit(root,'canvas');
+    return out;
+  };
+  const results=[];
+  for(const [oldW,oldH,newW,newH,scale] of [[1536,864,1920,1080,1.25],[2048,1152,2560,1440,1.25],[2048,1152,3840,2160,1.875]]){
+    await old.setViewportSize({width:oldW,height:oldH});
+    await page.setViewportSize({width:newW,height:newH});
+    for(const route of ['/home','/discover','/my-stak','/news','/profile','/simulate']){
+      const ready=route==='/simulate'?'.sim-responsive':'h1';
+      await old.goto('http://localhost:3100'+route+'?nav=open');
+      await old.locator(ready).first().waitFor({timeout:15000});
+      await old.evaluate(()=>document.fonts.ready);
+      const before=await old.evaluate(measure);
+      await page.goto('http://localhost:3100'+route+'?nav=open');
+      await page.locator(ready).first().waitFor({timeout:15000});
+      await page.evaluate(()=>document.fonts.ready);
+      const after=await page.evaluate(measure),map=new Map(after.map(x=>[x.key,x]));
+      const mismatches=[],geometry=[];
+      for(const a of before){
+        const b=map.get(a.key);
+        if(!b){mismatches.push({key:a.key,missing:true});continue;}
+        if(a.tag!==b.tag||a.cls!==b.cls||a.text!==b.text||a.color!==b.color||a.bg!==b.bg)mismatches.push({key:a.key,before:a,after:b});
+        const diffs={x:Math.abs(b.x-a.x*scale),y:Math.abs(b.y-a.y*scale),w:Math.abs(b.w-a.w*scale),h:Math.abs(b.h-a.h*scale)};
+        if(Math.max(...Object.values(diffs))>2.5)geometry.push({key:a.key,text:a.text,cls:a.cls,diffs,before:[a.x,a.y,a.w,a.h],after:[b.x,b.y,b.w,b.h]});
+      }
+      results.push({route,oldW,newW,scale,before:before.length,after:after.length,mismatches:mismatches.slice(0,12),geometry:geometry.slice(0,18)});
+      if(newW===1920){await old.screenshot({path:`output/playwright/responsive/proof-old-${route.slice(1)}.png`,fullPage:true});await page.screenshot({path:`output/playwright/responsive/proof-new-${route.slice(1)}.png`,fullPage:true});}
+    }
+  }
+  await old.close();
+  return {checked:results.length,results:results.map(r=>({...r,mismatchCount:r.mismatches.length,geometryCount:r.geometry.length,mismatches:r.mismatches.slice(0,2),geometry:r.geometry.slice(0,4)}))};
+}
+)(page);
+```
+### Page
+- Page URL: http://localhost:3100/simulate?nav=open
+- Page Title: Simulate · STAK
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-26T02-05-00-134Z.log#L737-L814

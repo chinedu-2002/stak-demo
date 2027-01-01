@@ -1,0 +1,34 @@
+[
+  {
+    "state": "open",
+    "width": 216,
+    "height": 1024,
+    "exactChangedPixels": 4477,
+    "exactChangedPercent": 2.0241066261574074,
+    "significantChangedPixels": 603,
+    "significantChangedPercent": 0.27262369791666663,
+    "meanAbsoluteChannelDelta": 0.3438585069444444,
+    "bands": {
+      "header": 535,
+      "navigation": 2359,
+      "middle": 0,
+      "account": 1583
+    }
+  },
+  {
+    "state": "closed",
+    "width": 72,
+    "height": 1024,
+    "exactChangedPixels": 1145,
+    "exactChangedPercent": 1.5530056423611112,
+    "significantChangedPixels": 4,
+    "significantChangedPercent": 0.005425347222222222,
+    "meanAbsoluteChannelDelta": 0.07783338758680555,
+    "bands": {
+      "header": 190,
+      "navigation": 570,
+      "middle": 0,
+      "account": 385
+    }
+  }
+]

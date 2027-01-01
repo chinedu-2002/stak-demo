@@ -1,0 +1,146 @@
+[
+  {
+    "file": "src/app/simulate/Leaderboard.tsx",
+    "line": 71,
+    "restored": "text-[13px] font-medium leading-[17px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/simulate/PickDetail.tsx",
+    "line": 471,
+    "restored": "h-[16px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/simulate/SimulateHome.tsx",
+    "line": 242,
+    "restored": "text-[24px] font-semibold leading-[30px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/simulate/SimulateHome.tsx",
+    "line": 411,
+    "restored": "text-[26px] font-semibold leading-[33px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/simulate/ui.tsx",
+    "line": 244,
+    "restored": "text-[14px] leading-[20.69px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/simulate/ui.tsx",
+    "line": 277,
+    "restored": "text-[12px] leading-[15px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/simulate/ui.tsx",
+    "line": 313,
+    "restored": "text-[12px] leading-[15px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/stocks/ExampleDetail.tsx",
+    "line": 291,
+    "restored": "h-[24px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/stocks/ExampleDetail.tsx",
+    "line": 316,
+    "restored": "text-[15px] font-semibold leading-[19px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/stocks/ExampleDetail.tsx",
+    "line": 374,
+    "restored": "text-[10px] leading-[13px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/stocks/ExampleDetail.tsx",
+    "line": 427,
+    "restored": "text-[14px] font-semibold leading-[18px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/stocks/PerformanceChart.tsx",
+    "line": 71,
+    "restored": "text-[12px] leading-[16px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/stocks/StockDetail.tsx",
+    "line": 304,
+    "restored": "text-[10px] leading-[13px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/stocks/StockDetailSkeleton.tsx",
+    "line": 36,
+    "restored": "h-[21px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/mystak/PerformanceCard.tsx",
+    "line": 84,
+    "restored": "text-[11.49px] font-semibold leading-[14px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/news/NewsCard.tsx",
+    "line": 31,
+    "restored": "text-[8px] font-medium leading-[10px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/app/profile/ui.tsx",
+    "line": 126,
+    "restored": "text-[14px] leading-[18px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/routes/_app.my-stak.index.tsx",
+    "line": 263,
+    "restored": "\"text-[14.584px] leading-[18px]\" : \"text-[16px] leading-[20px]\"",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/routes/_app.news.tsx",
+    "line": 138,
+    "restored": "text-[11px] leading-[14px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/routes/_app.news_.$id.tsx",
+    "line": 200,
+    "restored": "text-[11px] font-medium leading-[14px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/routes/_app.news_.$id.tsx",
+    "line": 214,
+    "restored": "text-[10px] leading-[13px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/routes/_app.news_.$id.tsx",
+    "line": 434,
+    "restored": "text-[20px] font-medium leading-[26px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/routes/_app.news_.$id.tsx",
+    "line": 463,
+    "restored": "text-[20px] font-medium leading-[26px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  },
+  {
+    "file": "src/routes/_app.news_.$id.tsx",
+    "line": 509,
+    "restored": "text-[13px] font-medium leading-[17px]",
+    "basis": "pre-Netflix production JSX/component context, cross-checked with prior source reads"
+  }
+]

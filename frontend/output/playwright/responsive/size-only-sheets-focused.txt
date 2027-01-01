@@ -1,0 +1,30 @@
+﻿### Result
+{"checked":10,"issues":[],"short":[{"width":1920,"height":768,"route":"/discover","x":660,"y":168,"right":1260,"bottom":748,"panelHeight":580,"scrollHeight":464,"clientHeight":464,"constrained":true},{"width":1920,"height":768,"route":"/simulate?modal=add-confirm&symbol=NVDA","x":660,"y":95,"right":1260,"bottom":675,"panelHeight":580,"scrollHeight":464,"clientHeight":464,"constrained":false},{"width":1920,"height":768,"route":"/simulate/portfolio?modal=sell-confirm&symbol=NVDA","x":660,"y":108.75,"right":1260,"bottom":661.25,"panelHeight":552.5,"scrollHeight":442,"clientHeight":442,"constrained":false},{"width":1920,"height":768,"route":"/stocks/NVDA?ticket=1","x":660,"y":94.625,"right":1260,"bottom":674.625,"panelHeight":580,"scrollHeight":464,"clientHeight":464,"constrained":false},{"width":1920,"height":768,"route":"/stocks/AAPL?variant=example&ticket=1","x":795,"y":103.75,"right":1395,"bottom":665,"panelHeight":561.25,"scrollHeight":449,"clientHeight":449,"constrained":false}]}
+### Ran Playwright code
+```js
+await (async (page) => {
+  const out=[];
+  const routes=['/discover','/simulate?modal=add-confirm&symbol=NVDA','/simulate/portfolio?modal=sell-confirm&symbol=NVDA','/stocks/NVDA?ticket=1','/stocks/AAPL?variant=example&ticket=1'];
+  for(const [width,height] of [[1920,768],[1920,480]]){
+    await page.setViewportSize({width,height});
+    for(const route of routes){
+      await page.goto('http://localhost:3100'+route);
+      if(route==='/discover') {await page.getByText('Practice buy',{exact:true}).waitFor({timeout:15000});await page.getByText('Practice buy',{exact:true}).click();}
+      const panel=page.locator('dialog[open] [data-sheet-panel]');
+      await panel.waitFor({timeout:15000});
+      await page.evaluate(()=>document.fonts.ready);
+      const result=await panel.evaluate(el=>{const r=el.getBoundingClientRect();return{x:r.x,y:r.y,right:r.right,bottom:r.bottom,panelHeight:r.height,scrollHeight:el.scrollHeight,clientHeight:el.clientHeight,constrained:el.closest('dialog').hasAttribute('data-sheet-constrained')};});
+      out.push({width,height,route,...result});
+      if(width===1920||width===1024)await page.screenshot({path:`output/playwright/responsive/sheet-size-only-${width}-${height}-${routes.indexOf(route)}.png`});
+    }
+  }
+  return{checked:out.length,issues:out.filter(x=>x.x<0||x.y<0||x.right>x.width+1||x.bottom>x.height+1),short:out.filter(x=>x.width===1920&&x.height===768)};
+}
+)(page);
+```
+### Page
+- Page URL: http://localhost:3100/stocks/AAPL?variant=example&ticket=1
+- Page Title: AAPL · STAK
+- Console: 1 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-10-26T02-05-00-134Z.log#L815-L858

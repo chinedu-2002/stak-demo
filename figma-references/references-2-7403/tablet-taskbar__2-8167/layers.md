@@ -1,0 +1,63 @@
+# Tablet taskbar · `2:8167`
+
+COMPONENT_SET · 690×467.352 · every layer below in Figma's Layers-panel order (top-most first). Positions are relative to this item's top-left; exact values for each layer are in `properties.json` (same ids).
+
+- **Tablet taskbar** `COMPONENT_SET` `2:8167` · 690×467.352 · at (0, 0) · stroke #8a38f5 1 inside · radius 5 · clips
+  - **Property 1=Default** `COMPONENT` `2:8203` · 650×45.899 · at (20, 20) · fill #1a1d31 · radius 10.752 · auto-layout horizontal gap 25 pad 12/10/12/10 align center/min
+    - **Frame 14** `FRAME` `2:8204` · 617.18×21.899 · at (36.41, 32) · auto-layout horizontal gap 495 pad 0/0/0/0 align min/center
+      - **Frame 217** `FRAME` `2:8223` · 31.922×14.188 · at (621.668, 35.856) · auto-layout vertical gap 7.094 pad 0/0/0/0 align min/min
+        - **Vector** `VECTOR` `2:8225` · 31.922×3.547 · at (621.668, 46.496) · fill #ffffff
+        - **Vector** `VECTOR` `2:8224` · 31.922×3.547 · at (621.668, 35.856) · fill #ffffff
+      - **White Logo 1** `FRAME` `2:8205` · 90.258×21.899 · at (36.41, 32) · clips
+        - **Layer 5** `GROUP` `2:8206` · 90.262×21.899 · at (36.395, 31.995)
+          - **Group** `GROUP` `2:8207` · 90.262×21.899 · at (36.395, 31.995)
+            - **Group** `GROUP` `2:8218` · 64.645×12.391 · at (62.012, 36.767)
+              - **Vector** `VECTOR` `2:8222` · 13.935×12.391 · at (112.721, 36.767) · fill #ffffff
+              - **Vector** `VECTOR` `2:8221` · 16.57×12.391 · at (91.941, 36.767) · fill #ffffff
+              - **Vector** `VECTOR` `2:8220` · 13.799×12.391 · at (78.695, 36.767) · fill #ffffff
+              - **Vector** `VECTOR` `2:8219` · 12.954×12.391 · at (62.012, 36.767) · fill #ffffff
+            - **Group** `GROUP` `2:8208` · 21.899×21.899 · at (36.395, 31.995)
+              - **Vector** `VECTOR` `2:8217` · 12.105×7.101 · at (44, 46.792) · fill #efefef
+              - **Vector** `VECTOR` `2:8216` · 15.082×7.574 · at (38.488, 44.246) · fill #efefef
+              - **Vector** `VECTOR` `2:8215` · 3.128×2.067 · at (49.175, 51.677) · fill #ffffff
+              - **Vector** `VECTOR` `2:8214` · 11.485×6.26 · at (44.575, 46.805) · fill #ffffff
+              - **Vector** `VECTOR` `2:8213` · 12.649×5.201 · at (40.924, 46.617) · fill #ffffff
+              - **Vector** `VECTOR` `2:8212` · 12.75×4.363 · at (38.488, 45.028) · fill #ffffff
+              - **Vector** `VECTOR` `2:8211` · 13.519×3.039 · at (37.248, 44.149) · fill #ffffff
+              - **Vector** `VECTOR` `2:8210` · 14.283×5.439 · at (36.479, 41.746) · fill #efefef
+              - **Vector** `VECTOR` `2:8209` · 21.899×21.899 · at (36.395, 31.995) · fill #ffffff
+  - **Property 1=Default** `COMPONENT` `2:8168` · 650×293.352 · at (20, 154) · fill #1a1d31 · radius 10.752 · auto-layout vertical gap 25 pad 12/10/12/10 align min/center
+    - **Frame 14** `FRAME` `2:8191` · 604.269×198.453 · at (42.866, 236.899) · auto-layout horizontal gap 314 pad 0/0/0/0 align max/min
+      - **Frame 242** `FRAME` `2:8202` · 22.269×22.266 · at (624.866, 236.899)
+      - **Frame 241** `FRAME` `2:8192` · 268×198.453 · at (42.866, 236.899) · auto-layout vertical gap 26 pad 0/0/0/0 align center/min
+        - **Frame 16** `FRAME` `2:8199` · 268×32.453 · at (42.866, 402.899) · auto-layout horizontal gap 188 pad 0/0/0/0 align min/center
+          - **Frame 45** `FRAME` `2:8200` · 112.905×32.453 · at (42.866, 402.899) · fill #2c9dbc + linear gradient #a9dbead1@0 > #3c98b4@1 · stroke linear gradient #659eada1@0 > #16363f6e@1 0.361 outside · radius 5.781 · shadow 0 2.89 blur 6.504 spread 0 #52aac71a; shadow 0 12.285 blur 12.285 spread 0 #52aac717; shadow 0 28.183 blur 16.62 spread 0 #52aac70d; shadow 0 49.862 blur 19.511 spread 0 #52aac703; shadow 0 77.322 blur 21.679 spread 0 #52aac700 · auto-layout horizontal gap 7.226 pad 7.226/14.453/7.226/14.453 align center/center
+            - **Get started** `TEXT` `2:8201` · 84×18 · at (57.318, 410.126) · "Get started" Sora Regular 14.453/AUTO ls 0% #ffffff
+        - **Frame 15** `FRAME` `2:8193` · 268×140 · at (42.866, 236.899) · auto-layout horizontal gap 188 pad 0/0/0/0 align min/center
+          - **Frame 1** `FRAME` `2:8194` · 119×140 · at (42.866, 236.899) · auto-layout vertical gap 20 pad 0/0/0/0 align center/min
+            - **Blog** `TEXT` `2:8198` · 38×20 · at (42.866, 356.899) · "Blog" Sora Regular 16/AUTO ls 0% #ffffff
+            - **How It Works   ** `TEXT` `2:8197` · 119×20 · at (42.866, 316.899) · "How It Works   " Sora Regular 16/AUTO ls 0% #ffffff
+            - **Features** `TEXT` `2:8196` · 70×20 · at (42.866, 276.899) · "Features" Sora Regular 16/AUTO ls 0% #ffffff
+            - **Home** `TEXT` `2:8195` · 49×20 · at (42.866, 236.899) · "Home" Sora Regular 16/AUTO ls 0% #ffffff
+    - **Tablet taskbar** `FRAME` `2:8169` · 630×45.899 · at (30, 166) · fill #1a1d31 · radius 10.752 · auto-layout horizontal gap 25 pad 12/10/12/10 align center/min
+      - **Frame 14** `FRAME` `2:8170` · 607.527×22.266 · at (41.236, 178) · auto-layout horizontal gap 495 pad 0/0/0/0 align min/center
+        - **Frame 242** `FRAME` `2:8189` · 22.269×22.266 · at (626.495, 178)
+          - **Vector** `VECTOR` `2:8190` · 22.269×22.266 · at (626.495, 178) · fill #ffffff
+        - **White Logo 1** `FRAME` `2:8171` · 90.258×21.899 · at (41.236, 178.184) · clips
+          - **Layer 5** `GROUP` `2:8172` · 90.262×21.899 · at (41.221, 178.179)
+            - **Group** `GROUP` `2:8173` · 90.262×21.899 · at (41.221, 178.179)
+              - **Group** `GROUP` `2:8184` · 64.645×12.391 · at (66.838, 182.95)
+                - **Vector** `VECTOR` `2:8188` · 13.935×12.391 · at (117.548, 182.95) · fill #ffffff
+                - **Vector** `VECTOR` `2:8187` · 16.57×12.391 · at (96.768, 182.95) · fill #ffffff
+                - **Vector** `VECTOR` `2:8186` · 13.799×12.391 · at (83.522, 182.95) · fill #ffffff
+                - **Vector** `VECTOR` `2:8185` · 12.954×12.391 · at (66.838, 182.95) · fill #ffffff
+              - **Group** `GROUP` `2:8174` · 21.899×21.899 · at (41.221, 178.179)
+                - **Vector** `VECTOR` `2:8183` · 12.105×7.101 · at (48.826, 192.976) · fill #efefef
+                - **Vector** `VECTOR` `2:8182` · 15.082×7.574 · at (43.315, 190.43) · fill #efefef
+                - **Vector** `VECTOR` `2:8181` · 3.128×2.067 · at (54.002, 197.86) · fill #ffffff
+                - **Vector** `VECTOR` `2:8180` · 11.485×6.26 · at (49.401, 192.988) · fill #ffffff
+                - **Vector** `VECTOR` `2:8179` · 12.649×5.201 · at (45.751, 192.801) · fill #ffffff
+                - **Vector** `VECTOR` `2:8178` · 12.75×4.363 · at (43.315, 191.212) · fill #ffffff
+                - **Vector** `VECTOR` `2:8177` · 13.519×3.039 · at (42.074, 190.333) · fill #ffffff
+                - **Vector** `VECTOR` `2:8176` · 14.283×5.439 · at (41.305, 187.93) · fill #efefef
+                - **Vector** `VECTOR` `2:8175` · 21.899×21.899 · at (41.221, 178.179) · fill #ffffff

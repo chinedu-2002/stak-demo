@@ -1,0 +1,2488 @@
+{
+ "id": "2:8167",
+ "parent": "2:7403",
+ "stackIndex": 4,
+ "depth": 1,
+ "type": "COMPONENT_SET",
+ "name": "Tablet taskbar",
+ "x": 530.1804,
+ "y": 3015,
+ "width": 690,
+ "height": 467.3519,
+ "boundsInSection": [
+  530.1804,
+  3015,
+  690,
+  467.3519
+ ],
+ "clipsContent": true,
+ "strokes": [
+  {
+   "type": "SOLID",
+   "color": "#8a38f5"
+  }
+ ],
+ "strokeWeight": 1,
+ "strokeAlign": "INSIDE",
+ "dashPattern": [
+  10,
+  5
+ ],
+ "cornerRadius": 5,
+ "layoutChild": {
+  "layoutSizingHorizontal": "FIXED",
+  "layoutSizingVertical": "FIXED"
+ },
+ "constraints": "MIN/MIN",
+ "component": {
+  "key": "b35e0012019d21b7b21ff9d494fd9cf838219656",
+  "defsError": "in get_componentPropertyDefinitions: Component set has existing errors"
+ },
+ "positionInItem": [
+  0.0,
+  0
+ ],
+ "children": [
+  {
+   "id": "2:8203",
+   "parent": "2:8167",
+   "stackIndex": 1,
+   "depth": 2,
+   "type": "COMPONENT",
+   "name": "Property 1=Default",
+   "x": 20,
+   "y": 20,
+   "width": 650,
+   "height": 45.8993,
+   "boundsInSection": [
+    550.1804,
+    3035,
+    650,
+    45.8993
+   ],
+   "clipsContent": false,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": "#1a1d31"
+    }
+   ],
+   "cornerRadius": 10.7519,
+   "autoLayout": {
+    "mode": "HORIZONTAL",
+    "layoutWrap": "NO_WRAP",
+    "primaryAxisSizingMode": "FIXED",
+    "counterAxisSizingMode": "FIXED",
+    "primaryAxisAlignItems": "CENTER",
+    "counterAxisAlignItems": "MIN",
+    "counterAxisAlignContent": "AUTO",
+    "itemSpacing": 25,
+    "padding[top,right,bottom,left]": [
+     12,
+     10,
+     12,
+     10
+    ]
+   },
+   "layoutChild": {
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "FIXED"
+   },
+   "constraints": "STRETCH/MIN",
+   "component": {
+    "key": "bde054dc917978770a8793f21f53b72c0017f1e2",
+    "variantError": "in get_variantProperties: Component set for node has existing errors"
+   },
+   "positionInItem": [
+    20.0,
+    20
+   ],
+   "children": [
+    {
+     "id": "2:8204",
+     "parent": "2:8203",
+     "stackIndex": 0,
+     "depth": 3,
+     "type": "FRAME",
+     "name": "Frame 14",
+     "x": 16.4098,
+     "y": 12,
+     "width": 617.1804,
+     "height": 21.8993,
+     "boundsInSection": [
+      566.5902,
+      3047,
+      617.1804,
+      21.8993
+     ],
+     "clipsContent": false,
+     "autoLayout": {
+      "mode": "HORIZONTAL",
+      "layoutWrap": "NO_WRAP",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO",
+      "primaryAxisAlignItems": "MIN",
+      "counterAxisAlignItems": "CENTER",
+      "counterAxisAlignContent": "AUTO",
+      "itemSpacing": 495,
+      "padding[top,right,bottom,left]": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "layoutChild": {
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG"
+     },
+     "constraints": "MIN/MIN",
+     "positionInItem": [
+      36.4098,
+      32
+     ],
+     "children": [
+      {
+       "id": "2:8223",
+       "parent": "2:8204",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 217",
+       "x": 585.2585,
+       "y": 3.8559,
+       "width": 31.9219,
+       "height": 14.1875,
+       "boundsInSection": [
+        1151.8488,
+        3050.8555,
+        31.9219,
+        14.1875
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "FIXED",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 7.0938,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "MIN/MIN",
+       "prototypeReactions": [
+        {
+         "action": {
+          "type": "NODE",
+          "destinationId": "2:8168",
+          "navigation": "CHANGE_TO",
+          "transition": {
+           "type": "SMART_ANIMATE",
+           "easing": {
+            "type": "EASE_OUT"
+           },
+           "duration": 0.3
+          },
+          "resetVideoPosition": false
+         },
+         "actions": [
+          {
+           "type": "NODE",
+           "destinationId": "2:8168",
+           "navigation": "CHANGE_TO",
+           "transition": {
+            "type": "SMART_ANIMATE",
+            "easing": {
+             "type": "EASE_OUT"
+            },
+            "duration": 0.3
+           },
+           "resetVideoPosition": false
+          }
+         ],
+         "trigger": {
+          "type": "ON_CLICK"
+         }
+        }
+       ],
+       "positionInItem": [
+        621.6684,
+        35.8555
+       ],
+       "children": [
+        {
+         "id": "2:8225",
+         "parent": "2:8223",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector",
+         "x": 0,
+         "y": 10.6406,
+         "width": 31.9219,
+         "height": 3.5469,
+         "boundsInSection": [
+          1151.8488,
+          3061.4961,
+          31.9219,
+          3.5469
+         ],
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": "#ffffff"
+          }
+         ],
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          621.6684,
+          46.4961
+         ]
+        },
+        {
+         "id": "2:8224",
+         "parent": "2:8223",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "VECTOR",
+         "name": "Vector",
+         "x": 0,
+         "y": 0,
+         "width": 31.9219,
+         "height": 3.5469,
+         "boundsInSection": [
+          1151.8488,
+          3050.8555,
+          31.9219,
+          3.5469
+         ],
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": "#ffffff"
+          }
+         ],
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          621.6684,
+          35.8555
+         ]
+        }
+       ]
+      },
+      {
+       "id": "2:8205",
+       "parent": "2:8204",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "White Logo 1",
+       "x": 0,
+       "y": 0,
+       "width": 90.2585,
+       "height": 21.8993,
+       "boundsInSection": [
+        566.5902,
+        3047,
+        90.2585,
+        21.8993
+       ],
+       "clipsContent": true,
+       "fills": [
+        {
+         "type": "SOLID",
+         "visible": false,
+         "color": "#ffffff"
+        }
+       ],
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        36.4098,
+        32
+       ],
+       "children": [
+        {
+         "id": "2:8206",
+         "parent": "2:8205",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "GROUP",
+         "name": "Layer 5",
+         "x": -0.0152,
+         "y": -0.0048,
+         "width": 90.2621,
+         "height": 21.8986,
+         "boundsInSection": [
+          566.5751,
+          3046.9951,
+          90.2621,
+          21.8986
+         ],
+         "renderBoundsInSection": [
+          566.5902,
+          3047,
+          90.2471,
+          21.8938
+         ],
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "positionInItem": [
+          36.3947,
+          31.9951
+         ],
+         "children": [
+          {
+           "id": "2:8207",
+           "parent": "2:8206",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "GROUP",
+           "name": "Group",
+           "x": -0.0152,
+           "y": -0.0046,
+           "width": 90.2621,
+           "height": 21.8986,
+           "boundsInSection": [
+            566.575,
+            3046.9951,
+            90.2621,
+            21.8986
+           ],
+           "renderBoundsInSection": [
+            566.5902,
+            3047,
+            90.2471,
+            21.8938
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED"
+           },
+           "positionInItem": [
+            36.3946,
+            31.9951
+           ],
+           "children": [
+            {
+             "id": "2:8218",
+             "parent": "2:8207",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "GROUP",
+             "name": "Group",
+             "x": 25.602,
+             "y": 4.7672,
+             "width": 64.6449,
+             "height": 12.3911,
+             "boundsInSection": [
+              592.1922,
+              3051.7666,
+              64.6449,
+              12.3911
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "positionInItem": [
+              62.0118,
+              36.7666
+             ],
+             "children": [
+              {
+               "id": "2:8222",
+               "parent": "2:8218",
+               "stackIndex": 3,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 76.3117,
+               "y": 4.7671,
+               "width": 13.9354,
+               "height": 12.3911,
+               "boundsInSection": [
+                642.9019,
+                3051.7666,
+                13.9354,
+                12.3911
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                112.7215,
+                36.7666
+               ]
+              },
+              {
+               "id": "2:8221",
+               "parent": "2:8218",
+               "stackIndex": 2,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 55.5316,
+               "y": 4.7671,
+               "width": 16.57,
+               "height": 12.3911,
+               "boundsInSection": [
+                622.1218,
+                3051.7666,
+                16.57,
+                12.3911
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                91.9414,
+                36.7666
+               ]
+              },
+              {
+               "id": "2:8220",
+               "parent": "2:8218",
+               "stackIndex": 1,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 42.2855,
+               "y": 4.7671,
+               "width": 13.7992,
+               "height": 12.3911,
+               "boundsInSection": [
+                608.8758,
+                3051.7666,
+                13.7992,
+                12.3911
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                78.6954,
+                36.7666
+               ]
+              },
+              {
+               "id": "2:8219",
+               "parent": "2:8218",
+               "stackIndex": 0,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 25.602,
+               "y": 4.7671,
+               "width": 12.954,
+               "height": 12.3911,
+               "boundsInSection": [
+                592.1922,
+                3051.7666,
+                12.954,
+                12.3911
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                62.0118,
+                36.7666
+               ]
+              }
+             ]
+            },
+            {
+             "id": "2:8208",
+             "parent": "2:8207",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "GROUP",
+             "name": "Group",
+             "x": -0.0152,
+             "y": -0.0045,
+             "width": 21.8993,
+             "height": 21.8986,
+             "boundsInSection": [
+              566.575,
+              3046.9951,
+              21.8993,
+              21.8986
+             ],
+             "renderBoundsInSection": [
+              566.5902,
+              3047,
+              21.8841,
+              21.8938
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "positionInItem": [
+              36.3946,
+              31.9951
+             ],
+             "children": [
+              {
+               "id": "2:8217",
+               "parent": "2:8208",
+               "stackIndex": 8,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 7.5899,
+               "y": 14.7924,
+               "width": 12.1047,
+               "height": 7.1013,
+               "boundsInSection": [
+                574.1802,
+                3061.792,
+                12.1047,
+                7.1013
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#efefef"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                43.9998,
+                46.792
+               ]
+              },
+              {
+               "id": "2:8216",
+               "parent": "2:8208",
+               "stackIndex": 7,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 2.0783,
+               "y": 12.2466,
+               "width": 15.0825,
+               "height": 7.574,
+               "boundsInSection": [
+                568.6685,
+                3059.2461,
+                15.0825,
+                7.574
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#efefef"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                38.4881,
+                44.2461
+               ]
+              },
+              {
+               "id": "2:8215",
+               "parent": "2:8208",
+               "stackIndex": 6,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 12.7656,
+               "y": 19.6773,
+               "width": 3.128,
+               "height": 2.0671,
+               "boundsInSection": [
+                579.3558,
+                3066.6768,
+                3.128,
+                2.0671
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                49.1754,
+                51.6768
+               ]
+              },
+              {
+               "id": "2:8214",
+               "parent": "2:8208",
+               "stackIndex": 5,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 8.165,
+               "y": 14.8053,
+               "width": 11.4845,
+               "height": 6.26,
+               "boundsInSection": [
+                574.7552,
+                3061.8047,
+                11.4845,
+                6.26
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                44.5748,
+                46.8047
+               ]
+              },
+              {
+               "id": "2:8213",
+               "parent": "2:8208",
+               "stackIndex": 4,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 4.5143,
+               "y": 14.6179,
+               "width": 12.6495,
+               "height": 5.2011,
+               "boundsInSection": [
+                571.1045,
+                3061.6172,
+                12.6495,
+                5.2011
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                40.9241,
+                46.6172
+               ]
+              },
+              {
+               "id": "2:8212",
+               "parent": "2:8208",
+               "stackIndex": 3,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 2.0783,
+               "y": 13.0284,
+               "width": 12.7503,
+               "height": 4.3632,
+               "boundsInSection": [
+                568.6685,
+                3060.0283,
+                12.7503,
+                4.3632
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                38.4881,
+                45.0283
+               ]
+              },
+              {
+               "id": "2:8211",
+               "parent": "2:8208",
+               "stackIndex": 2,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 0.8377,
+               "y": 12.1496,
+               "width": 13.5188,
+               "height": 3.0392,
+               "boundsInSection": [
+                567.4279,
+                3059.1494,
+                13.5188,
+                3.0392
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                37.2475,
+                44.1494
+               ]
+              },
+              {
+               "id": "2:8210",
+               "parent": "2:8208",
+               "stackIndex": 1,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": 0.0688,
+               "y": 9.746,
+               "width": 14.2833,
+               "height": 5.4388,
+               "boundsInSection": [
+                566.659,
+                3056.7461,
+                14.2833,
+                5.4388
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#efefef"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                36.4786,
+                41.7461
+               ]
+              },
+              {
+               "id": "2:8209",
+               "parent": "2:8208",
+               "stackIndex": 0,
+               "depth": 8,
+               "type": "VECTOR",
+               "name": "Vector",
+               "x": -0.0152,
+               "y": -0.0044,
+               "width": 21.8993,
+               "height": 21.8986,
+               "boundsInSection": [
+                566.575,
+                3046.9951,
+                21.8993,
+                21.8986
+               ],
+               "renderBoundsInSection": [
+                566.5902,
+                3047,
+                21.8841,
+                21.8936
+               ],
+               "fills": [
+                {
+                 "type": "SOLID",
+                 "color": "#ffffff"
+                }
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "constraints": "SCALE/SCALE",
+               "positionInItem": [
+                36.3946,
+                31.9951
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2:8168",
+   "parent": "2:8167",
+   "stackIndex": 0,
+   "depth": 2,
+   "type": "COMPONENT",
+   "name": "Property 1=Default",
+   "x": 20,
+   "y": 154,
+   "width": 650,
+   "height": 293.3519,
+   "boundsInSection": [
+    550.1804,
+    3169,
+    650,
+    293.3519
+   ],
+   "renderBoundsInSection": [
+    550.1804,
+    3169,
+    650,
+    313.3519
+   ],
+   "clipsContent": false,
+   "fills": [
+    {
+     "type": "SOLID",
+     "color": "#1a1d31"
+    }
+   ],
+   "cornerRadius": 10.7519,
+   "autoLayout": {
+    "mode": "VERTICAL",
+    "layoutWrap": "NO_WRAP",
+    "primaryAxisSizingMode": "AUTO",
+    "counterAxisSizingMode": "FIXED",
+    "primaryAxisAlignItems": "MIN",
+    "counterAxisAlignItems": "CENTER",
+    "counterAxisAlignContent": "AUTO",
+    "itemSpacing": 25,
+    "padding[top,right,bottom,left]": [
+     12,
+     10,
+     12,
+     10
+    ]
+   },
+   "layoutChild": {
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "HUG"
+   },
+   "constraints": "STRETCH/MIN",
+   "component": {
+    "key": "59582ec32f0d7c192eab27f89771b68cd17e6c72",
+    "variantError": "in get_variantProperties: Component set for node has existing errors"
+   },
+   "positionInItem": [
+    20.0,
+    154
+   ],
+   "children": [
+    {
+     "id": "2:8191",
+     "parent": "2:8168",
+     "stackIndex": 1,
+     "depth": 3,
+     "type": "FRAME",
+     "name": "Frame 14",
+     "x": 22.8656,
+     "y": 82.8993,
+     "width": 604.2688,
+     "height": 198.4526,
+     "boundsInSection": [
+      573.046,
+      3251.8994,
+      604.2688,
+      198.4526
+     ],
+     "renderBoundsInSection": [
+      553.1737,
+      3251.8994,
+      624.1412,
+      230.4525
+     ],
+     "clipsContent": false,
+     "autoLayout": {
+      "mode": "HORIZONTAL",
+      "layoutWrap": "NO_WRAP",
+      "primaryAxisSizingMode": "AUTO",
+      "counterAxisSizingMode": "AUTO",
+      "primaryAxisAlignItems": "MAX",
+      "counterAxisAlignItems": "MIN",
+      "counterAxisAlignContent": "AUTO",
+      "itemSpacing": 314,
+      "padding[top,right,bottom,left]": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "layoutChild": {
+      "layoutSizingHorizontal": "HUG",
+      "layoutSizingVertical": "HUG"
+     },
+     "constraints": "MIN/MIN",
+     "positionInItem": [
+      42.8656,
+      236.8994
+     ],
+     "children": [
+      {
+       "id": "2:8202",
+       "parent": "2:8191",
+       "stackIndex": 1,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 242",
+       "x": 582,
+       "y": 0,
+       "width": 22.2688,
+       "height": 22.2656,
+       "boundsInSection": [
+        1155.046,
+        3251.8994,
+        22.2688,
+        22.2656
+       ],
+       "clipsContent": false,
+       "layoutChild": {
+        "layoutSizingHorizontal": "FIXED",
+        "layoutSizingVertical": "FIXED"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        624.8656,
+        236.8994
+       ]
+      },
+      {
+       "id": "2:8192",
+       "parent": "2:8191",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 241",
+       "x": 0,
+       "y": 0,
+       "width": 268,
+       "height": 198.4526,
+       "boundsInSection": [
+        573.046,
+        3251.8994,
+        268,
+        198.4526
+       ],
+       "renderBoundsInSection": [
+        553.1737,
+        3251.8994,
+        287.8724,
+        230.4525
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "VERTICAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "primaryAxisAlignItems": "CENTER",
+        "counterAxisAlignItems": "MIN",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 26,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        42.8656,
+        236.8994
+       ],
+       "children": [
+        {
+         "id": "2:8199",
+         "parent": "2:8192",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 16",
+         "x": 0,
+         "y": 166,
+         "width": 268,
+         "height": 32.4526,
+         "boundsInSection": [
+          573.046,
+          3417.8994,
+          268,
+          32.4526
+         ],
+         "renderBoundsInSection": [
+          553.1737,
+          3413.9248,
+          287.8724,
+          68.4271
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "HORIZONTAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "AUTO",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "CENTER",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 188,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          42.8656,
+          402.8994
+         ],
+         "children": [
+          {
+           "id": "2:8200",
+           "parent": "2:8199",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 45",
+           "x": 0,
+           "y": 0,
+           "width": 112.9053,
+           "height": 32.4526,
+           "boundsInSection": [
+            573.046,
+            3417.8994,
+            112.9053,
+            32.4526
+           ],
+           "renderBoundsInSection": [
+            553.1737,
+            3413.9248,
+            152.65,
+            68.4271
+           ],
+           "clipsContent": false,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#2c9dbc"
+            },
+            {
+             "type": "GRADIENT_LINEAR",
+             "gradientStops": [
+              [
+               0,
+               "#a9dbead1"
+              ],
+              [
+               1,
+               "#3c98b4"
+              ]
+             ],
+             "transform": [
+              [
+               0,
+               2.8125,
+               -0.25
+              ],
+              [
+               -33.8,
+               0,
+               17.4
+              ]
+             ]
+            }
+           ],
+           "strokes": [
+            {
+             "type": "GRADIENT_LINEAR",
+             "gradientStops": [
+              [
+               0,
+               "#659eada1"
+              ],
+              [
+               1,
+               "#16363f6e"
+              ]
+             ],
+             "transform": [
+              [
+               0,
+               0.9677,
+               0.0323
+              ],
+              [
+               -11.6301,
+               0,
+               6.5014
+              ]
+             ]
+            }
+           ],
+           "strokeWeight": 0.3613,
+           "strokeAlign": "OUTSIDE",
+           "cornerRadius": 5.781,
+           "effects": [
+            {
+             "type": "DROP_SHADOW",
+             "radius": 6.5037,
+             "color": "#52aac71a",
+             "offsetX": 0,
+             "offsetY": 2.8905,
+             "spread": 0,
+             "blendMode": "NORMAL",
+             "showShadowBehindNode": true
+            },
+            {
+             "type": "DROP_SHADOW",
+             "radius": 12.2847,
+             "color": "#52aac717",
+             "offsetX": 0,
+             "offsetY": 12.2847,
+             "spread": 0,
+             "blendMode": "NORMAL",
+             "showShadowBehindNode": true
+            },
+            {
+             "type": "DROP_SHADOW",
+             "radius": 16.6205,
+             "color": "#52aac70d",
+             "offsetX": 0,
+             "offsetY": 28.1826,
+             "spread": 0,
+             "blendMode": "NORMAL",
+             "showShadowBehindNode": true
+            },
+            {
+             "type": "DROP_SHADOW",
+             "radius": 19.511,
+             "color": "#52aac703",
+             "offsetX": 0,
+             "offsetY": 49.8616,
+             "spread": 0,
+             "blendMode": "NORMAL",
+             "showShadowBehindNode": true
+            },
+            {
+             "type": "DROP_SHADOW",
+             "radius": 21.6789,
+             "color": "#52aac700",
+             "offsetX": 0,
+             "offsetY": 77.3215,
+             "spread": 0,
+             "blendMode": "NORMAL",
+             "showShadowBehindNode": true
+            }
+           ],
+           "autoLayout": {
+            "mode": "HORIZONTAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "CENTER",
+            "counterAxisAlignItems": "CENTER",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 7.2263,
+            "padding[top,right,bottom,left]": [
+             7.2263,
+             14.4526,
+             7.2263,
+             14.4526
+            ]
+           },
+           "layoutChild": {
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            42.8656,
+            402.8994
+           ],
+           "children": [
+            {
+             "id": "2:8201",
+             "parent": "2:8200",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "Get started",
+             "x": 14.4526,
+             "y": 7.2263,
+             "width": 84,
+             "height": 18,
+             "boundsInSection": [
+              587.4986,
+              3425.126,
+              84,
+              18
+             ],
+             "renderBoundsInSection": [
+              588.308,
+              3428.2861,
+              81.324,
+              11.0996
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "Get started",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "Regular",
+              "size": 14.4526,
+              "weight": 400,
+              "lh": "AUTO",
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              57.3182,
+              410.126
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "2:8193",
+         "parent": "2:8192",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 15",
+         "x": 0,
+         "y": 0,
+         "width": 268,
+         "height": 140,
+         "boundsInSection": [
+          573.046,
+          3251.8994,
+          268,
+          140
+         ],
+         "clipsContent": false,
+         "autoLayout": {
+          "mode": "HORIZONTAL",
+          "layoutWrap": "NO_WRAP",
+          "primaryAxisSizingMode": "FIXED",
+          "counterAxisSizingMode": "AUTO",
+          "primaryAxisAlignItems": "MIN",
+          "counterAxisAlignItems": "CENTER",
+          "counterAxisAlignContent": "AUTO",
+          "itemSpacing": 188,
+          "padding[top,right,bottom,left]": [
+           0,
+           0,
+           0,
+           0
+          ]
+         },
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "HUG"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          42.8656,
+          236.8994
+         ],
+         "children": [
+          {
+           "id": "2:8194",
+           "parent": "2:8193",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "FRAME",
+           "name": "Frame 1",
+           "x": 0,
+           "y": 0,
+           "width": 119,
+           "height": 140,
+           "boundsInSection": [
+            573.046,
+            3251.8994,
+            119,
+            140
+           ],
+           "clipsContent": false,
+           "autoLayout": {
+            "mode": "VERTICAL",
+            "layoutWrap": "NO_WRAP",
+            "primaryAxisSizingMode": "AUTO",
+            "counterAxisSizingMode": "AUTO",
+            "primaryAxisAlignItems": "CENTER",
+            "counterAxisAlignItems": "MIN",
+            "counterAxisAlignContent": "AUTO",
+            "itemSpacing": 20,
+            "padding[top,right,bottom,left]": [
+             0,
+             0,
+             0,
+             0
+            ]
+           },
+           "layoutChild": {
+            "layoutSizingHorizontal": "HUG",
+            "layoutSizingVertical": "HUG"
+           },
+           "constraints": "MIN/MIN",
+           "positionInItem": [
+            42.8656,
+            236.8994
+           ],
+           "children": [
+            {
+             "id": "2:8198",
+             "parent": "2:8194",
+             "stackIndex": 3,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "Blog",
+             "x": 0,
+             "y": 120,
+             "width": 38,
+             "height": 20,
+             "boundsInSection": [
+              573.046,
+              3371.8994,
+              38,
+              20
+             ],
+             "renderBoundsInSection": [
+              574.742,
+              3375.1553,
+              33.9936,
+              15.0723
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "Blog",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "Regular",
+              "size": 16,
+              "weight": 400,
+              "lh": "AUTO",
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              42.8656,
+              356.8994
+             ]
+            },
+            {
+             "id": "2:8197",
+             "parent": "2:8194",
+             "stackIndex": 2,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "How It Works   ",
+             "x": 0,
+             "y": 80,
+             "width": 119,
+             "height": 20,
+             "boundsInSection": [
+              573.046,
+              3331.8994,
+              119,
+              20
+             ],
+             "renderBoundsInSection": [
+              574.742,
+              3335.2197,
+              105.0499,
+              11.9678
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "How It Works   ",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "Regular",
+              "size": 16,
+              "weight": 400,
+              "lh": "AUTO",
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              42.8656,
+              316.8994
+             ]
+            },
+            {
+             "id": "2:8196",
+             "parent": "2:8194",
+             "stackIndex": 1,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "Features",
+             "x": 0,
+             "y": 40,
+             "width": 70,
+             "height": 20,
+             "boundsInSection": [
+              573.046,
+              3291.8994,
+              70,
+              20
+             ],
+             "renderBoundsInSection": [
+              574.742,
+              3295.2197,
+              67.0499,
+              11.9678
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "Features",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "Regular",
+              "size": 16,
+              "weight": 400,
+              "lh": "AUTO",
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              42.8656,
+              276.8994
+             ]
+            },
+            {
+             "id": "2:8195",
+             "parent": "2:8194",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "TEXT",
+             "name": "Home",
+             "x": 0,
+             "y": 0,
+             "width": 49,
+             "height": 20,
+             "boundsInSection": [
+              573.046,
+              3251.8994,
+              49,
+              20
+             ],
+             "renderBoundsInSection": [
+              574.742,
+              3255.2197,
+              46.5482,
+              11.9678
+             ],
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": "#ffffff"
+              }
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "HUG",
+              "layoutSizingVertical": "HUG"
+             },
+             "constraints": "MIN/MIN",
+             "text": {
+              "chars": "Home",
+              "alignH": "LEFT",
+              "alignV": "TOP",
+              "autoResize": "WIDTH_AND_HEIGHT",
+              "font": "Sora",
+              "style": "Regular",
+              "size": 16,
+              "weight": 400,
+              "lh": "AUTO",
+              "ls": "0%",
+              "fill": [
+               {
+                "type": "SOLID",
+                "color": "#ffffff"
+               }
+              ]
+             },
+             "positionInItem": [
+              42.8656,
+              236.8994
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "2:8169",
+     "parent": "2:8168",
+     "stackIndex": 0,
+     "depth": 3,
+     "type": "FRAME",
+     "name": "Tablet taskbar",
+     "x": 10,
+     "y": 12,
+     "width": 630,
+     "height": 45.8993,
+     "boundsInSection": [
+      560.1804,
+      3181,
+      630,
+      45.8993
+     ],
+     "clipsContent": false,
+     "fills": [
+      {
+       "type": "SOLID",
+       "color": "#1a1d31"
+      }
+     ],
+     "cornerRadius": 10.7519,
+     "autoLayout": {
+      "mode": "HORIZONTAL",
+      "layoutWrap": "NO_WRAP",
+      "primaryAxisSizingMode": "FIXED",
+      "counterAxisSizingMode": "FIXED",
+      "primaryAxisAlignItems": "CENTER",
+      "counterAxisAlignItems": "MIN",
+      "counterAxisAlignContent": "AUTO",
+      "itemSpacing": 25,
+      "padding[top,right,bottom,left]": [
+       12,
+       10,
+       12,
+       10
+      ]
+     },
+     "layoutChild": {
+      "layoutAlign": "STRETCH",
+      "layoutSizingHorizontal": "FILL",
+      "layoutSizingVertical": "FIXED"
+     },
+     "constraints": "MIN/MIN",
+     "positionInItem": [
+      30.0,
+      166
+     ],
+     "children": [
+      {
+       "id": "2:8170",
+       "parent": "2:8169",
+       "stackIndex": 0,
+       "depth": 4,
+       "type": "FRAME",
+       "name": "Frame 14",
+       "x": 11.2363,
+       "y": 12,
+       "width": 607.5273,
+       "height": 22.2656,
+       "boundsInSection": [
+        571.4167,
+        3193,
+        607.5273,
+        22.2656
+       ],
+       "clipsContent": false,
+       "autoLayout": {
+        "mode": "HORIZONTAL",
+        "layoutWrap": "NO_WRAP",
+        "primaryAxisSizingMode": "AUTO",
+        "counterAxisSizingMode": "AUTO",
+        "primaryAxisAlignItems": "MIN",
+        "counterAxisAlignItems": "CENTER",
+        "counterAxisAlignContent": "AUTO",
+        "itemSpacing": 495,
+        "padding[top,right,bottom,left]": [
+         0,
+         0,
+         0,
+         0
+        ]
+       },
+       "layoutChild": {
+        "layoutSizingHorizontal": "HUG",
+        "layoutSizingVertical": "HUG"
+       },
+       "constraints": "MIN/MIN",
+       "positionInItem": [
+        41.2363,
+        178
+       ],
+       "children": [
+        {
+         "id": "2:8189",
+         "parent": "2:8170",
+         "stackIndex": 1,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "Frame 242",
+         "x": 585.2585,
+         "y": 0,
+         "width": 22.2688,
+         "height": 22.2656,
+         "boundsInSection": [
+          1156.6753,
+          3193,
+          22.2688,
+          22.2656
+         ],
+         "clipsContent": false,
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "prototypeReactions": [
+          {
+           "action": {
+            "type": "NODE",
+            "destinationId": "2:8203",
+            "navigation": "CHANGE_TO",
+            "transition": {
+             "type": "SMART_ANIMATE",
+             "easing": {
+              "type": "EASE_OUT"
+             },
+             "duration": 0.3
+            },
+            "resetVideoPosition": false
+           },
+           "actions": [
+            {
+             "type": "NODE",
+             "destinationId": "2:8203",
+             "navigation": "CHANGE_TO",
+             "transition": {
+              "type": "SMART_ANIMATE",
+              "easing": {
+               "type": "EASE_OUT"
+              },
+              "duration": 0.3
+             },
+             "resetVideoPosition": false
+            }
+           ],
+           "trigger": {
+            "type": "ON_CLICK"
+           }
+          }
+         ],
+         "positionInItem": [
+          626.4949,
+          178
+         ],
+         "children": [
+          {
+           "id": "2:8190",
+           "parent": "2:8189",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "VECTOR",
+           "name": "Vector",
+           "x": 0,
+           "y": 0,
+           "width": 22.2688,
+           "height": 22.2656,
+           "boundsInSection": [
+            1156.6753,
+            3193,
+            22.2688,
+            22.2656
+           ],
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": "#ffffff"
+            }
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED"
+           },
+           "constraints": "SCALE/SCALE",
+           "positionInItem": [
+            626.4949,
+            178
+           ]
+          }
+         ]
+        },
+        {
+         "id": "2:8171",
+         "parent": "2:8170",
+         "stackIndex": 0,
+         "depth": 5,
+         "type": "FRAME",
+         "name": "White Logo 1",
+         "x": 0,
+         "y": 0.1832,
+         "width": 90.2585,
+         "height": 21.8993,
+         "boundsInSection": [
+          571.4167,
+          3193.1836,
+          90.2585,
+          21.8993
+         ],
+         "clipsContent": true,
+         "fills": [
+          {
+           "type": "SOLID",
+           "visible": false,
+           "color": "#ffffff"
+          }
+         ],
+         "layoutChild": {
+          "layoutSizingHorizontal": "FIXED",
+          "layoutSizingVertical": "FIXED"
+         },
+         "constraints": "MIN/MIN",
+         "positionInItem": [
+          41.2363,
+          178.1836
+         ],
+         "children": [
+          {
+           "id": "2:8172",
+           "parent": "2:8171",
+           "stackIndex": 0,
+           "depth": 6,
+           "type": "GROUP",
+           "name": "Layer 5",
+           "x": -0.0152,
+           "y": -0.0048,
+           "width": 90.2621,
+           "height": 21.8986,
+           "boundsInSection": [
+            571.4016,
+            3193.1787,
+            90.2621,
+            21.8986
+           ],
+           "renderBoundsInSection": [
+            571.4167,
+            3193.1836,
+            90.2471,
+            21.8938
+           ],
+           "layoutChild": {
+            "layoutSizingHorizontal": "FIXED",
+            "layoutSizingVertical": "FIXED"
+           },
+           "positionInItem": [
+            41.2212,
+            178.1787
+           ],
+           "children": [
+            {
+             "id": "2:8173",
+             "parent": "2:8172",
+             "stackIndex": 0,
+             "depth": 7,
+             "type": "GROUP",
+             "name": "Group",
+             "x": -0.0152,
+             "y": -0.0046,
+             "width": 90.2621,
+             "height": 21.8986,
+             "boundsInSection": [
+              571.4016,
+              3193.1787,
+              90.2621,
+              21.8986
+             ],
+             "renderBoundsInSection": [
+              571.4167,
+              3193.1836,
+              90.2471,
+              21.8938
+             ],
+             "layoutChild": {
+              "layoutSizingHorizontal": "FIXED",
+              "layoutSizingVertical": "FIXED"
+             },
+             "positionInItem": [
+              41.2212,
+              178.1787
+             ],
+             "children": [
+              {
+               "id": "2:8184",
+               "parent": "2:8173",
+               "stackIndex": 1,
+               "depth": 8,
+               "type": "GROUP",
+               "name": "Group",
+               "x": 25.602,
+               "y": 4.7672,
+               "width": 64.6449,
+               "height": 12.3911,
+               "boundsInSection": [
+                597.0188,
+                3197.9502,
+                64.6449,
+                12.3911
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "positionInItem": [
+                66.8384,
+                182.9502
+               ],
+               "children": [
+                {
+                 "id": "2:8188",
+                 "parent": "2:8184",
+                 "stackIndex": 3,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 76.3117,
+                 "y": 4.7671,
+                 "width": 13.9354,
+                 "height": 12.3911,
+                 "boundsInSection": [
+                  647.7284,
+                  3197.9502,
+                  13.9354,
+                  12.3911
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  117.548,
+                  182.9502
+                 ]
+                },
+                {
+                 "id": "2:8187",
+                 "parent": "2:8184",
+                 "stackIndex": 2,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 55.5316,
+                 "y": 4.7671,
+                 "width": 16.57,
+                 "height": 12.3911,
+                 "boundsInSection": [
+                  626.9483,
+                  3197.9502,
+                  16.57,
+                  12.3911
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  96.7679,
+                  182.9502
+                 ]
+                },
+                {
+                 "id": "2:8186",
+                 "parent": "2:8184",
+                 "stackIndex": 1,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 42.2855,
+                 "y": 4.7671,
+                 "width": 13.7992,
+                 "height": 12.3911,
+                 "boundsInSection": [
+                  613.7023,
+                  3197.9502,
+                  13.7992,
+                  12.3911
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  83.5219,
+                  182.9502
+                 ]
+                },
+                {
+                 "id": "2:8185",
+                 "parent": "2:8184",
+                 "stackIndex": 0,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 25.602,
+                 "y": 4.7671,
+                 "width": 12.954,
+                 "height": 12.3911,
+                 "boundsInSection": [
+                  597.0188,
+                  3197.9502,
+                  12.954,
+                  12.3911
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  66.8384,
+                  182.9502
+                 ]
+                }
+               ]
+              },
+              {
+               "id": "2:8174",
+               "parent": "2:8173",
+               "stackIndex": 0,
+               "depth": 8,
+               "type": "GROUP",
+               "name": "Group",
+               "x": -0.0152,
+               "y": -0.0045,
+               "width": 21.8993,
+               "height": 21.8986,
+               "boundsInSection": [
+                571.4016,
+                3193.1787,
+                21.8993,
+                21.8986
+               ],
+               "renderBoundsInSection": [
+                571.4167,
+                3193.1836,
+                21.8841,
+                21.8938
+               ],
+               "layoutChild": {
+                "layoutSizingHorizontal": "FIXED",
+                "layoutSizingVertical": "FIXED"
+               },
+               "positionInItem": [
+                41.2212,
+                178.1787
+               ],
+               "children": [
+                {
+                 "id": "2:8183",
+                 "parent": "2:8174",
+                 "stackIndex": 8,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 7.5899,
+                 "y": 14.7924,
+                 "width": 12.1047,
+                 "height": 7.1013,
+                 "boundsInSection": [
+                  579.0067,
+                  3207.9756,
+                  12.1047,
+                  7.1013
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#efefef"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  48.8263,
+                  192.9756
+                 ]
+                },
+                {
+                 "id": "2:8182",
+                 "parent": "2:8174",
+                 "stackIndex": 7,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 2.0783,
+                 "y": 12.2466,
+                 "width": 15.0825,
+                 "height": 7.574,
+                 "boundsInSection": [
+                  573.4951,
+                  3205.4297,
+                  15.0825,
+                  7.574
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#efefef"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  43.3147,
+                  190.4297
+                 ]
+                },
+                {
+                 "id": "2:8181",
+                 "parent": "2:8174",
+                 "stackIndex": 6,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 12.7656,
+                 "y": 19.6773,
+                 "width": 3.128,
+                 "height": 2.0671,
+                 "boundsInSection": [
+                  584.1823,
+                  3212.8604,
+                  3.128,
+                  2.0671
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  54.0019,
+                  197.8604
+                 ]
+                },
+                {
+                 "id": "2:8180",
+                 "parent": "2:8174",
+                 "stackIndex": 5,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 8.165,
+                 "y": 14.8053,
+                 "width": 11.4845,
+                 "height": 6.26,
+                 "boundsInSection": [
+                  579.5818,
+                  3207.9883,
+                  11.4845,
+                  6.26
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  49.4014,
+                  192.9883
+                 ]
+                },
+                {
+                 "id": "2:8179",
+                 "parent": "2:8174",
+                 "stackIndex": 4,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 4.5143,
+                 "y": 14.6179,
+                 "width": 12.6495,
+                 "height": 5.2011,
+                 "boundsInSection": [
+                  575.931,
+                  3207.8008,
+                  12.6495,
+                  5.2011
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  45.7506,
+                  192.8008
+                 ]
+                },
+                {
+                 "id": "2:8178",
+                 "parent": "2:8174",
+                 "stackIndex": 3,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 2.0783,
+                 "y": 13.0284,
+                 "width": 12.7503,
+                 "height": 4.3632,
+                 "boundsInSection": [
+                  573.4951,
+                  3206.2119,
+                  12.7503,
+                  4.3632
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  43.3147,
+                  191.2119
+                 ]
+                },
+                {
+                 "id": "2:8177",
+                 "parent": "2:8174",
+                 "stackIndex": 2,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 0.8377,
+                 "y": 12.1496,
+                 "width": 13.5188,
+                 "height": 3.0392,
+                 "boundsInSection": [
+                  572.2545,
+                  3205.333,
+                  13.5188,
+                  3.0392
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  42.0741,
+                  190.333
+                 ]
+                },
+                {
+                 "id": "2:8176",
+                 "parent": "2:8174",
+                 "stackIndex": 1,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": 0.0688,
+                 "y": 9.746,
+                 "width": 14.2833,
+                 "height": 5.4388,
+                 "boundsInSection": [
+                  571.4855,
+                  3202.9297,
+                  14.2833,
+                  5.4388
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#efefef"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  41.3051,
+                  187.9297
+                 ]
+                },
+                {
+                 "id": "2:8175",
+                 "parent": "2:8174",
+                 "stackIndex": 0,
+                 "depth": 9,
+                 "type": "VECTOR",
+                 "name": "Vector",
+                 "x": -0.0152,
+                 "y": -0.0044,
+                 "width": 21.8993,
+                 "height": 21.8986,
+                 "boundsInSection": [
+                  571.4016,
+                  3193.1787,
+                  21.8993,
+                  21.8986
+                 ],
+                 "renderBoundsInSection": [
+                  571.4167,
+                  3193.1836,
+                  21.8841,
+                  21.8936
+                 ],
+                 "fills": [
+                  {
+                   "type": "SOLID",
+                   "color": "#ffffff"
+                  }
+                 ],
+                 "layoutChild": {
+                  "layoutSizingHorizontal": "FIXED",
+                  "layoutSizingVertical": "FIXED"
+                 },
+                 "constraints": "SCALE/SCALE",
+                 "positionInItem": [
+                  41.2212,
+                  178.1787
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

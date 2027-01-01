@@ -1,0 +1,3 @@
+﻿The browser 'stak-sim-responsive' is not open, please run open first
+
+  playwright-cli -s=stak-sim-responsive open [params]

@@ -1,0 +1,426 @@
+[
+ {
+  "id": "2:8316",
+  "parent": "2:7403",
+  "stackIndex": 13,
+  "depth": 1,
+  "type": "TEXT",
+  "name": "Desktop and mobile FAQ blocks for the marketing site.",
+  "x": 80,
+  "y": 3716.3521,
+  "width": 348,
+  "height": 18,
+  "boundsInSection": [
+   80,
+   3716.3516,
+   348,
+   18
+  ],
+  "renderBoundsInSection": [
+   81.288,
+   3720.1875,
+   345.6463,
+   12.4316
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "color": "#c8d2e0"
+   }
+  ],
+  "layoutChild": {
+   "layoutSizingHorizontal": "FIXED",
+   "layoutSizingVertical": "FIXED"
+  },
+  "constraints": "MIN/MIN",
+  "text": {
+   "chars": "Desktop and mobile FAQ blocks for the marketing site.",
+   "alignH": "LEFT",
+   "alignV": "TOP",
+   "autoResize": "WIDTH_AND_HEIGHT",
+   "font": "Geist",
+   "style": "Regular",
+   "size": 14,
+   "weight": 400,
+   "lh": "AUTO",
+   "ls": "0%",
+   "fill": [
+    {
+     "type": "SOLID",
+     "color": "#c8d2e0"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2:8315",
+  "parent": "2:7403",
+  "stackIndex": 12,
+  "depth": 1,
+  "type": "TEXT",
+  "name": "Website FAQ",
+  "x": 80,
+  "y": 3682.3521,
+  "width": 159,
+  "height": 30,
+  "boundsInSection": [
+   80,
+   3682.3516,
+   159,
+   30
+  ],
+  "renderBoundsInSection": [
+   80.576,
+   3687.1357,
+   157.1029,
+   23.376
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "color": "#ffffff"
+   }
+  ],
+  "layoutChild": {
+   "layoutSizingHorizontal": "FIXED",
+   "layoutSizingVertical": "FIXED"
+  },
+  "constraints": "MIN/MIN",
+  "text": {
+   "chars": "Website FAQ",
+   "alignH": "LEFT",
+   "alignV": "TOP",
+   "autoResize": "WIDTH_AND_HEIGHT",
+   "font": "Sora",
+   "style": "SemiBold",
+   "size": 24,
+   "weight": 600,
+   "lh": "AUTO",
+   "ls": "0%",
+   "fill": [
+    {
+     "type": "SOLID",
+     "color": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2:8314",
+  "parent": "2:7403",
+  "stackIndex": 11,
+  "depth": 1,
+  "type": "TEXT",
+  "name": "Taskbar component sets for the marketing site.",
+  "x": 80,
+  "y": 2979,
+  "width": 302,
+  "height": 18,
+  "boundsInSection": [
+   80,
+   2979,
+   302,
+   18
+  ],
+  "renderBoundsInSection": [
+   80.168,
+   2983.0459,
+   300.3503,
+   12.2217
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "color": "#c8d2e0"
+   }
+  ],
+  "layoutChild": {
+   "layoutSizingHorizontal": "FIXED",
+   "layoutSizingVertical": "FIXED"
+  },
+  "constraints": "MIN/MIN",
+  "text": {
+   "chars": "Taskbar component sets for the marketing site.",
+   "alignH": "LEFT",
+   "alignV": "TOP",
+   "autoResize": "WIDTH_AND_HEIGHT",
+   "font": "Geist",
+   "style": "Regular",
+   "size": 14,
+   "weight": 400,
+   "lh": "AUTO",
+   "ls": "0%",
+   "fill": [
+    {
+     "type": "SOLID",
+     "color": "#c8d2e0"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2:8313",
+  "parent": "2:7403",
+  "stackIndex": 10,
+  "depth": 1,
+  "type": "TEXT",
+  "name": "Website navigation · mobile & tablet",
+  "x": 80,
+  "y": 2945,
+  "width": 445,
+  "height": 30,
+  "boundsInSection": [
+   80,
+   2945,
+   445,
+   30
+  ],
+  "renderBoundsInSection": [
+   80.576,
+   2949.7842,
+   442.7779,
+   23.3516
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "color": "#ffffff"
+   }
+  ],
+  "layoutChild": {
+   "layoutSizingHorizontal": "FIXED",
+   "layoutSizingVertical": "FIXED"
+  },
+  "constraints": "MIN/MIN",
+  "text": {
+   "chars": "Website navigation · mobile & tablet",
+   "alignH": "LEFT",
+   "alignV": "TOP",
+   "autoResize": "WIDTH_AND_HEIGHT",
+   "font": "Sora",
+   "style": "SemiBold",
+   "size": 24,
+   "weight": 600,
+   "lh": "AUTO",
+   "ls": "0%",
+   "fill": [
+    {
+     "type": "SOLID",
+     "color": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2:8312",
+  "parent": "2:7403",
+  "stackIndex": 9,
+  "depth": 1,
+  "type": "TEXT",
+  "name": "Audit of 129 buttons brought to one dialect: r6, h52, width contextual, Geist Medium, hairline + glow.",
+  "x": 80,
+  "y": 1466,
+  "width": 636,
+  "height": 18,
+  "boundsInSection": [
+   80,
+   1466,
+   636,
+   18
+  ],
+  "renderBoundsInSection": [
+   80.28,
+   1469.8359,
+   634.1055,
+   12.4316
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "color": "#c8d2e0"
+   }
+  ],
+  "layoutChild": {
+   "layoutSizingHorizontal": "FIXED",
+   "layoutSizingVertical": "FIXED"
+  },
+  "constraints": "MIN/MIN",
+  "text": {
+   "chars": "Audit of 129 buttons brought to one dialect: r6, h52, width contextual, Geist Medium, hairline + glow.",
+   "alignH": "LEFT",
+   "alignV": "TOP",
+   "autoResize": "WIDTH_AND_HEIGHT",
+   "font": "Geist",
+   "style": "Regular",
+   "size": 14,
+   "weight": 400,
+   "lh": "AUTO",
+   "ls": "0%",
+   "fill": [
+    {
+     "type": "SOLID",
+     "color": "#c8d2e0"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2:8311",
+  "parent": "2:7403",
+  "stackIndex": 8,
+  "depth": 1,
+  "type": "TEXT",
+  "name": "Buttons",
+  "x": 80,
+  "y": 1432,
+  "width": 98,
+  "height": 30,
+  "boundsInSection": [
+   80,
+   1432,
+   98,
+   30
+  ],
+  "renderBoundsInSection": [
+   82.16,
+   1437.3604,
+   94.4567,
+   18.0957
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "color": "#ffffff"
+   }
+  ],
+  "layoutChild": {
+   "layoutSizingHorizontal": "FIXED",
+   "layoutSizingVertical": "FIXED"
+  },
+  "constraints": "MIN/MIN",
+  "text": {
+   "chars": "Buttons",
+   "alignH": "LEFT",
+   "alignV": "TOP",
+   "autoResize": "WIDTH_AND_HEIGHT",
+   "font": "Sora",
+   "style": "SemiBold",
+   "size": 24,
+   "weight": 600,
+   "lh": "AUTO",
+   "ls": "0%",
+   "fill": [
+    {
+     "type": "SOLID",
+     "color": "#ffffff"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2:8310",
+  "parent": "2:7403",
+  "stackIndex": 7,
+  "depth": 1,
+  "type": "TEXT",
+  "name": "Sidebar component set, 12 states (6 sections × open / closed). The account row is a nested set: Active / Inactive × Full / Rail.",
+  "x": 80,
+  "y": 114,
+  "width": 790,
+  "height": 18,
+  "boundsInSection": [
+   80,
+   114,
+   790,
+   18
+  ],
+  "renderBoundsInSection": [
+   80.77,
+   117.5,
+   788.5588,
+   12.6836
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "color": "#c8d2e0"
+   }
+  ],
+  "layoutChild": {
+   "layoutSizingHorizontal": "FIXED",
+   "layoutSizingVertical": "FIXED"
+  },
+  "constraints": "MIN/MIN",
+  "text": {
+   "chars": "Sidebar component set, 12 states (6 sections × open / closed). The account row is a nested set: Active / Inactive × Full / Rail.",
+   "alignH": "LEFT",
+   "alignV": "TOP",
+   "autoResize": "WIDTH_AND_HEIGHT",
+   "font": "Geist",
+   "style": "Regular",
+   "size": 14,
+   "weight": 400,
+   "lh": "AUTO",
+   "ls": "0%",
+   "fill": [
+    {
+     "type": "SOLID",
+     "color": "#c8d2e0"
+    }
+   ]
+  }
+ },
+ {
+  "id": "2:8309",
+  "parent": "2:7403",
+  "stackIndex": 6,
+  "depth": 1,
+  "type": "TEXT",
+  "name": "App navigation · desktop",
+  "x": 80,
+  "y": 80,
+  "width": 309,
+  "height": 30,
+  "boundsInSection": [
+   80,
+   80,
+   309,
+   30
+  ],
+  "renderBoundsInSection": [
+   80.432,
+   84.7842,
+   307.437,
+   23.3516
+  ],
+  "fills": [
+   {
+    "type": "SOLID",
+    "color": "#ffffff"
+   }
+  ],
+  "layoutChild": {
+   "layoutSizingHorizontal": "FIXED",
+   "layoutSizingVertical": "FIXED"
+  },
+  "constraints": "MIN/MIN",
+  "text": {
+   "chars": "App navigation · desktop",
+   "alignH": "LEFT",
+   "alignV": "TOP",
+   "autoResize": "WIDTH_AND_HEIGHT",
+   "font": "Sora",
+   "style": "SemiBold",
+   "size": 24,
+   "weight": 600,
+   "lh": "AUTO",
+   "ls": "0%",
+   "fill": [
+    {
+     "type": "SOLID",
+     "color": "#ffffff"
+    }
+   ]
+  }
+ }
+]

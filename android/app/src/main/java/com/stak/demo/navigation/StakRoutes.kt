@@ -11,10 +11,13 @@ object StakRoutes {
 	const val SWIPE_TUTORIAL = "onboarding/swipe-tutorial"
 	const val GOAL = "onboarding/goal"
 	const val RISK = "onboarding/risk"
+	/** 06 Preparing deck (CHINEDU 1:634; 1554:8998 in the earlier onboarding file): the loader between 09 Profile setup's Proceed and Home since 2026-11-22 (owner: "both should be next to each other then loading state to the home section"; Y1, finish brief 5d) - 05 Risk opens 07 Taste reveal directly. It took the place of You're all set (P11), the page with no frame, which is gone. */
 	const val PREPARING_DECK = "onboarding/preparing-deck"
 	const val TASTE_REVEAL = "onboarding/taste-reveal"
+	/** Your plan (P8 + P9, owner pick 2026-11-16): the daily goal, the streak week and the practice money; opened only by Taste & risk's Daily goal "Change" since it left the onboarding (owner, 2026-11-21; lead ruling C2). No frame: the clickable prototype. */
+	const val PLAN = "onboarding/plan"
 	const val SIGN_IN = "auth/sign-in"
-	/** Sign up — `via` = "back" when sign-in's post-logout back circle re-opens it (B21). */
+	/** Sign up — `via` = "back" when sign-in's post-logout back circle re-opens it (B21). Before the onboarding again since 2026-11-21 (owner; lead ruling C5 undid P13's place after Your plan). */
 	const val CREATE_ACCOUNT = "onboarding/create-account?via={via}"
 	fun createAccount(via: String) = "onboarding/create-account?via=$via"
 	/** Email verification between an email sign-up and 01 Welcome (FigJam entry flow, 2026-09-14) - `email` is the address the code went to. */
@@ -25,6 +28,9 @@ object StakRoutes {
 	const val MAIN = "main" // bottom-tab shell (Home/News/Discover/My STAK/Simulate)
 	const val NEWS_DETAIL = "news/detail/{articleId}"
 	fun newsDetail(articleId: String) = "news/detail/$articleId"
+	/** The live story behind a real price move (owner, 2026-11-15, round 2) - `id` is its LiveStories id, "live-NVDA-20261115". No frame: it renders into the article template. */
+	const val NEWS_LIVE = "news/live/{id}"
+	fun newsLive(id: String) = "news/live/" + android.net.Uri.encode(id)
 	/** My STAK collection page - `id` is the tapped chip's catalogue id (Codex parity audit, 2026-09-04). */
 	const val COLLECTION = "mystak/collection/{id}"
 	fun collection(id: String) = "mystak/collection/$id"
@@ -41,8 +47,15 @@ object StakRoutes {
 	/** The Profile hub's settings pages - `kind` is a SettingsKind. */
 	const val SETTINGS = "settings/{kind}"
 	fun settings(kind: String) = "settings/$kind"
-	/** Sign in's "Forgot password?" */
+	/** Sign in's "Forgot password?" - Auth · Forgot password (09 · Auth recovery 1:5830). */
 	const val FORGOT_PASSWORD = "auth/forgot-password"
+	/** Auth · Check your email (1:5862) - `email` is the address the reset link went to. */
+	const val CHECK_EMAIL = "auth/check-email?email={email}"
+	fun checkEmail(email: String) = "auth/check-email?email=" + android.net.Uri.encode(email)
+	/** Auth · Set a new password (1:5892) - opened by the reset link (stak://reset, https://stak.app/reset). */
+	const val SET_PASSWORD = "auth/set-password"
+	/** Profile · Taste & risk (08 · Profile 1:5732). */
+	const val TASTE_RISK = "profile/taste-risk"
 	const val SIM_PORTFOLIO = "simulate/portfolio"
 	/** Pick detail - `symbol` is the tapped pick's ticker; NVDA is the authored frame (1:4631). Codex parity audit (2026-09-04). */
 	const val SIM_PICK = "simulate/pick/{symbol}"

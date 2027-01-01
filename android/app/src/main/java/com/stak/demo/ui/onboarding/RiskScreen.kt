@@ -27,7 +27,20 @@ fun RiskScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 		onContinue = { choice ->
 			com.stak.demo.ui.UserProfile.risk = choice
 			com.stak.demo.ui.UserProfile.riskStyle = TasteModel.riskStyle(choice)
+			// P14 (owner pick, 2026-11-16): kept on the phone until the account exists (the style is derived again).
+			OnboardingDraft.saveRisk(choice)
 			onContinue()
 		},
+		// P14: a flow returned to or resumed shows the answer given; a retake starts unselected, as before.
+		initialSelection = if (com.stak.demo.ui.QuizRetake.active) -1 else com.stak.demo.ui.UserProfile.risk,
+		// P2: the bar at 5/6.
+		progress = 5f / 6f,
+		// P3 + P4 (owner pick, 2026-11-16): one line per card; none names the style (the reveal does) or judges it.
+		reactions = listOf(
+			"Got it. Checking why first is a good habit.",
+			"Makes sense. Watching before acting is steady.",
+			"Fair. Big swings aren’t for everyone.",
+			"Noted. Protecting part of your money is a plan too.",
+		),
 	)
 }

@@ -48,7 +48,8 @@ internal val COLLECTIONS = listOf(
 		imageRes = R.drawable.ms_coll_aitech,
 		heroRes = R.drawable.ms_coll_aitech,
 		stocks = listOf(
-			CollStock("N", "▲ 2.4%", true, "NVDA", "Nvidia", "$122.10"),
+			// 1:3721 names it "NVIDIA" (owner audit 2026-11-15; was "Nvidia").
+			CollStock("N", "▲ 2.4%", true, "NVDA", "NVIDIA", "$122.10"),
 			CollStock("A", "▲ 1.2%", true, "AAPL", "Apple", "$229.35"),
 			CollStock("M", "▼ 0.4%", false, "MSFT", "Microsoft", "$438.20"),
 			CollStock("G", "▲ 0.8%", true, "GOOGL", "Alphabet", "$178.90"),

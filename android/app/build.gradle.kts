@@ -30,13 +30,17 @@ val releaseStoreFile = signingValue("storeFile", "STAK_KEYSTORE_FILE")
 
 android {
     namespace = "com.stak.demo"
-    compileSdk = 35
+    // Android 16 (owner pick "now", 2026-11-16): API 36, inside AGP 8.13.2's range; the android-36 platform is installed.
+    compileSdk = 36
 
 
     defaultConfig {
         applicationId = "com.stak.demo"
         minSdk = 26
-        targetSdk = 35
+        // Owner pick "now" (2026-11-16): Android 16's behaviour. Back is the manifest's to say (enableOnBackInvokedCallback):
+        // it kept the old Back there until 2026-11-21, when the owner chose a Back that follows the finger (M2, finish
+        // brief 5) - predictive back is ON there now. Comment corrected 2026-11-22 (Z14); no build setting changed.
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 

@@ -12,11 +12,24 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -25,6 +38,8 @@ import com.stak.demo.R
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
 import com.stak.demo.ui.theme.StakColors
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * Onboarding · 01 Welcome — Figma node 1554:8475.
@@ -33,10 +48,45 @@ import com.stak.demo.ui.theme.StakColors
  * spilling glass brand coins (the whole Figma group flattened into one
  * bundled render, glows included), and the sharp gradient "Get started"
  * CTA with the "Takes about a minute" caption.
+ *
+ * Owner picks 2026-11-16 ("all"): the caption reads "Takes a couple of minutes" (P15); the hero lands on the first
+ * arrival - 200 ms in it fades up over 260 ms EaseOut while it rises 14u and grows from 97% with spring(0.7, 220) -
+ * then floats 3u (y = 3u sin(2 pi t / 3200 ms)) while the page is on screen (P1). Back and a resumed flow only float;
+ * Reduce Motion keeps the authored pose. Welcome counts as step 1 of 6 for the step bar (P2).
+ * P13's "Already have an account? Sign in" row under the caption left with P13 (owner, 2026-11-21; lead ruling C5,
+ * finish brief 4c): Create account comes before this page again and carries the Sign in link, and the hero's weighted
+ * box has the ~30u the row took back, so the art is drawn in its authored 342x488 box as before the picks.
  */
 @Composable
 fun IntroScreen(onGetStarted: () -> Unit) {
 	val u = figmaUnit()
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	// The land plays once (P14 keeps it across a closed app); Back and Reduce Motion show the authored pose.
+	val land = remember { !OnboardingDraft.heroLanded && !reduceMotion }
+	val heroAlpha = remember { Animatable(if (land) 0f else 1f) }
+	// 1 = 14u low at 97%, 0 = at rest.
+	val heroLift = remember { Animatable(if (land) 1f else 0f) }
+	var floating by remember { mutableStateOf(!land) }
+	LaunchedEffect(Unit) {
+		OnboardingProgress.shown = 1f / 6f
+		OnboardingDraft.markHeroLanded()
+		if (!land) return@LaunchedEffect
+		delay(200)
+		launch { heroAlpha.animateTo(1f, tween(260, easing = EaseOut)) }
+		heroLift.animateTo(0f, spring(dampingRatio = 0.7f, stiffness = 220f))
+		floating = true
+	}
+	// The float runs only while the page is on screen and motion is allowed; stopped, the hero rests as drawn.
+	val float = if (floating && com.stak.demo.ui.components.rememberContinuousMotion()) {
+		rememberInfiniteTransition(label = "heroFloat").animateFloat(
+			initialValue = 0f,
+			targetValue = 1f,
+			animationSpec = infiniteRepeatable(tween(3200, easing = LinearEasing)),
+			label = "heroFloatPhase",
+		)
+	} else {
+		null
+	}
 	Artboard(modifier = Modifier.background(StakColors.Bg)) {
 		Column(
 			verticalArrangement = Arrangement.spacedBy((16 * u).dp),
@@ -79,10 +129,25 @@ fun IntroScreen(onGetStarted: () -> Unit) {
 				contentAlignment = Alignment.TopCenter,
 			) {
 				Image(
-					painter = painterResource(R.drawable.intro_hero_box),
+					// Z8 (lead ruling, finish brief 5d, 2026-11-22): from the decoded-bitmap cache - a start that is signed out
+					// prepares this picture once the splash has gone and holds it until the onboarding ends (06 Preparing
+					// deck draws it once more). The same BitmapPainter painterResource gave.
+					painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.intro_hero_box),
 					contentDescription = null,
 					contentScale = ContentScale.Fit,
-					modifier = Modifier.padding(top = (34.95 * u).dp).size((342 * u).dp, (488 * u).dp),
+					modifier = Modifier
+						.padding(top = (34.95 * u).dp)
+						.size((342 * u).dp, (488 * u).dp)
+						// The land and the float are layer transforms: the layout never moves (P1).
+						.graphicsLayer {
+							alpha = heroAlpha.value
+							val lift = heroLift.value
+							val bob = float?.let { 3f * kotlin.math.sin(2f * kotlin.math.PI.toFloat() * it.value) } ?: 0f
+							translationY = (14f * lift + bob) * u * this.density
+							val s = 1f - 0.03f * lift
+							scaleX = s
+							scaleY = s
+						},
 				)
 			}
 		}
@@ -93,7 +158,8 @@ fun IntroScreen(onGetStarted: () -> Unit) {
 		) {
 			AuthCta(text = "Get started", onClick = onGetStarted)
 			Text(
-				text = "Takes about a minute",
+				// P15 (owner pick, 2026-11-16): the promise stays true with the steps the picks add (was "Takes about a minute").
+				text = "Takes a couple of minutes",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp),
 				color = Auth.FaintText,
 			)

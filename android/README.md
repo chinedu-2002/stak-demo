@@ -109,7 +109,22 @@ a few interactions on top of it. Each is deliberate, with its source:
 - Collection, stock and pick detail pages serve the tapped item's data
   into the authored template — the same thing the Discover deck's
   "Learn more" already does (Codex parity audit, 2026-09-04).
-- Portrait lock (2026-09-04).
+- Portrait lock on phones (2026-09-04); a display 600 dp or wider
+  follows the user's own rotation, auto-rotate or their lock (owner
+  pick, 2026-11-16). Both are asked for in code (`StakOrientation` in
+  `ui/components/StakWindow.kt`: portrait on a phone, fullUser on a
+  large screen). The manifest declares `screenOrientation="nosensor"`,
+  the display's natural orientation, not `portrait`: the manifest's
+  value is applied before any code runs, and `portrait` turned a large
+  landscape display to portrait at every cold start before the code
+  could turn it back (StakTest walk, 2026-11-16). A phone's natural
+  orientation is portrait, so nothing changes there, except in a car
+  dock (or a desk dock before Android 14), where the platform may start
+  it in the dock's rotation until the code asks for portrait (see the
+  manifest comment). A large screen that is not in its natural
+  rotation at launch still turns twice on Android 15 and older
+  (accepted). Only the article's fullscreen video follows the sensor
+  on a phone.
 - The My STAK holdings store drives the collection chips' counts, the collection pages, Unsave and the stock page's saved state (Codex audit 2026-09-04); the Overview's summary copy ('Across 14 stocks', 'Six of your fourteen picks', the allocation donut and bars) stays the authored frame (user, 2026-09-04: the exact design wins). The seeded demo holds the three deck stocks, so the deck's Learn more pages open already saved; Unsave one from AI & Tech to demo the authored Save flow.
 
 ## Fonts & assets
@@ -161,8 +176,71 @@ file name (see `ios/README.md`), so one API shape serves both apps.
   allocation, insights) from the stores above; the demo persona keeps its
   authored copy.
 
+**Copy limits (owner, 2026-11-15):** Go to Deck stays one hard sentence. The Home deck
+banner and each deck card headline show only the first sentence of the copy they are given,
+at most 48 (banner) and 80 (headline) characters; a card's tip is one line of at most 50
+characters. Longer copy is cut at a word end with an ellipsis, never wrapped into a
+paragraph (`ui/components/CopyLimits.kt`; iOS mirrors it in `Components/CopyLimits.swift`).
+Send copy that fits: a deck that carried more text made the app cluttered and not fun to use.
+
+**Price-move alerts (owner, 2026-11-15):** the alerts are real. While an account is signed in
+with Price moves and notifications on, the app checks up to 25 of its stocks (paper positions
+first, then saves in alphabetical order) when it comes back to the foreground or a sign-in opens
+the tabs, at most once every five minutes, and every 30 minutes in the background (a
+JobScheduler job, any network): `GET /api/daily-brief/market-status`, then
+`GET /api/stock/{SYM}` per stock, where `quote.changePercent` is the move. A move at least as big
+as the account's threshold (1, 3, 5 or 10 %, default 3) alerts once per stock per trading day, at
+most three per check, largest first: `GET /api/stock/{SYM}/daily-move?pct=..&name=..&sentences=3`
+(plus `&marketClosed=1&closeRef=..` while the market is closed) gives the one-sentence reason and
+the gist, and `GET /api/news/company/{SYM}?name=..` the story (its first article that has a
+headline). Each alert is a
+live story (`ui/live/LiveStories.kt`, id `live-{SYM}-{yyyyMMdd}`) that joins the inbox; one found
+in the background also posts to the "Price moves" channel, and its tap opens
+`stak://news/live-{SYM}-{yyyyMMdd}`, the live story page. Failures stay silent and are retried at
+the next check. `StakApi.BASE` (`ui/live/StakApi.kt`) is `http://10.0.2.2:3001`, the emulator's
+view of a backend on the same laptop, reachable over plain http in debug builds only: replace it
+with the deployed API URL. Later the backend should push instead, one data message per alert:
+`{type: "price_move", symbol, changePercent, title, reason, storyId, sentAt}`, with `title` as the
+app writes it ("NVDA is up 4.2% today", "NVDA closed up 4.2% Friday"), `reason` one sentence of at
+most 120 characters, `storyId` the story the tap opens and `sentAt` an ISO-8601 time.
+
 **Firebase:** `core/firebase/FirebaseModule.kt` provides `FirebaseAuth`
 and `FirebaseFirestore` through Hilt, but nothing injects them yet.
 `app/google-services.json` is git-ignored — use your own project's file
 (template in `app/google-services.json.example`); the app builds and runs
 without it.
+
+**Live mode (shared league, owner 2026-11-16):** one account system and one leaderboard for the website and both
+apps. The app reaches the website's Firebase project through Firebase Auth's REST API (no SDK, no new dependency) and
+the STAK API's `/api/league/*` routes. It is off unless the git-ignored file `app/src/main/assets/stak_live.json`
+exists:
+
+```json
+{ "firebaseApiKey": "...", "firebaseProjectId": "...", "firebaseAuthDomain": "...", "apiBaseUrl": "http://10.0.2.2:3001" }
+```
+
+Write it from `frontend/.env` (`VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_AUTH_DOMAIN`,
+`VITE_API_BASE_URL`), with the repository's `scripts/gen-live-config.mjs` where it exists or by hand. Never commit it
+(`android/.gitignore` lists it). `apiBaseUrl` is the API origin with no trailing slash: `http://10.0.2.2:3001` reaches
+the laptop's own backend from the emulator in debug builds (the debug network config); a release build needs the
+deployed https API. `StakApi` (the price-move alerts) reads the same `apiBaseUrl` when the file is there (decision
+O12). Without the file the app behaves exactly as before on every path.
+
+With the file: Create account makes a website account and sends Firebase's verification link (the verification page
+asks whether the link was opened instead of taking a code, and asks again by itself when the app returns to the
+front); Sign in signs in to a website account, except the reserved demo pair (`nedu@stak.app` / `demo1234`) and the
+Google and Apple pills, which open the persona offline on its authored board; Forgot password sends Firebase's reset
+email. The session and its tokens live in the private preferences file `stak_auth.xml`, which both backup rule files
+exclude; the sign-up a verification page waits on is kept there too, so an onboarding closed on that page and reopened
+still finishes as the live account. A live account's practice trades fill on the server at the real price (`POST /api/league/orders`; one order
+id per ticket, sent again by Try again, never retried by itself on 409/429/503); Simulate, the portfolio, the pick
+pages and Profile read the server's ledger (`GET /api/league/me`); the Leaderboard shows the server's This week
+(trailing 7 days) and All time boards with names and photos (`GET /api/league/leaderboard`); a new account's name and
+photo go to `PUT /api/league/me/profile` and `/photo`; Delete account deletes the server account first
+(`DELETE /api/me`) and wipes the phone only once the server has deleted it - by its answer, or, when the answer was
+lost, by the next token refresh finding the account gone; a failed delete leaves the account signed in and says so
+under the button. Code: `ui/live/LiveConfig.kt`, `FirebaseAuthRest.kt`, `FirebaseAuthErrors.kt`, `AuthSession.kt`,
+`LiveAuth.kt`, `LiveAuthRules.kt` (what the auth pages decide, as pure functions), `LeagueApi.kt`, `LeagueContract.kt`,
+`League.kt`, `LiveJson.kt`, `LiveHttp.kt`;
+`ui/simulate/LiveLeaderboardScreen.kt`, `ui/onboarding/LiveEmailVerificationScreen.kt`. JVM tests for the pure parts:
+`app/src/test/java/com/stak/demo/ui/live/`.

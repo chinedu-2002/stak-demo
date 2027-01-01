@@ -41,6 +41,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -76,10 +78,15 @@ private val CtaGradient = Brush.verticalGradient(
  * the performance summary (chart, range pills, best/worst), the
  * Breakdown allocation donut with sector bars, and the teal
  * "More like your STAK" Discover banner. Tab bar via MainShell.
+ * `scrollToTop`: MainShell's re-tap count (M8, owner 2026-11-21; finish brief 5) - a re-tap of the My STAK tab scrolls
+ * the page back to its top.
  */
 @Composable
-fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit) {
+fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit, scrollToTop: Int = 0) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// M8: the page's scroll, named so a re-tap of the tab can bring it back to the top.
+	val scroll = rememberScrollState()
+	com.stak.demo.ui.components.ScrollToTopOnRetap(scrollToTop, scroll)
 	Column(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		Column(
 			horizontalAlignment = Alignment.CenterHorizontally,
@@ -87,7 +94,7 @@ fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit)
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxWidth()
-				.verticalScroll(rememberScrollState())
+				.verticalScroll(scroll)
 				.padding(horizontal = (20 * u).dp),
 		) {
 			// The header scrolls with the content like Home's top nav (user, 2026-09-14:
@@ -103,6 +110,8 @@ fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit)
 					text = "My STAK",
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (26 * u).sp, lineHeight = (33 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Color.White,
+					// The page heading for screen readers (owner, 2026-11-15, round 2).
+					modifier = Modifier.semantics { heading() },
 				)
 				Text(
 					text = "Your saved stocks, live.",
@@ -110,6 +119,18 @@ fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit)
 					color = Muted,
 				)
 			}
+			// 11 · States - My STAK · Empty (Chinedu_Mobile 1:6002, 2026-10-07): nothing saved shows the
+			// empty block 300 from the frame top (64 + 54 header, the column's two 20 gaps and 142) and nothing else.
+			if (com.stak.demo.ui.MyStakHoldings.count == 0) {
+				Spacer(modifier = Modifier.height((142 * u).dp))
+				com.stak.demo.ui.components.EmptyStateBlock(
+					title = "Nothing saved yet",
+					body = "Save a company from today’s deck and it lands here, sorted into a collection for you.",
+					bodyWidth = 234f,
+					link = "Go to Deck",
+					onLink = onStartSwiping,
+				)
+			} else {
 			SectionHeader("Collections")
 			Column(verticalArrangement = Arrangement.spacedBy((10 * u).dp), modifier = Modifier.fillMaxWidth()) {
 				// B10 (1:3180 Motion): the sample card's edge is the TEMPLATE -
@@ -171,6 +192,7 @@ fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit)
 						text = "Your read",
 						style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (14 * u).sp, lineHeight = (18 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 						color = Color.White,
+						modifier = Modifier.semantics { heading() },
 					)
 				}
 				// Product audit (2026-09-05): a new account has no read yet.
@@ -245,6 +267,7 @@ fun MyStakScreen(onOpenCollection: (String) -> Unit, onStartSwiping: () -> Unit)
 					)
 				}
 			}
+			}
 			// 1:3156: the Sections column ends at the Discover CTA and the 86 bottom
 			// padding IS the tab bar, so no trailing gap - exact-design audit 2026-09-04.
 		}
@@ -258,7 +281,8 @@ private fun SectionHeader(title: String) {
 		text = title,
 		style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (20 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 		color = HeaderGray,
-		modifier = Modifier.fillMaxWidth(),
+		// A section heading for screen readers (owner, 2026-11-15, round 2).
+		modifier = Modifier.fillMaxWidth().semantics { heading() },
 	)
 }
 
@@ -347,6 +371,8 @@ private fun PortfolioSummary() {
 				text = "Performance this week",
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Muted,
+				// The card's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+				modifier = Modifier.semantics { heading() },
 			)
 			Text(
 				text = if (empty) "—" else if (demo) "+4.9%" else com.stak.demo.ui.StakInsights.signedPct(weekPct),
@@ -377,7 +403,9 @@ private fun PortfolioSummary() {
 		val series = RANGE_SERIES[range]
 		if (series == null && demo) {
 			Image(
-				painter = painterResource(R.drawable.ms_chart_line),
+				// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): the chart line and the donut below come
+				// from the decoded-bitmap cache (StakBitmaps), not decoded again on every entry to the tab.
+				painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.ms_chart_line),
 				contentDescription = null,
 				contentScale = ContentScale.Fit,
 				modifier = chartModifier,
@@ -457,9 +485,10 @@ private fun AllocationCard() {
 			text = "Allocation",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp, lineHeight = (19 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
+			modifier = Modifier.semantics { heading() },
 		)
 		if (com.stak.demo.ui.Session.demoAccount) {
-			Image(painterResource(R.drawable.ms_donut), null, modifier = Modifier.size((150 * u).dp))
+			Image(com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.ms_donut), null, modifier = Modifier.size((150 * u).dp))
 			Column(verticalArrangement = Arrangement.spacedBy((12 * u).dp), modifier = Modifier.fillMaxWidth()) {
 				SectorBar("Tech & AI", "42% · 6 stocks", Teal, (132 * u).dp)
 				SectorBar("Finance", "21% · 3 stocks", Color(0xFF7AB3F0), (66 * u).dp)

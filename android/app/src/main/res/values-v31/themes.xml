@@ -13,11 +13,16 @@
          uses a task snapshot instead). iOS: the launch storyboard IS the 00 Splash frame. -->
     <style name="Theme.STAK" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">#0A1020</item>
+        <!-- The recents card's placeholder and the return from recents in STAK navy (owner, 2026-12-16: "Make it navy"). -->
+        <item name="android:colorBackground">#0A1020</item>
         <item name="android:statusBarColor">#0A1020</item>
         <item name="android:navigationBarColor">#10172A</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowSplashScreenBackground">#0A1020</item>
         <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <!-- Below Android 9 androidx.biometric shows its own fingerprint dialog, an AppCompat alert: it gets AppCompat's dark dialog theme and error colour, or STAK crashed at the lock (owner, 2026-12-17: "Fix the Android 8 crash"). -->
+        <item name="alertDialogTheme">@style/Theme.AppCompat.Dialog.Alert</item>
+        <item name="colorError">?android:attr/colorError</item>
     </style>
 </resources>

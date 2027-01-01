@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,26 +35,39 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.stak.demo.R
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import com.stak.demo.ui.components.sheetScrim
+import com.stak.demo.ui.components.sheetSurface
 import com.stak.demo.ui.onboarding.AuthBackCircle
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
@@ -64,24 +78,21 @@ import com.stak.demo.ui.theme.StakColors
 
 /**
  * 07 · Simulate — "Final · Portfolio · paper" (CHINEDU 1:4496) with the
- * Sell NVDA? confirm (1:4698) and Position closed (73:855) sheets.
+ * Sell pills that open each pick's page (1:5003), where the sell flow lives.
  * Mirrors ios/StakDemo/Simulate/SimPortfolioView.swift.
  */
 @Composable
 fun SimPortfolioScreen(
 	onBack: () -> Unit,
-	// Codex parity audit (2026-09-04): every row (and its Sell pill) opens
-	// ITS pick - the row's ticker rides to PickDetailScreen.
+	// Codex parity audit (2026-09-04): every row opens ITS pick (1:5003) -
+	// the row's ticker rides to PickDetailScreen.
 	onOpenPick: (String) -> Unit,
 ) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
-	var showSell by rememberSaveable { mutableStateOf(false) }
-	var showClosed by rememberSaveable { mutableStateOf(false) }
 	// The authored chips now sort the rows (FigJam Simulate board, 2026-09-14):
 	// Top gainers = biggest dollar gain first, Newest = the ledger's order (a
 	// fresh buy sits at the top), Worst = smallest gain first.
 	var sortChip by rememberSaveable { mutableStateOf(0) }
-	var historyChip by rememberSaveable { mutableStateOf(0) }
 
 	Box(modifier = Modifier.fillMaxSize().background(StakColors.Bg)) {
 		Column(modifier = Modifier.fillMaxSize()) {
@@ -99,6 +110,8 @@ fun SimPortfolioScreen(
 					text = "Your portfolio",
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp, lineHeight = (20 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Color.White,
+					// The page heading for screen readers (owner, 2026-11-15, round 2).
+					modifier = Modifier.semantics { heading() },
 				)
 				Spacer(modifier = Modifier.weight(1f))
 				Box(
@@ -159,9 +172,10 @@ fun SimPortfolioScreen(
 							// 1:4539 (exact-design audit 2026-09-04): this page's picked line is Geist Light.
 							subLight = true,
 							onClick = { onOpenPick(p.ticker) },
-							// B16 (1:4496 Motion): the Sell pill opens the Pick detail
-							// - the authored sell flow lives there; the in-page
-							// sheets below stay built but unwired.
+							// Prototype (read 2026-10-07): every Sell pill opens the Pick detail of ITS
+							// ticker (1:4876 -> 1:5003, six edges) and the pick page's Sell opens the
+							// sheet (1:5070). The sheet frames are drawn over this list - a drawing only;
+							// user ruling 2026-10-07: follow the wiring.
 							trailing = { SellPill(onClick = { onOpenPick(p.ticker) }) },
 						)
 					}
@@ -177,28 +191,7 @@ fun SimPortfolioScreen(
 						modifier = Modifier.fillMaxWidth(),
 					)
 				}
-				// FigJam "Order pending -> cancel" (review 2026-09-14): a first-move limit order has no
-				// position or realized row yet, so these live outside the empty-state branch. Both self-hide when empty.
-				OpenOrdersSection()
-				TradeHistorySection(filter = historyChip, onFilter = { historyChip = it })
 			}
-		}
-		// The unwired in-page host keeps the frame's NVDA (1:4698 / 73:855).
-		if (showSell) {
-			SellConfirmSheet(
-				pick = pickSpec("NVDA"),
-				// Review 2026-09-04: stays unwired (as on iOS) - the live sell
-				// runs in SellFlowHost from the Pick detail.
-				onConfirm = { showSell = false; showClosed = true },
-				onDismiss = { showSell = false },
-			)
-		}
-		if (showClosed) {
-			PositionClosedSheet(
-				pick = pickSpec("NVDA"),
-				onBackToSimulate = { showClosed = false; onBack() },
-				onViewPortfolio = { showClosed = false },
-			)
 		}
 	}
 }
@@ -280,16 +273,27 @@ private fun RealizedRow(badge: String, ticker: String, sub: String, amount: Stri
 
 /** Shared sheet scaffold for the sell flow. */
 @Composable
-private fun SimSheet(onDismiss: () -> Unit, content: @Composable () -> Unit) {
+private fun SimSheet(onDismiss: () -> Unit, onDragClose: () -> Unit = onDismiss, content: @Composable () -> Unit) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// The sheet's imePadding is the only lift while it is up: no window pan on top (StakTest walk, 2026-11-16).
+	com.stak.demo.ui.components.SheetKeyboardLift()
+	// M3 + M4 (owner, 2026-11-21; finish brief 5): the host's rise and slide (SheetHost in Pick detail), and a drag that
+	// closes the sheet with this dismiss - the confirm's close, the receipt's View portfolio, as its Back does.
+	// T5 (lead, finish brief 5f, 2026-12-15): the drag's own close, [onDragClose] - the scrim's dismiss unless the host gives
+	// the gesture its own way out (the receipt's onReceiptGestureClose, SellFlowHost).
+	val sheet = com.stak.demo.ui.components.rememberSheetDrag(onDragClose)
 	Box(modifier = Modifier.fillMaxSize()) {
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
+				.sheetScrim(sheet)
 				.background(Color(0x9E02050E))
 				.clickable(
 					interactionSource = remember { MutableInteractionSource() },
-					indication = com.stak.demo.ui.theme.PressDim,
+					// R7 (lead, finish brief 5, option 8 "Sheets behave. A tap inside never closes one, and the dark
+					// backdrop never flickers"): a scrim takes no press look - PressDim dimmed the whole backdrop on every
+					// tap. The house rule for scrims (indication = null), as Discover's ticket scrim.
+					indication = null,
 					onClick = onDismiss,
 				),
 		)
@@ -297,8 +301,16 @@ private fun SimSheet(onDismiss: () -> Unit, content: @Composable () -> Unit) {
 			modifier = Modifier
 				.align(Alignment.BottomCenter)
 				.fillMaxWidth()
+				.sheetSurface(sheet, Sim.CardBg)
+				// R7 (option 8): a tap on the sheet's own surface no longer falls through to the scrim's dismiss; the sheet
+				// swallows it and its controls still win the hit, as Discover's SheetScaffold (reconfirmation walk, 2026-10-07).
+				.pointerInput(Unit) { detectTapGestures { } }
 				.clip(RoundedCornerShape(topStart = (24 * u).dp, topEnd = (24 * u).dp))
 				.background(Sim.CardBg)
+				// The keyboard lifts the sheet's content (owner, 2026-11-15): the Custom amount and
+				// Confirm sell stay above it while the fill runs on beneath. Zero while the keyboard
+				// is down, so the authored sheet is unchanged at rest. Mirrors Discover's SheetScaffold.
+				.imePadding()
 				.padding(horizontal = (20 * u).dp)
 				.padding(top = (10 * u).dp)
 				.padding(bottom = (30 * u).dp),
@@ -345,23 +357,46 @@ private fun PickSellRow(pick: PickSpec) {
 
 /** "Sell NVDA?" confirm sheet content (1:4698), templated on the tapped pick. */
 @Composable
-private fun SellConfirmContent(pick: PickSpec, onConfirm: (Double) -> Unit, onDismiss: () -> Unit) {
+private fun SellConfirmContent(
+	pick: PickSpec,
+	onConfirm: (Double) -> Unit,
+	onDismiss: () -> Unit,
+	/** Shared league (2026-11-16; design 11.2): a live account's sell is out to the server - Confirm sell rests in its gated look. */
+	placing: Boolean = false,
+	/**
+	 * The chosen slice (0 All, 1 Half, 2 Custom) and Custom's dollars. The host keeps them (SellFlowHost), so a live
+	 * refusal's failed sheet (decision O5) does not reset them: Try again returns to the confirm as it was left.
+	 */
+	slice: androidx.compose.runtime.MutableIntState,
+	customText: androidx.compose.runtime.MutableState<String>,
+) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
-	var mode by rememberSaveable { mutableIntStateOf(0) }
+	var mode by slice
 	// Half / Custom sell a slice of the position (Codex review, PR #167): the chips
 	// pick the portion; Custom takes a dollar amount up to the position value.
-	var custom by rememberSaveable { mutableStateOf("") }
+	var custom by customText
 	val positionValue = pick.stakeValue.removePrefix("$").replace(",", "").toDoubleOrNull() ?: 0.0
 	val portion = when (mode) {
 		0 -> 1.0
 		1 -> 0.5
 		else -> custom.toDoubleOrNull()?.takeIf { it > 0.0 && positionValue > 0.0 && it <= positionValue }?.let { it / positionValue } ?: 0.0
 	}
+	// Owner (2026-11-15): Confirm sell is gated like the buy ticket's Confirm - half strength and
+	// inert while the amount is 0 or over the position (only Custom can get there), and while a
+	// live account's sell is out to the server (shared league, 2026-11-16).
+	val canSell = portion > 0.0 && !placing
+	// Owner (2026-11-15): picking Custom focuses its field (the sheet lifts above the keyboard,
+	// SimSheet), and the keyboard's Done clears the focus again. Mirrors PracticeBuyContent.
+	val customFocus = remember { FocusRequester() }
+	var focusCustom by remember { mutableStateOf(false) }
+	val focusManager = LocalFocusManager.current
 	Column(verticalArrangement = Arrangement.spacedBy((14 * u).dp), modifier = Modifier.fillMaxWidth()) {
 		Text(
 			"Sell ${pick.symbol}?",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (18 * u).sp),
 			color = Color.White,
+			// The sheet's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		PickSellRow(pick)
 		Text(
@@ -399,7 +434,7 @@ private fun SellConfirmContent(pick: PickSpec, onConfirm: (Double) -> Unit, onDi
 							.clickable(
 								interactionSource = remember { MutableInteractionSource() },
 								indication = com.stak.demo.ui.theme.PressDim,
-							) { mode = i }
+							) { mode = i; if (i == 2) focusCustom = true }
 							.padding(vertical = (8 * u).dp),
 					) {
 						Text(
@@ -415,8 +450,10 @@ private fun SellConfirmContent(pick: PickSpec, onConfirm: (Double) -> Unit, onDi
 				BasicTextField(
 					value = custom,
 					onValueChange = { raw -> custom = raw.filter { it.isDigit() || it == '.' }.take(9) },
+					modifier = Modifier.focusRequester(customFocus),
 					singleLine = true,
-					keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+					keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+					keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
 					textStyle = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, color = Color(0xFFDCE7F7)),
 					cursorBrush = SolidColor(Color(0xFF5DA8BF)),
 					decorationBox = { inner ->
@@ -438,6 +475,13 @@ private fun SellConfirmContent(pick: PickSpec, onConfirm: (Double) -> Unit, onDi
 						}
 					},
 				)
+				// Runs after the field is attached, only for a pick of Custom (not a restored selection).
+				LaunchedEffect(focusCustom) {
+					if (focusCustom) {
+						customFocus.requestFocus()
+						focusCustom = false
+					}
+				}
 			}
 			// 1:4861 (exact-design audit 2026-09-04): the three runs share one baseline.
 			Row(
@@ -465,9 +509,12 @@ private fun SellConfirmContent(pick: PickSpec, onConfirm: (Double) -> Unit, onDi
 					.tealShadow(u, dy = 12.285f, blur = 12.285f, alpha = 0.04f)
 					.background(Sim.DarkCta, RoundedCornerShape((6 * u).dp))
 					.border((0.361 * u).dp, Sim.CtaBorder, RoundedCornerShape((6 * u).dp))
+					// The buy ticket's gate (SheetCta): the same alpha, at the same place in the chain.
+					.alpha(if (canSell) 1f else 0.5f)
 					.clickable(
 						interactionSource = remember { MutableInteractionSource() },
 						indication = com.stak.demo.ui.theme.PressDim,
+						enabled = canSell,
 						onClick = { if (portion > 0.0) onConfirm(portion) },
 					),
 			) {
@@ -510,6 +557,8 @@ private fun PositionClosedContent(pick: PickSpec, onBackToSimulate: () -> Unit, 
 			if (full) "Position closed" else "Position reduced",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (18 * u).sp),
 			color = Color.White,
+			// The sheet's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		PickSellRow(pick)
 		Text(
@@ -595,18 +644,6 @@ private fun PositionClosedContent(pick: PickSpec, onBackToSimulate: () -> Unit, 
 	}
 }
 
-/** "Sell NVDA?" confirm sheet (1:4698) — kept for the in-page host. */
-@Composable
-private fun SellConfirmSheet(pick: PickSpec, onConfirm: (Double) -> Unit, onDismiss: () -> Unit) {
-	SimSheet(onDismiss = onDismiss) { SellConfirmContent(pick = pick, onConfirm = onConfirm, onDismiss = onDismiss) }
-}
-
-/** "Position closed" success sheet (73:855) — kept for the in-page host. */
-@Composable
-private fun PositionClosedSheet(pick: PickSpec, onBackToSimulate: () -> Unit, onViewPortfolio: () -> Unit) {
-	SimSheet(onDismiss = onViewPortfolio) { PositionClosedContent(pick = pick, onBackToSimulate = onBackToSimulate, onViewPortfolio = onViewPortfolio) }
-}
-
 /**
  * Sell -> Position-closed flow, reused by the pick detail. Confirming
  * morphs the sheet in place - the authored SMART_ANIMATE 350 ease-out
@@ -622,14 +659,51 @@ internal fun SellFlowHost(
 	// alone they fall back to a plain close.
 	onBackToSimulate: () -> Unit = onClose,
 	onViewPortfolio: () -> Unit = onClose,
+	// T5 (lead, finish brief 5f, 2026-12-15; review:android-5f's 5F-R2): the receipt's gesture closes - its system Back or
+	// predictive back, a drag or flick down - take View portfolio's edge through this. A gesture starts the sheet's slide
+	// before the edge is asked, so its host may let it through where it refuses a tap (Pick detail: the entry test alone,
+	// R1); a tap - View portfolio, the scrim - starts nothing until the edge acts. Left alone, it is onViewPortfolio.
+	onReceiptGestureClose: () -> Unit = onViewPortfolio,
+	// The host's raise flag (M3, 2026-11-21): false while the sheet slides out (SheetHost keeps it composed for its exit),
+	// so a system Back then reaches the page behind it - as DiscoverBuyFlow's `open`.
+	open: Boolean = true,
 ) {
 	var closed by rememberSaveable { mutableStateOf(false) }
 	// The slice that was sold - the receipt shows it (PR #167).
 	var soldPortion by rememberSaveable { mutableDoubleStateOf(1.0) }
+	// Shared league (owner, 2026-11-16; design 11.2): a live account's sell fills on the server at the live price.
+	val liveAccount = com.stak.demo.ui.live.League.isLive
+	var selling by remember { mutableStateOf(false) }
+	// A refused sell reuses the buy ticket's failed sheet (1:6036; decision O5, owner 2026-11-16).
+	var failed by rememberSaveable { mutableStateOf(false) }
+	var refusedStatus by rememberSaveable { mutableIntStateOf(0) }
+	var refusedCode by rememberSaveable { mutableStateOf<String?>(null) }
+	// One id per sheet, sent again by Try again so a lost answer never sells twice (design 9.4, OrderIds).
+	var orderId by rememberSaveable { mutableStateOf(com.stak.demo.ui.live.OrderIds.mint()) }
+	// The confirm's chosen slice (0 All, 1 Half, 2 Custom) and Custom's dollars, kept here so they survive a refusal:
+	// Try again goes back to the confirm with the slice kept, as on iOS (checked against the twin, 2026-11-16 - inside
+	// the confirm they were reset when the failed sheet took its place).
+	val sellMode = rememberSaveable { mutableIntStateOf(0) }
+	val sellCustom = rememberSaveable { mutableStateOf("") }
+	// The server's fill for a live sell: the receipt's shares, proceeds and gain.
+	var sold by remember { mutableStateOf<com.stak.demo.ui.live.LeagueTrade?>(null) }
+	val scope = androidx.compose.runtime.rememberCoroutineScope()
+	// A success haptic when the sell goes through (owner, 2026-11-15, round 2).
+	val view = androidx.compose.ui.platform.LocalView.current
+	// System Back closes the open sheet exactly like its own dismiss, the scrim tap below (owner,
+	// 2026-11-15): it no longer pops the pick page from under the sheet. The host composes this
+	// only while the sheet is up, and a page leaving with it stops receiving Back. Mirrors
+	// DiscoverBuyFlow.
+	// M2 for the sheets (owner, 2026-11-21: "Back follows your finger"; finish brief 5): with predictive back on, the
+	// gesture draws the sheet down under the thumb (SheetBackHandler); `open` turns it off while the sheet slides out.
+	// T5 (2026-12-15): on the receipt it is a gesture close (onReceiptGestureClose).
+	com.stak.demo.ui.components.SheetBackHandler(enabled = open) { if (closed) onReceiptGestureClose() else onClose() }
 	// The scrim tap is unauthored - it keeps the per-state plain dismiss.
-	SimSheet(onDismiss = { if (closed) onViewPortfolio() else onClose() }) {
+	// T5 (2026-12-15): a drag that closes the receipt is a gesture close too (SimSheet's onDragClose).
+	SimSheet(onDismiss = { if (closed) onViewPortfolio() else onClose() }, onDragClose = { if (closed) onReceiptGestureClose() else onClose() }) {
 		AnimatedContent(
-			targetState = closed,
+			// The sell's three faces: the confirm, the receipt, and a live refusal's failed sheet (O5).
+			targetState = if (closed) SELL_CLOSED else if (failed) SELL_FAILED else SELL_CONFIRM,
 			transitionSpec = {
 				ContentTransform(
 					fadeIn(tween(350, easing = EaseOut)),
@@ -639,20 +713,70 @@ internal fun SellFlowHost(
 			},
 			contentAlignment = Alignment.BottomCenter,
 			label = "sellMorph",
-		) { isClosed ->
-			if (!isClosed) {
+		) { face ->
+			if (face == SELL_CONFIRM) {
 				// Codex audit (2026-09-04): Confirm sells the position exactly
 				// once - cash returns, the row moves to SOLD · REALIZED - as
 				// the sheet morphs into Position closed (73:855). Review
 				// 2026-09-04: only a real sell morphs - a pick no longer held
 				// leaves the confirm where it is.
-				SellConfirmContent(pick = pick, onConfirm = { portion -> if (!closed && PaperPortfolio.sell(pick.symbol, portion)) { soldPortion = portion; closed = true } }, onDismiss = onClose)
+				SellConfirmContent(pick = pick, onConfirm = { portion ->
+					if (!closed && !selling && liveAccount) {
+						// Shared league (owner, 2026-11-16; design 11.2): the server sells by portion (All 1, Half 0.5,
+						// Custom's dollars as their share) at the live price; a refusal shows the failed sheet (O5).
+						selling = true
+						scope.launch {
+							val outcome = com.stak.demo.ui.live.League.sell(pick.symbol, portion, orderId)
+							selling = false
+							when (outcome) {
+								is com.stak.demo.ui.live.League.Outcome.Filled -> {
+									sold = outcome.result.trade
+									orderId = com.stak.demo.ui.live.OrderIds.next(orderId, filled = true)
+									soldPortion = portion
+									closed = true
+									com.stak.demo.ui.components.StakHaptics.success(view)
+								}
+								is com.stak.demo.ui.live.League.Outcome.Refused -> {
+									refusedStatus = outcome.refusal.status
+									refusedCode = outcome.refusal.code
+									failed = true
+								}
+							}
+						}
+					} else if (!closed && !liveAccount && PaperPortfolio.sell(pick.symbol, portion)) {
+						soldPortion = portion; closed = true; com.stak.demo.ui.components.StakHaptics.success(view)
+					}
+				}, onDismiss = onClose, placing = selling, slice = sellMode, customText = sellCustom)
+			} else if (face == SELL_FAILED) {
+				// The stock row of the sell sheets (1:4698) in the failed sheet's template.
+				val row = com.stak.demo.ui.discover.BuySpec(
+					title = "Sell ${pick.symbol}?", badge = pick.badge, name = pick.company, priceLine = "${pick.priceNow} today",
+					change = pick.dayChange, cashBefore = "", cashAfter = "", shares = pick.shares, symbol = pick.symbol,
+				)
+				com.stak.demo.ui.discover.OrderFailedContent(
+					onTryAgain = { failed = false },
+					onNotNow = onClose,
+					spec = row,
+					line = com.stak.demo.ui.live.LeagueErrors.failedLine(refusedCode?.let { com.stak.demo.ui.live.LeagueRefusal(refusedStatus, it) }),
+				)
 			} else {
-				PositionClosedContent(pick = pick.slice(soldPortion), onBackToSimulate = onBackToSimulate, onViewPortfolio = onViewPortfolio, full = soldPortion >= 0.999)
+				// A live sell's receipt reads the server's fill (design 11.2).
+				val trade = sold
+				PositionClosedContent(
+					pick = if (trade != null) com.stak.demo.ui.live.League.soldSpec(pick, trade) else pick.slice(soldPortion),
+					onBackToSimulate = onBackToSimulate,
+					onViewPortfolio = onViewPortfolio,
+					full = trade?.closedPosition ?: (soldPortion >= 0.999),
+				)
 			}
 		}
 	}
 }
+
+// The sell sheet's faces (SellFlowHost): the confirm (1:4698), a live refusal's failed sheet (1:6036, O5), the receipt (73:855).
+private const val SELL_CONFIRM = 0
+private const val SELL_FAILED = 1
+private const val SELL_CLOSED = 2
 
 /** The spec for a slice of a position - a partial sell's receipt (PR #167): shares, value, basis and gain scaled. */
 private fun PickSpec.slice(portion: Double): PickSpec {

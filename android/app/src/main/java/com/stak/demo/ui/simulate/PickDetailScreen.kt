@@ -34,6 +34,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -116,6 +118,10 @@ fun PickDetailScreen(
 	// their own styles - wired by the nav host.
 	onBackToSimulate: (() -> Unit)? = null,
 	onViewPortfolio: (() -> Unit)? = null,
+	// T5 (lead, finish brief 5f, 2026-12-15; review:android-5f's 5F-R2): the receipt's gesture closes - its system Back or
+	// predictive back, a drag or flick down - run View portfolio's edge through this one (SellFlowHost), which the nav host
+	// holds to the entry test alone; unset, they take onViewPortfolio as before.
+	onReceiptGestureClose: (() -> Unit)? = null,
 ) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	// The range pills select (user, 2026-09-05); "3M" keeps the authored sim_chart_line (1:4631).
@@ -145,6 +151,8 @@ fun PickDetailScreen(
 					text = p.symbol,
 					style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (16 * u).sp),
 					color = Color.White,
+					// The page heading for screen readers (owner, 2026-11-15, round 2).
+					modifier = Modifier.semantics { heading() },
 				)
 				Spacer(modifier = Modifier.weight(1f))
 				Box(
@@ -210,7 +218,8 @@ fun PickDetailScreen(
 					val series = RANGE_SERIES[range]
 					if (series == null && PaperPortfolio.demo) {
 						Image(
-							painter = painterResource(R.drawable.sim_chart_line),
+							// M11 (2026-11-21): Simulate's chart line, from the decoded-bitmap cache (StakBitmaps).
+							painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.sim_chart_line),
 							contentDescription = null,
 							contentScale = ContentScale.Fit,
 							modifier = chartModifier,
@@ -281,6 +290,8 @@ fun PickDetailScreen(
 							"INSIGHT",
 							style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (10 * u).sp, letterSpacing = (0.9 * u).sp),
 							color = Sim.Faint,
+							// The note's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+							modifier = Modifier.semantics { heading() },
 						)
 					}
 					Text(
@@ -331,7 +342,10 @@ fun PickDetailScreen(
 				}
 			}
 		}
-		if (showSell) {
+		// M3 + M4 (owner, 2026-11-21: "All of them" to option 14, "Sheets rise from the bottom and slide down when closed,
+		// instead of appearing all at once.", and 9, "Drag a sheet down to close it."; finish brief 5): the sell sheet rises
+		// as it opens, slides down as Back drops it, and drags down to close (SheetHost; it appeared and went at once).
+		com.stak.demo.ui.components.SheetHost(visible = showSell) {
 			// Sell confirm (1:4698 Motion): "Back" just drops the sheet,
 			// Instant; the success CTAs route through the nav host (B19) so
 			// the sheet rides the page's own transition out.
@@ -340,6 +354,12 @@ fun PickDetailScreen(
 				onClose = { showSell = false },
 				onBackToSimulate = { if (onBackToSimulate != null) onBackToSimulate() else { showSell = false; onBack() } },
 				onViewPortfolio = { if (onViewPortfolio != null) onViewPortfolio() else { showSell = false; onBack() } },
+				// T5: the receipt's gesture closes (the parameter above).
+				onReceiptGestureClose = {
+					val edge = onReceiptGestureClose ?: onViewPortfolio
+					if (edge != null) edge() else { showSell = false; onBack() }
+				},
+				open = showSell,
 			)
 		}
 	}

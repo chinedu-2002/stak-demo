@@ -6,7 +6,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -26,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,11 +42,19 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.EaseOut
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.runtime.rememberUpdatedState
+import com.stak.demo.ui.components.StakSpring
+import com.stak.demo.ui.components.detectVerticalDragsWithLift
+import com.stak.demo.ui.components.rememberSheetDrag
+import com.stak.demo.ui.components.sheetScrim
+import com.stak.demo.ui.components.sheetSurface
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.ui.Alignment
@@ -69,15 +79,25 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.stak.demo.R
+import com.stak.demo.ui.onboarding.drawFeelRing
 import com.stak.demo.ui.theme.Geist
 import com.stak.demo.ui.theme.Sora
 import com.stak.demo.ui.theme.StakColors
@@ -111,6 +131,10 @@ private object Disc {
 	val AmountSelInk = Color(0xFFA6E4F7)
 	val BrightInk = Color(0xFFF2F6FC)
 }
+
+/** Down moves in red (owner, 2026-11-15): a value that starts with ▼, ↓ or "-" takes Disc.Red; every other one stays green. */
+private fun moveColor(value: String): Color =
+	if (value.startsWith("▼") || value.startsWith("↓") || value.startsWith("-")) Disc.Red else Disc.Green
 
 private val CtaGradient = Brush.verticalGradient(
 	0.0889f to Color(0xFFA6E4F7),
@@ -192,10 +216,35 @@ internal object DeckSession {
 	private val boughtState = mutableIntStateOf(0)
 	/** Where the run is in the cards still on the deck - swipes move it, a save-driven removal does not (Codex review, PR #166). */
 	private val cursorState = mutableIntStateOf(0)
+	/** The day streak (owner pick, 2026-11-15: mock-up idea 3): the stored count and the last day it counted. */
+	private val streakState = mutableIntStateOf(0)
+	// Every write counts as a change, as iOS's @Published does (review, 2026-11-16): load() on a new day then
+	// makes Home read currentStreak() against the new date. With the default policy an unchanged day string
+	// was no change, so after a day with no swipe and no other deck change Home kept "{n}-day streak, keep it
+	// going today" for a streak already broken.
+	private val streakDayState = mutableStateOf<String?>(null, androidx.compose.runtime.neverEqualPolicy())
+	/**
+	 * P9 (owner pick 2026-11-16): the pill the deck owes after this swipe - "Daily goal done". P12's "Day 1 of your
+	 * streak" pill is REMOVED (owner, 2026-11-21: "I dont like how i will be swiping down on stock card and it is showing
+	 * streak days remove that"); the streak itself still counts for Home's Go to Deck line.
+	 */
+	private var goalPending = false
 
 	var seen: Int
 		get() = seenState.intValue
-		set(value) { seenState.intValue = value; persist() }
+		set(value) {
+			// The run's first swipe counts the day for the streak (owner pick, 2026-11-15: mock-up idea 3).
+			val firstSwipe = seenState.intValue == 0 && value >= 1
+			// P9: this swipe reaches the daily goal (only swipes reach this setter; load and restart write the state).
+			val goalReached = goalReachedBy(value)
+			seenState.intValue = value
+			persist()
+			if (firstSwipe) countStreakDay()
+			if (goalReached) {
+				com.stak.demo.ui.StakStore.putString("deck.goal_day", runDay)
+				goalPending = true
+			}
+		}
 	var saved: Set<String>
 		get() = savedState.value
 		set(value) { savedState.value = value; persist() }
@@ -208,6 +257,7 @@ internal object DeckSession {
 
 	/** "Swipe today's deck again" and the tab re-tap from the end. */
 	fun restart() {
+		runDay = today()
 		seenState.intValue = 0
 		savedState.value = emptySet()
 		boughtState.intValue = 0
@@ -217,15 +267,27 @@ internal object DeckSession {
 
 	private fun today(): String = java.time.LocalDate.now().toString()
 
-	/** Re-entering Discover on a later day starts the day's deck without a relaunch (audit 2026-09-07). */
+	/**
+	 * The day this run belongs to, set where a run starts (load, restart). Every write stores THIS
+	 * day, so a swipe after midnight no longer relabels yesterday's run as today's, and
+	 * refreshDay() swaps the run once the date moves on (owner, 2026-11-15: the deck renews each morning).
+	 */
+	private var runDay: String = today()
+
+	/**
+	 * A later day starts the day's deck without a relaunch (audit 2026-09-07). Discover and Home
+	 * call it on every resume too (owner, 2026-11-15), so a deck finished last night turns over
+	 * when the app comes back the next morning, still in memory.
+	 */
 	fun refreshDay() {
-		if (com.stak.demo.ui.StakStore.getString("deck.day") != today()) load()
+		if (runDay != today()) load()
 	}
 
 	/** Today's run, if one was saved; otherwise a fresh deck. */
 	fun load() {
 		val store = com.stak.demo.ui.StakStore
-		if (store.getString("deck.day") == today()) {
+		runDay = today()
+		if (store.getString("deck.day") == runDay) {
 			seenState.intValue = store.getInt("deck.seen", 0)
 			savedState.value = store.getSet("deck.saved") ?: emptySet()
 			boughtState.intValue = store.getInt("deck.bought", 0)
@@ -236,16 +298,141 @@ internal object DeckSession {
 			boughtState.intValue = 0
 			cursorState.intValue = 0
 		}
+		// The day streak sits beside the run, per account (owner pick, 2026-11-15: mock-up idea 3).
+		streakState.intValue = store.getInt("deck.streak", 0)
+		streakDayState.value = store.getString("deck.streak_day")
+		// A pill owed to the last account or the last day is never shown to this one (P9).
+		goalPending = false
+	}
+
+	/**
+	 * The day streak Home's Go to Deck line shows (owner pick, 2026-11-15: mock-up idea 3): the stored
+	 * count while its last counted day is today or yesterday, else 0 - a missed day ends it.
+	 */
+	fun currentStreak(): Int {
+		val last = streakDayState.value ?: return 0
+		val now = java.time.LocalDate.now()
+		return if (last == now.toString() || last == now.minusDays(1).toString()) streakState.intValue else 0
+	}
+
+	/**
+	 * A day counts at its run's FIRST swipe (owner pick, 2026-11-15, "on any": the first swipe, not the
+	 * finished deck), when seen goes 0 -> 1 for [runDay]. The day already counted changes nothing, so
+	 * restart() on the same day never counts twice; the day after the last counted one adds one; any
+	 * other day starts over at 1. A Save tap alone never counts. Stored per account (StakStore):
+	 * "deck.streak" and "deck.streak_day" (ISO yyyy-MM-dd, the local date).
+	 */
+	private fun countStreakDay() {
+		val last = streakDayState.value
+		if (last == runDay) return
+		val dayBefore = java.time.LocalDate.parse(runDay).minusDays(1).toString()
+		streakState.intValue = if (last == dayBefore) streakState.intValue + 1 else 1
+		streakDayState.value = runDay
+		val store = com.stak.demo.ui.StakStore
+		store.putInt("deck.streak", streakState.intValue)
+		store.putString("deck.streak_day", runDay)
+		// P12's "Day 1 of your streak" pill used to be armed here; removed by the owner, 2026-11-21 (see goalPending).
+	}
+
+	/**
+	 * P9 (owner pick, 2026-11-16): whether moving the run to [next] cards reaches the daily goal - 4 or 8 (12 has the
+	 * authored Deck complete page; 0 is none), once a day ("deck.goal_day" holds the day it showed). Pure: the swipe
+	 * asks it before it advances, to play success instead of its tick.
+	 */
+	fun goalReachedBy(next: Int): Boolean {
+		val goal = com.stak.demo.ui.UserProfile.dailyGoal
+		return (goal == 4 || goal == 8) && next == goal && com.stak.demo.ui.StakStore.getString("deck.goal_day") != runDay
+	}
+
+	/** The pill a swipe has earned (Daily goal done); cleared as it is taken. */
+	fun takeToast(): DeckToast? = when {
+		goalPending -> {
+			goalPending = false
+			DeckToast.GOAL_DONE
+		}
+		else -> null
+	}
+
+	/**
+	 * Home's Go to Deck sentence for today's deck (owner pick, 2026-11-15, "3, 4, 5,7 on any": mock-up idea 3,
+	 * "Deck-aware Home, with a streak"). Pure: `seen` is today's run, `streak` the day streak Home shows
+	 * ([currentStreak]), `deckEmpty` true when this account's deck has no cards (deckCards()). Before any
+	 * swipe with no streak it is the authored line, so the persona's Home stays frame-exact (1:951 / 1:1090).
+	 * Home still passes it through CopyLimits.hardSentence(48): the longest real line, "11 cards left today,
+	 * day 365 of your streak", is 43 characters. Mirrors ios DiscoverView.swift DeckSession.bannerLine.
+	 */
+	fun bannerLine(seen: Int, streak: Int, deckEmpty: Boolean): String {
+		val left = DECK_SIZE - seen
+		val cards = if (left == 1) "1 card" else "$left cards"
+		return when {
+			seen >= DECK_SIZE || deckEmpty -> "Deck done, fresh cards tomorrow"
+			seen == 0 && streak >= 2 -> "$streak-day streak, keep it going today"
+			seen == 0 -> "Take your first deck to build your taste"
+			streak >= 2 -> "$cards left today, day $streak of your streak"
+			else -> "$cards left in today's deck"
+		}
 	}
 
 	private fun persist() {
 		val store = com.stak.demo.ui.StakStore
-		store.putString("deck.day", today())
+		store.putString("deck.day", runDay)
 		store.putInt("deck.seen", seenState.intValue)
 		store.putSet("deck.saved", savedState.value)
 		store.putInt("deck.bought", boughtState.intValue)
 		store.putInt("deck.cursor", cursorState.intValue)
 	}
+}
+
+/**
+ * Which message the deck's toast pill shows (owner, 2026-11-15); GOAL_DONE (P9) by the owner's pick of 2026-11-16 -
+ * the same pill, spot and 2.2 s. P12's DAY_ONE ("Day 1 of your streak") was removed by the owner on 2026-11-21.
+ */
+internal enum class DeckToast { SAVED, REMOVED, GOAL_DONE }
+
+/**
+ * M6 (owner, 2026-11-21: "All of them" to option 7, "Flicks keep your finger's speed on the Discover deck and Home's news
+ * cards."; lead, finish brief 5): the swiped card's fly-off leaves at the finger's release speed, never slower than the
+ * authored fly-off - tween(280, EaseOut) to 500u, the ghost fading over 300. The commit rule is unchanged (110u, or a
+ * 1.2 px/ms flick past 20u), as is the rest pose; the snap-back is the critically damped StakSpring. Pure, for the JVM
+ * test (SheetMotionTest). The onboarding practice deck runs the same numbers (user, 2026-09-07: "the practice swipe
+ * must be Discover's swipe down, nothing else").
+ * A2 (lead ruling, finish brief 5e, 2026-11-22; review G5): the fling half of that commit rule now sees the lift
+ * ([flung]) - a swipe that stopped and rested before the finger lifted is no fling. Its threshold is unchanged.
+ */
+internal object DeckFling {
+	/** The fling commit's threshold: a swipe whose fastest event ran faster than this, in px/ms, commits past 20u (2026-09-02). */
+	const val FLING_PX_PER_MS = 1.2f
+
+	/**
+	 * A2: is this release a fling? As before, when the swipe's fastest event ([maxPxPerMs], each event's own distance
+	 * over its own time, so a gesture a starved main thread delivered as one move still counts) beat the threshold - and
+	 * now only when the finger had not stopped before it lifted ([rested], DragLift): a card flicked, then held still,
+	 * then let go short of the 110u commit distance comes back instead of leaving at the flick it had long finished.
+	 */
+	fun flung(maxPxPerMs: Float, rested: Boolean): Boolean = maxPxPerMs > FLING_PX_PER_MS && !rested
+
+	/** The authored fly-off: 280 ms on EaseOut. */
+	const val FLY_MILLIS = 280
+
+	/** The authored ghost fade beside it: 300 ms. */
+	const val FADE_MILLIS = 300
+
+	/** EaseOut, CubicBezierEasing(0, 0, 0.58, 1), leaves at 1 / 0.58 of its average speed. */
+	private const val EASE_OUT_START = 1f / 0.58f
+
+	/**
+	 * How long the card flies its [remainingPx] when the finger let go at [releasePxPerMs] (down positive): the length at
+	 * which EaseOut leaves at the finger's speed, capped at the authored 280 ms, so a slow release flies as before and a
+	 * fast one keeps its pace. A release the tracker read as still or upward flies the authored 280 ms.
+	 */
+	fun flyMillis(remainingPx: Float, releasePxPerMs: Float): Int {
+		if (remainingPx <= 0f || releasePxPerMs <= 0f) return FLY_MILLIS
+		val atFingerSpeed = EASE_OUT_START * remainingPx / releasePxPerMs
+		return atFingerSpeed.roundToInt().coerceIn(1, FLY_MILLIS)
+	}
+
+	/** The ghost's fade keeps the authored 300 : 280 to its flight, so it is gone as it lands rather than hanging there. */
+	fun fadeMillis(flyMillis: Int): Int = (flyMillis * FADE_MILLIS / FLY_MILLIS.toFloat()).roundToInt()
 }
 
 /** One deck card's designed content (art + copy at the front-card scale). */
@@ -274,7 +461,8 @@ internal val DECK = listOf(
 		R.drawable.disc_card_aapl, "AAPL · Apple Inc",
 		"Two billion devices, and every one of them keeps paying Apple.",
 		"$229.35", "▲ 1.2% today", "Steady giants move slower. Stable stocks often do.",
-		Color(0xFF283E5D), Color(0xFF253A59),
+		// One colour for every card, the Figma front card's (1:1854; owner, 2026-11-15: "make same colour for all cards").
+		Color(0xFF152A47), Color(0xFF142844),
 	),
 	DeckCard(
 		R.drawable.disc_card_googl, "GOOGL · Alphabet Inc",
@@ -282,7 +470,8 @@ internal val DECK = listOf(
 		// One authored line (1:2061, 265 wide): the peek-card/tutorial copy
 		// "Ad money moves with the economy, so some quarters just drift." runs 315u.
 		"$178.90", "▲ 0.8% today", "Ad money tracks the economy. Some quarters drift.",
-		Color(0xFF263D5D), Color(0xFF2F486E),
+		// One colour for every card (owner, 2026-11-15), as above.
+		Color(0xFF152A47), Color(0xFF142844),
 	),
 )
 
@@ -291,6 +480,10 @@ internal val DECK = listOf(
  * "1/12" ring and its 12/12 receipt (user, 2026-09-04, DE-STAK 04 ·
  * Discover 1:1916: the authored deck look wins). Every card lookup wraps
  * with `% DECK.size`. Mirrors ios/StakDemo/Discover/DiscoverView.swift.
+ * The ring counts the cards SWIPED since owner, 2026-11-21 ("Count
+ * swipes: 0/12"): 0/12 and an empty ring before any swipe, 12/12 at the
+ * end, the receipt unchanged - so at rest it no longer shows the frame's
+ * 1/12, which counted the card you are on.
  */
 internal const val DECK_SIZE = 12
 
@@ -303,7 +496,10 @@ internal const val DECK_SIZE = 12
  */
 internal fun deckCards(): List<DeckCard> {
 	val held = com.stak.demo.ui.MyStakHoldings.tickers
-	return DECK.filter { it.symbol !in held || com.stak.demo.ui.MyStakHoldings.daysSinceSaved(it.symbol) == null }
+	// 1:1910 (prototype read 2026-10-07): a card saved in THIS run stays on the deck with its Saved
+	// chip until the swipe moves on; it leaves the pool from the next run (restart clears the run).
+	val thisRun = DeckSession.saved
+	return DECK.filter { it.symbol in thisRun || it.symbol !in held || com.stak.demo.ui.MyStakHoldings.daysSinceSaved(it.symbol) == null }
 }
 
 /** The card at a run position over the cards still on the deck (the full design set when none are). */
@@ -349,12 +545,20 @@ internal fun DiscoverScreen(
 	// mirrors iOS's onChange(of: resetKey)).
 	val initialResetKey = remember { resetKey }
 	LaunchedEffect(Unit) { DeckSession.refreshDay() }
+	// The deck renews each morning (owner, 2026-11-15): also on every resume, so an end-of-deck
+	// receipt left open last night turns over when the app comes back with the page still composed.
+	// Today's deck counts as opened while it is on screen (owner, 2026-11-15, round 2): the morning reminder
+	// skips the day, or leaves the shade, once the user is here (DeckReminder).
+	val context = androidx.compose.ui.platform.LocalContext.current
+	androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME) { DeckSession.refreshDay(); com.stak.demo.ui.DeckReminder.deckOpened(context) }
 	LaunchedEffect(resetKey) {
 		if (resetKey != initialResetKey && seen >= DECK_SIZE) {
 			DeckSession.restart()
 		}
 	}
-	var savedToast by remember { mutableStateOf(false) }
+	// The deck toast: null = hidden, else which message the pill shows (owner, 2026-11-15:
+	// unsaving says "Removed from My STAK"). One state, so each message gets its full 2.2 s.
+	var deckToast by remember { mutableStateOf<DeckToast?>(null) }
 	// Swipes must NEVER be eaten (user, 2026-09-02 "when swiping card i
 	// feel there is an error"): the deck advances the moment a swipe
 	// commits, and the swiped card flies off as a non-interactive GHOST
@@ -371,22 +575,36 @@ internal fun DiscoverScreen(
 	val scope = rememberCoroutineScope()
 	val density = LocalDensity.current
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// Haptics at the owner's named deck moments (2026-11-15, round 2): a swipe that commits,
+	// Save and Unsave (StakHaptics).
+	val view = androidx.compose.ui.platform.LocalView.current
+	// I-09's deck part (Android's twin, finish brief 5): under Reduce Motion the swiped card fades where it is instead of
+	// flying (Compose plays the fade at once there). Read through rememberUpdatedState: the drag's detector keeps the
+	// lambdas it started with.
+	val reduceMotion = com.stak.demo.ui.components.rememberReduceMotion()
+	val reduceMotionNow by rememberUpdatedState(reduceMotion)
 
 	/**
-	 * The deck advances: the front card leaves and the next promotes - the
-	 * swipe commit (from `committed` px of travel) and the Save chip (from
-	 * rest; user, 2026-09-08: a saved card must not stay on the deck) share
-	 * it, so Save reads exactly like a swipe.
+	 * The deck advances: the front card leaves and the next promotes on a
+	 * swipe commit (from `committed` px of travel). Since the 2026-10-07
+	 * prototype read the Save chip no longer calls this (1:1910 keeps the
+	 * saved card on the deck); `saving` stays for parity with iOS.
+	 * M6 (2026-11-21): `speed` is the finger's release speed in px/ms (down positive); the card flies on at it (DeckFling).
 	 */
-	val advance: suspend (Float, DeckCard?) -> Unit = { committed, saving ->
+	val advance: suspend (Float, DeckCard?, Float) -> Unit = { committed, saving, speed ->
+		val flyTo = with(density) { (500 * u).dp.toPx() }
+		val flyMillis = DeckFling.flyMillis(remainingPx = flyTo - committed, releasePxPerMs = speed)
 		if (seen >= DECK_SIZE - 1) {
 			// The final card: the authored fly-off finishes
 			// before the end-of-deck receipt lands (1:2330).
-			scope.launch { topOffset.animateTo(with(density) { (500 * u).dp.toPx() }, tween(280, easing = EaseOut)) }
-			frontFade.animateTo(0f, tween(300, easing = EaseOut))
+			// M6: at the finger's speed, never slower than the authored 280 / 300.
+			if (!reduceMotionNow) scope.launch { topOffset.animateTo(flyTo, tween(flyMillis, easing = EaseOut)) }
+			frontFade.animateTo(0f, tween(DeckFling.fadeMillis(flyMillis), easing = EaseOut))
 			// The save lands once the card has left, so the card flying off is the one saved.
 			saving?.let { com.stak.demo.ui.MyStakHoldings.add(it.symbol) }
 			seen += 1
+			// P9 (owner pick 2026-11-16): a Daily goal done pill this swipe earned (P12's Day 1 pill: removed, 2026-11-21).
+			DeckSession.takeToast()?.let { deckToast = it }
 			topOffset.snapTo(0f)
 			frontFade.snapTo(1f)
 		} else {
@@ -401,6 +619,8 @@ internal fun DiscoverScreen(
 			// so only a swipe moves the cursor (Codex review, PR #166: AAPL was skipped).
 			saving?.let { com.stak.demo.ui.MyStakHoldings.add(it.symbol) }
 			seen += 1
+			// P9 (owner pick 2026-11-16): a Daily goal done pill this swipe earned (P12's Day 1 pill: removed, 2026-11-21).
+			DeckSession.takeToast()?.let { deckToast = it }
 			if (saving == null) cursor += 1
 			topOffset.snapTo(0f)
 			// The new front takes over at the mid-slab geometry
@@ -410,17 +630,18 @@ internal fun DiscoverScreen(
 			// finished - pick the alpha up from the reveal.
 			frontFade.snapTo((committed / with(density) { (110 * u).dp.toPx() }).coerceIn(0f, 1f))
 			scope.launch { frontFade.animateTo(1f, tween(120, easing = EaseOut)) }
-			scope.launch { flyOffset.animateTo(with(density) { (500 * u).dp.toPx() }, tween(280, easing = EaseOut)) }
+			// M6: the ghost flies on at the finger's speed, never slower than the authored 280, and fades in step (DeckFling).
+			if (!reduceMotionNow) scope.launch { flyOffset.animateTo(flyTo, tween(flyMillis, easing = EaseOut)) }
 			scope.launch { enter.animateTo(1f, tween(200, easing = EaseOut)) }
-			flyFade.animateTo(0f, tween(300, easing = EaseOut))
+			flyFade.animateTo(0f, tween(DeckFling.fadeMillis(flyMillis), easing = EaseOut))
 			flyingCard = null
 		}
 	}
 
-	LaunchedEffect(savedToast) {
-		if (savedToast) {
+	LaunchedEffect(deckToast) {
+		if (deckToast != null) {
 			delay(2200)
-			savedToast = false
+			deckToast = null
 		}
 	}
 
@@ -442,12 +663,19 @@ internal fun DiscoverScreen(
 						text = "Discover",
 						style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (26 * u).sp, lineHeight = (33 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 						color = if (atEnd) Disc.BrightInk else Color.White,
-						modifier = Modifier.offset(y = if (atEnd) (-7.5 * u).dp else 0.dp),
+						// The page heading for screen readers (owner, 2026-11-15, round 2).
+						modifier = Modifier.offset(y = if (atEnd) (-7.5 * u).dp else 0.dp).semantics { heading() },
 					)
 					Spacer(modifier = Modifier.weight(1f))
 					// "1/12" over the twelve-card run (user, 2026-09-04: the authored deck look wins).
-					val count = (seen + 1).coerceAtMost(DECK_SIZE)
-					Box(contentAlignment = Alignment.Center, modifier = Modifier.size((44 * u).dp)) {
+					// Counts the cards SWIPED since owner, 2026-11-21 ("Count swipes: 0/12"): 0/12 with an empty ring before
+					// any swipe, k/12 after k swipes, 12/12 at the end. A screen reader hears one phrase, "0 of 12 swiped"
+					// (the lead's brief 4, the same words on iOS and the website), not the glyphs "0/12".
+					val count = seen.coerceAtMost(DECK_SIZE)
+					Box(
+						contentAlignment = Alignment.Center,
+						modifier = Modifier.size((44 * u).dp).clearAndSetSemantics { contentDescription = "$count of $DECK_SIZE swiped" },
+					) {
 						ProgressRing(progress = count / DECK_SIZE.toFloat(), u = u)
 						Text(
 							text = "$count/$DECK_SIZE",
@@ -495,17 +723,29 @@ internal fun DiscoverScreen(
 						// "i noticed a cut") - it passes over the hint/CTA zone
 						// like a real card deck, fading as it goes.
 						.zIndex(1f)
-						.pointerInput(Unit) {
+						// Keyed on u (owner pick C, 2026-11-16): a resize, fold or rotation restarts the detector with the
+						// new commit distances and fly-off.
+						.pointerInput(u) {
 							// The commit decision reads a PLAIN var written in the
 							// drag callback itself - never the animatable, whose
 							// queued snapTo can lag the finger on starved frames.
 							var dragTotal = 0f
 							var maxVel = 0f
-							detectVerticalDragGestures(
+							// M6 (2026-11-21): the finger's release speed, from Compose's own tracker - it only decides how the
+							// card moves on; the commit decision stays the per-event rule below.
+							// A2 (lead ruling, finish brief 5e, 2026-11-22; review G5): that tracker is the shared DragLift now, fed
+							// each drag change and the up that ends the swipe (detectVerticalDragsWithLift). A swipe that stopped
+							// and rested before the finger lifted lets go with no speed - it flies the authored 280 ms when it has
+							// committed on distance, and comes home from still when it has not - and it is no fling
+							// (DeckFling.flung): the per-event rule and its 1.2 px/ms are as they were for a swipe that did not
+							// rest.
+							detectVerticalDragsWithLift(
 								onDragStart = { dragTotal = 0f; maxVel = 0f },
-								onDragEnd = {
+								onDragEnd = { lift ->
 									val committed = dragTotal
-									val flung = maxVel > 1.2f
+									val flung = DeckFling.flung(maxVel, lift.rested)
+									// Down positive, px/s; none after a rest (A2).
+									val release = lift.velocity(viewConfiguration.maximumFlingVelocity).y
 									scope.launch {
 										// Commit on distance OR on a fling - a fast short
 										// flick advances too (the Instagram rule), and a
@@ -514,9 +754,14 @@ internal fun DiscoverScreen(
 										if (committed > with(density) { (110 * u).dp.toPx() } ||
 											(flung && committed > with(density) { (20 * u).dp.toPx() })
 										) {
-											advance(committed, null)
+											// A light tick as the swipe commits - once per card, never during the drag.
+											// The swipe that reaches the daily goal plays success instead (P9, owner pick 2026-11-16).
+											if (DeckSession.goalReachedBy(seen + 1)) com.stak.demo.ui.components.StakHaptics.success(view) else com.stak.demo.ui.components.StakHaptics.tick(view)
+											advance(committed, null, release / 1000f)
 										} else {
-											topOffset.animateTo(0f, tween(180))
+											// M6: back to rest on the critically damped M1 spring, keeping the finger's speed toward
+											// rest (none past it) - was tween(180).
+											topOffset.animateTo(0f, StakSpring.spec(), StakSpring.returnVelocity(topOffset.value, release))
 										}
 									}
 								},
@@ -544,8 +789,11 @@ internal fun DiscoverScreen(
 					// next card at the SAME authored geometry, so the queue
 					// always tells the truth.
 					val commitPx = with(density) { (110 * u).dp.toPx() }
+					// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): the two slabs and the card arts come from
+					// the decoded-bitmap cache the splash filled (StakBitmaps) - the same pictures, no longer decoded on the main
+					// thread in the first frame of each Discover entry and again at each swipe.
 					Image(
-						painter = painterResource(R.drawable.disc_peek_top),
+						painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.disc_peek_top),
 						contentDescription = null,
 						modifier = Modifier
 							.align(Alignment.TopStart)
@@ -553,7 +801,7 @@ internal fun DiscoverScreen(
 							.size((273.66 * u).dp, (336.66 * u).dp),
 					)
 					Image(
-						painter = painterResource(R.drawable.disc_peek_mid),
+						painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.disc_peek_mid),
 						contentDescription = null,
 						modifier = Modifier
 							.align(Alignment.TopStart)
@@ -585,9 +833,23 @@ internal fun DiscoverScreen(
 					// 2026-09-04). Saving still lands the pick in My STAK.
 					FrontDeckCard(
 						card = frontCard,
-						// Saving takes the card off the deck like a swipe (user, 2026-09-08).
-						onSave = { savedCards = savedCards + frontCard.symbol; savedToast = true; scope.launch { advance(0f, frontCard) } },
+						// 1:1910 (prototype read 2026-10-07): Save keeps the card on the deck - the chip turns
+						// "Saved", the toast shows, and the swipe moves on. Supersedes the 2026-09-08
+						// "save reads like a swipe" rule.
+						onSave = { savedCards = savedCards + frontCard.symbol; deckToast = DeckToast.SAVED; com.stak.demo.ui.MyStakHoldings.add(frontCard.symbol); com.stak.demo.ui.components.StakHaptics.confirm(view) },
 						saved = frontCard.symbol in savedCards,
+						// Owner, 2026-11-15 ("i also want a user to unsave stock card"): a tap on the Saved
+						// chip unsaves - the same Unsave as the stock page (this run's save, My STAK, the
+						// stock's saved stories). The chip reads Save again, the card stays on the deck, and
+						// the pill says "Removed from My STAK" (owner, 2026-11-15).
+						onUnsave = {
+							savedCards = savedCards - frontCard.symbol
+							deckToast = DeckToast.REMOVED
+							com.stak.demo.ui.MyStakHoldings.remove(frontCard.symbol)
+							com.stak.demo.ui.news.NewsSaves.removeStories(frontCard.symbol)
+							// Softer than Save's confirm (owner, 2026-11-15, round 2).
+							com.stak.demo.ui.components.StakHaptics.tick(view)
+						},
 						u = u,
 						modifier = Modifier
 							.align(Alignment.TopCenter)
@@ -698,14 +960,25 @@ internal fun DiscoverScreen(
 		// Saved toast (frame 1:1796) - the pill sits at the authored x 111
 		// (1:1965: x111 y122 w160), 4 left of the screen centre, not centred
 		// (StakTest band-diff vs the 2x export, 2026-09-04: +10px right).
-		if (savedToast) {
+		// M7 (owner, 2026-11-21: "All of them" to option 15, "Soft fades instead of hard cuts inside pages: loading screens,
+		// the toast and the Undo pill"; lead, finish brief 5): the pill fades in over 150 ms and out over 200 ms (the Undo
+		// pill's UndoPillFade); its 2.2 s and its place are unchanged, and a new message over a shown pill swaps at once, as
+		// before. Leaving, it keeps the message it showed.
+		val toastShown = updateTransition(targetState = deckToast, label = "deckToast")
+		toastShown.AnimatedVisibility(
+			visible = { it != null },
+			modifier = Modifier.align(Alignment.TopStart),
+			enter = fadeIn(tween(com.stak.demo.ui.UndoPillFade.IN_MILLIS, easing = EaseOut)),
+			exit = fadeOut(tween(com.stak.demo.ui.UndoPillFade.OUT_MILLIS, easing = EaseOut)),
+		) {
+		val toast = toastShown.targetState ?: toastShown.currentState ?: return@AnimatedVisibility
 			// Toast 1:1965 authors rgba(36,43,61,0.48), r18, px16 py11, gap 9 and
-			// a 17 bookmark (1:1966) - exact-design audit 2026-09-04.
+			// a 17 bookmark (1:1966) - exact-design audit 2026-09-04. The removed pill
+			// (owner, 2026-11-15; no frame) is the same pill with the chip's outline bookmark.
 			Row(
 				verticalAlignment = Alignment.CenterVertically,
 				horizontalArrangement = Arrangement.spacedBy((9 * u).dp),
 				modifier = Modifier
-					.align(Alignment.TopStart)
 					.statusBarsPadding()
 					.padding(start = (111 * u).dp, top = (78 * u).dp)
 					.clip(RoundedCornerShape((18 * u).dp))
@@ -714,14 +987,34 @@ internal fun DiscoverScreen(
 					.padding(horizontal = (16 * u).dp)
 					.height((39 * u).dp),
 			) {
-				Image(painterResource(R.drawable.ic_saved_bookmark), null, modifier = Modifier.size((17 * u).dp))
+				when (toast) {
+					DeckToast.SAVED -> Image(painterResource(R.drawable.ic_saved_bookmark), null, modifier = Modifier.size((17 * u).dp))
+					DeckToast.REMOVED -> Image(painterResource(R.drawable.ic_save_bookmark), null, modifier = Modifier.size((17 * u).dp))
+					// P9 (owner pick 2026-11-16): the same pill with a small full ring for the goal.
+					DeckToast.GOAL_DONE -> DeckToastRing(u = u)
+				}
 				Text(
-					text = "Saved to My STAK",
+					text = when (toast) {
+						DeckToast.SAVED -> "Saved to My STAK"
+						DeckToast.REMOVED -> "Removed from My STAK"
+						DeckToast.GOAL_DONE -> "Daily goal done: ${com.stak.demo.ui.UserProfile.dailyGoal} cards"
+					},
 					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp),
 					color = Color.White,
 				)
 			}
 		}
+	}
+}
+
+/**
+ * The deck pill's ring (P9 Daily goal done; owner pick 2026-11-16): 17u, a 2u #2A3346 track and a full #69B3CA ring.
+ * (P12's Day 1 pill, which filled it over 400 ms, was removed by the owner on 2026-11-21.)
+ */
+@Composable
+private fun DeckToastRing(u: Float) {
+	Canvas(modifier = Modifier.size((17 * u).dp)) {
+		drawFeelRing(progress = 1f, strokeWidth = (2 * u).dp.toPx(), arc = Disc.Teal)
 	}
 }
 
@@ -738,6 +1031,10 @@ internal fun FrontDeckCard(
 	// crossfades into the authored mid slab, whose export carries its own
 	// Save pill (user, 2026-09-04: the authored deck look wins).
 	showSave: Boolean = true,
+	/** A tap on the Saved chip (owner, 2026-11-15); null keeps a saved chip inert (the tutorial, the rear cards). */
+	onUnsave: (() -> Unit)? = null,
+	/** What the chip's two actions are called for a screen reader: Discover's name My STAK; the practice deck's do not (X6). */
+	chipWords: SaveChipWords = SaveChipWords.MY_STAK,
 ) {
 	Box(
 		modifier = modifier
@@ -765,7 +1062,19 @@ internal fun FrontDeckCard(
 				}
 			},
 	) {
-		DeckCardBody(card = card, onSave = onSave, u = u, rows = rows, saved = saved, showSave = showSave)
+		DeckCardBody(card = card, onSave = onSave, u = u, rows = rows, saved = saved, showSave = showSave, onUnsave = onUnsave, chipWords = chipWords)
+	}
+}
+
+/**
+ * The Save chip's spoken actions (TalkBack's "double tap to ..."). Discover's land in My STAK, so they say so; the
+ * onboarding practice deck's never reach it (X6, lead, finish brief 5, 2026-11-22: "Save" / "Saved", and the unsave
+ * action "Unsave", never "My STAK" - nothing in the practice reaches My STAK).
+ */
+internal class SaveChipWords(val save: String, val unsave: String) {
+	companion object {
+		val MY_STAK = SaveChipWords(save = "Save to My STAK", unsave = "Remove from My STAK")
+		val PRACTICE = SaveChipWords(save = "Save", unsave = "Unsave")
 	}
 }
 
@@ -792,7 +1101,7 @@ internal class DeckRowTweaks(
 )
 
 @Composable
-private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: DeckRowTweaks = DeckRowTweaks(), saved: Boolean = false, showSave: Boolean = true) {
+private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: DeckRowTweaks = DeckRowTweaks(), saved: Boolean = false, showSave: Boolean = true, onUnsave: (() -> Unit)? = null, chipWords: SaveChipWords = SaveChipWords.MY_STAK) {
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		// The authored card template (1:1740, shared by all three designs):
@@ -811,27 +1120,36 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 				.background(card.artBg),
 		) {
 			Image(
-				painter = painterResource(card.artRes),
+				// M11 (2026-11-21): from the decoded-bitmap cache (StakBitmaps), for the deck and the practice deck alike - a
+				// swipe's new front card, next card and ghost no longer decode their art in the commit's frame.
+				painter = com.stak.demo.ui.components.StakBitmaps.painter(card.artRes),
 				contentDescription = null,
 				contentScale = ContentScale.Crop,
 				modifier = Modifier.size((340 * u).dp, (229 * u).dp),
 			)
-			if (showSave && !saved) {
+			if (showSave) {
 				// Every card draws the chip live at the template's authored spot
-				// (art x264 y6); the saved deck (1:1796) has none. The NVDA art
-				// is the chip-less export of 1:1910.
-				SaveChip(u = u, modifier = Modifier.align(Alignment.TopEnd).padding(top = (6 * u).dp, end = (4 * u).dp))
+				// (art x264 y6); once saved it reads "Saved" with the filled glyph
+				// (1:1910 / 1:2042). The NVDA art is the chip-less export of 1:1910.
+				SaveChip(u = u, saved = saved, modifier = Modifier.align(Alignment.TopEnd).padding(top = (6 * u).dp, end = (4 * u).dp))
 			}
-			if (onSave != null && showSave && !saved) {
+			// The chip toggles (owner, 2026-11-15): Save saves; Saved unsaves where the host passes onUnsave.
+			val chipTap = if (saved) onUnsave else onSave
+			if (chipTap != null && showSave) {
 				Box(
 					modifier = Modifier
 						.align(Alignment.TopEnd)
 						.padding(top = (2 * u).dp, end = (6 * u).dp)
 						.size((86 * u).dp, (38 * u).dp)
+						// Screen readers (owner, 2026-11-15, round 2): the empty hit box speaks for the
+						// chip - "Save" or "Saved", a button that says what a double tap does.
+						.semantics { contentDescription = if (saved) "Saved" else "Save" }
 						.clickable(
 							interactionSource = remember { MutableInteractionSource() },
 							indication = com.stak.demo.ui.theme.PressDim,
-							onClick = onSave,
+							onClickLabel = if (saved) chipWords.unsave else chipWords.save,
+							role = Role.Button,
+							onClick = chipTap,
 						),
 				)
 			}
@@ -847,7 +1165,12 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 					color = Disc.Muted,
 				)
 				Text(
-					text = card.headline,
+					// Hard one sentence (owner, 2026-11-15): live data can never stack text on a
+					// deck card; the authored headlines already fit (ui/components/CopyLimits.kt).
+					text = com.stak.demo.ui.components.CopyLimits.hardSentence(
+						card.headline,
+						com.stak.demo.ui.components.CopyLimits.HEADLINE_MAX_CHARS,
+					),
 					style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (16 * u).sp, lineHeight = (23 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 					color = Color.White,
 					modifier = Modifier.topInset((rows.headline * u).dp),
@@ -865,7 +1188,8 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 					Text(
 						text = card.change,
 						style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
-						color = Disc.Green,
+						// Every authored card is up (green); a down move takes the red (owner, 2026-11-15).
+						color = moveColor(card.change),
 						modifier = Modifier.padding(bottom = (2 * u).dp),
 					)
 				}
@@ -886,7 +1210,11 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 					color = Disc.Teal,
 				)
 				Text(
-					text = card.tip,
+					// The tip keeps its one authored line (owner, 2026-11-15; CopyLimits.kt).
+					text = com.stak.demo.ui.components.CopyLimits.capped(
+						card.tip,
+						com.stak.demo.ui.components.CopyLimits.TIP_MAX_CHARS,
+					),
 					// Measured exception (user screenshot, 2026-09-04): the authored
 					// well (1:2061) is ONE line, 265 wide - the AAPL tip fits it by
 					// 11u and the advance-rounding compensation added 12u, so it
@@ -900,25 +1228,27 @@ private fun DeckCardBody(card: DeckCard, onSave: (() -> Unit)?, u: Float, rows: 
 	}
 }
 
-/** rgba(255,255,255,0.09) Save pill with the small bookmark. */
+/** rgba(255,255,255,0.09) Save pill with the small bookmark; `saved` = the 1:2042 "Saved" state (filled #D9D9D9 glyph). */
 @Composable
-private fun SaveChip(u: Float, modifier: Modifier = Modifier) {
+private fun SaveChip(u: Float, saved: Boolean = false, modifier: Modifier = Modifier) {
 	Row(
 		verticalAlignment = Alignment.CenterVertically,
 		horizontalArrangement = Arrangement.spacedBy((6 * u).dp),
 		modifier = modifier
 			.clip(RoundedCornerShape((16 * u).dp))
 			.background(Disc.SaveChipBg)
-			.padding(horizontal = (13 * u).dp, vertical = (7 * u).dp),
+			.padding(horizontal = (13 * u).dp, vertical = (7 * u).dp)
+			// The drawn chip is not read into the card's own label: its hit box speaks for it.
+			.clearAndSetSemantics { },
 	) {
 		Text(
-			text = "Save",
+			text = if (saved) "Saved" else "Save",
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
 		)
 		// The pill's own glyph (1:2050): 12 box, 8x10 bookmark, #AEAEAE stroke 1 -
 		// not the hero's dark #0A1020 export (user crop, 2026-09-04).
-		Image(painterResource(R.drawable.ic_save_bookmark), null, modifier = Modifier.size((12 * u).dp))
+		Image(painterResource(if (saved) R.drawable.ic_deck_saved_bookmark else R.drawable.ic_save_bookmark), null, modifier = Modifier.size((12 * u).dp))
 	}
 }
 
@@ -943,10 +1273,17 @@ private fun GestureChevron(u: Float) {
 @Composable
 private fun SheetScaffold(onDismiss: () -> Unit, content: @Composable () -> Unit) {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	// The sheet's imePadding is the only lift while it is up: no window pan on top (StakTest walk, 2026-11-16).
+	com.stak.demo.ui.components.SheetKeyboardLift()
+	// M3 + M4 (owner, 2026-11-21; finish brief 5): its host (SheetHost) raises it from below and takes it down, the scrim
+	// following; a drag on the handle or the body follows the finger and, let go far or fast enough, closes it with this
+	// sheet's own dismiss - the ticket's close, the receipt's Keep exploring / Done (SheetMotion.kt).
+	val sheet = rememberSheetDrag(onDismiss)
 	Box(modifier = Modifier.fillMaxSize()) {
 		Box(
 			modifier = Modifier
 				.fillMaxSize()
+				.sheetScrim(sheet)
 				// Authored ticket scrim rgba(0,0,0,0.6) (1:2158).
 				.background(Color(0x99000000))
 				.clickable(
@@ -959,8 +1296,16 @@ private fun SheetScaffold(onDismiss: () -> Unit, content: @Composable () -> Unit
 			modifier = Modifier
 				.align(Alignment.BottomCenter)
 				.fillMaxWidth()
+				.sheetSurface(sheet, Disc.SheetBg)
+				// Reconfirmation walk (2026-10-07): a tap on the sheet's own surface must not fall
+				// through to the scrim's dismiss - the sheet swallows it (its CTAs still win the hit).
+				.pointerInput(Unit) { detectTapGestures { } }
 				.clip(RoundedCornerShape(topStart = (24 * u).dp, topEnd = (24 * u).dp))
 				.background(Disc.SheetBg)
+				// The keyboard lifts the sheet's content (owner, 2026-11-15): the Custom amount and
+				// Confirm stay above it while the sheet's own fill runs on beneath. Zero while the
+				// keyboard is down, so the authored sheet is unchanged at rest.
+				.imePadding()
 				.padding(horizontal = (20 * u).dp)
 				.padding(top = (10 * u).dp)
 				// Authored sheets (1:2159 et al) are bottom-anchored with a 30
@@ -1016,7 +1361,7 @@ private fun NvdaStockRow(spec: BuySpec = NVDA_BUY) {
 		Text(
 			text = spec.change,
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
-			color = if (spec.change.startsWith("▼")) Disc.Red else Disc.Green,
+			color = moveColor(spec.change),
 		)
 	}
 }
@@ -1095,25 +1440,29 @@ private fun PracticeBuyContent(
 	secondary: String = "Not yet",
 	amount: Double,
 	onAmount: (Double) -> Unit,
-	/** Market or limit (FigJam Simulate board, 2026-09-14): a limit price under today's waits as an open order. */
-	limitPrice: Double? = null,
-	onLimit: (Double?) -> Unit = {},
+	/** Shared league (2026-11-16; design 11.2): a live account's order is out to the server - Confirm rests in its gated look. */
+	placing: Boolean = false,
+	/**
+	 * A live account's ticket (finish brief 2, A9, 2026-11-16; design 9.12): Confirm also stays gated while the stake is
+	 * under the server's minimum buy (LeagueOrders). The persona's and a local account's tickets pass false: unchanged.
+	 */
+	liveAccount: Boolean = false,
 ) {
 	var selected by rememberSaveable { mutableIntStateOf(listOf(10.0, 25.0, 50.0, 100.0).indexOf(amount).let { if (it >= 0) it else AMOUNT_PILLS.lastIndex }) }
 	var custom by rememberSaveable { mutableStateOf("") }
-	var limitText by rememberSaveable { mutableStateOf("") }
-	val isLimit = limitPrice != null
-	// A limit that does not parse to a positive price ("0", "1.2.3") holds Confirm (Codex review, PR #167 mirror);
-	// an empty field still means today's price.
-	val limitOk = !isLimit || limitText.isEmpty() || (limitText.toDoubleOrNull()?.let { it > 0.0 } == true)
-	// The shares a valid below-market limit reserves - counted at the limit, not today's quote.
-	val limitShares = limitPrice?.takeIf { isLimit && limitOk && it > 0.0 && it < spec.price }?.let { String.format(java.util.Locale.US, "%.4f", amount / it) }
+	// Owner (2026-11-15): picking Custom focuses its field, so the keyboard comes up with the sheet
+	// lifted above it (SheetScaffold), and the keyboard's Done clears the focus again.
+	val customFocus = remember { FocusRequester() }
+	var focusCustom by remember { mutableStateOf(false) }
+	val focusManager = LocalFocusManager.current
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	Column(verticalArrangement = Arrangement.spacedBy((14 * u).dp), modifier = Modifier.fillMaxWidth()) {
 		Text(
 			text = spec.title,
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (18 * u).sp, lineHeight = (23 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
+			// The sheet's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		NvdaStockRow(spec)
 		// The authored 14 column gap alone (1:1970 / 1:4232). The old +1 / +1.5
@@ -1166,6 +1515,7 @@ private fun PracticeBuyContent(
 									// one is typed - never the preset it replaced (Codex review, PR #166).
 									selected = i
 									onAmount(custom.toDoubleOrNull()?.takeIf { it > 0.0 && it <= com.stak.demo.ui.simulate.PaperPortfolio.cash } ?: 0.0)
+									focusCustom = true
 								}
 							}
 							.padding(vertical = (8 * u).dp),
@@ -1192,7 +1542,8 @@ private fun PracticeBuyContent(
 						onAmount(text.toDoubleOrNull()?.takeIf { it > 0.0 && it <= com.stak.demo.ui.simulate.PaperPortfolio.cash } ?: 0.0)
 					},
 					singleLine = true,
-					keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+					keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal, imeAction = ImeAction.Done),
+					keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
 					textStyle = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, color = Disc.AmountInk, lineHeightStyle = FIGMA_LINE_BOX),
 					cursorBrush = SolidColor(Disc.AmountSelBorder),
 					decorationBox = { inner ->
@@ -1215,69 +1566,20 @@ private fun PracticeBuyContent(
 						}
 					},
 					modifier = Modifier
+						.focusRequester(customFocus)
 						.fillMaxWidth()
 						.clip(RoundedCornerShape((10 * u).dp))
 						.background(Disc.AmountBg)
 						.border((0.5 * u).dp, Disc.AmountSelBorder, RoundedCornerShape((10 * u).dp))
 						.padding(horizontal = (12 * u).dp, vertical = (8 * u).dp),
 				)
-			}
-		}
-		// Market or limit (FigJam Simulate board, 2026-09-14). 1:1970 authors a
-		// market ticket only; the row borrows the pills' chrome.
-		Column(verticalArrangement = Arrangement.spacedBy((8 * u).dp), modifier = Modifier.fillMaxWidth()) {
-			Row(horizontalArrangement = Arrangement.spacedBy((8 * u).dp), modifier = Modifier.fillMaxWidth()) {
-				listOf("Market" to false, "Limit" to true).forEach { (label, limit) ->
-					val sel = isLimit == limit
-					Box(
-						contentAlignment = Alignment.Center,
-						modifier = Modifier
-							.weight(1f)
-							.clip(RoundedCornerShape((10 * u).dp))
-							.background(if (sel) Disc.AmountSelBg else Disc.AmountBg)
-							.border(if (sel) (0.5 * u).dp else (1 * u).dp, if (sel) Disc.AmountSelBorder else Disc.AmountBorder, RoundedCornerShape((10 * u).dp))
-							.clickable(interactionSource = remember { MutableInteractionSource() }, indication = com.stak.demo.ui.theme.PressDim) {
-								onLimit(if (limit) (limitText.toDoubleOrNull()?.takeIf { it > 0.0 } ?: spec.price) else null)
-							}
-							.padding(vertical = (8 * u).dp),
-					) {
-						Text(label, style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = if (sel) Disc.AmountSelInk else Disc.AmountInk)
+				// Runs after the field is attached, only for a pick of Custom (not a restored selection).
+				LaunchedEffect(focusCustom) {
+					if (focusCustom) {
+						customFocus.requestFocus()
+						focusCustom = false
 					}
 				}
-			}
-			if (isLimit) {
-				BasicTextField(
-					value = limitText,
-					onValueChange = { raw ->
-						val text = raw.filter { it.isDigit() || it == '.' }.take(9)
-						limitText = text
-						onLimit(text.toDoubleOrNull()?.takeIf { it > 0.0 } ?: spec.price)
-					},
-					singleLine = true,
-					keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-					textStyle = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, color = Disc.AmountInk, lineHeightStyle = FIGMA_LINE_BOX),
-					cursorBrush = SolidColor(Disc.AmountSelBorder),
-					decorationBox = { inner ->
-						Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy((4 * u).dp)) {
-							Text("Limit $", style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Disc.AmountInk)
-							Box(contentAlignment = Alignment.CenterStart, modifier = Modifier.weight(1f)) {
-								if (limitText.isEmpty()) Text(String.format(java.util.Locale.US, "%.2f", spec.price), style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Disc.Muted)
-								inner()
-							}
-						}
-					},
-					modifier = Modifier
-						.fillMaxWidth()
-						.clip(RoundedCornerShape((10 * u).dp))
-						.background(Disc.AmountBg)
-						.border((0.5 * u).dp, Disc.AmountSelBorder, RoundedCornerShape((10 * u).dp))
-						.padding(horizontal = (12 * u).dp, vertical = (8 * u).dp),
-				)
-				Text(
-					if ((limitPrice ?: 0.0) >= spec.price) "At or above today\u2019s price - fills right away." else "Below today\u2019s price - waits as an open order until ${spec.symbol} gets there.",
-					style = TextStyle(fontFamily = Geist, fontSize = (11 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
-					color = Disc.Muted,
-				)
 			}
 		}
 		Row(
@@ -1292,7 +1594,7 @@ private fun PracticeBuyContent(
 				color = Disc.Muted,
 			)
 			Text(
-				text = limitShares ?: spec.shares,
+				text = spec.shares,
 				style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (15 * u).sp, lineHeight = (19 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Disc.BrightInk,
 			)
@@ -1303,8 +1605,9 @@ private fun PracticeBuyContent(
 			)
 		}
 		Column(verticalArrangement = Arrangement.spacedBy((16 * u).dp), modifier = Modifier.fillMaxWidth()) {
-			// Confirm only with a stake the cash covers (Codex review, PR #166).
-			SheetCta(text = if (isLimit && (limitPrice ?: 0.0) < spec.price) "Place limit order" else "Confirm practice buy", onClick = onConfirm, enabled = com.stak.demo.ui.simulate.PaperPortfolio.canBuy(amount) && limitOk)
+			// Confirm only with a stake the cash covers (Codex review, PR #166) - and, for a live account, one the server
+			// takes: at least its minimum buy (finish brief 2, A9, 2026-11-16).
+			SheetCta(text = "Confirm practice buy", onClick = onConfirm, enabled = com.stak.demo.ui.simulate.PaperPortfolio.canBuy(amount) && !placing && com.stak.demo.ui.live.LeagueOrders.confirmable(liveAccount, amount))
 			SheetSecondary(text = secondary, onClick = onDismiss)
 		}
 	}
@@ -1312,7 +1615,7 @@ private fun PracticeBuyContent(
 
 /** "Order filled" sheet content (frame 85:1205, sheet 85:1394). */
 @Composable
-private fun OrderFilledContent(onPrimary: () -> Unit, onSecondary: () -> Unit, spec: BuySpec = NVDA_BUY, primary: String = "View in My STAK", secondary: String = "Keep exploring", pendingLimit: Double? = null) {
+private fun OrderFilledContent(onPrimary: () -> Unit, onSecondary: () -> Unit, spec: BuySpec = NVDA_BUY, primary: String = "View in My STAK", secondary: String = "Keep exploring") {
 	val u = com.stak.demo.ui.onboarding.figmaUnit()
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
@@ -1321,16 +1624,17 @@ private fun OrderFilledContent(onPrimary: () -> Unit, onSecondary: () -> Unit, s
 	) {
 		Image(painterResource(R.drawable.ic_sheet_check), null, modifier = Modifier.size((47 * u).dp))
 		Text(
-			// A limit order under today's price is placed, not filled (FigJam: Order pending).
-			text = if (pendingLimit != null) "Order placed" else "Order filled",
+			text = "Order filled",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (18 * u).sp, lineHeight = (23 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Color.White,
+			// The sheet's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		NvdaStockRow(spec)
 		// Authored status line (85:1407): Geist 12 / lh 18, left-aligned, 14 below
 		// the stock row - exact-design audit 2026-09-04 (was 14).
 		Text(
-			text = if (pendingLimit != null) "Waits for ${spec.symbol} at ${com.stak.demo.ui.simulate.PaperPortfolio.usd(pendingLimit)} or below · paper order" else "Filled instantly · paper order",
+			text = "Filled instantly · paper order",
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (18 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Disc.Body,
 			modifier = Modifier.fillMaxWidth(),
@@ -1354,7 +1658,7 @@ private fun OrderFilledContent(onPrimary: () -> Unit, onSecondary: () -> Unit, s
 			modifier = Modifier.fillMaxWidth().padding(top = (10 * u).dp),
 		) {
 			Text(
-				text = if (pendingLimit != null) "Reserved for" else "You now hold",
+				text = "You now hold",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 				color = Disc.Muted,
 			)
@@ -1376,6 +1680,47 @@ private fun OrderFilledContent(onPrimary: () -> Unit, onSecondary: () -> Unit, s
 	}
 }
 
+/** The practice ticket's three faces. */
+private enum class SheetState { TICKET, FILLED, FAILED }
+
+/**
+ * "Couldn't place that trade" (Chinedu_Mobile 1:6036 · Practice buy · Failed, 2026-10-07): the
+ * title, the red "Order not placed" line, the stock row, the reassurance, Try again (back to the
+ * ticket) and Not now (close). Same 14 rhythm and 30 bottom pad as the other sheets.
+ * Shared league (owner, 2026-11-16): a live account's refused order shows it too, and a refused sell reuses it
+ * (decision O5, SellFlowHost); `line` is the reassurance - a closed market says when orders open (decision O3,
+ * LeagueErrors.failedLine), everything else keeps the authored line.
+ */
+@Composable
+internal fun OrderFailedContent(onTryAgain: () -> Unit, onNotNow: () -> Unit, spec: BuySpec, line: String = com.stak.demo.ui.live.LeagueErrors.AUTHORED_FAILED_LINE) {
+	val u = com.stak.demo.ui.onboarding.figmaUnit()
+	Column(verticalArrangement = Arrangement.spacedBy((14 * u).dp), modifier = Modifier.fillMaxWidth()) {
+		Text(
+			text = "Couldn’t place that trade",
+			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (18 * u).sp, lineHeight = (23 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+			color = Color.White,
+			// The sheet's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
+		)
+		Text(
+			text = "Order not placed",
+			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (16 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+			color = Color(0xFFE5484D),
+		)
+		NvdaStockRow(spec)
+		Text(
+			text = line,
+			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (18 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
+			color = Disc.Body,
+			modifier = Modifier.fillMaxWidth(),
+		)
+		Column(verticalArrangement = Arrangement.spacedBy((16 * u).dp), modifier = Modifier.fillMaxWidth()) {
+			SheetCta(text = "Try again", onClick = onTryAgain)
+			SheetSecondary(text = "Not now", onClick = onNotNow)
+		}
+	}
+}
+
 /** 44dp progress ring — #2a3346 track + #69b3ca arc from 12 o'clock. */
 @Composable
 private fun ProgressRing(progress: Float, u: Float) {
@@ -1389,12 +1734,16 @@ private fun ProgressRing(progress: Float, u: Float) {
 			topLeft = Offset(inset, inset), size = arcSize,
 			style = Stroke(width = stroke, cap = StrokeCap.Round),
 		)
-		drawArc(
-			color = Disc.Teal,
-			startAngle = -90f, sweepAngle = 360f * progress, useCenter = false,
-			topLeft = Offset(inset, inset), size = arcSize,
-			style = Stroke(width = stroke, cap = StrokeCap.Round),
-		)
+		// 0/12 is the track alone (owner, 2026-11-21: "The ring starts empty"): no zero-length arc, so no renderer can
+		// leave its round cap as a teal dot at 12 o'clock.
+		if (progress > 0f) {
+			drawArc(
+				color = Disc.Teal,
+				startAngle = -90f, sweepAngle = 360f * progress, useCenter = false,
+				topLeft = Offset(inset, inset), size = arcSize,
+				style = Stroke(width = stroke, cap = StrokeCap.Round),
+			)
+		}
 	}
 }
 
@@ -1418,6 +1767,8 @@ private fun EndOfDeck(seen: Int, saved: Int, bought: Int, onPracticeBuySaves: ()
 			text = "Deck complete",
 			style = TextStyle(fontFamily = Sora, fontWeight = FontWeight.SemiBold, fontSize = (22 * u).sp, lineHeight = (28 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
 			color = Disc.BrightInk,
+			// The page's heading for screen readers, as iOS marks it (round 2 parity, 2026-11-16).
+			modifier = Modifier.semantics { heading() },
 		)
 		Spacer(modifier = Modifier.height((8 * u).dp))
 		Text(
@@ -1524,25 +1875,53 @@ internal fun DiscoverBuyFlow(
 	// paper order - the shell's Discover ticket counts it into
 	// DeckSession.bought; the Simulate / Stock Detail tickets leave it alone.
 	onFilled: () -> Unit = {},
+	// The host's raise flag: false while the sheet only rides or fades out, so a system Back then
+	// reaches the page behind it (owner, 2026-11-15).
+	// M3 (owner, 2026-11-21): no close fades any more - false while the sheet rides out with its page or slides down.
+	open: Boolean = true,
 ) {
 	var filled by rememberSaveable { mutableStateOf(false) }
+	// 11 · States - Practice buy · Failed (Chinedu_Mobile 1:6036, 2026-10-07): an order the ledger refused.
+	var failed by rememberSaveable { mutableStateOf(false) }
 	// Codex audit (2026-09-04): the chosen stake - the authored $25 by
 	// default; both sheets read spec.withAmount(amount), so "You get",
 	// "Cash available" after and "You now hold" follow the pills.
 	var amount by rememberSaveable { mutableDoubleStateOf(25.0) }
-	// Market or limit (FigJam Simulate board, 2026-09-14): a limit under today's
-	// price is placed as an open order and the receipt says so.
-	var limitPrice by rememberSaveable { mutableStateOf<Double?>(null) }
-	var placedLimit by rememberSaveable { mutableStateOf<Double?>(null) }
 	// Codex audit (2026-09-04, Simulate): "Cash available" is the live paper
 	// cash, snapshotted as the ticket opens - Confirm moves the cash into
 	// the position, so the receipt's after must stay "before - amount".
 	val cashBefore by rememberSaveable { mutableDoubleStateOf(com.stak.demo.ui.simulate.PaperPortfolio.cash) }
-	val live = spec.withAmount(amount, cashBefore)
+	// Shared league (owner, 2026-11-16; design 11.2): a live account's order fills on the server at the live price.
+	val liveAccount = com.stak.demo.ui.live.League.isLive
+	// The order is out to the server: Confirm rests in its gated look and ignores taps.
+	var placing by remember { mutableStateOf(false) }
+	// One id per ticket, sent again by Try again so a lost answer never fills twice (design 9.4, OrderIds).
+	var orderId by rememberSaveable { mutableStateOf(com.stak.demo.ui.live.OrderIds.mint()) }
+	// Why the server refused it: the failed sheet's line (decision O3, LeagueErrors.failedLine).
+	var refusedStatus by rememberSaveable { mutableIntStateOf(0) }
+	var refusedCode by rememberSaveable { mutableStateOf<String?>(null) }
+	// The server's fill: the receipt's price and cash after.
+	var fill by remember { mutableStateOf<com.stak.demo.ui.live.LeagueOrderResult?>(null) }
+	// The ticket's live quote, from the same API that fills (StakApi on the config's apiBaseUrl, decision O12).
+	var quote by remember { mutableStateOf<com.stak.demo.ui.live.StakApi.Quote?>(null) }
+	if (liveAccount) {
+		LaunchedEffect(spec.symbol) { quote = com.stak.demo.ui.live.StakApi.quote(spec.symbol) }
+	}
+	val scope = rememberCoroutineScope()
+	val live = if (liveAccount) leagueTicket(spec, amount, cashBefore, quote) else spec.withAmount(amount, cashBefore)
+	// A success haptic when the paper order fills (owner, 2026-11-15, round 2) - every host's ticket.
+	val view = androidx.compose.ui.platform.LocalView.current
+	// System Back closes the open sheet exactly like its own dismiss, the scrim tap below (owner,
+	// 2026-11-15): on Discover it no longer jumps to Home with the ticket still raised, and on Stock
+	// detail it no longer pops the page from under the sheet. Composed after the shell's handler, so
+	// it wins while the sheet is up. Mirrors SellFlowHost.
+	// M2 for the sheets (owner, 2026-11-21: "Back follows your finger"; finish brief 5): with predictive back on, the
+	// gesture draws the sheet down under the thumb and a release short of the commit puts it back (SheetBackHandler).
+	com.stak.demo.ui.components.SheetBackHandler(enabled = open) { if (filled) onFilledSecondary() else onClose() }
 	// The scrim tap is unauthored - it keeps the per-state plain dismiss.
 	SheetScaffold(onDismiss = { if (filled) onFilledSecondary() else onClose() }) {
 		AnimatedContent(
-			targetState = filled,
+			targetState = if (filled) SheetState.FILLED else if (failed) SheetState.FAILED else SheetState.TICKET,
 			transitionSpec = {
 				ContentTransform(
 					fadeIn(tween(350, easing = EaseOut)),
@@ -1552,20 +1931,48 @@ internal fun DiscoverBuyFlow(
 			},
 			contentAlignment = Alignment.BottomCenter,
 			label = "buyMorph",
-		) { isFilled ->
-			if (!isFilled) {
+		) { state ->
+			if (state == SheetState.TICKET) {
 				PracticeBuyContent(
 					// Every host's Confirm (Discover, Simulate, Stock Detail) fills
 					// the order into the shared paper portfolio, then tells the host.
 					// The order is checked again at confirm (Codex review, PR #166) - nothing fills past the cash on hand.
 					onConfirm = {
-						if (!filled && com.stak.demo.ui.simulate.PaperPortfolio.canBuy(amount)) {
-							val limit = limitPrice
-							if (limit != null && limit < spec.price) {
-								// Below today's price: an open order, no fill yet (FigJam: Order pending).
-								if (com.stak.demo.ui.simulate.PaperPortfolio.placeLimit(spec, amount, limit)) { placedLimit = limit; filled = true }
+						if (!filled && !placing && liveAccount) {
+							// Shared league (owner, 2026-11-16; design 11.2): the server fills it at the live price - Confirm
+							// dims while it is out; the answer is the receipt, or the failed sheet (1:6036) for a refusal (a
+							// closed market, no live price, cash). Never sent again by itself (LeagueErrors.retriesOnce).
+							placing = true
+							scope.launch {
+								val outcome = com.stak.demo.ui.live.League.buy(spec.symbol, amount, orderId)
+								placing = false
+								when (outcome) {
+									is com.stak.demo.ui.live.League.Outcome.Filled -> {
+										fill = outcome.result
+										orderId = com.stak.demo.ui.live.OrderIds.next(orderId, filled = true)
+										onFilled()
+										filled = true
+										com.stak.demo.ui.components.StakHaptics.success(view)
+									}
+									is com.stak.demo.ui.live.League.Outcome.Refused -> {
+										refusedStatus = outcome.refusal.status
+										refusedCode = outcome.refusal.code
+										failed = true
+									}
+								}
+							}
+						} else if (!filled && !liveAccount) {
+							val placed = if (!com.stak.demo.ui.simulate.PaperPortfolio.canBuy(amount)) {
+								false
 							} else {
-								filled = true; com.stak.demo.ui.simulate.PaperPortfolio.buy(spec, amount); onFilled()
+								com.stak.demo.ui.simulate.PaperPortfolio.buy(spec, amount); onFilled(); true
+							}
+							// Practice buy · Failed (1:6036): the ledger would not take the order - the cash is untouched.
+							if (placed) {
+								filled = true
+								com.stak.demo.ui.components.StakHaptics.success(view)
+							} else {
+								failed = true
 							}
 						}
 					},
@@ -1574,17 +1981,45 @@ internal fun DiscoverBuyFlow(
 					secondary = ticketSecondary,
 					amount = amount,
 					onAmount = { amount = it },
-					limitPrice = limitPrice,
-					onLimit = { limitPrice = it },
+					placing = placing,
+					liveAccount = liveAccount,
 				)
+			} else if (state == SheetState.FAILED) {
+				val line = if (liveAccount) com.stak.demo.ui.live.LeagueErrors.failedLine(refusedCode?.let { com.stak.demo.ui.live.LeagueRefusal(refusedStatus, it) }) else com.stak.demo.ui.live.LeagueErrors.AUTHORED_FAILED_LINE
+				OrderFailedContent(onTryAgain = { failed = false }, onNotNow = onClose, spec = live, line = line)
 			} else {
 				// Review 2026-09-04: "You now hold" is the whole holding after the
 				// fill - a top-up shows the summed shares, not just this order's.
-				// A placed limit reserves cash, not a holding: "Reserved for" shows what the stake buys AT the limit (review 2026-09-14).
-				val placed = placedLimit
-				val receiptShares = if (placed != null) String.format(java.util.Locale.US, "%.4f", amount / placed) else (com.stak.demo.ui.simulate.PaperPortfolio.pickSpec(spec.symbol)?.shares ?: live.shares)
-				OrderFilledContent(onPrimary = onFilledPrimary, onSecondary = onFilledSecondary, spec = live.copy(shares = receiptShares), primary = filledPrimary, secondary = filledSecondary, pendingLimit = placedLimit)
+				val receiptShares = com.stak.demo.ui.simulate.PaperPortfolio.pickSpec(spec.symbol)?.shares ?: live.shares
+				// A live account's receipt reads the server's fill: its price and the cash after (design 11.2).
+				val filledOrder = fill
+				val receipt = if (liveAccount && filledOrder != null) {
+					live.copy(
+						shares = receiptShares,
+						priceLine = com.stak.demo.ui.simulate.PaperPortfolio.usd(filledOrder.trade.price) + " today",
+						cashAfter = com.stak.demo.ui.simulate.PaperPortfolio.usd(filledOrder.trade.cashAfter),
+					)
+				} else {
+					live.copy(shares = receiptShares)
+				}
+				OrderFilledContent(onPrimary = onFilledPrimary, onSecondary = onFilledSecondary, spec = receipt, primary = filledPrimary, secondary = filledSecondary)
 			}
 		}
 	}
+}
+
+/**
+ * A live account's ticket at the chosen stake (shared league, owner 2026-11-16; design 11.2): priced off the live
+ * quote - "— today", "—" and "You get —" until it arrives or when it cannot be read (the catalogue ticket's form);
+ * the server fills at its own price, so the receipt may differ by the move in between. Cash follows the server's
+ * ledger. Mirrors ios DiscoverBuyFlow.ticket().
+ */
+private fun leagueTicket(spec: BuySpec, amount: Double, cash: Double, quote: com.stak.demo.ui.live.StakApi.Quote?): BuySpec {
+	val atAmount = spec.withAmount(amount, cash)
+	if (quote == null || quote.price <= 0.0) return atAmount.copy(priceLine = "— today", change = "—", shares = "—")
+	return atAmount.copy(
+		priceLine = com.stak.demo.ui.simulate.PaperPortfolio.usd(quote.price) + " today",
+		change = com.stak.demo.ui.live.LeagueFormat.dayChange(quote.changePercent),
+		shares = String.format(java.util.Locale.US, "%.4f", amount / quote.price),
+	)
 }

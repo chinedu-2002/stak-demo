@@ -23,6 +23,22 @@ fun GoalScreen(onBack: () -> Unit, onContinue: () -> Unit) {
 		onBack = onBack,
 		// Product audit (2026-09-05): nothing pre-selected; the answer shapes
 		// the taste reveal and the Profile chips.
-		onContinue = { choice -> com.stak.demo.ui.UserProfile.goal = choice; onContinue() },
+		onContinue = { choice ->
+			com.stak.demo.ui.UserProfile.goal = choice
+			// P14 (owner pick, 2026-11-16): kept on the phone until the account exists.
+			OnboardingDraft.saveGoal(choice)
+			onContinue()
+		},
+		// P14: a flow returned to or resumed shows the answer given; a retake starts unselected, as before.
+		initialSelection = if (com.stak.demo.ui.QuizRetake.active) -1 else com.stak.demo.ui.UserProfile.goal,
+		// P2: the bar at 4/6.
+		progress = 4f / 6f,
+		// P3 + P4 (owner pick, 2026-11-16): the guide voice's line for each card, in card order.
+		reactions = listOf(
+			"Good place to start. Every card ends with a plain tip.",
+			"Slow and steady. Try ideas first with practice money.",
+			"Then the deck is for you. Each card is one company.",
+			"No plan needed. Swipe, and save what catches your eye.",
+		),
 	)
 }

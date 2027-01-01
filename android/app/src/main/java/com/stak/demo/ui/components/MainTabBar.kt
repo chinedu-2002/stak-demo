@@ -2,8 +2,9 @@ package com.stak.demo.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -36,6 +38,35 @@ enum class MainTab(val label: String, val activeIcon: Int, val inactiveIcon: Int
 	Discover("Discover", R.drawable.tab_discover_active, R.drawable.ic_tab_discover),
 	MySTAK("My STAK", R.drawable.ic_tab_mystak_active, R.drawable.ic_tab_mystak),
 	Simulate("Simulate", R.drawable.tab_simulate_active, R.drawable.ic_tab_simulate),
+}
+
+/**
+ * What a tap on the tab bar does (M8: owner, 2026-11-21, "All of them" to the lead's option 16, "Tap the tab you're
+ * already on to jump back to the top"; finish brief 5). Another tab: the switch, Instant (owner, 2026-08-23). The tab on
+ * show: its page scrolls back to the top - except Discover, which keeps its authored re-tap (1:2330 / 1:1796: a finished
+ * deck starts again). Mirrors ios MainTabsView (the tab bar's onSelect).
+ */
+internal enum class TabTap {
+	SWITCH, SCROLL_TO_TOP, RESET_DECK;
+
+	companion object {
+		fun of(selected: MainTab, tapped: MainTab): TabTap = when {
+			tapped != selected -> SWITCH
+			tapped == MainTab.Discover -> RESET_DECK
+			else -> SCROLL_TO_TOP
+		}
+	}
+}
+
+/**
+ * M8: a tab page's scroll back to its top, animated (ScrollState.animateScrollTo(0)), on each re-tap of its tab - each
+ * new [key] from MainShell. A page that appears with the count already raised does nothing: the effect acts only on a
+ * count it saw change (the deck reset key's idiom, stak-codebase.md 11).
+ */
+@Composable
+internal fun ScrollToTopOnRetap(key: Int, scroll: androidx.compose.foundation.ScrollState) {
+	val start = remember { key }
+	androidx.compose.runtime.LaunchedEffect(key) { if (key != start) scroll.animateScrollTo(0) }
 }
 
 /**
@@ -68,21 +99,27 @@ fun MainTabBar(selected: MainTab, onSelect: (MainTab) -> Unit) {
 			// the one-stable-bar ruling; majority spec wins (user, 2026-08-23).
 			horizontalArrangement = Arrangement.spacedBy((30 * u).dp),
 			verticalAlignment = Alignment.Top,
-			modifier = Modifier.align(Alignment.TopCenter).offset(x = (0.5 * u).dp).padding(top = (18 * u).dp),
+			// Screen readers (owner, 2026-11-15, round 2): the five tabs are one group.
+			modifier = Modifier.align(Alignment.TopCenter).offset(x = (0.5 * u).dp).padding(top = (18 * u).dp).selectableGroup(),
 		) {
 			MainTab.entries.forEach { tab ->
 				Column(
 					horizontalAlignment = Alignment.CenterHorizontally,
 					verticalArrangement = Arrangement.spacedBy((10 * u).dp),
 					// Authored: only Tab - Home has a fixed width (34); the rest hug.
-					modifier = (if (tab == MainTab.Home) Modifier.width((34 * u).dp) else Modifier).clickable(
+					// Each tab is announced as a tab, selected or not (owner, 2026-11-15, round 2);
+					// the press is still PressDim and every tap still reaches onSelect.
+					modifier = (if (tab == MainTab.Home) Modifier.width((34 * u).dp) else Modifier).selectable(
+						selected = tab == selected,
 						interactionSource = remember { MutableInteractionSource() },
 						indication = com.stak.demo.ui.theme.PressDim,
+						role = Role.Tab,
 					) { onSelect(tab) },
 				) {
 					Image(
 						painter = painterResource(if (tab == selected) tab.activeIcon else tab.inactiveIcon),
-						contentDescription = tab.label,
+						// The label under the glyph names the tab; the glyph is not read a second time.
+						contentDescription = null,
 						modifier = Modifier.size((24 * u).dp),
 					)
 					Text(

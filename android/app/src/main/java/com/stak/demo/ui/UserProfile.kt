@@ -12,6 +12,9 @@ import androidx.compose.runtime.setValue
 object UserProfile {
 	var displayName by mutableStateOf("")
 	var photoUri by mutableStateOf<String?>(null)
+	/** Profile · Edit (08 · Profile 1:5782): the leaderboard handle and the account email. Blank = the derived defaults below. */
+	var handle by mutableStateOf("")
+	var email by mutableStateOf("")
 
 	/**
 	 * The user's risk profile - the "Risk style" the taste graph derives
@@ -27,6 +30,8 @@ object UserProfile {
 	var goal by mutableStateOf(-1)
 	/** 05 Risk card index, -1 until answered (TasteModel.RISK_*). */
 	var risk by mutableStateOf(-1)
+	/** Your plan's daily goal: 4, 8 or 12 cards; 0 = none (the persona, older accounts) - P9, owner pick 2026-11-16. */
+	var dailyGoal by androidx.compose.runtime.mutableIntStateOf(0)
 	/** 08 Permissions: the user's answer, and the OS grant when it was asked (product audit, 2026-09-05). */
 	var notificationsOn by mutableStateOf(true)
 	/** 08 Permissions "Account security": a signed-in user unlocks with biometrics / the device credential before Home (Codex review, PR #167 mirror). */
@@ -37,11 +42,16 @@ object UserProfile {
 	var marketNews by mutableStateOf(false)
 	/** Price-alert threshold in percent (FigJam Profile board, 2026-09-14: "Price threshold"); the authored copy's 3 by default. */
 	var priceThreshold by mutableStateOf(3)
-	var appearance by mutableStateOf("dark")
-	var linkedGoogle by mutableStateOf(false)
-	var linkedApple by mutableStateOf(false)
 	/** The month the account was created ("September 2026"); the demo's authored "July 2026". */
 	var joined by mutableStateOf("July 2026")
+
+	/** The handle as shown - the persona's authored "@hamza"; an account that never set one reads "@" + its display name. */
+	val handleText: String
+		get() = handle.ifBlank { "@" + greetingName.lowercase().replace(" ", "") }
+
+	/** The account email as shown - the sign-up address, or the persona's authored hamza@gmail.com (1:5782 / 1:5862). */
+	val emailText: String
+		get() = email.ifBlank { if (Session.demoAccount) "hamza@gmail.com" else "" }
 
 	/** The name as the app addresses the user - always capitalized. */
 	val greetingName: String
@@ -68,3 +78,14 @@ object UserProfile {
 fun String.capitalizeWords(): String =
 	// Consecutive spaces produce empty segments - dropped, so typed spacing never trips this (Copilot review, PR #166).
 	split(" ").filter { it.isNotEmpty() }.joinToString(" ") { w -> w.replaceFirstChar { c -> c.titlecase() } }
+
+/**
+ * Profile · Taste & risk (1:5732): "Retake the taste quiz" / "Change" re-enter the onboarding quiz from the
+ * profile; while this is set, 07 Taste reveal's Lets go returns to the profile page instead of going on to 08.
+ * Owner picks 2026-11-16: it also keeps the practice's Save chip inert, opens Your plan alone from the Daily goal
+ * row's "Change" (Continue returns to the page; the only way to it since it left the onboarding, lead ruling C2,
+ * 2026-11-21), and keeps the onboarding draft (P14) unread and unwritten.
+ */
+object QuizRetake {
+	var active by mutableStateOf(false)
+}

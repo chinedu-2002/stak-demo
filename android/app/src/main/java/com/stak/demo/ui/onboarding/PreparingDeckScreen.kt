@@ -29,7 +29,6 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,14 +47,22 @@ import androidx.compose.foundation.layout.offset
  *
  * The closing loader: the box-and-coins hero (same flattened render as
  * the intro), "Building your first deck..." in Sora SemiBold 22, and a
- * live spinner with "Reading your brand picks". Auto-advances into the
- * account flow once the deck is "ready".
+ * live spinner with "Reading your brand picks". Auto-advances once the
+ * deck is "ready".
+ * Y1 (owner, 2026-11-22, with pictures of 05 Risk and 07 Taste reveal: "both should be next to each other then loading
+ * state to the home section", then "i saw another load section it was not in the figma design remove that and replace
+ * it with the loading section that on figma design."; lead, finish briefs 5 and 5d): this is the loader between 09
+ * Profile setup's Proceed and Home - its authored 1800 ms, then Home's first run (the edges are StakNavHost's) - and it
+ * shows its authored content again: the one caption, where P7 (owner pick, 2026-11-16) had cycled two more through the
+ * same 1800 ms ("Matching your goal", "Setting your risk style").
+ * A5 e (lead ruling, finish brief 5e, 2026-11-22): [leaving] is true once the 1800 ms have run out and the page is on its
+ * way to Home - the spinner then keeps turning through the page's 350 ms fade-out (see [Spinner]).
  */
 @Composable
-fun PreparingDeckScreen(onDone: () -> Unit) {
+fun PreparingDeckScreen(onDone: () -> Unit, leaving: Boolean = false) {
 	val u = figmaUnit()
 	LaunchedEffect(Unit) {
-		delay(1800) // prototype: "After delay 1800ms" → 07 Taste reveal
+		delay(1800) // prototype: "After delay 1800ms" (CHINEDU 1:634) - authored towards 07 Taste reveal; towards Home since Y1 (2026-11-22)
 		onDone()
 	}
 	// Authored rhythm (1:634, frame y minus the 44 status bar): the frame is
@@ -70,7 +77,10 @@ fun PreparingDeckScreen(onDone: () -> Unit) {
 			.padding(horizontal = (24 * u).dp),
 	) {
 		Image(
-			painter = painterResource(R.drawable.intro_hero_box),
+			// Z8 (lead ruling, finish brief 5d, 2026-11-22): 01 Welcome's own picture, from the decoded-bitmap cache - a
+			// start that is signed out prepares it and holds it until the onboarding ends, which is here
+			// (StakBitmapPlan.ONBOARDING). The same BitmapPainter painterResource gave.
+			painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.intro_hero_box),
 			contentDescription = null,
 			contentScale = ContentScale.Fit,
 			modifier = Modifier
@@ -94,7 +104,7 @@ fun PreparingDeckScreen(onDone: () -> Unit) {
 				.align(Alignment.TopCenter)
 				.offset(y = (650 * u).dp),
 		) {
-			Spinner()
+			Spinner(leaving = leaving)
 			Text(
 				text = "Reading your brand picks",
 				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (12 * u).sp, lineHeight = (15 * u).sp, lineHeightStyle = FIGMA_LINE_BOX),
@@ -106,15 +116,28 @@ fun PreparingDeckScreen(onDone: () -> Unit) {
 
 /** 14dp rotating three-quarter arc in the caption gray. */
 @Composable
-private fun Spinner() {
+private fun Spinner(leaving: Boolean = false) {
 	val u = figmaUnit()
-	val transition = rememberInfiniteTransition(label = "spinner")
-	val angle by transition.animateFloat(
-		initialValue = 0f,
-		targetValue = 360f,
-		animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing)),
-		label = "spinnerAngle",
-	)
+	// Reduce Motion and off-screen stop (owner, 2026-11-15, round 2): the arc turns only while the
+	// phone allows motion and this page is on screen; otherwise it rests in its authored pose (0).
+	// A5 e (lead ruling, finish brief 5e, 2026-11-22; the review's note): ... and while the page is leaving for Home. A
+	// page the NavHost pops drops below STARTED at once, so for the 350 ms of the loader's fade-out the arc snapped to
+	// its rest pose; `leaving` is set before that pop (StakNavHost), so the same animation runs on through the fade.
+	// Reduce Motion still rests it.
+	val onScreen = com.stak.demo.ui.components.rememberContinuousMotion()
+	val reduce = com.stak.demo.ui.components.rememberReduceMotion()
+	val angle = if (onScreen || (leaving && !reduce)) {
+		val transition = rememberInfiniteTransition(label = "spinner")
+		val turning by transition.animateFloat(
+			initialValue = 0f,
+			targetValue = 360f,
+			animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing)),
+			label = "spinnerAngle",
+		)
+		turning
+	} else {
+		0f
+	}
 	Canvas(modifier = Modifier.size((14 * u).dp).rotate(angle)) {
 		val stroke = (2.94 * u).dp.toPx()
 		drawArc(

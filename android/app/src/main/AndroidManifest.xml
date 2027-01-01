@@ -5,22 +5,63 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- 08 Permissions "Allow and continue" asks for this on Android 13+ (product audit, 2026-09-05). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The morning deck reminder's alarm is re-armed after a restart (owner, 2026-11-15, round 2). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Today's Back, kept at targetSdk 36 (owner pick "now", 2026-11-16): Android 16 turns predictive back on, and
+         navigation-compose 2.8.9's NavHost would then scrub the authored push transitions with the thumb - motion
+         no frame authors. The app has no onBackPressed or KEYCODE_BACK; every Back is a Compose BackHandler or the
+         NavHost, which work the same either way. Turning predictive back on is the owner's call.
+         M2 - the owner's call, made (2026-11-21: "when i was using claude app on my phone i love how everything is
+         smooth and easy navigation thats what i want on stak mobile", then "All of them" to the lead's option 12, "Back
+         follows your finger. The page slides away under your thumb and you can change your mind halfway"; finish brief
+         5): predictive back is ON. The NavHost seeks its Back transition (M1: the page leaves to the right, the page
+         beneath returns from -30%) with the gesture, a release short of the system's commit puts it back, and on Home
+         the system's back-to-home preview shows. A layer up - a ticket, a sheet, the fullscreen video, a pane - still
+         takes Back first through its enabled BackHandler. -->
     <application
         android:allowBackup="true"
         android:name=".StakApp"
         android:dataExtractionRules="@xml/data_extraction_rules"
+        android:enableOnBackInvokedCallback="true"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.STAK">
+        <!-- singleTop (StakTest walk, 2026-11-16): a stak:// link sent from outside while STAK is in front
+             (a browser, another app, am start) reaches the running activity's onNewIntent, which already
+             reads it, instead of stacking a second MainActivity in the task. A cold start, the launcher and
+             the notification taps (their own SINGLE_TOP flags) open exactly as before. -->
+        <!-- screenOrientation nosensor (finish brief 3, A1; lead ruling, 2026-11-16) = the display's NATURAL
+             orientation, applied when the activity record is made, before any code runs. It follows neither the
+             sensor nor the user's rotation lock (AOSP PhoneWindowManager.rotationForOrientationLw in Android 8.0 to
+             9 and DisplayRotation.rotationForOrientation in Android 10 to 15: NOSENSOR is in neither branch, so the
+             default case returns ROTATION_0 unless a dock (below) or a rarer device state set a rotation first; each
+             release branch read, 2026-11-17). A phone's natural orientation is portrait, so a phone held sideways at
+             launch starts in portrait, as under the "portrait" that stood here before (a dock or the like aside);
+             onCreate then asks for portrait, the phone's lock from there on (StakOrientation).
+             A display 600 dp or wider is unlocked in code (owner pick, 2026-11-16: "yes") by asking for fullUser
+             there - an explicit value, because the Android 12+ theme's translucent window style makes Android 13
+             and 14 pass over an "unspecified" request. Why not "portrait" any more: it turned a large landscape
+             display to portrait before any code ran, the splash was drawn there, and onCreate could only turn it
+             back (StakTest walk, 2026-11-16: all 8 cold starts at 2560x1600 and 2208x1840). With nosensor a large
+             screen in its natural rotation - a landscape tablet the usual way up - starts with no turn.
+             ACCEPTED REMAINDER (same ruling): a large screen held the other way still turns twice on Android 15
+             and older, to its natural rotation at the activity record and back when onCreate asks; Android 16
+             ignores both values on large screens. Read in the same sources (2026-11-17; re-read 2026-11-21) and
+             reported to the lead on 2026-11-21, not ruled: upside down is "the other way" too, since natural means
+             ROTATION_0 alone; and a car dock - before Android 14 a desk dock too - may hand a nosensor activity the
+             sensor's rotation until onCreate asks, on a phone as well (AOSP's own config lets a dock use the sensor:
+             config_carDockEnablesAccelerometer and config_deskDockEnablesAccelerometer are true by default).
+             configChanges keeps a fold, a resize or a turn from recreating the activity. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:supportsPictureInPicture="true"
-            android:screenOrientation="portrait"
+            android:screenOrientation="nosensor"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|keyboardHidden"
             android:label="@string/app_name"
             android:theme="@style/Theme.STAK">
@@ -29,7 +70,50 @@
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- The password-reset mail's link (09 · Auth recovery 1:5892): stak://reset and https://stak.app/reset. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="stak" android:host="reset" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="stak.app" android:path="/reset" />
+            </intent-filter>
+            <!-- Notification taps and app links (owner, 2026-11-15, round 2): stak://news/{storyId},
+                 stak://discover, stak://stock/{symbol}. DeepLinks validates them and StakRoot opens
+                 them after the splash and the lock. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="stak" />
+                <data android:host="news" />
+                <data android:host="discover" />
+                <data android:host="stock" />
+            </intent-filter>
         </activity>
+        <!-- The morning deck reminder (owner, 2026-11-15, round 2): the 08:00 alarm's receiver is private
+             to the app; the boot receiver, the only exported one, just re-arms the alarm after a restart. -->
+        <receiver
+            android:name=".ui.DeckReminderReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".ui.DeckReminderBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <!-- Real price-move alerts (owner, 2026-11-15, round 2, Stage 4): the 30-minute background check
+             JobScheduler runs. Only the system binds it (BIND_JOB_SERVICE); not exported. -->
+        <service
+            android:name=".ui.live.PriceMoveJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
     </application>
 
 </manifest>

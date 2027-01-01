@@ -4,7 +4,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.requiredSizeIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -25,7 +27,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.draw.alpha
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.EaseOut
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.Brush
@@ -66,17 +74,18 @@ internal object Auth {
 }
 
 /**
- * Figma-artboard scale: 1 design px = `figmaUnit()` dp. The CHINEDU
- * frames are fixed 390dp artboards; fixed compositions (hero renders,
- * the swipe deck) multiply by this so their proportions hold on wider
- * devices (e.g. the 411dp Pixel 7) instead of shrinking relative to
- * the screen. Text/paddings stay plain dp.
+ * Figma-artboard scale: 1 design px = `figmaUnit()` dp, for every size, text included ((N * u).dp, (N * u).sp).
+ * Owner pick C (2026-11-16): u is the WINDOW's, min(window width / 390, window height / 844), measured once by
+ * StakWindow and provided as LocalFigmaUnit, so every reader follows a resize, a fold or a rotation; a pane could
+ * provide its own. On a phone of standard size the width sets it: widthPixels / density / 390 as before.
+ * Mirrors ios figmaUnit (Onboarding/AuthKit.swift) and its environment value.
  */
 @Composable
 internal fun figmaUnit(): Float {
-	// Configuration.screenWidthDp is an INTEGER (411 on a 1080/2.625 Pixel 7
-	// whose true width is 411.43dp) — that 0.1% shortfall compounds to a
-	// few px over a full-height artboard. Derive u from the real pixel width.
+	val provided = com.stak.demo.ui.components.LocalFigmaUnit.current
+	if (!provided.isNaN()) return provided
+	// Outside StakWindow (nothing composes there today): the old screen-width unit, from real pixels because
+	// Configuration.screenWidthDp is an integer.
 	val dm = androidx.compose.ui.platform.LocalContext.current.resources.displayMetrics
 	return dm.widthPixels / dm.density / 390f
 }
@@ -109,7 +118,9 @@ internal fun BoxScope.AuthWatermark() {
 	// baked into the asset. Fitted pose: 364u square, center 185.6/582.2,
 	// no rotation. Top-anchored so taller devices don't sink it.
 	Image(
-		painter = painterResource(R.drawable.auth_watermark),
+		// M11 (owner, 2026-11-21: "All of them" to option 2; finish brief 5): a signed-out launch's splash decodes it ahead,
+		// off the main thread, for the Create account page it dissolves into (StakBitmaps).
+		painter = com.stak.demo.ui.components.StakBitmaps.painter(R.drawable.auth_watermark),
 		contentDescription = null,
 		modifier = Modifier
 			.size((364 * u).dp)
@@ -118,25 +129,49 @@ internal fun BoxScope.AuthWatermark() {
 	)
 }
 
-/** 40dp #192238 circle with the #AEAEAE back chevron. */
+/**
+ * The smallest tap area of the back circle, each way (M10: owner, 2026-11-21, "All of them" to the lead's option 10,
+ * "A bigger tap area for the back button, without changing how it looks"; finish brief 5): 48 dp.
+ */
+internal const val BACK_TARGET_MIN_DP = 48
+
+/**
+ * 40dp #192238 circle with the #AEAEAE back chevron.
+ * M10 (owner, 2026-11-21; finish brief 5): the circle is drawn as before, 40u, and an invisible box centred on it - at
+ * least [BACK_TARGET_MIN_DP] square, the circle's own 40u where that is larger - takes the tap. requiredSizeIn lets the
+ * box overhang the circle's box, so nothing moves (the Undo pill's pattern, SaveUndo.kt). The press still fades the
+ * chevron alone, through the shared interaction source, as when the circle itself was the clickable; screen readers
+ * hear the box as "Back, button". Mirrors ios AuthBackCircle (Onboarding/AuthKit.swift).
+ */
 @Composable
 internal fun AuthBackCircle(onClick: () -> Unit, modifier: Modifier = Modifier) {
 	val u = figmaUnit()
+	val press = remember { MutableInteractionSource() }
 	Box(
 		modifier = modifier
 			.size((40 * u).dp)
-			.background(Auth.NavCircle, CircleShape)
-			.clickable(
-				interactionSource = remember { MutableInteractionSource() },
-				indication = com.stak.demo.ui.theme.PressDim,
-				onClick = onClick,
-			),
+			.background(Auth.NavCircle, CircleShape),
 		contentAlignment = Alignment.Center,
 	) {
 		Image(
 			painter = painterResource(R.drawable.ic_back_chevron),
-			contentDescription = "Back",
-			modifier = Modifier.size((22 * u).dp),
+			// The tap box below speaks for the circle.
+			contentDescription = null,
+			modifier = Modifier.size((22 * u).dp).indication(press, com.stak.demo.ui.theme.PressDim),
+		)
+		Box(
+			modifier = Modifier
+				.matchParentSize()
+				.requiredSizeIn(minWidth = BACK_TARGET_MIN_DP.dp, minHeight = BACK_TARGET_MIN_DP.dp)
+				.fillMaxSize()
+				.semantics { contentDescription = "Back" }
+				.clickable(
+					interactionSource = press,
+					indication = null,
+					// "Back, button" for screen readers on every pushed page (owner, 2026-11-15, round 2).
+					role = androidx.compose.ui.semantics.Role.Button,
+					onClick = onClick,
+				),
 		)
 	}
 }
@@ -150,8 +185,14 @@ internal fun SocialPill(text: String, iconRes: Int, onClick: () -> Unit) {
 		verticalAlignment = Alignment.CenterVertically,
 		modifier = Modifier
 			.fillMaxWidth()
+			// PressDim, never the Material ripple (P1 / F8, owner pick 2026-11-16; ruling 2026-09-05): placed before the
+			// white fill so the whole pill dims while held, as iOS's .pressDim does. Same hit box as before.
+			.clickable(
+				interactionSource = remember { MutableInteractionSource() },
+				indication = com.stak.demo.ui.theme.PressDim,
+				onClick = onClick,
+			)
 			.background(Color.White, RoundedCornerShape((24 * u).dp))
-			.clickable(onClick = onClick)
 			.padding(vertical = (13 * u).dp),
 	) {
 		Image(painter = painterResource(iconRes), contentDescription = null, modifier = Modifier.size((18 * u).dp))
@@ -189,16 +230,29 @@ internal fun AuthInput(
 	trailing: (@Composable () -> Unit)? = null,
 	/** Inline validation (product audit, 2026-09-05): a red hairline and a caption under the field. */
 	error: String? = null,
+	/**
+	 * The feel pass (P1, owner pick 2026-11-16): the red hairline and the caption fade in over 150 ms EaseOut when an
+	 * error appears (the caption's space at once). Create account and Email verification pass it; elsewhere the error
+	 * shows at once, as before.
+	 */
+	fadeError: Boolean = false,
+	/** A code that verified (P1, 2026-11-16): a 1u teal hairline that fades in over 150 ms (Email verification). */
+	verified: Boolean = false,
 ) {
 	val u = figmaUnit()
 	val textStyle = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (13 * u).sp, color = StakColors.TextPrimary)
+	// Follows the error: 0 while there is none, so an error that appears fades in from nothing.
+	val errorFade = animateFloatAsState(if (error != null) 1f else 0f, tween(150, easing = EaseOut), label = "authInputError")
+	val errorAlpha = if (fadeError) errorFade.value else 1f
+	val verifiedAlpha by animateFloatAsState(if (verified) 1f else 0f, tween(150, easing = EaseOut), label = "authInputVerified")
 	Column(verticalArrangement = Arrangement.spacedBy((6 * u).dp)) {
 	Row(
 		verticalAlignment = Alignment.CenterVertically,
 		modifier = Modifier
 			.fillMaxWidth()
 			.background(Auth.InputBg, RoundedCornerShape((14 * u).dp))
-			.then(if (error != null) Modifier.border((1 * u).dp, Auth.ErrorRed, RoundedCornerShape((14 * u).dp)) else Modifier)
+			.then(if (error != null) Modifier.border((1 * u).dp, Auth.ErrorRed.copy(alpha = errorAlpha), RoundedCornerShape((14 * u).dp)) else Modifier)
+			.then(if (verified || verifiedAlpha > 0f) Modifier.border((1 * u).dp, Auth.LinkTeal.copy(alpha = verifiedAlpha), RoundedCornerShape((14 * u).dp)) else Modifier)
 			.padding((16 * u).dp),
 	) {
 		Box(modifier = Modifier.weight(1f)) {
@@ -226,7 +280,9 @@ internal fun AuthInput(
 			text = error,
 			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Normal, fontSize = (11 * u).sp),
 			color = Auth.ErrorRed,
-			modifier = Modifier.padding(start = (4 * u).dp),
+			modifier = Modifier
+				.padding(start = (4 * u).dp)
+				.then(if (fadeError) Modifier.graphicsLayer { alpha = errorFade.value } else Modifier),
 		)
 	}
 	}
@@ -272,10 +328,16 @@ internal fun ShowHideToggle(shown: Boolean, onToggle: () -> Unit) {
 	)
 }
 
-/** Sharp-cornered 52dp CTA — 3-stop a6e4f7/5da8bf/3c98b4 gradient, white Geist Medium 14 (CHINEDU 1:873). */
+/**
+ * Sharp-cornered 52dp CTA — 3-stop a6e4f7/5da8bf/3c98b4 gradient, white Geist Medium 14 (CHINEDU 1:873).
+ * The feel pass (P1, owner pick 2026-11-16): a gated CTA unlocks 50% -> 100% over 200 ms EaseOut, its label
+ * crossfades (120 ms linear) when it changes, and a press dims the fill, hairline and label (PressDim) but not the
+ * glow. [glowBoost] multiplies the authored glow's two alphas (the practice's Continue glows x3 once, P1).
+ */
 @Composable
-internal fun AuthCta(text: String, enabled: Boolean = true, onClick: () -> Unit) {
+internal fun AuthCta(text: String, enabled: Boolean = true, glowBoost: () -> Float = { 1f }, onClick: () -> Unit) {
 	val u = figmaUnit()
+	val unlock by animateFloatAsState(if (enabled) 1f else 0.5f, tween(200, easing = EaseOut), label = "ctaUnlock")
 	Box(
 		modifier = Modifier
 			.fillMaxWidth()
@@ -285,22 +347,36 @@ internal fun AuthCta(text: String, enabled: Boolean = true, onClick: () -> Unit)
 			// strength - glow, fill and label alike - and swallows the tap
 			// (product audit, 2026-09-05). alpha() only dims what is drawn AFTER
 			// it in the chain, so it sits before the glow and the fill.
-			.alpha(if (enabled) 1f else 0.5f)
+			// P1 (2026-11-16): the same layer, animated; clipped while dimmed, as Modifier.alpha clipped it, so both
+			// rest states are unchanged (the glow shows only at full strength).
+			.graphicsLayer {
+				alpha = unlock
+				clip = unlock < 1f
+			}
 			// Authored glow (1:873): teal drop shadows cast downward — the
 			// soft wash behind the rows under the button.
 			.drawBehind {
 				val r = (6 * u).dp.toPx()
 				val fw = drawContext.canvas.nativeCanvas
 				val paint = android.graphics.Paint().apply { isAntiAlias = true }
+				val boost = glowBoost()
 				for ((dy, blur, a) in listOf(
 					Triple(28.18f, 8.31f, 0.03f),
 					Triple(49.86f, 9.76f, 0.01f),
 				)) {
-					paint.color = android.graphics.Color.argb((a * 255).toInt(), 82, 170, 199)
+					paint.color = android.graphics.Color.argb((a * boost * 255).toInt().coerceIn(0, 255), 82, 170, 199)
 					paint.maskFilter = android.graphics.BlurMaskFilter((blur * u).dp.toPx(), android.graphics.BlurMaskFilter.Blur.NORMAL)
 					fw.drawRoundRect(0f, (dy * u).dp.toPx(), size.width, (dy * u).dp.toPx() + size.height, r, r, paint)
 				}
 			}
+			// PressDim, never the Material ripple (P1 / F8; ruling 2026-09-05): after the glow, so the fill, the
+			// hairline and the label dim while held and the glow does not, as iOS's .pressDim.
+			.clickable(
+				enabled = enabled,
+				interactionSource = remember { MutableInteractionSource() },
+				indication = com.stak.demo.ui.theme.PressDim,
+				onClick = onClick,
+			)
 			.background(
 				Brush.verticalGradient(
 					0.0889f to Color(0xFFA6E4F7),
@@ -310,15 +386,16 @@ internal fun AuthCta(text: String, enabled: Boolean = true, onClick: () -> Unit)
 				),
 				RoundedCornerShape((6 * u).dp),
 			)
-			.border((0.36 * u).dp, StakColors.CtaBorderBrush, RoundedCornerShape((6 * u).dp))
-			.clickable(enabled = enabled, onClick = onClick),
+			.border((0.36 * u).dp, StakColors.CtaBorderBrush, RoundedCornerShape((6 * u).dp)),
 		contentAlignment = Alignment.Center,
 	) {
-		Text(
-			text = text,
-			style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (14 * u).sp),
-			color = StakColors.TextPrimary,
-		)
+		Crossfade(targetState = text, animationSpec = tween(120, easing = LinearEasing), label = "ctaLabel") { label ->
+			Text(
+				text = label,
+				style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (14 * u).sp),
+				color = StakColors.TextPrimary,
+			)
+		}
 	}
 }
 
@@ -331,8 +408,13 @@ internal fun AuthSecondaryButton(text: String, onClick: () -> Unit) {
 			.fillMaxWidth()
 			.padding(horizontal = (20 * u).dp)
 			.height((52 * u).dp)
-			.border((0.36 * u).dp, Color(0x54343B4F), RoundedCornerShape((6 * u).dp))
-			.clickable(onClick = onClick),
+			// PressDim, never the Material ripple (P1 / F8, 2026-11-16): before the hairline so it dims with the label.
+			.clickable(
+				interactionSource = remember { MutableInteractionSource() },
+				indication = com.stak.demo.ui.theme.PressDim,
+				onClick = onClick,
+			)
+			.border((0.36 * u).dp, Color(0x54343B4F), RoundedCornerShape((6 * u).dp)),
 		contentAlignment = Alignment.Center,
 	) {
 		Text(

@@ -23,6 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -48,7 +50,8 @@ private val Teal = Color(0xFF69B3CA)
 @Composable
 internal fun SectionKicker(text: String) {
 	val u = figmaUnit()
-	Text(text, style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Muted, modifier = Modifier.fillMaxWidth())
+	// A section heading for screen readers (owner, 2026-11-15, round 2).
+	Text(text, style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Muted, modifier = Modifier.fillMaxWidth().semantics { heading() })
 }
 
 /** The day's biggest movers as a horizontal strip of tiles; a tap opens the stock. */
@@ -94,7 +97,7 @@ internal fun SavedPeekCard(onOpenStock: (String) -> Unit, onOpenMyStak: () -> Un
 		modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape((12 * u).dp)).background(CardBg).padding((14 * u).dp),
 	) {
 		Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-			Text("IN YOUR STAK", style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Muted)
+			Text("IN YOUR STAK", style = TextStyle(fontFamily = Geist, fontWeight = FontWeight.Medium, fontSize = (11 * u).sp, lineHeight = (14 * u).sp, lineHeightStyle = FIGMA_LINE_BOX), color = Muted, modifier = Modifier.semantics { heading() })
 			Spacer(modifier = Modifier.weight(1f))
 			Text(
 				if (held.isEmpty()) "Go to deck ›" else "See all ${held.size} ›",

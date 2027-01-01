@@ -11,13 +11,33 @@ import androidx.compose.runtime.setValue
  * state persists per account (StakStore). Mirrors ios StakNotifications.swift.
  */
 object StakNotifications {
-	data class Item(val id: String, val title: String, val body: String, val time: String)
+	/** `today` groups the row under TODAY (else EARLIER) on the Notifications page (1:5927). */
+	/** Where a tapped row goes (user, 2026-10-07: a row "should take the user where the information is coming from"). */
+	sealed class Target {
+		data class Stock(val symbol: String) : Target()
+		/**
+		 * The story behind a move (owner, 2026-11-15: "Tap to see why" opens the news that explains
+		 * it). An id the feed does not serve keeps the stock route for [symbol].
+		 */
+		data class Story(val articleId: String, val symbol: String) : Target()
+		data class Pick(val symbol: String) : Target()
+		object Discover : Target()
+		object News : Target()
+		object Simulate : Target()
+	}
+	data class Item(val id: String, val title: String, val body: String, val time: String, val today: Boolean = true, val target: Target = Target.Discover)
 
+	// The persona's inbox as authored (Chinedu_Mobile 1:5927, 2026-10-07). The move row opens the
+	// story behind it, the NVDA up-day story (owner, 2026-11-15); its copy and look are unchanged.
 	private val DEMO = listOf(
-		Item("nvda-up", "NVDA is up 4.2% today", "Chip demand keeps outrunning supply. Your biggest pick is leading the deck.", "2h"),
-		Item("deck-ready", "Your deck is ready", "Twelve fresh cards, tuned to your taste. Swipe when you have a minute.", "8h"),
-		Item("weekly-recap", "Weekly recap", "You’re up +1.9% this week and #47 on the board. Nice.", "1d"),
+		Item("nvda-up", "NVDA is up 4.2% today", "One of your picks is moving. Tap to see why.", "2h", target = Target.Story("nvda-up-day", "NVDA")),
+		Item("brief-ready", "Your daily brief is ready", "Three stories matter for your STAK this morning.", "8h", target = Target.News),
+		Item("order-filled", "Practice order filled", "0.2048 NVDA at $122.10 · paper", "9h", target = Target.Pick("NVDA")),
+		Item("weekly-recap", "Weekly recap", "Your paper portfolio gained +1.9% last week.", "1d", today = false, target = Target.Simulate),
+		Item("deck-complete", "Deck complete", "You finished Friday’s deck. 12 of 12.", "3d", today = false),
 	)
+	/** 1:5927 authors the two newest rows unread and the rest read - the persona's inbox before its first open. */
+	private val DEMO_READ = setOf("order-filled", "weekly-recap", "deck-complete")
 
 	/**
 	 * A first-time user's inbox, and how it ages: the welcome is stamped with the
@@ -48,8 +68,24 @@ object StakNotifications {
 		}
 	}
 
-	/** Derived from the account's live state, so a first save updates the inbox at once. */
-	val items: List<Item> get() = if (Session.demoAccount) DEMO else welcome()
+	/**
+	 * Real price moves (owner, 2026-11-15, round 2, Stage 4): each alert's live story is a row, newest
+	 * first, under TODAY or EARLIER by the day it was made - the alert's title over its one-sentence
+	 * reason, opening the live story (an id the article feed does not serve, so Target.Story's stock
+	 * route stays the fallback). Read state works as for every row.
+	 */
+	private fun live(): List<Item> = com.stak.demo.ui.live.LiveStories.stories
+		.sortedByDescending { it.createdAt }
+		.map { s ->
+			Item(
+				s.id, s.title, s.reason, com.stak.demo.ui.live.LiveStories.ago(s.createdAt),
+				today = com.stak.demo.ui.live.LiveStories.isToday(s.createdAt),
+				target = Target.Story(s.id, s.symbol),
+			)
+		}
+
+	/** Derived from the account's live state, so a first save updates the inbox at once; the live rows lead. */
+	val items: List<Item> get() = live() + (if (Session.demoAccount) DEMO else welcome())
 	var readIds by mutableStateOf(setOf<String>())
 		private set
 
@@ -59,7 +95,7 @@ object StakNotifications {
 
 	/** Restores the inbox for the current account. */
 	fun load() {
-		readIds = StakStore.getSet("notif.read") ?: emptySet()
+		readIds = StakStore.getSet("notif.read") ?: (if (Session.demoAccount) DEMO_READ else emptySet())
 	}
 
 	/** Opening the inbox reads everything - like an activity feed. */

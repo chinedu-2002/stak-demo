@@ -11,3 +11,5 @@ keystore.properties
 *.keystore
 # Firebase config - per developer / CI secret, never committed (Copilot review, PR #166)
 app/google-services.json
+# Shared league live config (owner, 2026-11-16): written from frontend/.env, never committed (README, Live mode)
+app/src/main/assets/stak_live.json
